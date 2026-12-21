@@ -327,6 +327,7 @@
       '<nav class="atalhos" aria-label="Mais">' +
       '<a href="#como-usar">' + icone('ajuda') + 'Como usar</a>' +
       '<a href="#glossario">' + icone('livro') + 'Glossário</a>' +
+      '<a href="#estudo">' + icone('estudo') + 'Modo estudo</a>' +
       '<a href="#sobre">' + icone('info') + 'Fontes e aviso legal</a>' +
       '</nav>' +
       '<div id="instalar-caixa"></div>' +
@@ -712,8 +713,10 @@
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
       '<button type="button" class="btn btn-sec" data-acao="recomecar">Recomeçar</button>' +
-      '<a class="btn btn-pri" href="#inicio">Início</a></div>'
+      '<a class="btn btn-pri" href="#inicio">Início</a></div>' +
+      '<div id="quiz-link"></div>'
     );
+    mostrarLinkQuiz(s.id);
   }
 
   function acaoGuia(acao, el) {
@@ -810,8 +813,10 @@
       htmlTetano(it.tetano) +
       (it.ver_tambem ? '<div class="secao"><h2>Veja também</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
       '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes(it)) + '</div>' +
-      '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
+      '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
+      '<div id="quiz-link"></div>'
     );
+    mostrarLinkQuiz(it.id);
   }
 
   /* ---------- Desastres e clima ---------- */
@@ -862,11 +867,141 @@
     );
   }
 
+  /* ---------- Modo estudo (quiz) ----------
+     As perguntas ficam em conteudo/quiz/<id>.yaml, com o mesmo id da situação ou do item.
+     O quiz só aparece fora do atendimento: na tela final, no fim do item e na página #estudo. */
+  var quiz = null; // { q, id, nome, ordem: [], i, acertos, respondida, opcoes: [] }
+  function caminhoQuiz(id) { return 'quiz/' + id + '.yaml'; }
+  function guardado(id) {
+    try { return JSON.parse(localStorage.getItem('sg-quiz-' + id) || 'null'); } catch (e) { return null; }
+  }
+  function guardar(id, acertos, total) {
+    try {
+      var ant = guardado(id);
+      if (!ant || acertos >= ant.melhor) localStorage.setItem('sg-quiz-' + id, JSON.stringify({ melhor: acertos, total: total }));
+    } catch (e) { /* sem armazenamento */ }
+  }
+  function embaralhar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function mostrarLinkQuiz(id) {
+    carregarYaml(caminhoQuiz(id)).then(function (q) {
+      var caixa = document.getElementById('quiz-link');
+      if (!caixa || !q.perguntas || !q.perguntas.length) return;
+      caixa.innerHTML = '<a class="bloco estudo" href="#estudo/' + esc(id) + '">' + icone('estudo') +
+        '<div><b>Modo estudo</b><span>Teste o que aprendeu: ' + q.perguntas.length + ' perguntas, com a explicação e a fonte de cada resposta.</span></div></a>';
+    }).catch(function () { /* sem quiz para este item */ });
+  }
+  function telaEstudo() {
+    document.title = 'Modo estudo · ' + dados.textos.site.nome;
+    var e = dados.textos.estudo || {};
+    var emerg = dados.indice.emergencia || [];
+    var dia = dados.indice.dia_a_dia || [];
+    function linha(s) {
+      return '<li data-quiz="' + esc(s.id) + '"><span>' + esc(s.nome) + '<small>Verificando...</small></span></li>';
+    }
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Modo estudo</h1><p>' + esc(e.intro || '') + '</p>' +
+      '<h2>Emergência agora</h2><ul class="lista-perg lista-quiz">' + emerg.filter(function (s) { return s.arquivo; }).map(linha).join('') + '</ul>' +
+      '<div id="quiz-dia" hidden><h2>Cuidados do dia a dia</h2><ul class="lista-perg lista-quiz">' + dia.filter(function (s) { return s.arquivo; }).map(linha).join('') + '</ul></div>' +
+      '<p class="aviso">' + esc(e.aviso || dados.textos.aviso_legal.curto) + '</p>'
+    );
+    Array.prototype.forEach.call(document.querySelectorAll('[data-quiz]'), function (li) {
+      var id = li.getAttribute('data-quiz');
+      var deDia = !!li.closest('#quiz-dia');
+      carregarYaml(caminhoQuiz(id)).then(function (q) {
+        var n = (q.perguntas || []).length;
+        var g = guardado(id);
+        var nome = li.querySelector('span').firstChild.textContent;
+        li.innerHTML = '<a href="#estudo/' + esc(id) + '">' + esc(nome) +
+          '<small>' + n + ' perguntas' + (g ? ' · melhor resultado: ' + g.melhor + ' de ' + g.total : '') + '</small></a>';
+        if (deDia) document.getElementById('quiz-dia').hidden = false;
+      }).catch(function () {
+        if (deDia) { li.remove(); return; }
+        li.querySelector('small').textContent = 'Em breve';
+      });
+    });
+  }
+  function iniciarQuiz(id) {
+    var achado = itemDoIndice(id);
+    if (!achado) return telaEstudo();
+    tela.innerHTML = '<p class="carregando">Abrindo...</p>';
+    carregarYaml(caminhoQuiz(id)).then(function (q) {
+      quiz = { q: q, id: id, nome: achado.item.nome, ordem: embaralhar(q.perguntas.map(function (x, k) { return k; })), i: 0, acertos: 0, respondida: null, erros: [] };
+      document.title = 'Modo estudo: ' + achado.item.nome + ' · ' + dados.textos.site.nome;
+      desenharQuiz();
+    }).catch(function () { telaEstudo(); });
+  }
+  function desenharQuiz() {
+    var n = quiz.ordem.length;
+    if (quiz.i >= n) return desenharQuizFim();
+    var p = quiz.q.perguntas[quiz.ordem[quiz.i]];
+    if (!quiz.respondida) quiz.opcoes = embaralhar([{ texto: p.certa, certa: true }].concat(p.erradas.map(function (t) { return { texto: t, certa: false }; })));
+    var r = quiz.respondida;
+    var botoes = quiz.opcoes.map(function (o, k) {
+      var cls = 'btn btn-sec opcao-quiz';
+      if (r) cls += o.certa ? ' certa' : (r.k === k ? ' errada' : ' apagada');
+      return '<button type="button" class="' + cls + '" data-acao="quiz-opcao" data-k="' + k + '"' + (r ? ' disabled' : '') + '>' +
+        (r && o.certa ? icone('certo') : '') + (r && !o.certa && r.k === k ? icone('errado') : '') + '<span>' + esc(o.texto) + '</span></button>';
+    }).join('');
+    var expl = '';
+    if (r) {
+      expl = '<div class="quiz-explica ' + (r.certa ? 'ok' : 'nao') + '" role="status"><b>' + (r.certa ? 'Resposta certa.' : 'Não é essa.') + '</b>' +
+        '<p>' + esc(p.explicacao) + '</p><h3>Fontes</h3>' + htmlFontes(p.fontes) +
+        (temClasse(p.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '') + '</div>';
+    }
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#estudo">' + icone('voltar') + 'Modo estudo</a><a class="voltar sair" href="#' + esc(quiz.id) + '">Ver a situação</a></div>' +
+      '<p class="progresso">' + esc(quiz.nome) + ' · Pergunta ' + (quiz.i + 1) + ' de ' + n + '</p>' +
+      '<div class="barra" aria-hidden="true"><i style="width:' + Math.round((quiz.i + (r ? 1 : 0)) / n * 100) + '%"></i></div>' +
+      '<h1 class="frase">' + esc(p.pergunta) + '</h1>' +
+      '<div class="opcoes">' + botoes + '</div>' + expl +
+      (r ? rodape('<button type="button" class="btn btn-pri" data-acao="quiz-proxima">' + (quiz.i + 1 < n ? 'Próxima pergunta' : 'Ver resultado') + '</button>') : '')
+    );
+    if (r) { var ex = tela.querySelector('.quiz-explica'); if (ex && ex.scrollIntoView) ex.scrollIntoView({ block: 'nearest' }); }
+  }
+  function desenharQuizFim() {
+    var n = quiz.ordem.length;
+    guardar(quiz.id, quiz.acertos, n);
+    var e = dados.textos.estudo || {};
+    var msg = quiz.acertos === n ? e.tudo_certo : (quiz.acertos >= Math.ceil(n * 0.7) ? e.bom : e.rever);
+    var revisar = quiz.erros.map(function (k) { return '<li>' + esc(quiz.q.perguntas[k].pergunta) + '<br><b>' + esc(quiz.q.perguntas[k].certa) + '</b></li>'; }).join('');
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#estudo">' + icone('voltar') + 'Modo estudo</a></div>' +
+      '<p class="progresso">' + esc(quiz.nome) + '</p>' +
+      '<div class="placar"><b>' + quiz.acertos + ' de ' + n + '</b><span>respostas certas</span></div>' +
+      (msg ? '<p>' + esc(msg) + '</p>' : '') +
+      (revisar ? '<div class="secao"><h2>Para revisar</h2><ul>' + revisar + '</ul></div>' : '') +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">' +
+      '<button type="button" class="btn btn-sec" data-acao="quiz-refazer">Refazer</button>' +
+      '<a class="btn btn-pri" href="#' + esc(quiz.id) + '">Ver a situação</a></div>' +
+      '<a class="btn btn-sec" style="margin-top:8px" href="#estudo">Outros temas</a>'
+    );
+  }
+  function acaoQuiz(acao, el) {
+    if (acao === 'quiz-opcao') {
+      if (quiz.respondida) return true;
+      var k = Number(el.getAttribute('data-k'));
+      var certa = quiz.opcoes[k].certa;
+      quiz.respondida = { k: k, certa: certa };
+      if (certa) quiz.acertos++; else quiz.erros.push(quiz.ordem[quiz.i]);
+      desenharQuiz();
+      return true;
+    }
+    if (acao === 'quiz-proxima') { quiz.i++; quiz.respondida = null; desenharQuiz(); return true; }
+    if (acao === 'quiz-refazer') { iniciarQuiz(quiz.id); return true; }
+    return false;
+  }
+
   /* ---------- cliques ---------- */
   tela.addEventListener('click', function (e) {
     var el = e.target.closest('[data-acao]');
     if (!el) return;
     var acao = el.getAttribute('data-acao');
+    if (quiz && acaoQuiz(acao, el)) return;
     if (acao === 'porque-item' && itemAtual) return abrirPorque(itemAtual.porques[Number(el.getAttribute('data-k'))], el.textContent, 'Fechar');
     if (guia) acaoGuia(acao, el);
   });
@@ -877,6 +1012,7 @@
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (h !== (guia && guia.s.id)) { guia = null; manterTelaAcesa(false); pararCrono(); pararMetro(); }
     itemAtual = null;
+    quiz = null;
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();
@@ -884,6 +1020,8 @@
     if (h === 'como-usar') return telaComoUsar();
     if (h === 'glossario') return telaGlossario();
     if (h === 'sobre') return telaSobre();
+    if (h === 'estudo') return telaEstudo();
+    if (h.indexOf('estudo/') === 0) return iniciarQuiz(h.slice(7));
     var achado = itemDoIndice(h);
     if (!achado || !achado.item.arquivo) return telaInicio();
     tela.innerHTML = '<p class="carregando">Abrindo...</p>';

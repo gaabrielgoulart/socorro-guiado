@@ -1,0 +1,67 @@
+# Modo estudo: Sangramento no nariz
+# Perguntas tiradas de conteudo/emergencia/sangramento-nasal.yaml, com as mesmas fontes e páginas.
+
+id: sangramento-nasal
+perguntas:
+  - pergunta: Qual a posição correta da cabeça em quem sangra pelo nariz?
+    certa: Sentado, com a cabeça um pouco para a frente.
+    erradas:
+      - Cabeça inclinada para trás.
+      - Deitado de barriga para cima.
+      - Em pé, olhando para cima.
+    explicacao: >-
+      Com a cabeça para a frente, o sangue sai pelo nariz em vez de descer para a garganta. Sangue
+      engolido pode causar vômito, e sangue na via aérea pode atrapalhar a respiração.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - pergunta: Onde apertar o nariz?
+    certa: Na parte mole, logo abaixo do osso, com dois dedos e sem soltar.
+    erradas:
+      - No osso, entre os olhos.
+      - Na testa, com um pano gelado.
+      - Na nuca.
+    explicacao: >-
+      A pressão contínua na parte mole do nariz ajuda o sangue a coagular. Na grande maioria dos casos, só
+      isso resolve.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BC24" }
+
+  - pergunta: Por quanto tempo apertar antes de procurar atendimento?
+    certa: 10 minutos e, se ainda sangrar, mais 5, somando 15 minutos de pressão contínua.
+    erradas:
+      - 1 minuto.
+      - 3 minutos, soltando a cada minuto para ver se parou.
+      - 1 hora.
+    explicacao: >-
+      A AHA indica de 10 a 15 minutos; o protocolo do SAMU fala em 5 a 10. O site começa com 10 minutos e
+      acrescenta mais 5. Sangramento que não para depois de 15 minutos deve ser avaliado.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, recs. 1 e 2", classe: "1" }
+      - { ref: SAMU-MS, local: "BC24" }
+
+  - pergunta: O sangramento parou. O que evitar?
+    certa: Assoar o nariz e colocar algodão ou papel dentro dele.
+    erradas:
+      - Respirar pela boca.
+      - Ficar sentado.
+      - Cuspir o sangue que desceu para a boca.
+    explicacao: >-
+      O coágulo que se formou pode se soltar e o sangramento voltar. A AHA diz que o benefício do gelo é
+      desconhecido; por isso o site não indica gelo.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 5", classe: "2b" }
+
+  - pergunta: Por que perguntar se a pessoa usa remédio para afinar o sangue?
+    certa: Porque quem usa anticoagulante tem mais risco de sangramento grave e deve avisar o médico que o acompanha.
+    erradas:
+      - Porque nesse caso não se deve apertar o nariz.
+      - Porque o remédio deve ser suspenso por conta própria.
+      - Não faz diferença no sangramento.
+    explicacao: >-
+      Anticoagulantes e antiagregantes diminuem a coagulação. A AHA orienta procurar um profissional, a
+      menos que o sangramento tenha parado. O site nunca orienta parar ou mudar remédio.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 4 e texto de apoio 4", classe: "2a" }
+      - { ref: SAMU-MS, local: "BC24 (uso de anticoagulantes)" }

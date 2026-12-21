@@ -40,6 +40,9 @@ window.ICONES = {
   incendio: '<path d="M6 42h36"/><path d="M14 42V30l-5 6M14 34l5-5"/><path d="M30 42c-6 0-8-4-8-8 0-5 4-7 5-12 3 4 9 7 9 12 0 5-2 8-6 8z"/>',
   deslizamento: '<path d="M4 40h40L22 12 4 30z"/><path d="M18 22l4 5-3 4 3 4M30 36h.01M36 38h.01M26 39h.01"/>',
   barragem: '<path d="M6 12h10l6 30H6z"/><path d="M22 20c4 2 6 2 10 0s6-2 10 0M24 28c4 2 6 2 9 0s6-2 9 0M26 36c4 2 6 2 8 0s6-2 8 0"/>',
+  estudo: '<path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22M44 18v12"/>',
+  certo: '<path d="M10 25l9 9 19-20"/>',
+  errado: '<path d="M14 14l20 20M34 14L14 34"/>',
   sair: '<path d="M20 8H10v32h10"/><path d="M22 24h18M32 16l8 8-8 8"/>'
 };
 
