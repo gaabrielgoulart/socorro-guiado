@@ -1,0 +1,63 @@
+# Desastres e clima: chuva forte (chuvas intensas).
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Chuvas Intensas" (Defesa Civil, 2021), p. 2 a 4 do PDF.
+
+id: chuvas-intensas
+titulo: Chuva forte
+secao: desastres
+ilustracao: chuvas-intensas.svg
+ilustracao_alt: Pessoa desligando o quadro de energia dentro de casa durante um temporal
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É um volume muito alto de chuva, capaz de causar alagamento, enxurrada e inundação.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Chuvas Intensas, p. 4" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Feche bem portas e janelas.
+      - Nunca atravesse rua alagada, nem de carro, moto ou bicicleta. A força da água pode arrastar você.
+      - Se estiver em um veículo, procure um lugar alto e espere a água baixar.
+      - Não pare o carro perto de árvores ou postes. Eles podem cair ou atrair raios.
+      - Evite contato com a água de alagamento. Ela pode estar contaminada e causar doenças.
+      - Se perceber o terreno se mexendo, vá para um lugar seguro.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+      - Se houver vento forte, granizo ou raios, siga também as orientações de vendaval e granizo.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Chuvas Intensas, p. 3" }
+  - momento: depois
+    itens:
+      - Se a casa alagou, raspe a lama e tire o lixo do chão, das paredes, dos móveis e dos utensílios.
+      - Lave e desinfete o chão, as paredes, os objetos e as roupas que molharam.
+      - Evite contato com a água e a lama. Use luvas e botas ou, sem elas, dois sacos plásticos nas mãos e nos pés.
+      - Não use água de poço ou de mina depois do alagamento. Ela pode estar contaminada.
+      - Volte para casa durante o dia.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Chuvas Intensas, p. 3" }
+  - momento: antes
+    itens:
+      - Se a sua região tem risco de inundação ou enxurrada, guarde documentos e objetos de valor em saco plástico bem fechado, num lugar protegido e fácil de pegar.
+      - Coloque móveis e utensílios no alto.
+      - Desligue os aparelhos elétricos e o quadro geral de energia e feche o registro de entrada de água.
+      - Fique atento à subida da água, também à noite.
+      - Tenha lanterna e pilhas funcionando. Não use vela nem lamparina, pelo risco de incêndio.
+      - Se a sua região tem risco de deslizamento, fique atento a rachaduras no terreno ou nas paredes.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Chuvas Intensas, p. 2" }
+  - momento: prevencao
+    itens:
+      - Pergunte à prefeitura se sua casa está em área de risco. No DF, procure a Administração Regional.
+      - Antes da época de chuva, limpe calhas e ralos.
+      - Não jogue lixo na rua. Ele vai para os bueiros e entope.
+      - Peça a poda ou o corte de árvores que podem cair.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Chuvas Intensas, p. 2" }
+
+limpeza: true
+leptospirose: true
+ver_tambem: [alagamento, enxurrada, vendaval, granizo]

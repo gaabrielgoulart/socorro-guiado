@@ -1,0 +1,53 @@
+# Desastres e clima: vendaval.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Vendavais" (Defesa Civil, 2021), p. 2 a 4 do PDF.
+
+id: vendaval
+titulo: Vendaval
+secao: desastres
+ilustracao: vendaval.svg
+ilustracao_alt: Vento forte entortando árvores e pessoa agachada protegendo a cabeça com os braços
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É vento muito forte, de 88 a 102 km/h, que costuma vir com tempestade. Derruba árvores, arranca telhados,
+    corta a energia e arremessa objetos que podem ferir.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Vendavais, p. 4" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Se estiver em lugar seguro, fique lá até o vento diminuir.
+      - Proteja a cabeça de objetos que possam cair ou voar com o vento.
+      - Se estiver longe de casa e em lugar aberto, deite numa vala ou num buraco do terreno.
+      - Feche bem portas e janelas, para o vento não entrar na casa.
+      - Desligue os aparelhos elétricos e feche os registros de água e de gás.
+      - Não estacione perto de árvores, torres de transmissão e placas.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Vendavais, p. 3" }
+  - momento: depois
+    itens:
+      - Não chegue perto de fios ou cabos elétricos caídos. Avise logo a Defesa Civil (199) ou os Bombeiros (193).
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Vendavais, p. 3" }
+  - momento: antes
+    itens:
+      - Coloque no chão os objetos que podem cair de lugares altos, como prateleiras e estantes.
+      - Guarde documentos em saco plástico bem fechado, num lugar fácil de pegar se precisar sair.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Vendavais, p. 2" }
+  - momento: prevencao
+    itens:
+      - Mantenha a estrutura da casa em bom estado, principalmente a madeira que segura o telhado.
+      - Mantenha as árvores do terreno saudáveis, podadas e longe da rede elétrica.
+      - Não deixe objetos e entulho soltos no quintal.
+      - Avise o governo local sobre árvores doentes na calçada. No DF, procure a Administração Regional.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Vendavais, p. 2" }
+
+ver_tambem: [sangramento-intenso, corte, entorse]

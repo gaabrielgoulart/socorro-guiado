@@ -1,0 +1,57 @@
+# Desastres e clima: tornado.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Tornados" (Defesa Civil, 2021), p. 2 a 4 do PDF.
+
+id: tornado
+titulo: Tornado
+secao: desastres
+ilustracao: tornado.svg
+ilustracao_alt: Tornado ao longe num campo aberto e pessoa deitada numa vala protegendo a cabeça
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É um redemoinho de vento que desce da nuvem até o chão em forma de funil, girando muito rápido e com forte
+    sucção. Destrói o que estiver no caminho.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Tornados, p. 4" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Se estiver em lugar seguro, fique lá até o vento diminuir.
+      - Proteja a cabeça de objetos que possam cair ou voar com o vento.
+      - Se estiver longe de casa e em lugar aberto, deite numa vala ou num buraco do terreno.
+      - Não fique embaixo de árvores ou de estruturas de metal. Elas podem cair.
+      - Feche bem portas e janelas, para o vento não entrar na casa.
+      - Desligue os aparelhos elétricos e feche os registros de água e de gás.
+      - Não estacione perto de árvores, torres de transmissão e placas.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Tornados, p. 3" }
+  - momento: depois
+    itens:
+      - Saia de casa se sentir cheiro de gás de cozinha.
+      - Não chegue perto de fios ou cabos elétricos caídos. Avise logo a Defesa Civil (199) ou os Bombeiros (193).
+      - Fique longe de construções danificadas.
+      - Só volte para casa quando as autoridades disserem que é seguro.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Tornados, p. 3" }
+  - momento: antes
+    itens:
+      - Coloque no chão os objetos que podem cair de lugares altos, como prateleiras e estantes.
+      - Guarde documentos e objetos de valor em saco plástico bem fechado, num lugar protegido e fácil de pegar.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Tornados, p. 2" }
+  - momento: prevencao
+    itens:
+      - Mantenha a estrutura da casa em bom estado, principalmente a madeira que segura o telhado.
+      - Mantenha as árvores do terreno saudáveis, podadas e longe da rede elétrica.
+      - Não deixe objetos e entulho soltos no quintal.
+      - Avise o governo local sobre árvores doentes na calçada. No DF, procure a Administração Regional.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Tornados, p. 2" }
+
+ver_tambem: [sangramento-intenso, corte, entorse]

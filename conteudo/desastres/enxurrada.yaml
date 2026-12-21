@@ -1,0 +1,61 @@
+# Desastres e clima: enxurrada.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Enxurradas" (Defesa Civil, 2021), p. 2 a 4 do PDF.
+
+id: enxurrada
+titulo: Enxurrada
+secao: desastres
+ilustracao: enxurrada.svg
+ilustracao_alt: Água barrenta descendo rápido por uma rua inclinada e pessoa testando o chão com um cabo de vassoura
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É água que desce com muita força depois de uma chuva forte e concentrada. Na cidade, pode se formar em poucos
+    minutos quando os bueiros não dão conta. A enxurrada arrasta carros, pessoas, animais e móveis.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Enxurradas, p. 4" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Não dirija, a não ser que seja necessário.
+      - Nunca atravesse rua alagada, nem de carro, moto ou bicicleta. A força da água pode arrastar você.
+      - Se estiver em um veículo, procure um lugar alto e espere a água baixar.
+      - Evite contato com a água da enxurrada. Ela pode estar contaminada e causar doenças.
+      - Se precisar mesmo andar na água, vá por onde ela corre menos e teste o chão à frente com uma vara ou cabo de vassoura, para ver se é firme e raso.
+      - Feche bem portas e janelas.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Enxurradas, p. 3" }
+  - momento: depois
+    itens:
+      - Se a água entrou na casa, raspe a lama e tire o lixo do chão, das paredes, dos móveis e dos utensílios.
+      - Lave e desinfete o chão, as paredes, os objetos e as roupas que molharam.
+      - Evite contato com a água e a lama. Use luvas e botas ou, sem elas, dois sacos plásticos nas mãos e nos pés.
+      - Não use água de poço ou de mina depois da enxurrada. Ela pode estar contaminada.
+      - Volte para casa durante o dia.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Enxurradas, p. 3" }
+  - momento: antes
+    itens:
+      - Se a sua região tem risco de enxurrada, guarde documentos e objetos de valor em saco plástico bem fechado, num lugar protegido e fácil de pegar.
+      - Coloque móveis e utensílios no alto.
+      - Desligue os aparelhos elétricos e o quadro geral de energia e feche o registro de entrada de água.
+      - Tenha lanterna e pilhas funcionando. Não use vela nem lamparina, pelo risco de incêndio.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Enxurradas, p. 2" }
+  - momento: prevencao
+    itens:
+      - Pergunte à prefeitura se sua casa está em área de risco. No DF, procure a Administração Regional.
+      - Antes da época de chuva, limpe calhas e ralos.
+      - Não jogue lixo na rua. Ele vai para os bueiros e entope.
+      - Peça a poda ou o corte de árvores que podem cair.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Enxurradas, p. 2" }
+
+limpeza: true
+leptospirose: true
+ver_tambem: [corte, prego-enferrujado, vacina-tetano]

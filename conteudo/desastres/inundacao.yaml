@@ -1,0 +1,68 @@
+# Desastres e clima: inundação (enchente).
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Inundações" (Defesa Civil, 2021), p. 2 a 5 do PDF.
+
+id: inundacao
+titulo: Inundação (enchente)
+secao: desastres
+ilustracao: inundacao.svg
+ilustracao_alt: Rio transbordando perto de casas e família guardando documentos em saco plástico
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É quando rio, lago ou açude transborda, ou a água se acumula em áreas que normalmente ficam secas. Costuma
+    subir aos poucos, depois de muitos dias de chuva.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Inundações, p. 5" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Nunca atravesse ponte, rua ou avenida inundada, nem de carro, moto ou bicicleta. A força da água pode arrastar você.
+      - Evite contato com a água da inundação. Ela pode estar contaminada e causar doenças.
+      - Se estiver no trânsito, procure um lugar alto e espere a água baixar. Use rádio ou aplicativo para achar rotas seguras.
+      - Se precisar mesmo passar, cuidado redobrado com buracos e bueiros sem tampa escondidos pela água.
+      - Feche bem portas e janelas.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+      - Proteja também os animais de estimação.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 3" }
+  - momento: depois
+    itens:
+      - Procure trincas e paredes estufadas, que mostram risco de a casa desabar.
+      - Raspe a lama e tire o lixo do chão, das paredes, dos móveis e dos utensílios.
+      - Lave e desinfete o chão, as paredes, os objetos e as roupas que molharam.
+      - Evite contato com a água e a lama. Use luvas e botas ou, sem elas, dois sacos plásticos nas mãos e nos pés.
+      - Jogue fora comida e bebida que tiveram contato com a água.
+      - Não use água de poço ou de mina depois da inundação. Ela pode estar contaminada.
+      - Não use aparelho elétrico que molhou. Há risco de choque e curto-circuito.
+      - Volte para casa durante o dia.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 4" }
+  - momento: antes
+    itens:
+      - Se mora perto de rio ou lago, acompanhe as informações oficiais sobre o nível da água. Mesmo sem chuva, você pode ficar ilhado se a água estiver subindo.
+      - Conheça o histórico de inundações da sua cidade e planeje rotas alternativas para dias de chuva.
+      - Guarde documentos e objetos de valor em saco plástico bem fechado, num lugar protegido e fácil de pegar.
+      - Coloque móveis e utensílios no alto.
+      - Desligue os aparelhos elétricos e o quadro geral de energia e feche o registro de entrada de água.
+      - Tenha lanterna e pilhas funcionando. Não use vela nem lamparina, pelo risco de incêndio.
+      - Monte um kit com água potável, roupas e remédios, para o caso de precisar sair rápido.
+      - Combine antes para onde ir se tiver que sair de casa, como a casa de parentes ou um abrigo indicado pelo governo local.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
+  - momento: prevencao
+    itens:
+      - Pergunte à prefeitura se sua casa está em área de risco. No DF, procure a Administração Regional.
+      - Antes da época de chuva, limpe calhas e ralos.
+      - Avise o governo local sobre bueiros entupidos ou sem tampa.
+      - Leve o lixo para o lugar certo de descarte, longe de áreas que alagam.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
+
+limpeza: true
+leptospirose: true
+ver_tambem: [corte, prego-enferrujado, vacina-tetano]

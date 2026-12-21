@@ -51,7 +51,7 @@
     tela.focus({ preventScroll: true });
   }
   function itemDoIndice(id) {
-    var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []]];
+    var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []], ['desastres', dados.indice.desastres || []]];
     for (var i = 0; i < listas.length; i++) {
       for (var j = 0; j < listas[i][1].length; j++) {
         if (listas[i][1][j].id === id) return { secao: listas[i][0], item: listas[i][1][j] };
@@ -186,7 +186,8 @@
     }
     return {
       emergencia: (dados.indice.emergencia || []).filter(casa),
-      dia: (dados.indice.dia_a_dia || []).filter(casa)
+      dia: (dados.indice.dia_a_dia || []).filter(casa),
+      desastres: (dados.indice.desastres || []).filter(casa)
     };
   }
   function desenharBusca(termo) {
@@ -199,6 +200,7 @@
     var html = '';
     if (r.emergencia.length) html += '<h2>Emergência agora</h2><div class="grade">' + r.emergencia.map(cartaoEmergencia).join('') + '</div>';
     if (r.dia.length) html += '<h2>Cuidados do dia a dia</h2><ul class="lista-perg">' + r.dia.map(itemDiaADia).join('') + '</ul>';
+    if (r.desastres.length) html += '<h2>Desastres e clima</h2><div class="grade">' + r.desastres.map(cartaoEmergencia).join('') + '</div>';
     if (!html) html = '<p>Nada encontrado para "' + esc(termo) + '". Tente outra palavra, como corte, queimadura ou olho.</p><p class="aviso">Se houver risco à vida, ligue 192.</p>';
     saida.innerHTML = html;
   }
@@ -216,6 +218,7 @@
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
       '<div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>' +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
+      '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, tempo seco, queimada e deslizamento.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
       '<a href="#como-usar">' + icone('ajuda') + 'Como usar</a>' +
       '<a href="#glossario">' + icone('livro') + 'Glossário</a>' +
@@ -249,6 +252,28 @@
       '<ul class="lista-perg">' + (dados.indice.dia_a_dia || []).map(itemDiaADia).join('') + '</ul>' +
       '<p class="aviso">Aconteceu agora? Volte ao início e escolha a situação em Emergência agora.</p>'
     );
+  }
+  function telaDesastres() {
+    var d = dados.textos.desastres;
+    document.title = 'Desastres e clima · ' + dados.textos.site.nome;
+    var lista = dados.indice.desastres || [];
+    var grupos = Object.keys(d.grupos).map(function (g) {
+      var itens = lista.filter(function (s) { return s.grupo === g; });
+      return itens.length ? '<h2 class="grupo">' + esc(d.grupos[g]) + '</h2><div class="grade">' + itens.map(cartaoEmergencia).join('') + '</div>' : '';
+    }).join('');
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Desastres e clima</h1><p>' + esc(d.intro) + '</p>' +
+      '<a class="btn-199" href="tel:199">' + icone('telefone') + '<span><b>199</b> Defesa Civil</span></a>' +
+      grupos +
+      htmlRecomendacoesGerais() +
+      '<p class="aviso">Alguém ferido? Ligue 192 ou volte ao início e escolha a situação em Emergência agora.</p>'
+    );
+  }
+  function htmlRecomendacoesGerais() {
+    var r = dados.textos.desastres.recomendacoes_gerais;
+    return '<div class="secao"><h2>Em qualquer desastre</h2><ul>' + r.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p class="fontes-lista">Fonte: ' + esc(r.fontes.map(textoFonte).join('; ')) + '</p></div>';
   }
   function telaComoUsar() {
     var t = dados.textos;
@@ -590,6 +615,54 @@
     );
   }
 
+  /* ---------- Desastres e clima ---------- */
+  var MOMENTOS = {
+    durante: { titulo: 'Durante: o que fazer agora', cor: 'vermelho' },
+    depois: { titulo: 'Depois que passar', cor: 'amarelo' },
+    antes: { titulo: 'Antes: como se preparar', cor: '' },
+    prevencao: { titulo: 'Para prevenir', cor: '' },
+    recomendacoes: { titulo: 'Recomendações', cor: '' }
+  };
+  function lista(itens) {
+    return '<ul>' + itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  function desenharDesastre(it) {
+    document.title = it.titulo + ' · ' + dados.textos.site.nome;
+    var t = dados.textos.desastres;
+    var secoes = (it.secoes || []).map(function (sc) {
+      var m = MOMENTOS[sc.momento] || { titulo: '', cor: '' };
+      return '<div class="secao' + (m.cor ? ' borda-' + m.cor : '') + '"><h2>' + esc(sc.titulo || m.titulo) + '</h2>' +
+        lista(sc.itens || []) + (sc.texto_final ? '<p class="destaque">' + esc(sc.texto_final) + '</p>' : '') +
+        '<p class="fontes-lista">Fonte: ' + esc((sc.fontes || []).map(textoFonte).join('; ')) + '</p></div>';
+    }).join('');
+    var termos = (it.termos || []).map(function (x) {
+      return '<details><summary>O que é ' + esc(x.termo.toLowerCase()) + '?</summary><p>' + esc(x.explicacao) + '</p><p class="fontes-lista">Fonte: ' + esc(textoFonte(x.fonte)) + '</p></details>';
+    }).join('');
+    var limpeza = it.limpeza ? t.limpeza : null;
+    var lepto = it.leptospirose ? t.leptospirose : null;
+    var extra = { limpeza: limpeza, lepto: lepto };
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#desastres">' + icone('voltar') + 'Desastres e clima</a></div>' +
+      '<h1>' + esc(it.titulo) + '</h1>' +
+      (it.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(it.ilustracao) + '" alt="' + esc(it.ilustracao_alt || '') + '" onerror="this.remove()">' : '') +
+      '<p class="detalhe">' + esc(it.o_que_e.texto) + ' <span class="fontes-lista">(' + esc(it.o_que_e.fontes.map(textoFonte).join('; ')) + ')</span></p>' +
+      termos +
+      '<div class="ligar-desastre"><a class="btn-199" href="tel:199">' + icone('telefone') + '<span><b>199</b> Defesa Civil</span></a>' +
+      '<a class="btn-199 sos" href="tel:193">' + icone('telefone') + '<span><b>193</b> Bombeiros</span></a></div>' +
+      secoes +
+      (limpeza ? '<div class="secao"><h2>' + esc(limpeza.titulo) + '</h2>' + lista(limpeza.itens) +
+        '<p class="fontes-lista">Fonte: ' + esc(limpeza.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
+      (lepto ? '<div class="secao borda-amarelo"><h2>' + esc(lepto.titulo) + '</h2><p>' + esc(lepto.texto) + '</p>' +
+        '<p>' + esc(lepto.ubs.intro) + '</p>' + lista(lepto.ubs.itens) +
+        '<p><b>' + esc(lepto.urgente.intro) + '</b></p>' + lista(lepto.urgente.itens) +
+        '<p class="fontes-lista">Fontes: ' + esc(lepto.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
+      htmlRecomendacoesGerais() +
+      (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
+      '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes([it, extra, t.recomendacoes_gerais])) + '</div>' +
+      '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
+    );
+  }
+
   /* ---------- cliques ---------- */
   tela.addEventListener('click', function (e) {
     var el = e.target.closest('[data-acao]');
@@ -599,7 +672,7 @@
     if (guia) acaoGuia(acao, el);
   });
 
-  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #<id>) ---------- */
+  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #desastres, #<id>) ---------- */
   function rota() {
     fecharPorque();
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -608,6 +681,7 @@
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();
+    if (h === 'desastres') return telaDesastres();
     if (h === 'como-usar') return telaComoUsar();
     if (h === 'glossario') return telaGlossario();
     if (h === 'sobre') return telaSobre();
@@ -615,7 +689,9 @@
     if (!achado || !achado.item.arquivo) return telaInicio();
     tela.innerHTML = '<p class="carregando">Abrindo...</p>';
     carregarYaml(achado.item.arquivo).then(function (obj) {
-      if (achado.secao === 'emergencia') iniciarSituacao(obj); else desenharItem(obj);
+      if (achado.secao === 'emergencia') iniciarSituacao(obj);
+      else if (achado.secao === 'desastres') desenharDesastre(obj);
+      else desenharItem(obj);
     }).catch(function (err) { telaErro(err.message); });
   }
 

@@ -66,10 +66,16 @@ GVS-V3:
   sigla: GVS v3
   titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 3 (Ministério da Saúde)"
   edicao: 2024
-  observacao: "Raiva (p. 1091 a 1122; Quadro 2, p. 1110) e Acidente por himenópteros (p. 1147 a 1151)."
+  observacao: "Raiva (p. 1091 a 1122; Quadro 2, p. 1110), Acidente por himenópteros (p. 1147 a 1151) e Leptospirose (p. 1053 a 1071, usada na seção Desastres e clima). Páginas impressas (PDF + 1011)."
 
 DISQUE-INTOX:
   sigla: Disque-Intoxicação
   titulo: "Disque-Intoxicação, serviço telefônico nacional da Anvisa ligado à rede de CIATox (0800 722 6001)"
   edicao: "Número conferido em 21/12/2026"
   observacao: "Só o número de telefone vem desta fonte. A orientação de conduta vem das demais fontes."
+
+DC-COMO-AGIR:
+  sigla: Defesa Civil
+  titulo: "Como agir? Recomendações federais de autoproteção (Ministério do Desenvolvimento Regional, Defesa Civil Nacional), 12 cartilhas divulgadas pela Defesa Civil do DF"
+  edicao: 2021
+  observacao: "Fonte da seção Desastres e clima. As cartilhas não têm número de página impresso: a página citada é a do PDF de cada uma. Onde a cartilha diz prefeitura, o site lembra que no DF esse papel é da Administração Regional."

@@ -10,7 +10,7 @@ var erros = [], avisos = 0;
 function erro(arq, msg) { erros.push(arq + ': ' + msg); }
 var fontes = ler('fontes.yaml'), indice = ler('indice.yaml');
 var ids = {};
-indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) { ids[s.id] = s; });
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { ids[s.id] = s; });
 function varrer(obj, arq) {
   if (Array.isArray(obj)) return obj.forEach(function (x) { varrer(x, arq); });
   if (obj && typeof obj === 'object') {
@@ -23,7 +23,7 @@ function varrer(obj, arq) {
   }
 }
 ['fontes.yaml', 'textos-gerais.yaml', 'glossario.yaml'].forEach(function (a) { varrer(ler(a), a); });
-indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) {
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
   var o;
   try { o = ler(s.arquivo); } catch (e) { return erro(s.arquivo, 'YAML inválido: ' + e.message); }
@@ -34,9 +34,14 @@ indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) {
   (o.passos || []).forEach(function (p) { if (p.ilustracao && !fs.existsSync(path.join(raiz, 'ilustracoes', p.ilustracao))) erro(s.arquivo, 'ilustração não existe: ' + p.ilustracao); });
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
+  if (o.ilustracao && !fs.existsSync(path.join(raiz, 'ilustracoes', o.ilustracao))) erro(s.arquivo, 'ilustração não existe: ' + o.ilustracao);
+  if (o.secao === 'desastres') {
+    if (!o.o_que_e || !o.o_que_e.fontes) erro(s.arquivo, 'falta o_que_e com fontes');
+    (o.secoes || []).forEach(function (sc, k) { if (!sc.fontes || !sc.fontes.length) erro(s.arquivo, 'seção ' + (k + 1) + ' sem fonte'); });
+  }
   if (o.secao === 'emergencia') ['amarelo', 'vermelho'].forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
 });
 var sw = fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8');
-indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) { if (s.arquivo && sw.indexOf('conteudo/' + s.arquivo) < 0) erro('sw.js', 'falta ' + s.arquivo + ' (rode sh ferramentas/atualizar-sw.sh)'); });
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { if (s.arquivo && sw.indexOf('conteudo/' + s.arquivo) < 0) erro('sw.js', 'falta ' + s.arquivo + ' (rode sh ferramentas/atualizar-sw.sh)'); });
 if (erros.length) { console.log(erros.join('\n')); console.log('\n' + erros.length + ' problema(s).'); process.exit(1); }
 console.log('Tudo certo: ' + Object.keys(ids).length + ' itens conferidos.');

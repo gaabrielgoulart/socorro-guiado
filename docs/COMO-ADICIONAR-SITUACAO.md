@@ -117,3 +117,18 @@ Quando a checagem inicial dá vermelho, o modo guiado mostra a tela "Ligue 192",
 * [ ] O caminho completo foi testado no celular, incluindo "Sim" na checagem e cada cor final.
 * [ ] `indice.yaml` atualizado (com palavras de `busca`) e `sh ferramentas/atualizar-sw.sh` rodado.
 * [ ] `node ferramentas/validar.js` sem problemas.
+
+## Seção Desastres e clima
+
+Usa as cartilhas "Como agir?" da Defesa Civil (sigla `DC-COMO-AGIR` em `fontes.yaml`). Cada arquivo fica em `conteudo/desastres/<id>.yaml` e aparece em `indice.yaml`, na lista `desastres`, com um `grupo` (`agua`, `vento`, `seco` ou `terreno`, nomes em `textos-gerais.yaml`).
+
+| Campo | O que é |
+| --- | --- |
+| `o_que_e` | Explicação curta do fenômeno, com `fontes` |
+| `ilustracao` e `ilustracao_alt` | Imagem do topo e a descrição dela para leitor de tela |
+| `secoes` | Lista com `momento` (`durante`, `depois`, `antes`, `prevencao` ou `recomendacoes`), `itens` e `fontes`. `titulo` é opcional e troca o título padrão do momento. `texto_final` mostra uma frase em destaque depois da lista |
+| `termos` | Opcional, igual ao dos Cuidados do dia a dia |
+| `limpeza` e `leptospirose` | `true` mostra os blocos de limpeza da casa e de leptospirose de `textos-gerais.yaml` (GVS v3) |
+| `ver_tambem` | Ids de outras situações do site, mostrados em "Se alguém se ferir" |
+
+A tela mostra primeiro o que fazer durante, depois o que fazer quando passar, e só então como se preparar e prevenir.

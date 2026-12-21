@@ -1,0 +1,50 @@
+# Desastres e clima: rompimento ou colapso de barragem.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Rompimento ou Colapso de Barragens" (Defesa Civil, 2021), p. 2 a 4 do PDF.
+
+id: barragem
+titulo: Rompimento de barragem
+secao: desastres
+ilustracao: barragem.svg
+ilustracao_alt: Barragem ao fundo com sirene e pessoas subindo por uma rota de fuga sinalizada
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É quando a barragem se rompe, no todo ou em parte, e libera sem controle a água ou a lama do reservatório.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Rompimento ou Colapso de Barragens, p. 4" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Siga os procedimentos de segurança da sua comunidade. Vá para o ponto de encontro pelas rotas de fuga indicadas.
+      - Se a comunidade não tem esses procedimentos, siga as orientações dos responsáveis pela barragem e da Defesa Civil.
+      - Acompanhe as informações oficiais por site, cartazes, carros de som, rádio, TV, sirenes, SMS e redes sociais.
+      - Ajude idosos e pessoas com dificuldade de locomoção que estejam perto.
+      - Não volte para casa até haver autorização oficial.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Rompimento ou Colapso de Barragens, p. 3" }
+  - momento: depois
+    titulo: Cuidados com a saúde
+    itens:
+      - Evite contato direto com a água ou a lama. Elas podem estar contaminadas e causar doenças.
+      - Não coma alimento que teve contato com a água ou a lama, nem embalado, enlatado ou fresco, como frutas, legumes e verduras.
+      - Se teve contato com a água, a lama ou alimento contaminado e apresentar vômito, diarreia, coceira, tontura ou outro sintoma, procure a unidade de saúde mais próxima e conte sobre esse contato.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Rompimento ou Colapso de Barragens, p. 3" }
+  - momento: prevencao
+    titulo: Para se preparar
+    itens:
+      - Pergunte à Defesa Civil se há barragens na sua região e se existem procedimentos de segurança.
+      - Se existem, peça que sejam implantados na sua comunidade junto com os responsáveis pela barragem. Se não existem, peça à Defesa Civil que procure os responsáveis ou o órgão que fiscaliza.
+      - Participe dos simulados e das atividades públicas de segurança.
+      - Guarde os documentos pessoais juntos, num lugar fácil de pegar.
+      - Tenha à mão os telefones da Defesa Civil (199), dos Bombeiros (193) e do SAMU (192).
+      - Para denunciar problema em barragem, procure o órgão estadual ou federal que fiscaliza a barragem da sua região.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Rompimento ou Colapso de Barragens, p. 2" }
+
+ver_tambem: [quando-procurar]

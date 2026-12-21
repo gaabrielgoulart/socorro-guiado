@@ -100,6 +100,7 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
   background: var(--sos); min-height: 112px;
 }
 .bloco.calmo { background: var(--azul); }
+.bloco.desastre { background: #2f5d50; }
 .bloco svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bloco b { display: block; font-size: 24px; line-height: 1.15; }
 .bloco span { font-size: 16px; opacity: .95; }
@@ -259,3 +260,16 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .ver-fontes summary { font-weight: 400; font-size: 15px; color: var(--azul); min-height: 36px; }
 .secao-det { margin-top: 16px; }
 .aviso-forte { font-weight: 700; }
+
+/* Desastres e clima */
+h2.grupo { margin: 20px 0 10px; font-size: 20px; }
+.btn-199 {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 16px;
+  border-radius: var(--raio); background: #2f5d50; color: #fff; text-decoration: none; font-size: 18px; margin: 12px 0;
+}
+.btn-199.sos { background: var(--sos); }
+.btn-199 svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.btn-199 b { font-size: 22px; margin-right: 4px; }
+.ligar-desastre { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ligar-desastre .btn-199 { margin: 4px 0; }
+.destaque { font-weight: 700; }
