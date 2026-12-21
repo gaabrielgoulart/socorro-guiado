@@ -1,0 +1,142 @@
+# Situação: picada de aranha
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   GVS v3, Araneísmo, p. 1137 (aranha-marrom, armadeira e viúva-negra; onde vivem; caranguejeira e aranha
+#     de grama sem risco sistêmico), p. 1138 (sinais de cada tipo), p. 1139 (complicações: necrose, hemólise,
+#     infecção), p. 1141 (Quadro 4, gravidade)
+#   GVS v3, Informações complementares para todos os acidentes, p. 1153 (lavar com água e sabão,
+#     encaminhar ao hospital de referência, observação mínima de 6 horas), p. 1155 (notificação),
+#     p. 1158 (o que não fazer)
+#   AHA-PS 2024, e550 (texto de fundo) e e551 (aranha e escorpião, recs. 1 e 2)
+#   SAMU-MS, BTox 13 (acidentes com animais peçonhentos)
+#
+# Divergência: a AHA (e551, rec. 2) manda procurar atendimento só se a dor se espalhar, ficar forte, abrir
+# ferida ou houver sintomas no corpo todo. O Ministério da Saúde (GVS v3, p. 1153) manda encaminhar toda
+# vítima de animal peçonhento para avaliação médica. Pela regra do projeto, o fluxo no SUS segue o
+# Ministério da Saúde: a situação nunca fica verde (cor_minima amarelo). Isso também cobre a aranha-marrom,
+# cuja picada quase não dói no começo.
+# Frio ou calor: a AHA não recomenda nada para aranha, e o GVS só cita compressa no tratamento feito na
+# unidade de saúde. O site não traz esse passo.
+# Não se indica remédio nem dose (regra do projeto).
+
+id: picada-aranha
+titulo: Picada de aranha
+secao: emergencia
+resumo: Aranha-marrom, armadeira, viúva-negra ou aranha que você não conhece.
+nao_e_este_caminho: "Picada de escorpião ou de cobra tem caminho próprio na tela inicial."
+cor_minima:
+  cor: amarelo
+  motivo: "Toda picada de aranha precisa de avaliação médica. A da aranha-marrom quase não dói no começo e pode piorar nas horas seguintes."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Falta de ar
+      fontes:
+        - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+    - texto: Músculos duros, câimbras fortes ou dor forte na barriga
+      fontes:
+        - { ref: GVS-V3, local: "Araneísmo, p. 1138 (viúva-negra)" }
+        - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+    - texto: Vômitos, suor pelo corpo todo ou muita saliva na boca
+      fontes:
+        - { ref: GVS-V3, local: "Araneísmo, p. 1138 (armadeira) e Quadro 4, p. 1141" }
+    - texto: Tontura, confusão ou agitação
+      fontes:
+        - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+        - { ref: GVS-V3, local: "Araneísmo, p. 1138 (armadeira)" }
+    - texto: Urina escura, cor de refrigerante de cola
+      fontes:
+        - { ref: GVS-V3, local: "Araneísmo, p. 1138 e 1139 (aranha-marrom: hemólise e lesão dos rins)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Esses sinais mostram que o veneno está agindo no corpo todo. A armadeira pode causar choque e água no
+      pulmão em crianças. A viúva-negra causa contrações fortes dos músculos. A aranha-marrom pode destruir
+      glóbulos vermelhos do sangue (hemólise) e afetar os rins. Esses casos podem precisar de soro, feito
+      só no hospital.
+    fontes:
+      - { ref: GVS-V3, local: "Araneísmo, p. 1138, 1139 e Quadro 4, p. 1141" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 1; e550, texto de fundo", classe: "1" }
+
+passos:
+  - id: afastar
+    texto: Afaste-se da aranha sem pegá-la com a mão.
+    detalhe: "Se ela estiver no calçado ou na roupa, sacuda longe do corpo. Se der, tire uma foto."
+    ilustracao: aranha.svg
+    porque:
+      texto: >-
+        A armadeira costuma picar quando a pessoa calça sapatos ou mexe em entulho e lenha. A aranha-marrom
+        pica quando é apertada contra o corpo, por exemplo dentro da roupa. A foto ajuda o profissional a
+        saber o tipo de aranha, mas não vale correr risco para capturá-la.
+      fontes:
+        - { ref: GVS-V3, local: "Araneísmo, p. 1137" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 6 e observações" }
+        - { ref: GVS-V3, local: "Definição de caso, p. 1155 (identificação do animal)" }
+
+  - id: lavar
+    texto: Lave o local da picada com água e sabão.
+    ilustracao: lavar-sabao.svg
+    porque:
+      texto: >-
+        Lavar com água e sabão é a primeira medida em qualquer picada de animal peçonhento. A ferida da
+        aranha-marrom pode infeccionar, e a limpeza ajuda a evitar isso.
+      fontes:
+        - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+        - { ref: GVS-V3, local: "Araneísmo, Complicações, p. 1139 (infecção local)" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 4" }
+
+  - id: nao-fazer
+    texto: Não amarre, não corte, não chupe e não passe nada no local.
+    detalhe: "Nada de pó de café, fumo, ervas, álcool ou querosene."
+    ilustracao: nao-amarrar.svg
+    porque:
+      texto: >-
+        Amarrar (torniquete) pode causar morte do tecido (necrose). Cortar, furar ou chupar não tira o veneno
+        e pode causar infecção. Substâncias no local e curativo fechado também favorecem infecção.
+      fontes:
+        - { ref: GVS-V3, local: "Medidas importantes na abordagem aos acidentados, p. 1158" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 5" }
+
+final:
+  amarelo:
+    palavra: Procure a UPA ou o hospital hoje
+    para_onde: "UPA 24h ou pronto-socorro de hospital, hoje. Se a pessoa precisar de soro, a equipe encaminha para o hospital de referência."
+    o_que_fazer:
+      - Procure atendimento hoje, mesmo que a picada pareça pequena.
+      - Leve a foto da aranha, se tiver.
+      - A equipe pode pedir que a pessoa fique em observação por algumas horas. Isso é normal.
+      - "Se surgir falta de ar, vômitos, suor pelo corpo ou músculos duros, ligue 192."
+      - "Dúvidas: Disque-Intoxicação, 0800 722 6001, ligação gratuita."
+      - "A unidade de saúde registra a picada no sistema de notificação do SUS (Sinan). É obrigatório e ajuda a levar soro para onde há mais casos."
+    fontes:
+      - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+      - { ref: AHA-PS-2024, local: "e551, recs. 1 e 2", classe: "1" }
+      - { ref: DISQUE-INTOX, local: "telefone" }
+      - { ref: GVS-V3, local: "Notificação, p. 1155" }
+  vermelho:
+    para_onde: "SAMU 192. O soro contra o veneno é dado no hospital de referência, que a Regulação do SAMU indica."
+    o_que_fazer:
+      - "Ligue 192. Diga que foi picada de aranha e, se souber, o tipo de aranha."
+      - "Siga o que o atendente mandar: esperar a ambulância ou levar a pessoa direto ao hospital."
+      - Mantenha a pessoa em repouso até o socorro chegar.
+      - Leve a foto da aranha, se tiver.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox 13, condutas 3, 6, 7 e 8" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+  sinais_de_alerta:
+    intro: "Volte à UPA ou ao hospital se aparecer, mesmo dias depois:"
+    itens:
+      - Mancha roxa, bolha ou ferida escura que aumenta no local
+      - Febre, mal-estar ou manchas vermelhas pelo corpo
+      - Urina escura ou pouca urina
+      - Vermelhidão, calor e pus no local
+    fontes:
+      - { ref: GVS-V3, local: "Araneísmo, p. 1138 e 1139 (aranha-marrom: necrose, hemólise, lesão dos rins e infecção)" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 2", classe: "1" }
+  ver_tambem: [ferida-infeccionou, o-que-nao-colocar]

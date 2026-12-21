@@ -15,7 +15,7 @@ id: picada-abelha
 titulo: Picada de abelha
 secao: emergencia
 resumo: Abelha, vespa ou marimbondo.
-nao_e_este_caminho: "Picada de escorpião, aranha ou cobra: ligue 192. Esses casos não estão nesta versão."
+nao_e_este_caminho: "Picada de escorpião, aranha ou cobra: use o caminho próprio na tela inicial."
 revisao:
   status: rascunho
   por: ""
