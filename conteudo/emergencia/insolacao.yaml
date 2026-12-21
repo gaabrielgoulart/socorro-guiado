@@ -1,0 +1,175 @@
+# Situação: insolação e mal-estar pelo calor (intermação, hipertermia por esforço)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e555 e e556 (Heatstroke and Exertional Hyperthermia, recs. 1 a 7 e texto de apoio)
+#   AHA-PS 2024, e557 (Oral Rehydration for Exertional Dehydration, recs. 1 e 2 e fundamentação)
+#   Defesa Civil, "Como agir? Ondas de Calor", p. 2 e 3 (grupos de risco e prevenção)
+#
+# A AHA chama de heatstroke (insolação grave, golpe de calor) o calor no corpo com alteração da consciência.
+# O manual do CBMDF e os protocolos do SAMU no projeto não têm capítulo de calor; por isso as fontes são a AHA
+# e a cartilha da Defesa Civil, que já é usada em Desastres e clima > Onda de calor.
+# Decisão: resfriar o corpo inteiro (imersão por 15 minutos) só para quem tem sinal de insolação grave, que é
+# o que a AHA recomenda (classe 2a). Para os demais, sombra, menos roupa, repouso e líquido (classe 1).
+
+id: insolacao
+titulo: Insolação e mal-estar pelo calor
+secao: emergencia
+resumo: Passou mal no sol, em lugar muito quente ou fazendo esforço no calor.
+nao_e_este_caminho: "Pele queimada de sol, com bolhas: vá para Queimadura por calor."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Está confusa, agitada, falando coisas sem sentido ou muito sonolenta
+      fontes:
+        - { ref: AHA-PS-2024, local: "e555, introdução; e556, rec. 2", classe: "1" }
+    - texto: Desmaiou ou não responde
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, rec. 2", classe: "1" }
+    - texto: Não consegue engolir
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, rec. 1; e557, rec. 1", classe: "1" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Calor no corpo com confusão, desmaio ou outra alteração da consciência é a insolação grave (golpe de calor).
+      Ela pode lesar músculos, rins e outros órgãos, alterar a coagulação do sangue e levar à morte. A pessoa
+      precisa ser resfriada logo e levada ao hospital, por isso o SAMU deve ser chamado.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, rec. 2 e texto de apoio 2", classe: "1" }
+
+passos:
+  - id: sombra
+    texto: Leve a pessoa para a sombra ou um lugar fresco.
+    detalhe: "Faça ela parar qualquer esforço e ficar deitada ou sentada. Tire o excesso de roupa."
+    ilustracao: levar-sombra.svg
+    porque:
+      texto: >-
+        Longe do sol e do calor, o corpo para de ganhar temperatura. O esforço físico produz mais calor, e a roupa
+        em excesso impede que ele saia pela pele. São medidas simples e seguras, que a AHA recomenda para qualquer
+        pessoa que passou mal no calor.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: resfriar-corpo
+    texto: "Se ela está confusa ou desmaiou, resfrie o corpo todo com água fria."
+    detalhe: "Do pescoço para baixo, em banheira, tanque ou piscina de plástico, sem soltar a pessoa. Sem isso: chuveiro frio, toalhas molhadas e geladas e abanar."
+    ilustracao: resfriar-corpo.svg
+    opcional: true
+    cronometro_min: 15
+    rotulo_cronometro: Água fria
+    aviso_cronometro: "Pare antes se ela voltar a responder normalmente."
+    porque:
+      texto: >-
+        Na insolação grave, a chance de sobreviver depende da rapidez com que a temperatura baixa. Mergulhar o corpo
+        em água fria, do pescoço para baixo, é o jeito mais rápido; a AHA indica fazer isso por 15 minutos ou até a
+        pessoa voltar a responder normalmente, o que vier primeiro. A temperatura da água importa menos do que
+        mergulhar o corpo. Sem banheira, vale chuveiro frio, toalhas molhadas com gelo e abanar a pele molhada, que
+        resfriam mais devagar. Bolsas de gelo só nas axilas e na virilha resfriam pouco. A recomendação vale para
+        adultos e crianças.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, recs. 3 a 6 e textos de apoio 3 a 6", classe: "2a" }
+
+  - id: beber
+    texto: Dê água ou bebida fria aos goles.
+    detalhe: "Só se ela estiver acordada e conseguir engolir. Serve água ou bebida para esportes (isotônico)."
+    ilustracao: beber-agua.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        No calor e no esforço, o corpo perde muita água e sais pelo suor. Repor pela boca ajuda a recuperar. Água
+        potável serve, e bebida com sais e um pouco de açúcar (isotônico) repõe um pouco melhor. Quem está confusa ou
+        não consegue engolir não deve beber nada, porque pode engasgar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, rec. 1; e557, recs. 1 e 2", classe: "1 e 2a" }
+        - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 3" }
+
+  - id: observar
+    texto: Fique com a pessoa e observe se ela melhora.
+    detalhe: "Se ela ficar confusa, sonolenta ou desmaiar, ligue 192 e resfrie o corpo todo."
+    ilustracao: observar.svg
+    porque:
+      texto: >-
+        A perda de água e sais pelo calor pode piorar e virar insolação grave, que é uma emergência. A mudança no
+        jeito de falar ou de agir é o sinal que separa as duas. Por isso a pessoa não deve ficar sozinha.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, rec. 2; e557, introdução", classe: "1" }
+
+perguntas:
+  - id: melhorou
+    texto: Depois de descansar no fresco e beber líquido, como a pessoa está?
+    opcoes:
+      - { texto: "Melhorou bem", cor: verde }
+      - { texto: "Ainda está mal, mas acordada e falando normal", cor: amarelo }
+      - { texto: "Piorou, ficou confusa ou desmaiou", cor: vermelho, vai_para: fim }
+    porque:
+      texto: >-
+        Sombra, repouso e líquido costumam bastar para quem só passou mal no calor. Se a pessoa não melhora, precisa
+        de avaliação. Se aparece confusão ou desmaio, virou insolação grave: ligue 192 e resfrie o corpo todo.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e556, recs. 1 a 3", classe: "1 e 2a" }
+        - { ref: AHA-PS-2024, local: "e557, introdução" }
+
+  - id: vomito
+    texto: A pessoa vomita ou não consegue beber?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        A AHA indica repor líquido pela boca só quando a pessoa consegue engolir. Quem vomita ou não aceita líquido
+        não consegue repor a água perdida e precisa de avaliação, porque a desidratação pode lesar os rins.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e557, rec. 1 e introdução", classe: "1" }
+
+  - id: risco
+    texto: "É criança, idoso ou pessoa com doença crônica que toma remédio todo dia?"
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Crianças, idosos e pessoas com doença crônica que usam remédio todo dia têm mais risco de complicação e de
+        morte no calor. Mesmo melhorando, vale passar por avaliação.
+      fontes:
+        - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 3" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Continue descansando em lugar fresco pelo resto do dia.
+      - "Beba água aos poucos, mesmo sem sede."
+      - Evite sol e esforço físico hoje.
+      - Use roupas leves, claras e folgadas.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, rec. 1; e557, rec. 1", classe: "1" }
+      - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 2" }
+  amarelo:
+    o_que_fazer:
+      - Leve a pessoa para avaliação hoje, na UBS ou na UPA.
+      - "No caminho, mantenha a pessoa no fresco, com pouca roupa."
+      - "Se ela conseguir engolir, continue dando líquido aos goles."
+      - "Se ela ficar confusa ou desmaiar, ligue 192."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, recs. 1 e 2; e557, rec. 1", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - "Continue resfriando o corpo até a ajuda chegar ou a pessoa voltar a responder normalmente."
+      - Não dê nada para beber enquanto ela estiver confusa.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, recs. 2 a 6; e557, rec. 1", classe: "1 e 2a" }
+  sinais_de_alerta:
+    itens:
+      - Mal-estar que não passa com repouso e líquido
+      - Vômitos que não deixam beber
+      - Pouca urina ou urina muito escura
+      - "Confusão, sonolência ou desmaio: nesse caso, ligue 192"
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, rec. 2; e557, introdução", classe: "1" }
+  ver_tambem: [onda-de-calor, quando-procurar]

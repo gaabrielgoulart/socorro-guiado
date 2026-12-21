@@ -13,7 +13,7 @@ id: queimadura-termica
 titulo: Queimadura por calor
 secao: emergencia
 resumo: Fogo, líquido quente, vapor, panela ou ferro quente.
-nao_e_este_caminho: "Produto químico: vá para Queimadura por produto químico. Choque elétrico: ligue 192."
+nao_e_este_caminho: "Produto químico: vá para Queimadura por produto químico. Choque elétrico: vá para Choque elétrico."
 revisao:
   status: rascunho
   por: ""

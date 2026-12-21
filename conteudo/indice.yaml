@@ -7,6 +7,8 @@ emergencia:
   - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
   - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
   - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }
+  - { id: choque-eletrico, nome: Choque elétrico, icone: raio, arquivo: emergencia/choque-eletrico.yaml, busca: "choque eletrocussão eletricidade tomada fio desencapado poste fio da rua raio descarga elétrica levou choque" }
+  - { id: insolacao, nome: Insolação e mal-estar pelo calor, icone: sol, arquivo: emergencia/insolacao.yaml, busca: "insolação intermação calor sol desmaio no calor hipertermia golpe de calor exaustão desidratação" }
   - { id: mordida-animal, nome: Mordida de animal, icone: pata, arquivo: emergencia/mordida-animal.yaml, busca: "cachorro cão gato morcego macaco mordeu mordedura arranhão de gato raiva" }
   - { id: picada-abelha, nome: Picada de abelha, icone: abelha, arquivo: emergencia/picada-abelha.yaml, busca: "abelha vespa marimbondo ferrão ferroada enxame alergia picou inseto" }
   - { id: prego-enferrujado, nome: Prego ou objeto enferrujado, icone: prego, arquivo: emergencia/prego-enferrujado.yaml, busca: "pisei prego ferrugem arame furo perfuração metal tétano" }
