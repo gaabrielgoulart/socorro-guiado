@@ -1,0 +1,67 @@
+# Modo estudo: Picada de escorpião
+# Perguntas tiradas de conteudo/emergencia/picada-escorpiao.yaml, com as mesmas fontes e páginas.
+
+id: picada-escorpiao
+perguntas:
+  - pergunta: Um adulto foi picado por escorpião e sente dor só no local. O que fazer?
+    certa: Lavar com água e sabão e ir agora à UPA ou ao hospital para avaliação.
+    erradas:
+      - Ficar em casa, porque dor só no local não precisa de atendimento.
+      - Esperar a dor passar e procurar a UBS na semana seguinte.
+      - Amarrar acima da picada e esperar o efeito do veneno passar.
+    explicacao: >-
+      O Ministério da Saúde manda encaminhar toda vítima de animal peçonhento para avaliação médica, com
+      observação mínima de 6 horas quando não há sinais no começo. A AHA só exige atendimento se a dor se
+      espalhar ou houver sintomas no corpo, mas no fluxo do SUS vale o Ministério da Saúde.
+    fontes:
+      - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 2", classe: "1" }
+
+  - pergunta: Por que a picada de escorpião em criança com menos de 10 anos é tratada como grave?
+    certa: Porque crianças têm mais risco de envenenamento grave, que pode piorar em poucas horas.
+    erradas:
+      - Porque o escorpião injeta mais veneno em crianças.
+      - Porque a dor em criança é sempre mais forte que em adulto.
+      - Não é tratada como grave; criança segue o mesmo caminho do adulto.
+    explicacao: >-
+      Crianças até 9 anos, principalmente as menores de 7, têm mais risco de complicações e de morte. O quadro
+      é dinâmico e a criança deve ficar em observação de 6 a 12 horas.
+    fontes:
+      - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, nota c, p. 1133" }
+
+  - pergunta: Qual destes sinais mostra que o veneno do escorpião está agindo no corpo todo?
+    certa: Vômitos, suor pelo corpo todo, muita saliva ou agitação
+    erradas:
+      - Dor forte no local da picada
+      - Vermelhidão em volta da picada
+      - Formigamento perto do local da picada
+    explicacao: >-
+      Dor, formigamento e vermelhidão no local são o quadro leve. Vômitos, suor intenso, salivação, agitação,
+      tremores e falta de ar indicam envenenamento moderado ou grave, que pode precisar de soro.
+    fontes:
+      - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, p. 1133" }
+
+  - pergunta: O que a AHA admite para aliviar a dor da picada de escorpião no primeiro atendimento?
+    certa: Gelo envolto em pano sobre o local.
+    erradas:
+      - Fazer um corte no local para o veneno sair.
+      - Passar pó de café ou fumo no local.
+      - Amarrar o braço ou a perna acima da picada.
+    explicacao: >-
+      Em estudo com adultos picados, o gelo no local aliviou a dor. Cortar, amarrar ou passar substâncias não
+      tira o veneno e pode causar infecção ou necrose.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e551, rec. 5", classe: "2a" }
+      - { ref: GVS-V3, local: "Medidas importantes na abordagem aos acidentados, p. 1158" }
+
+  - pergunta: A picada de escorpião precisa ser notificada?
+    certa: Sim. É agravo de notificação compulsória, mesmo sem uso de soro.
+    erradas:
+      - Só se a pessoa receber soro.
+      - Só se a pessoa morrer.
+      - Não, picada de escorpião não é notificada.
+    explicacao: >-
+      Todo acidente por animal peçonhento é de notificação compulsória no Sinan, com ou sem soroterapia. Os
+      dados orientam a distribuição dos soros e as ações de prevenção.
+    fontes:
+      - { ref: GVS-V3, local: "Notificação, p. 1155; p. 1159" }
