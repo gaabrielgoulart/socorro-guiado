@@ -26,6 +26,7 @@ conteudo/                  TODO o texto do site, para revisão por professores
   glossario.yaml           termos técnicos explicados
   emergencia/*.yaml        uma situação por arquivo
   dia-a-dia/*.yaml         um item por arquivo
+  quiz/*.yaml              perguntas do Modo estudo, uma situação por arquivo
 ilustracoes/               desenhos dos passos (SVG)
 icones/                    ícone do aplicativo
 manifest.webmanifest, sw.js  instalação no celular e acesso sem internet

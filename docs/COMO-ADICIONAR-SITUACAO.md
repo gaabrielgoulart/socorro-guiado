@@ -132,3 +132,13 @@ Usa as cartilhas "Como agir?" da Defesa Civil (sigla `DC-COMO-AGIR` em `fontes.y
 | `ver_tambem` | Ids de outras situações do site, mostrados em "Se alguém se ferir" |
 
 A tela mostra primeiro o que fazer durante, depois o que fazer quando passar, e só então como se preparar e prevenir.
+
+## Quiz do Modo estudo
+
+Cada situação pode ter um quiz curto, que aparece na página "Modo estudo" (atalho na tela inicial), no fim da tela final da situação e no fim dos itens do dia a dia. O quiz nunca aparece no meio do passo a passo, para não atrapalhar quem está atendendo.
+
+1. Copie `docs/modelo-quiz.yaml` para `conteudo/quiz/<id>.yaml`, com o mesmo `<id>` da situação.
+2. Escreva de 4 a 6 perguntas tiradas do próprio conteúdo da situação. Cada uma tem `pergunta`, `certa`, `erradas` (uma ou mais), `explicacao` e `fontes` com página.
+3. Rode `sh ferramentas/atualizar-sw.sh` e `node ferramentas/validar.js`.
+
+Não é preciso mexer em `indice.yaml`: o site encontra o quiz pelo nome do arquivo. Situação sem quiz aparece como "Em breve" na página do Modo estudo. O melhor resultado de cada quiz fica guardado só no aparelho da pessoa.

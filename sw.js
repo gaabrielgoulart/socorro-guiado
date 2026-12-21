@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v11';
+var VERSAO = 'socorro-guiado-v12';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -48,6 +48,17 @@ var ARQUIVOS = [
   'conteudo/fontes.yaml',
   'conteudo/glossario.yaml',
   'conteudo/indice.yaml',
+  'conteudo/quiz/arranhao-ralado.yaml',
+  'conteudo/quiz/cisco-olho.yaml',
+  'conteudo/quiz/corte.yaml',
+  'conteudo/quiz/entorse.yaml',
+  'conteudo/quiz/mordida-animal.yaml',
+  'conteudo/quiz/picada-abelha.yaml',
+  'conteudo/quiz/prego-enferrujado.yaml',
+  'conteudo/quiz/queimadura-quimica.yaml',
+  'conteudo/quiz/queimadura-termica.yaml',
+  'conteudo/quiz/sangramento-intenso.yaml',
+  'conteudo/quiz/sangramento-nasal.yaml',
   'conteudo/textos-gerais.yaml',
   'icones/icone-192.png',
   'icones/icone-512.png',
