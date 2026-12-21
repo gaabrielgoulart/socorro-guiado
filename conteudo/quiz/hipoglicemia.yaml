@@ -1,0 +1,64 @@
+# Modo estudo: Açúcar baixo no sangue
+# Perguntas tiradas de conteudo/emergencia/hipoglicemia.yaml, com as mesmas fontes e páginas.
+
+id: hipoglicemia
+perguntas:
+  - pergunta: Quais sinais sugerem açúcar baixo no sangue?
+    certa: Tremor, suor frio, fraqueza, coração acelerado e confusão.
+    erradas:
+      - Febre alta e manchas na pele.
+      - Coceira e espirros.
+      - Dor ao urinar.
+    explicacao: >-
+      A hipoglicemia causa tontura, cansaço, tremor, coração acelerado, confusão, fala enrolada e suor. Se o
+      açúcar continua caindo, vêm desmaio e convulsão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, introdução" }
+      - { ref: CBMDF, local: "cap. 18, Tabela 28, p. 210" }
+
+  - pergunta: A pessoa está acordada e engole bem. O que dar?
+    certa: Açúcar para engolir, como uma colher de sopa de açúcar ou mel, ou suco comum.
+    erradas:
+      - Refrigerante diet.
+      - Um copo de água.
+      - Nada; só esperar.
+    explicacao: >-
+      Açúcar engolido sobe a glicose em poucos minutos. Tablete de glicose é a primeira escolha da AHA; alimentos
+      com açúcar simples são a alternativa. Diet não tem açúcar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, recs. 1, 3 e 4 e Tabela 8", classe: "1 e 2a" }
+      - { ref: CBMDF, local: "cap. 18, item 18.1.2, p. 211" }
+
+  - pergunta: A pessoa não acorda direito e não engole. O que fazer?
+    certa: Não dar nada pela boca, ligar 192 e deixar de lado se respirar.
+    erradas:
+      - Colocar açúcar na boca dela.
+      - Dar suco com canudo.
+      - Jogar água no rosto e dar refrigerante.
+    explicacao: >-
+      Dar açúcar pela boca a quem não está acordado ou não engole pode causar engasgo. A glicose precisa ser dada
+      na veia pela equipe do SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, recs. 2 e 6", classe: "1 e 3: dano" }
+
+  - pergunta: Quanto tempo esperar a melhora depois do açúcar antes de ligar 192?
+    certa: 10 minutos.
+    erradas:
+      - 1 minuto.
+      - 1 hora.
+      - Até o dia seguinte.
+    explicacao: Sem melhora em 10 minutos depois do açúcar, a AHA orienta chamar o serviço de emergência.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, rec. 2", classe: "1" }
+      - { ref: CBMDF, local: "cap. 18, item 18.1.2, p. 211" }
+
+  - pergunta: Por que medir a glicose em quem parece ter um AVC, se houver aparelho?
+    certa: Porque o açúcar baixo pode imitar um AVC.
+    erradas:
+      - Porque todo AVC é causado por diabetes.
+      - Porque a glicose alta é o sinal principal do AVC.
+      - Para decidir se precisa ligar 192.
+    explicacao: >-
+      A hipoglicemia é a doença que mais imita o AVC. A medida não pode atrasar a ligação para o 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e534, rec. 3, e e535, texto de apoio 3", classe: "2a" }

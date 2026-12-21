@@ -1,0 +1,75 @@
+# Modo estudo: Convulsão
+# Perguntas tiradas de conteudo/emergencia/convulsao.yaml, com as mesmas fontes e páginas.
+
+id: convulsao
+perguntas:
+  - pergunta: Durante a convulsão, o que colocar na boca da pessoa?
+    certa: Nada.
+    erradas:
+      - Um pano, para ela não morder a língua.
+      - O dedo, para puxar a língua.
+      - Água, para ela acordar.
+    explicacao: >-
+      A língua não é engolida. Objeto ou dedo na boca pode quebrar dentes, ferir quem ajuda e não funciona.
+      Também não se dá comida, água nem remédio depois da crise, porque a pessoa pode engasgar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e540, rec. 6 e texto de apoio 6", classe: "3: dano" }
+      - { ref: CBMDF, local: "cap. 19, item 19.4, p. 218" }
+
+  - pergunta: Segurar a pessoa com força ajuda a parar a convulsão?
+    certa: Não. Pode machucar a pessoa e quem ajuda.
+    erradas:
+      - Sim, é o mais importante.
+      - Sim, mas só os braços.
+      - Sim, se a crise passar de 1 minuto.
+    explicacao: >-
+      Segurar não interrompe a crise. O certo é afastar objetos, proteger a cabeça e deixar os movimentos acontecerem.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e540, rec. 5 e texto de apoio 5", classe: "3: dano" }
+
+  - pergunta: A partir de quanto tempo a crise vira emergência para o SAMU?
+    certa: Mais de 5 minutos.
+    erradas:
+      - Mais de 30 segundos.
+      - Mais de 30 minutos.
+      - Só se durar mais de 1 hora.
+    explicacao: >-
+      A maioria das crises para em 1 a 2 minutos. Acima de 5 minutos, a crise pode não parar sozinha (estado de
+      mal epiléptico) e precisar de remédio na veia.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, texto de apoio 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 19, item 19.2.2, p. 215" }
+
+  - pergunta: Qual destes casos pede o 192 mesmo que a crise pare logo?
+    certa: Primeira convulsão da vida.
+    erradas:
+      - Pessoa com epilepsia que teve uma crise igual às de costume e acordou bem.
+      - Crise que durou 1 minuto em quem já tem diagnóstico e voltou ao normal.
+      - Sonolência por alguns minutos depois da crise.
+    explicacao: >-
+      A AHA lista: primeira crise, crise na água, com ferimento, engasgo ou falta de ar, em bebê com menos de
+      6 meses, em grávida, crises seguidas, mais de 5 minutos ou sem voltar ao normal em 5 a 10 minutos.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+
+  - pergunta: Em que posição deixar a pessoa quando os tremores diminuem?
+    certa: De lado (posição de recuperação).
+    erradas:
+      - Sentada, com a cabeça para trás.
+      - De barriga para cima, com travesseiro alto.
+      - Em pé, apoiada em alguém.
+    explicacao: >-
+      De lado, a saliva e um possível vômito escorrem para fora em vez de irem para o pulmão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, rec. 2, e e540, texto de apoio 2 e 3", classe: "1" }
+      - { ref: CBMDF, local: "cap. 19, item 19.4.1, p. 218" }
+
+  - pergunta: Remédio para febre impede uma nova convulsão febril na criança?
+    certa: Não. Deixa a criança mais confortável, mas não previne a crise.
+    erradas:
+      - Sim, sempre.
+      - Sim, se dado durante a crise.
+      - Sim, se dado com água gelada.
+    explicacao: Dois estudos de revisão mostraram que o antitérmico não previne nova crise febril.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e540, rec. 4 e texto de apoio 4", classe: "3: sem benefício" }

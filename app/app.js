@@ -340,7 +340,7 @@
   function iniciarSituacao(s) {
     pararCrono();
     // "ligar_primeiro": a situação é sempre vermelha (ex.: picada de cobra) e abre direto na tela Ligue 192.
-    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro };
+    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro, hora: '' };
     document.title = s.titulo + ' · ' + dados.textos.site.nome;
     manterTelaAcesa(true);
     irPara({ tipo: s.ligar_primeiro ? 'vermelho' : (s.gravidade ? 'gravidade' : 'passo'), i: 0 }, true);
@@ -358,7 +358,11 @@
   }
   function proximoPasso(i) {
     var ps = guia.s.passos;
-    for (var j = i; j < ps.length; j++) if (!(guia.vermelhoImediato && ps[j].pular_no_vermelho)) return j;
+    for (var j = i; j < ps.length; j++) {
+      if (guia.vermelhoImediato && ps[j].pular_no_vermelho) continue;
+      if (!guia.vermelhoImediato && ps[j].so_no_vermelho) continue;
+      return j;
+    }
     return -1;
   }
   function proximoDepoisDosPassos() {
@@ -383,6 +387,7 @@
     guia.porqueAtual = { texto: g.porque && g.porque.texto, fontes: (g.porque && g.porque.fontes) || [].concat.apply([], g.sinais.map(function (x) { return x.fontes || []; })) };
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
+      (g.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(g.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
       '<h1 class="frase">' + esc(g.pergunta) + '</h1>' +
       '<ul class="sinais">' + sinais + '</ul>' +
       (s.nao_e_este_caminho ? '<p class="detalhe">' + esc(s.nao_e_este_caminho) + '</p>' : '') +
@@ -434,11 +439,22 @@
       '<h1 class="frase">' + esc(p.texto) + '</h1>' +
       (p.detalhe ? '<p class="detalhe">' + esc(p.detalhe) + '</p>' : '') +
       cronoHtml +
+      (p.marcar_hora ? '<div class="hora-caixa"><label for="hora-inicio">Hora do início</label>' +
+        '<div class="hora-linha"><input type="time" id="hora-inicio" value="' + esc(guia.hora) + '">' +
+        '<button type="button" class="btn btn-sec" data-acao="hora-agora">Agora</button></div>' +
+        '<p id="hora-ok" class="detalhe">' + (guia.hora ? 'Anotado: ' + esc(guia.hora) + '. Conte ao atendente.' : '') + '</p></div>' : '') +
       (p.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que fazer isso?</button>' : '') +
       rodape('<button type="button" class="btn btn-pri" id="btn-proximo" data-acao="proximo">Feito, próximo</button>' +
         (p.opcional ? '<button type="button" class="btn btn-sec" data-acao="proximo">Não se aplica, pular</button>' : ''))
     );
     atualizarCrono();
+    var campoHora = document.getElementById('hora-inicio');
+    if (campoHora) campoHora.addEventListener('change', function () { anotarHora(campoHora.value); });
+  }
+  function anotarHora(valor) {
+    guia.hora = valor || '';
+    var ok = document.getElementById('hora-ok');
+    if (ok) ok.textContent = guia.hora ? 'Anotado: ' + guia.hora + '. Conte ao atendente.' : '';
   }
 
   function acharPergunta(s, id) {
@@ -530,6 +546,7 @@
     mostrar(topo +
       '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(f.palavra || c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
       (motivos.length ? '<div class="motivo-cor"><b>' + (motivos.length > 1 ? 'Motivos' : 'Motivo') + ':</b><ul>' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (guia.hora ? '<div class="motivo-cor"><b>Hora do início anotada: ' + esc(guia.hora) + '.</b> Conte ao atendente do 192 e à equipe que chegar.</div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
       (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
@@ -561,7 +578,9 @@
         irPara({ tipo: 'vermelho' });
         guia.vermelhoImediato = true;
         return;
-      case 'grav-nao': return irPara({ tipo: 'passo', i: 0 });
+      case 'grav-nao':
+        var primeiro = proximoPasso(0);
+        return irPara(primeiro >= 0 ? { tipo: 'passo', i: primeiro } : proximoDepoisDosPassos());
       case 'continuar-passos': return irPara({ tipo: 'passo', i: Math.max(0, proximoPasso(0)) });
       case 'proximo':
         var prox = proximoPasso(t.i + 1);
@@ -574,6 +593,11 @@
       case 'crono-pausa':
         if (crono && crono.rodando) { crono.restante = cronoRestante(); crono.rodando = false; }
         return atualizarCrono();
+      case 'hora-agora':
+        var d = new Date(), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+        var campo = document.getElementById('hora-inicio');
+        if (campo) campo.value = hh;
+        return anotarHora(hh);
       case 'recomecar': return iniciarSituacao(s);
     }
   }

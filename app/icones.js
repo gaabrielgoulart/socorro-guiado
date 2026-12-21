@@ -1,6 +1,11 @@
 /* Ícones em SVG (traço), usados nas grades, faixas de cor e botões.
    Para acrescentar um ícone, crie uma chave nova com o conteúdo interno do <svg viewBox="0 0 48 48">. */
 window.ICONES = {
+  cerebro: '<path d="M22 8c-4-2-9 0-10 4-4 0-7 4-5 8-3 2-3 7 0 9-1 4 2 8 6 8 1 4 6 5 9 3V8z"/><path d="M26 8c4-2 9 0 10 4 4 0 7 4 5 8 3 2 3 7 0 9 1 4-2 8-6 8-1 4-6 5-9 3V8z"/><path d="M14 20c2 0 4 1 4 3M34 20c-2 0-4 1-4 3M14 32c2-1 4-1 5 1M34 32c-2-1-4-1-5 1"/>',
+  coracao: '<path d="M24 40S6 29 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z"/><path d="M10 24h8l3-6 4 12 3-6h10"/>',
+  crise: '<circle cx="24" cy="24" r="18"/><path d="M10 25h6l3-8 5 15 4-11 3 4h7"/>',
+  acucar: '<rect x="10" y="18" width="16" height="16" rx="2"/><path d="M10 18l6-6h16l-6 6M26 34l6-6V12"/><path d="M38 30c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/>',
+  tontura: '<circle cx="24" cy="30" r="10"/><path d="M20 28h.01M28 28h.01M20 35c3-2 5-2 8 0"/><path d="M10 12c4-4 10-4 14 0s10 4 14 0M14 6c3-2 6-2 8 0"/>',
   gota: '<path d="M24 6c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/>',
   chama: '<path d="M24 5c2 8 10 11 10 22a10 10 0 0 1-20 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6-1-11 0-16z"/><path d="M24 30c2 2 4 4 4 7a4 4 0 0 1-8 0c0-3 2-5 4-7z"/>',
   frasco: '<path d="M19 6h10M21 6v12L11 38a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 18V6"/><path d="M15 30h18"/>',

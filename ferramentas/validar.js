@@ -35,6 +35,7 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   (o.nao_vale_para || []).forEach(function (n) { if (n.link && !ids[n.link]) erro(s.arquivo, 'link inexistente: ' + n.link); });
   conferirIlustracao(s.arquivo, o.ilustracao);
   (o.passos || []).forEach(function (p) { conferirIlustracao(s.arquivo, p.ilustracao); });
+  if (o.gravidade) conferirIlustracao(s.arquivo, o.gravidade.ilustracao);
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
   if (o.ligar_primeiro && (!o.ligar_primeiro.motivo || !o.ligar_primeiro.porque)) erro(s.arquivo, 'ligar_primeiro precisa de motivo e porque');

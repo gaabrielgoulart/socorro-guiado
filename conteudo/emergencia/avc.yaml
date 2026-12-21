@@ -1,0 +1,223 @@
+# Situação: AVC (acidente vascular cerebral, o "derrame")
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e534 e e535 (reconhecimento do AVC em adultos, recs. 1 a 3, Figura 3 FAST)
+#   AHA-PS 2024, e536 (AVC em criança, recs. 1 a 3, Tabela 6)
+#   AHA-PS 2024, e528 e e529 (posição da pessoa, recs. 3 e 8)
+#   SAMU-MS, BC14 (AVC) e BP15 (Escala de Cincinnati)
+#   SAMU-SP, POP 040 (AVC, escala BE FAST), p. 263 a 267
+#   CBMDF, cap. 16, p. 199 a 201 (AVC, AIT, Escala de Cincinnati em português, janela de tratamento)
+#
+# A primeira tela é o próprio teste de reconhecimento. "Sim" ou "Não sei" leva ao 192.
+# Os passos marcados com so_no_vermelho só aparecem quando há sinal de AVC.
+# A frase do teste da fala segue a tradução brasileira usada pelo CBMDF e citada pelo SAMU-MS.
+
+id: avc
+titulo: AVC (derrame)
+secao: emergencia
+resumo: Rosto torto, braço fraco ou fala enrolada que começam de repente.
+nao_e_este_caminho: "Se a pessoa não responde e não respira normalmente, ligue 192 e comece a massagem no peito (RCP)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Faça o teste agora. Algum destes sinais começou de repente?"
+  ilustracao: avc-sinais.svg
+  sinais:
+    - texto: "Rosto torto: peça para sorrir. Um lado da boca não sobe."
+      fontes:
+        - { ref: AHA-PS-2024, local: "e534, rec. 2, e e535, Figura 3", classe: "1" }
+        - { ref: CBMDF, local: "cap. 16, Tabela 27, p. 200" }
+    - texto: "Braço fraco: peça para erguer os dois braços por 10 segundos. Um cai ou não sobe."
+      fontes:
+        - { ref: AHA-PS-2024, local: "e534, rec. 2, e e535, Figura 3", classe: "1" }
+        - { ref: CBMDF, local: "cap. 16, Tabela 27, p. 200" }
+    - texto: "Fala estranha: peça para repetir \"O Brasil é o país do futebol\". Sai enrolada, errada ou não sai."
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, Tabela 27, p. 200" }
+        - { ref: SAMU-MS, local: "BP15 (Escala de Cincinnati)" }
+    - texto: "Perdeu o equilíbrio, não consegue andar ou ficou muito tonta"
+      fontes:
+        - { ref: SAMU-SP, local: "POP 040, Anexo 1 (BE FAST), p. 266 e 267" }
+        - { ref: SAMU-MS, local: "BC14" }
+    - texto: "Visão turva, dupla ou perda da visão em um ou nos dois olhos"
+      fontes:
+        - { ref: SAMU-SP, local: "POP 040, Anexo 1 (BE FAST), p. 266 e 267" }
+        - { ref: SAMU-MS, local: "BC14" }
+    - texto: "Dor de cabeça muito forte e súbita, confusão ou dificuldade para acordar"
+      fontes:
+        - { ref: SAMU-MS, local: "BC14" }
+        - { ref: SAMU-SP, local: "POP 040, item 4.4, p. 265" }
+    - texto: "Em criança: dor de cabeça forte ou vômito junto com fraqueza, fala estranha, convulsão ou confusão"
+      fontes:
+        - { ref: AHA-PS-2024, local: "e536, recs. 1 e 2 e Tabela 6", classe: "1 e 2a" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      O teste do rosto, do braço e da fala é a Escala de Cincinnati (em inglês, FAST). Ele foi feito para
+      que qualquer pessoa reconheça um AVC, e basta um sinal alterado para ligar 192. O SAMU de São Paulo
+      acrescenta equilíbrio e visão (escala BE FAST). No AVC, uma parte do cérebro fica sem sangue, e o
+      tratamento que desentope o vaso só pode ser feito nas primeiras horas: tempo é cérebro. Em criança,
+      a escala de adulto não basta; dor de cabeça ou vômito junto com outro sinal neurológico já pede o 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e534, recs. 1 e 2, e e536, recs. 1 a 3", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, p. 200 e 201" }
+      - { ref: SAMU-SP, local: "POP 040, itens 1.2 e 4.2.4, p. 263 e 264" }
+
+passos:
+  - id: hora
+    texto: Anote a hora em que os sinais começaram.
+    detalhe: "Não sabe? Anote a última hora em que a pessoa foi vista bem. Se acordou assim, vale a hora em que foi dormir."
+    ilustracao: relogio.svg
+    marcar_hora: true
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        A hora do início decide o tratamento. O remédio que dissolve o coágulo (trombólise) só ajuda até 4 horas
+        e meia depois do início, e a retirada do coágulo por cateter (trombectomia, oferecida pelo SUS) até cerca
+        de 8 horas. Quando ninguém viu o começo, conta a última vez em que a pessoa foi vista sem sintomas.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+        - { ref: SAMU-MS, local: "BC14, observações" }
+        - { ref: SAMU-SP, local: "POP 040, itens 1.2 e 4.2.5, p. 263 e 264" }
+
+  - id: posicao
+    texto: Deixe a pessoa deitada, com a cabeça e as costas um pouco elevadas.
+    detalhe: "Use travesseiros. Se ela não responder, mas respirar normalmente, vire-a de lado."
+    ilustracao: avc-deitada.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Os protocolos do SAMU mantêm a pessoa com o tronco elevado (cerca de 30 graus). Se ela fica sonolenta e
+        não responde, mas respira, a posição de lado (posição de recuperação) evita que saliva ou vômito vá para
+        o pulmão.
+      fontes:
+        - { ref: SAMU-SP, local: "POP 040, item 4.2.3, p. 264" }
+        - { ref: SAMU-MS, local: "BC14, conduta 1" }
+        - { ref: AHA-PS-2024, local: "e528, rec. 8, e e529, texto de apoio 8", classe: "2a" }
+
+  - id: nada-boca
+    texto: Não dê comida, água nem remédio.
+    detalhe: "Nem remédio de pressão, mesmo que a pressão esteja alta."
+    ilustracao: nada-pela-boca.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        No AVC, a pressão alta costuma ajudar o sangue a chegar ao cérebro, e baixá-la de repente pode piorar a
+        lesão; quem decide isso é a equipe de saúde. Quem está confuso ou sonolento também pode engasgar com o
+        que for colocado na boca.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+        - { ref: SAMU-SP, local: "POP 040, item 4.3.4, p. 264" }
+        - { ref: AHA-PS-2024, local: "e540, rec. 6 e texto de apoio 6 (pessoa com resposta diminuída)", classe: "3: dano" }
+
+  - id: glicose
+    texto: Se houver aparelho de glicose, meça sem atrasar a ligação.
+    detalhe: "Açúcar baixo pode parecer AVC. Se der baixo e a pessoa engolir bem, abra Açúcar baixo no sangue."
+    ilustracao: glicosimetro.svg
+    so_no_vermelho: true
+    opcional: true
+    porque:
+      texto: >-
+        A hipoglicemia (açúcar baixo no sangue) é a doença que mais imita o AVC. A AHA considera razoável medir a
+        glicose na ponta do dedo quando há aparelho e quem ajuda sabe usar, desde que isso não atrase o
+        chamado. Mesmo com açúcar baixo, mantenha a ligação para o 192.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e534, rec. 3, e e535, texto de apoio 3", classe: "2a" }
+        - { ref: SAMU-MS, local: "BC14, conduta 2" }
+
+  - id: ficar
+    texto: Fique com a pessoa e observe a respiração até o SAMU chegar.
+    detalhe: "Se ela parar de responder e não respirar normalmente, ligue de novo e comece a RCP."
+    ilustracao: observar.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Quem ajuda deve ficar com a pessoa até a equipe chegar e acompanhar se ela muda. Se ela deixar de
+        responder e não respirar normalmente, precisa de RCP (massagem no peito), de barriga para cima.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 3", classe: "1" }
+        - { ref: SAMU-MS, local: "BC15" }
+
+  - id: separar
+    texto: Separe os documentos e os remédios que a pessoa usa.
+    detalhe: "Conte à equipe a hora anotada e se ela toma remédio para afinar o sangue."
+    ilustracao: remedios-lista.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        A equipe pergunta pelos remédios em uso, pelas doenças (pressão alta, diabetes, AVC anterior) e pela última
+        hora em que a pessoa estava bem. Essas respostas ajudam a regulação do SAMU a escolher o hospital de
+        referência para AVC.
+      fontes:
+        - { ref: SAMU-SP, local: "POP 040, item 4.3.5, p. 265" }
+        - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+
+perguntas:
+  - id: passou
+    texto: Algum desses sinais apareceu hoje e já passou?
+    ajuda: "Por exemplo: o rosto ficou torto ou a fala enrolou por alguns minutos e depois voltou ao normal."
+    opcoes:
+      - { texto: "Sim, apareceu e passou", cor: vermelho, vai_para: fim }
+      - { texto: "Não", vai_para: outros }
+    porque:
+      texto: >-
+        Sinais de AVC que somem sozinhos podem ser um ataque isquêmico transitório (AIT), um entupimento
+        passageiro. O AIT é um forte aviso: parte das pessoas tem um AVC nas horas, dias ou semanas seguintes.
+        Por isso, também é caso de ligar 192.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, p. 199" }
+        - { ref: SAMU-SP, local: "POP 040, item 1.1.3, p. 263" }
+        - { ref: AHA-PS-2024, local: "e534, rec. 1", classe: "1" }
+
+  - id: outros
+    texto: A pessoa tem outra queixa nova que não melhora?
+    ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento."
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        O teste tem alta capacidade de achar o AVC, mas não descarta tudo. Se houver outra queixa nova, a
+        pessoa deve ser avaliada. Se aparecer qualquer sinal do teste, ligue 192 na hora.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, Tabela 27, nota, p. 200" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Nenhum sinal de AVC agora.
+      - "Se aparecer de repente rosto torto, braço fraco, fala estranha, perda de equilíbrio ou de visão, ligue 192 na hora."
+      - Guarde este teste no celular para repetir se precisar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e534, recs. 1 e 2", classe: "1" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UPA hoje e conte quando a queixa começou.
+      - "Se aparecer qualquer sinal do teste no caminho, ligue 192."
+    fontes:
+      - { ref: CBMDF, local: "cap. 16, Tabela 27, nota, p. 200" }
+      - { ref: AHA-PS-2024, local: "e534, rec. 1", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga que pode ser um AVC.
+      - Informe a hora do início ou a última hora em que a pessoa estava bem.
+      - "Não leve a pessoa de carro por conta própria se o SAMU puder vir: ele leva direto ao hospital certo."
+      - Não dê comida, água nem remédio.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e534, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+  sinais_de_alerta:
+    intro: "Ligue 192 na hora se aparecer, de repente:"
+    itens:
+      - Rosto torto, braço ou perna fraca ou dormente de um lado
+      - Fala enrolada ou dificuldade para entender
+      - Perda de equilíbrio ou da visão
+      - Dor de cabeça muito forte e diferente de todas
+    fontes:
+      - { ref: SAMU-SP, local: "POP 040, Anexo 1 (BE FAST), p. 266 e 267" }
+      - { ref: SAMU-MS, local: "BC14" }
+  ver_tambem: [quando-procurar]
