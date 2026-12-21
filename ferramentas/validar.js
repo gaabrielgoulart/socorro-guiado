@@ -50,11 +50,13 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   });
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
+  if (o.ligar_primeiro && (!o.ligar_primeiro.motivo || !o.ligar_primeiro.porque)) erro(s.arquivo, 'ligar_primeiro precisa de motivo e porque');
+  if (o.cor_minima && (['amarelo', 'vermelho'].indexOf(o.cor_minima.cor) < 0 || !o.cor_minima.motivo)) erro(s.arquivo, 'cor_minima precisa de cor (amarelo ou vermelho) e motivo');
   if (o.secao === 'desastres') {
     if (!o.o_que_e || !o.o_que_e.fontes) erro(s.arquivo, 'falta o_que_e com fontes');
     (o.secoes || []).forEach(function (sc, k) { if (!sc.fontes || !sc.fontes.length) erro(s.arquivo, 'seção ' + (k + 1) + ' sem fonte'); });
   }
-  if (o.secao === 'emergencia') ['amarelo', 'vermelho'].forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
+  if (o.secao === 'emergencia') (o.ligar_primeiro ? ['vermelho'] : ['amarelo', 'vermelho']).forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
 });
 // Modo estudo: conteudo/quiz/<id>.yaml, com o id de uma situação ou item do índice.
 var pastaQuiz = path.join(raiz, 'conteudo', 'quiz');

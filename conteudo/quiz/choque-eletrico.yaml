@@ -1,0 +1,70 @@
+# Modo estudo: Choque elétrico
+# Perguntas tiradas de conteudo/emergencia/choque-eletrico.yaml, com as mesmas fontes e páginas.
+# "certa" é a resposta correta; "erradas" são as alternativas. O site embaralha a ordem.
+
+id: choque-eletrico
+perguntas:
+  - pergunta: Qual é o primeiro cuidado ao encontrar alguém que levou choque e ainda está encostado no fio?
+    certa: Desligar a energia no disjuntor ou no quadro de luz, ou tirar o aparelho da tomada, antes de tocar na pessoa.
+    erradas:
+      - Puxar a pessoa pelo braço o mais rápido possível.
+      - Jogar água na pessoa para esfriar a queimadura.
+      - Começar a RCP ainda com a pessoa encostada no fio.
+    explicacao: >-
+      Enquanto a pessoa está em contato com a corrente, quem encosta nela também leva o choque. A corrente
+      precisa ser interrompida antes de qualquer cuidado. O socorrista não deve se expor ao mesmo perigo.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, p. 79 (eletricidade)" }
+      - { ref: CBMDF, local: "cap. 12, p. 164" }
+
+  - pergunta: Um fio da rua caiu sobre uma pessoa. O que fazer?
+    certa: Ficar longe e ligar 193, sem se aproximar até a corrente ser cortada.
+    erradas:
+      - Afastar o fio com um cabo de vassoura de madeira.
+      - Calçar chinelo de borracha e puxar a pessoa.
+      - Desligar o disjuntor da casa mais próxima e tocar na pessoa.
+    explicacao: >-
+      Em alta tensão, ninguém deve se aproximar, mesmo com material isolante, antes de ter certeza de que a
+      corrente foi interrompida. Quem resolve é a companhia de energia com os Bombeiros.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, p. 79 (eletricidade)" }
+
+  - pergunta: Qual é a principal causa de morte no choque elétrico?
+    certa: Parada cardíaca por fibrilação ventricular
+    erradas:
+      - Infecção da queimadura
+      - Perda de sangue pela ferida
+      - Desidratação
+    explicacao: >-
+      A corrente pode desregular o ritmo do coração. A fibrilação ventricular faz o coração tremer sem bombear
+      sangue. O desfibrilador (DEA) deve ser usado o mais rápido possível, ainda fora do hospital.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 56 e 57" }
+      - { ref: CBMDF, local: "cap. 12, p. 158" }
+
+  - pergunta: A pessoa levou choque de uma tomada, está bem e ficou só uma marca pequena. Qual a orientação?
+    certa: Levar para avaliação hoje, de preferência na UPA ou no hospital.
+    erradas:
+      - Cuidar em casa, porque a marca é pequena.
+      - Só procurar a UBS se a marca infeccionar.
+      - Não precisa de nada se a pessoa não desmaiou.
+    explicacao: >-
+      No choque, a marca na pele não mostra o tamanho do problema: a corrente passa por dentro e pode lesar
+      músculos, nervos e o coração. A SBQ recomenda avaliação mesmo em ferimento pequeno, e o CBMDF classifica
+      toda queimadura elétrica como grave.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 55; cap. 9, Quadro 1, p. 78" }
+      - { ref: CBMDF, local: "cap. 12, p. 163" }
+
+  - pergunta: Por que tirar anéis e pulseiras da mão que levou o choque?
+    certa: Porque a região pode inchar muito e o adorno passa a apertar e prejudicar a circulação.
+    erradas:
+      - Porque o metal continua dando choque depois que a energia foi desligada.
+      - Porque o hospital não atende pessoas com adornos.
+      - Não é preciso tirar.
+    explicacao: >-
+      A lesão por dentro costuma ser maior do que a marca na pele, e o membro incha. Um anel ou pulseira que fica
+      pode causar isquemia, que é a falta de sangue no tecido.
+    fontes:
+      - { ref: CBMDF, local: "cap. 12, p. 164" }
+      - { ref: SBQ-2021, local: "cap. 6, p. 55" }

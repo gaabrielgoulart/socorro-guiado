@@ -1,0 +1,68 @@
+# Modo estudo: Picada de cobra
+# Perguntas tiradas de conteudo/emergencia/picada-cobra.yaml, com as mesmas fontes e páginas.
+
+id: picada-cobra
+perguntas:
+  - pergunta: Qual a primeira atitude diante de uma picada de cobra?
+    certa: Ligar 192, porque toda picada de cobra deve ser tratada como grave.
+    erradas:
+      - Esperar para ver se aparece inchaço antes de ligar.
+      - Ligar só se a cobra for venenosa com certeza.
+      - Procurar a UBS no dia seguinte.
+    explicacao: >-
+      Quem está no local não consegue saber se a cobra é peçonhenta. A AHA manda acionar o serviço de
+      emergência para toda picada de cobra peçonhenta ou que possa ser.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e548, rec. 1", classe: "1" }
+
+  - pergunta: Por que não se deve fazer torniquete na picada de cobra?
+    certa: Porque não segura o veneno e pode causar necrose e até amputação.
+    erradas:
+      - Porque é difícil de fazer certo, mas funciona quando bem feito.
+      - Porque só pode ser feito por profissional de saúde.
+      - Pode fazer, desde que solte a cada 10 minutos.
+    explicacao: >-
+      Revisões de estudos mostraram que o torniquete é ineficaz ou piora a lesão. O Ministério da Saúde
+      alerta que amarrar o membro pode causar necrose, síndrome compartimental e amputação.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e548, rec. 7; e549, texto de apoio 7", classe: "3, prejudicial" }
+      - { ref: GVS-V3, local: "Medidas importantes na abordagem aos acidentados, p. 1158" }
+
+  - pergunta: Por que a pessoa picada por cobra deve ficar parada?
+    certa: Porque andar faz o veneno circular mais rápido pelo corpo.
+    erradas:
+      - Porque o veneno só age se a pessoa dormir.
+      - Para a cobra não picar de novo.
+      - Não precisa ficar parada; caminhar ajuda a eliminar o veneno.
+    explicacao: >-
+      Num estudo, o fluxo de uma substância injetada sob a pele aumentou depois de 10 minutos de caminhada.
+      A AHA considera razoável repouso e imobilização do membro, se isso não atrasar o socorro.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e548, rec. 2; e549, texto de apoio 2", classe: "2a" }
+      - { ref: SAMU-MS, local: "BTox 13, conduta 3" }
+
+  - pergunta: Qual é o tratamento do envenenamento por cobra?
+    certa: O soro antiveneno específico, dado no hospital de referência.
+    erradas:
+      - Chupar o veneno logo depois da picada.
+      - Colocar gelo por várias horas no local.
+      - Beber bebida alcoólica para cortar o efeito.
+    explicacao: >-
+      O tratamento é o soro específico para cada tipo de cobra, de acordo com a gravidade. Chupar, gelo e
+      bebida alcoólica não têm efeito contra o veneno e podem causar dano.
+    fontes:
+      - { ref: GVS-V3, local: "Acidente ofídico, Tratamento, p. 1128" }
+      - { ref: GVS-V3, local: "p. 1158" }
+      - { ref: AHA-PS-2024, local: "e548, recs. 4 e 5", classe: "3, sem benefício ou prejudicial" }
+
+  - pergunta: Pálpebras caídas, visão turva e urina escura depois de uma picada sugerem qual cobra?
+    certa: Cascavel
+    erradas:
+      - Jiboia
+      - Cobra-d'água
+      - Sucuri
+    explicacao: >-
+      O veneno da cascavel causa paralisia que começa nas pálpebras e na visão, dor muscular e urina escura,
+      com risco de lesão dos rins. Jiboia e sucuri não causam envenenamento.
+    fontes:
+      - { ref: GVS-V3, local: "Acidente ofídico, p. 1125 e 1126" }

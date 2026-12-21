@@ -445,7 +445,8 @@
   function iniciarSituacao(s) {
     pararCrono();
     pararMetro();
-    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: false, publico: null, corDesvio: null, motivoDesvio: null };
+    // "ligar_primeiro": a situação é sempre vermelha (ex.: picada de cobra) e abre direto na tela Ligue 192.
+    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro, publico: null, corDesvio: null, motivoDesvio: null };
     document.title = s.titulo + ' · ' + dados.textos.site.nome;
     manterTelaAcesa(true);
     var pend = inicioPendente; inicioPendente = null;
@@ -454,6 +455,7 @@
       var k = indicePasso(pend.passo);
       if (k >= 0) return irPara({ tipo: 'passo', i: k }, true);
     }
+    if (s.ligar_primeiro) return irPara({ tipo: 'vermelho', i: 0 }, true);
     if (s.publico) return irPara({ tipo: 'publico' }, true);
     irPara({ tipo: s.gravidade ? 'gravidade' : 'passo', i: Math.max(0, proximoPasso(0)) }, true);
   }
@@ -549,7 +551,7 @@
   function desenharVermelho(s, topo) {
     var l = dados.textos.ligar_192;
     var cor = dados.textos.cores.vermelho;
-    guia.porqueAtual = s.gravidade && s.gravidade.porque;
+    guia.porqueAtual = (s.ligar_primeiro && s.ligar_primeiro.porque) || (s.gravidade && s.gravidade.porque);
     mostrar(topo +
       '<div class="faixa vermelho">' + icone(cor.icone) + '<div><b>' + esc(l.titulo) + '</b><span>' + esc(cor.significado) + '</span></div></div>' +
       '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a>' +
@@ -639,7 +641,9 @@
   }
 
   function corFinal() {
-    var cor = guia.s.cor_padrao || 'verde';
+    var s = guia.s;
+    var cor = s.cor_padrao || 'verde';
+    if (s.cor_minima && GRAVIDADE_COR[s.cor_minima.cor] > GRAVIDADE_COR[cor]) cor = s.cor_minima.cor;
     if (guia.vermelhoImediato) cor = 'vermelho';
     if (guia.corDesvio && GRAVIDADE_COR[guia.corDesvio] > GRAVIDADE_COR[cor]) cor = guia.corDesvio;
     guia.respostas.forEach(function (r) {
@@ -687,27 +691,30 @@
     // Explica a classificação só quando ela não é verde, citando apenas as respostas que levaram a ela.
     var motivos = [];
     if (cor !== 'verde') {
-      if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
+      if (s.ligar_primeiro) motivos.push(s.ligar_primeiro.motivo);
+      else if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
       if (guia.motivoDesvio && guia.corDesvio === cor) motivos.push(guia.motivoDesvio);
       else if (s.cor_padrao === cor && s.motivo_padrao) motivos.push(s.motivo_padrao);
+      // "cor_minima": a situação nunca fica abaixo desta cor (ex.: escorpião sempre precisa de avaliação).
+      if (s.cor_minima && s.cor_minima.cor === cor && !guia.vermelhoImediato) motivos.push(s.cor_minima.motivo);
       guia.respostas.forEach(function (r) {
         if (r.opcao.cor === cor) motivos.push(r.pergunta.texto + ' ' + r.opcao.texto + '.');
       });
     }
     var alerta = s.final.sinais_de_alerta;
     mostrar(topo +
-      '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
+      '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(f.palavra || c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
       (motivos.length ? '<div class="motivo-cor"><b>' + (motivos.length > 1 ? 'Motivos' : 'Motivo') + ':</b><ul>' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
       (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
-      '<div class="secao"><h2>Para onde ir no SUS</h2><p><b>' + esc(c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
+      '<div class="secao"><h2>Para onde ir no SUS</h2><p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
       fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
-      (alerta ? '<div class="secao"><h2>Sinais de alerta nos próximos dias</h2><p>Procure a UBS ou a UPA se aparecer:</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      (alerta ? '<div class="secao"><h2>' + esc(alerta.titulo || 'Sinais de alerta nos próximos dias') + '</h2><p>' + esc(alerta.intro || 'Procure a UBS ou a UPA se aparecer:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +
       htmlTetano(s.final.tetano) +
-      (s.final.ver_tambem ? '<div class="secao"><h2>Cuidados do dia a dia</h2><ul>' + htmlVerTambem(s.final.ver_tambem) + '</ul></div>' : '') +
+      (s.final.ver_tambem ? '<div class="secao"><h2>Veja também</h2><ul>' + htmlVerTambem(s.final.ver_tambem) + '</ul></div>' : '') +
       '<details class="secao-det"><summary>Fontes desta situação</summary>' + htmlListaFontes(todasAsFontes(s)) +
       (s.revisao && s.revisao.status !== 'revisado' ? '<p class="fontes-lista">Conteúdo em revisão pelos professores.</p>' : '<p class="fontes-lista">Revisado por ' + esc(s.revisao.por) + (s.revisao.data ? ' em ' + esc(s.revisao.data) : '') + '.</p>') + '</details>' +
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
@@ -861,7 +868,7 @@
         '<p><b>' + esc(lepto.urgente.intro) + '</b></p>' + lista(lepto.urgente.itens) +
         '<p class="fontes-lista">Fontes: ' + esc(lepto.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
       htmlRecomendacoesGerais() +
-      (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
+      (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir ou passar mal</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
       '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes([it, extra, t.recomendacoes_gerais])) + '</div>' +
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
     );
