@@ -33,6 +33,7 @@ window.ICONES = {
   vento: '<path d="M6 18h24a5 5 0 1 0-5-5M6 26h32a5 5 0 1 1-5 5M6 34h16"/>',
   tornado: '<path d="M6 8h36M10 16h28M14 24h20M18 32h12M21 40h6"/>',
   granizo: '<path d="M14 26a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z"/><circle cx="16" cy="34" r="2.5"/><circle cx="26" cy="38" r="2.5"/><circle cx="34" cy="32" r="2.5"/><circle cx="20" cy="43" r="1.5"/>',
+  raio: '<path d="M27 4L11 27h11l-3 17 18-25H25l2-15z"/>',
   sol: '<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/>',
   umidade: '<path d="M24 6c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/><path d="M18 34l12-12M19 24h.01M29 33h.01"/>',
   incendio: '<path d="M6 42h36"/><path d="M14 42V30l-5 6M14 34l5-5"/><path d="M30 42c-6 0-8-4-8-8 0-5 4-7 5-12 3 4 9 7 9 12 0 5-2 8-6 8z"/>',

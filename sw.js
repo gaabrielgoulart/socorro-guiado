@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v12';
+var VERSAO = 'socorro-guiado-v13';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -35,9 +35,11 @@ var ARQUIVOS = [
   'conteudo/dia-a-dia/trocar-curativo.yaml',
   'conteudo/dia-a-dia/vacina-tetano.yaml',
   'conteudo/emergencia/arranhao-ralado.yaml',
+  'conteudo/emergencia/choque-eletrico.yaml',
   'conteudo/emergencia/cisco-olho.yaml',
   'conteudo/emergencia/corte.yaml',
   'conteudo/emergencia/entorse.yaml',
+  'conteudo/emergencia/insolacao.yaml',
   'conteudo/emergencia/mordida-animal.yaml',
   'conteudo/emergencia/picada-abelha.yaml',
   'conteudo/emergencia/prego-enferrujado.yaml',
@@ -49,9 +51,11 @@ var ARQUIVOS = [
   'conteudo/glossario.yaml',
   'conteudo/indice.yaml',
   'conteudo/quiz/arranhao-ralado.yaml',
+  'conteudo/quiz/choque-eletrico.yaml',
   'conteudo/quiz/cisco-olho.yaml',
   'conteudo/quiz/corte.yaml',
   'conteudo/quiz/entorse.yaml',
+  'conteudo/quiz/insolacao.yaml',
   'conteudo/quiz/mordida-animal.yaml',
   'conteudo/quiz/picada-abelha.yaml',
   'conteudo/quiz/prego-enferrujado.yaml',
@@ -69,11 +73,13 @@ var ARQUIVOS = [
   'ilustracoes/alagamento.svg',
   'ilustracoes/baixa-umidade.svg',
   'ilustracoes/barragem.svg',
+  'ilustracoes/beber-agua.svg',
   'ilustracoes/chuvas-intensas.svg',
   'ilustracoes/cobertor.svg',
   'ilustracoes/cobrir.svg',
   'ilustracoes/copo-olho.svg',
   'ilustracoes/curativo.svg',
+  'ilustracoes/desligar-energia.svg',
   'ilustracoes/deslizamento.svg',
   'ilustracoes/dia-arranhei-ralei.svg',
   'ilustracoes/dia-cortei-ha-dias.svg',
@@ -98,6 +104,7 @@ var ARQUIVOS = [
   'ilustracoes/lavar-olho.svg',
   'ilustracoes/lavar-sabao.svg',
   'ilustracoes/lente.svg',
+  'ilustracoes/levar-sombra.svg',
   'ilustracoes/luvas.svg',
   'ilustracoes/nao-assoar.svg',
   'ilustracoes/nao-esfregar.svg',
@@ -113,6 +120,7 @@ var ARQUIVOS = [
   'ilustracoes/pata.svg',
   'ilustracoes/pressionar.svg',
   'ilustracoes/repouso.svg',
+  'ilustracoes/resfriar-corpo.svg',
   'ilustracoes/resfriar.svg',
   'ilustracoes/termo-anafilaxia.svg',
   'ilustracoes/termo-antisseptico.svg',
@@ -132,7 +140,8 @@ var ARQUIVOS = [
   'ilustracoes/torniquete.svg',
   'ilustracoes/unidade.svg',
   'ilustracoes/vacina.svg',
-  'ilustracoes/vendaval.svg'
+  'ilustracoes/vendaval.svg',
+  'ilustracoes/ver-respiracao.svg'
 ];
 
 self.addEventListener('install', function (e) {
