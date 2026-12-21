@@ -1,0 +1,66 @@
+# Modo estudo: Corte
+# Perguntas tiradas de conteudo/emergencia/corte.yaml, com as mesmas fontes e páginas.
+
+id: corte
+perguntas:
+  - pergunta: Por quanto tempo apertar o corte antes de concluir que o sangramento não para?
+    certa: 10 minutos, sem soltar para olhar
+    erradas:
+      - 30 segundos, soltando para ver se parou
+      - 1 minuto
+      - Até a ferida ficar branca, soltando a cada minuto
+    explicacao: >-
+      A pressão direta para a maioria dos sangramentos, e soltar para olhar desfaz o coágulo. O manual dos
+      Bombeiros do DF orienta de 5 a 10 minutos; o site usa 10 e manda chamar ajuda se não parar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+      - { ref: CBMDF, local: "p. 117 (pressão de 5 a 10 minutos)" }
+
+  - pergunta: Com o que lavar o corte depois que o sangramento para?
+    certa: Água corrente da torneira, até sair toda a sujeira.
+    erradas:
+      - Álcool, para matar os micróbios.
+      - Água oxigenada, porque a espuma mostra que está limpando.
+      - Só soro fisiológico; água da torneira infecciona.
+    explicacao: >-
+      A água tira a sujeira que causa infecção. Água da torneira funciona tão bem quanto soro fisiológico,
+      e antisséptico como o iodo não mostrou vantagem.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+
+  - pergunta: Que tipo de curativo ajuda o corte limpo a cicatrizar melhor?
+    certa: Curativo que mantém a ferida úmida, como curativo adesivo, filme ou vaselina com gaze.
+    erradas:
+      - Deixar ao ar livre para formar casca.
+      - Gaze seca, trocada várias vezes ao dia.
+      - Pó secante sobre a ferida.
+    explicacao: >-
+      Ferida limpa coberta por curativo que mantém a umidade (oclusivo) cicatriza melhor do que deixada ao
+      ar ou só com gaze seca.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+
+  - pergunta: Por que corte na mão ou em que a pessoa não consegue mexer o dedo deve ser avaliado?
+    certa: Porque pode ter atingido tendões e nervos, que movem e dão sensibilidade aos dedos.
+    erradas:
+      - Porque na mão sempre precisa de torniquete.
+      - Porque corte na mão sempre infecciona.
+      - Não precisa, se o sangramento parou.
+    explicacao: >-
+      Nesses lugares o corte pode atingir tendões e nervos ou deixar cicatriz que atrapalha o movimento.
+      Por isso o site indica avaliação (amarelo).
+    fontes:
+      - { ref: CBMGO, local: "p. 173 (localização e lesões associadas)" }
+
+  - pergunta: Ficou vidro ou terra no corte que não saiu na lavagem. O que muda?
+    certa: Precisa de limpeza feita por profissional, e a ferida passa a ser de alto risco para tétano.
+    erradas:
+      - Nada; a sujeira sai sozinha com a casca.
+      - Basta passar álcool por cima.
+      - Deve-se tirar com agulha em casa.
+    explicacao: >-
+      A ferida deve ser lavada até não haver sujeira visível. Se não sair, precisa de limpeza
+      profissional. Ferida suja ou com corpo estranho é de alto risco para tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }

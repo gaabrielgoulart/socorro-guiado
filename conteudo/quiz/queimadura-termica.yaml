@@ -1,0 +1,87 @@
+# Modo estudo: Queimadura por calor
+# Perguntas tiradas de conteudo/emergencia/queimadura-termica.yaml, com as mesmas fontes e páginas.
+# "certa" é a resposta correta; "erradas" são as alternativas. O site embaralha a ordem.
+
+id: queimadura-termica
+perguntas:
+  - pergunta: Por quanto tempo o site orienta deixar a queimadura em água corrente?
+    certa: 20 minutos
+    erradas:
+      - 2 minutos
+      - Até a dor passar, mesmo que leve menos de 1 minuto
+      - 1 hora
+    explicacao: >-
+      A AHA aceita de 5 a 20 minutos de resfriamento e o manual da SBQ indica 20 minutos. O site usa
+      20 minutos, que atende às duas fontes. Em criança, o resfriamento deve parar se ela tremer ou
+      ficar fria, por risco de hipotermia.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e571, recs. 1 a 4", classe: "1, 1, 2b e 2b" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77, 78 e 80" }
+
+  - pergunta: Por que tirar anéis e pulseiras logo no começo?
+    certa: Porque a região queimada incha e o adorno pode apertar e prejudicar a circulação.
+    erradas:
+      - Porque o metal conduz calor e aumenta a queimadura depois de resfriada.
+      - Porque o hospital não atende pessoas com adornos.
+      - Não é preciso tirar; isso só se faz no hospital.
+    explicacao: >-
+      A pele queimada incha (edema). Um anel ou pulseira que fica pode apertar e causar isquemia, que é
+      a falta de sangue no tecido. Por isso devem sair antes de a região inchar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 3", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77" }
+
+  - pergunta: Qual destes sinais na checagem inicial pede ligar 192 na hora?
+    certa: Rouquidão, tosse com catarro preto ou pelos do nariz chamuscados
+    erradas:
+      - Pele vermelha que arde
+      - Uma bolha pequena na mão
+      - Dor que melhora com a água corrente
+    explicacao: >-
+      Rouquidão, falta de ar, fuligem ou pelos chamuscados sugerem que a pessoa inalou fumaça quente. A
+      garganta pode inchar e fechar a passagem do ar em pouco tempo, e pode haver intoxicação por
+      monóxido de carbono.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 2 e texto de apoio 2", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+  - pergunta: Como estimar o tamanho de uma queimadura com bolhas?
+    certa: Com a palma da mão da própria pessoa queimada, com os dedos juntos, que vale cerca de 1% do corpo.
+    erradas:
+      - Com a palma da mão de quem está socorrendo, que vale cerca de 10% do corpo.
+      - Contando quantas bolhas apareceram.
+      - Medindo com régua; só vale avaliação acima de 30 cm.
+    explicacao: >-
+      A palma da mão da própria pessoa, com os dedos, corresponde a cerca de 1% da superfície do corpo.
+      Bolha maior que a palma precisa de avaliação. Acima de 10% do corpo (5% em crianças), o site indica
+      ligar 192, porque o caso precisa de centro especializado.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 4, p. 43" }
+
+  - pergunta: Uma parte da queimadura está branca, dura e quase sem dor. O que isso indica?
+    certa: Queimadura de terceiro grau (espessura total), que sempre precisa de avaliação, mesmo pequena.
+    erradas:
+      - Queimadura leve, porque quase não dói.
+      - Que a queimadura já está cicatrizando.
+      - Queimadura de primeiro grau, que atinge só a camada de fora.
+    explicacao: >-
+      Pele branca, escura ou endurecida e com pouca dor indica que todas as camadas da pele foram
+      destruídas, inclusive as terminações nervosas. Por isso dói pouco. Primeiro grau é a pele só
+      vermelha, sem bolha.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 1", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39; cap. 9, Quadro 1, p. 78" }
+
+  - pergunta: O que fazer com as bolhas no atendimento imediato?
+    certa: Não estourar e não passar nada; só cobrir com pano limpo, sem apertar.
+    erradas:
+      - Estourar com agulha limpa para aliviar a pressão.
+      - Passar pasta de dente ou manteiga para refrescar.
+      - Cobrir com plástico bem apertado.
+    explicacao: >-
+      A bolha protege a pele de baixo. Produtos caseiros sujam a ferida e atrasam o atendimento. A
+      cobertura com pano limpo fica frouxa porque a região vai inchar.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, quadro Atenção, p. 78; p. 80 e 81" }
+      - { ref: AHA-PS-2024, local: "e572, recs. 5 e 6", classe: "2b" }

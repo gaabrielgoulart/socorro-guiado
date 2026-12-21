@@ -1,0 +1,66 @@
+# Modo estudo: Arranhão e ralado
+# Perguntas tiradas de conteudo/emergencia/arranhao-ralado.yaml, com as mesmas fontes e páginas.
+
+id: arranhao-ralado
+perguntas:
+  - pergunta: Qual é o principal cuidado com um ralado de asfalto?
+    certa: Lavar com bastante água corrente até sair toda a areia e a terra.
+    erradas:
+      - Passar álcool para desinfetar.
+      - Deixar secar ao sol para formar casca.
+      - Cobrir logo, sem lavar, para não arder.
+    explicacao: >-
+      Ralados costumam ter areia, terra e pedrinhas. A AHA recomenda lavar até não haver sujeira visível,
+      e água da torneira serve tão bem quanto soro fisiológico.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+      - { ref: AHA-PS-2024, local: "e567, texto de apoio 3" }
+
+  - pergunta: Por que o site não indica iodo, álcool ou água oxigenada no ralado?
+    certa: Porque lavar com antisséptico não mostrou vantagem sobre lavar só com água, e esses produtos ardem.
+    erradas:
+      - Porque são caros.
+      - Porque só funcionam em corte, não em ralado.
+      - O site indica; o certo é passar os três.
+    explicacao: >-
+      Lavar com antisséptico como a povidona-iodo não mostrou vantagem sobre lavar só com água. A água
+      basta.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, texto de apoio 3", classe: "2a" }
+
+  - pergunta: Deixar o ralado "respirar" ao ar livre ajuda a cicatrizar?
+    certa: Não. Curativo que mantém a pele úmida cicatriza melhor, e a casca seca atrasa a cicatrização.
+    erradas:
+      - Sim, a casca é a melhor proteção.
+      - Sim, o curativo abafa e infecciona.
+      - Tanto faz; o tempo de cicatrização é o mesmo.
+    explicacao: >-
+      Ralado limpo coberto por curativo que mantém a umidade (oclusivo) cicatriza melhor do que exposto ao
+      ar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+  - pergunta: A pessoa caiu de bicicleta, ralou o joelho, bateu a cabeça e vomitou. O que fazer?
+    certa: Ligar 192, porque pode haver lesão no cérebro.
+    erradas:
+      - Cuidar do ralado e esperar o vômito passar.
+      - Dar água e deixar dormir.
+      - Ir à UBS no dia seguinte.
+    explicacao: >-
+      Quedas que causam ralado podem também causar lesão na cabeça ou fratura. Vômito, confusão ou
+      sonolência depois de bater a cabeça indicam possível lesão no cérebro e pedem o SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, texto de apoio 3" }
+
+  - pergunta: Ficou pedrinha de asfalto presa na pele que não saiu na lavagem. Qual a conduta?
+    certa: Procurar a UBS ou a UPA para limpeza profissional e conferir a vacina contra tétano.
+    erradas:
+      - Deixar; a pele expulsa sozinha sem deixar marca.
+      - Esfregar com escova até sair, em casa.
+      - Cobrir e só tirar o curativo depois de uma semana.
+    explicacao: >-
+      Sujeira presa na pele aumenta o risco de infecção e pode deixar marca escura na cicatriz. Precisa de
+      limpeza feita por profissional. Ferida suja também é de alto risco para tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }

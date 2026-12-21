@@ -1,0 +1,68 @@
+# Modo estudo: Prego ou objeto enferrujado
+# Perguntas tiradas de conteudo/emergencia/prego-enferrujado.yaml, com as mesmas fontes e páginas.
+
+id: prego-enferrujado
+perguntas:
+  - pergunta: O que causa o tétano?
+    certa: Uma bactéria que vive na terra e na poeira.
+    erradas:
+      - A ferrugem do metal.
+      - Um vírus transmitido pelo contato com metal velho.
+      - A falta de vitamina no sangue.
+    explicacao: >-
+      O tétano é causado por uma bactéria que vive na terra e na poeira, não pela ferrugem. Ferida fina e
+      funda ou suja tem pouco oxigênio, o ambiente em que essa bactéria cresce.
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, p. 325 (agente e reservatório)" }
+
+  - pergunta: Furo por prego é ferida de alto risco para tétano. Quando a pessoa precisa de vacina?
+    certa: Se não tem 3 doses, não sabe quantas tomou ou a última foi há mais de 5 anos.
+    erradas:
+      - Só se a última dose foi há mais de 10 anos.
+      - Só se o prego estava enferrujado.
+      - Nunca, se a ferida foi bem lavada.
+    explicacao: >-
+      Para ferida de alto risco, o Quadro 4 do Guia de Vigilância indica vacina se a última dose foi há
+      mais de 5 anos, e vacina com avaliação de soro ou imunoglobulina se a pessoa não tem 3 doses ou não
+      sabe. Em ferida limpa e superficial, o prazo é de 10 anos.
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+  - pergunta: O prego ainda está cravado no pé, fundo. O que fazer?
+    certa: Não puxar; firmar com panos dos lados e ir ao atendimento.
+    erradas:
+      - Puxar de uma vez, para doer menos.
+      - Puxar e espremer o furo para sair o sangue sujo.
+      - Puxar e passar álcool dentro do furo.
+    explicacao: >-
+      O manual dos Bombeiros do DF orienta não retirar o objeto cravado e apertar só nas bordas. O
+      protocolo do SAMU manda firmar o objeto. Puxar pode rasgar mais o tecido e aumentar o sangramento.
+    fontes:
+      - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
+      - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+
+  - pergunta: Como limpar um furo que já não tem o objeto?
+    certa: Deixar a água corrente cair sobre o furo, sem enfiar nada dentro dele.
+    erradas:
+      - Enfiar um cotonete com álcool até o fundo.
+      - Abrir o furo com agulha para limpar melhor.
+      - Não lavar, para não levar sujeira para dentro.
+    explicacao: >-
+      Lavar tira a sujeira que causa infecção, e água da torneira serve tão bem quanto soro. Ferida funda
+      não deve ser explorada em casa, para não empurrar sujeira e não soltar o coágulo.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+      - { ref: CBMGO, local: "p. 173 (ferimento profundo)" }
+
+  - pergunta: Por que um prego que atravessou o tênis merece avaliação profissional?
+    certa: Porque pode levar pedaços de borracha e tecido para dentro do furo.
+    erradas:
+      - Porque o tênis absorve o veneno do prego.
+      - Não merece; o tênis protege da infecção.
+      - Porque sempre quebra um osso do pé.
+    explicacao: >-
+      Ferida funda, com sujeira que não saiu ou com pedaço de objeto dentro precisa de limpeza feita por
+      profissional. Corpos estranhos também tornam a ferida de alto risco para tétano.
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (corpos estranhos)" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }

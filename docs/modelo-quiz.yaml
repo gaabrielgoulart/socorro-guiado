@@ -1,0 +1,18 @@
+# Modelo de quiz do Modo estudo.
+# Salve a cópia em conteudo/quiz/<id>.yaml, com o mesmo id da situação (ou do item do dia a dia).
+# As perguntas devem sair do próprio conteúdo da situação e citar as mesmas fontes, com página.
+# "certa" é a resposta correta; "erradas" são as alternativas. O site embaralha perguntas e alternativas,
+# então não use alternativas como "todas as anteriores".
+
+id: id-da-situacao
+perguntas:
+  - pergunta: Texto da pergunta?
+    certa: Resposta correta.
+    erradas:
+      - Alternativa errada 1.
+      - Alternativa errada 2.
+      - Alternativa errada 3.
+    explicacao: >-
+      Por que a resposta certa é a certa, em linguagem simples.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e5xx, rec. N", classe: "1" }
