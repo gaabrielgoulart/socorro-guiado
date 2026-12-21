@@ -486,21 +486,24 @@
     var cor = corFinal();
     var c = dados.textos.cores[cor];
     var f = s.final[cor] || {};
+    // Explica a classificação só quando ela não é verde, citando apenas as respostas que levaram a ela.
     var motivos = [];
-    if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
-    guia.respostas.forEach(function (r) {
-      motivos.push(r.pergunta.texto + ' Resposta: ' + r.opcao.texto + (r.opcao.cor ? ' (' + dados.textos.cores[r.opcao.cor].palavra.toLowerCase() + ')' : '') + '.');
-    });
+    if (cor !== 'verde') {
+      if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
+      guia.respostas.forEach(function (r) {
+        if (r.opcao.cor === cor) motivos.push(r.pergunta.texto + ' ' + r.opcao.texto + '.');
+      });
+    }
     var alerta = s.final.sinais_de_alerta;
     mostrar(topo +
       '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
+      (motivos.length ? '<div class="motivo-cor"><b>' + (motivos.length > 1 ? 'Motivos' : 'Motivo') + ':</b><ul>' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
       (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
       '<div class="secao"><h2>Para onde ir no SUS</h2><p><b>' + esc(c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
       fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
-      (motivos.length ? '<details><summary>Por que esta cor?</summary><ul class="motivos">' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><p class="fontes-lista">A cor final é a mais grave entre as respostas.</p></details>' : '') +
       (alerta ? '<div class="secao"><h2>Sinais de alerta nos próximos dias</h2><p>Procure a UBS ou a UPA se aparecer:</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +
       htmlTetano(s.final.tetano) +
