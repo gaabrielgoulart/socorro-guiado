@@ -102,7 +102,7 @@ passos:
   - id: nao-neutralizar
     texto: Não passe vinagre, leite, bicarbonato nem pomada.
     detalhe: "Só água. Guarde a embalagem do produto para mostrar no atendimento."
-    ilustracao: nao-passar.svg
+    ilustracao: nao-passar-quimica.svg
     porque:
       texto: >-
         Tentar neutralizar (por exemplo, pôr um ácido sobre uma base) gera calor e causa uma segunda

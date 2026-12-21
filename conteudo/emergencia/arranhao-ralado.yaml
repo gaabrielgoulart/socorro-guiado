@@ -52,7 +52,7 @@ passos:
   - id: sem-produto
     texto: Não passe álcool, iodo, água oxigenada nem pó.
     detalhe: "A água basta. Esses produtos ardem e não ajudam a cicatrizar."
-    ilustracao: nao-passar.svg
+    ilustracao: nao-passar-ralado.svg
     porque:
       texto: >-
         Lavar com antisséptico como iodo (povidona-iodo) não mostrou vantagem sobre lavar só com água.

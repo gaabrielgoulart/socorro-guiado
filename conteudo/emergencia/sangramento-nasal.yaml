@@ -85,7 +85,7 @@ passos:
   - id: depois
     texto: Depois que parar, evite assoar o nariz.
     detalhe: "Não coloque algodão, papel ou gelo dentro do nariz."
-    ilustracao: nao-passar.svg
+    ilustracao: nao-assoar.svg
     porque:
       texto: >-
         O coágulo que se formou pode se soltar e o sangramento voltar. A AHA diz que o benefício do gelo é
