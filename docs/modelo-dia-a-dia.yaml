@@ -5,6 +5,7 @@ id: "[id-do-item]"
 titulo: "[Pergunta como a pessoa faria]"
 secao: dia-a-dia
 vale_para: "[Para que tipo de ferida vale]"
+ilustracao: "[nome-do-arquivo].svg"   # opcional, imagem que aparece abaixo do título (pasta ilustracoes/)
 revisao:
   status: rascunho
   por: ""

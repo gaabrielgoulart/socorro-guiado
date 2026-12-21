@@ -274,7 +274,7 @@
         '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
         '<h1>Glossário</h1><p>Termos técnicos usados no site, em linguagem simples.</p>' +
         '<dl class="glossario">' + termos.map(function (x) {
-          return '<dt>' + esc(x.termo) + '</dt><dd>' + esc(x.explicacao) + '<br><span class="fontes-lista">Fonte: ' + esc(textoFonte(x.fonte)) + '</span></dd>';
+          return '<dt>' + esc(x.termo) + '</dt><dd>' + (x.ilustracao ? '<img class="ilus ilus-termo" src="ilustracoes/' + esc(x.ilustracao) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + esc(x.explicacao) + '<br><span class="fontes-lista">Fonte: ' + esc(textoFonte(x.fonte)) + '</span></dd>';
         }).join('') + '</dl>'
       );
     }).catch(function (err) { telaErro(err.message); });
@@ -567,6 +567,7 @@
     mostrar(
       '<div class="topo"><a class="voltar" href="#dia-a-dia">' + icone('voltar') + 'Cuidados do dia a dia</a></div>' +
       '<h1>' + esc(it.titulo) + '</h1>' +
+      (it.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(it.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
       (it.vale_para ? '<p class="detalhe">' + esc(it.vale_para) + '</p>' : '') +
       '<p class="resposta">' + esc(it.resposta.texto) + '</p>' +
       linkPorque({ texto: null, fontes: it.resposta.fontes }, 'Ver a fonte') +
