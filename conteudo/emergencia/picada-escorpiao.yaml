@@ -1,0 +1,171 @@
+# Situação: picada de escorpião
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   GVS v3, Escorpionismo, p. 1131 (onde fica o escorpião; dor; crianças até 9 anos têm mais risco;
+#     manifestações sistêmicas em minutos a 2 ou 3 horas), p. 1132 (coração e pulmão),
+#     p. 1133 (Quadro 3: leve, moderado e grave; observar crianças de 6 a 12 horas; soro nos casos
+#     moderados e graves)
+#   GVS v3, Informações complementares para todos os acidentes, p. 1153 (lavar com água e sabão,
+#     encaminhar ao hospital de referência, observação mínima de 6 horas), p. 1155 (notificação
+#     compulsória; identificação do animal), p. 1158 (o que não fazer)
+#   AHA-PS 2024, e551 (aranha e escorpião, recs. 1, 2 e 5)
+#   SAMU-MS, BTox 13 (acidentes com animais peçonhentos)
+#
+# Divergência: a AHA (e551, rec. 2) manda procurar atendimento só se a dor se espalhar, ficar forte ou
+# houver sintomas no corpo todo. O Ministério da Saúde (GVS v3, p. 1153) manda encaminhar toda vítima
+# de animal peçonhento para avaliação médica. Pela regra do projeto, o fluxo no SUS segue o Ministério
+# da Saúde: a situação nunca fica verde (cor_minima amarelo).
+# A AHA (e551, rec. 5, classe 2a) admite gelo para a dor da picada de escorpião. É técnica de primeiros
+# socorros, então o site segue a AHA. O GVS não fala de frio ou calor no escorpionismo.
+# Não se indica remédio nem dose (regra do projeto).
+
+id: picada-escorpiao
+titulo: Picada de escorpião
+secao: emergencia
+resumo: Escorpião-amarelo, marrom ou outro. Costuma se esconder em ralos, calçados e roupas.
+nao_e_este_caminho: "Picada de cobra ou de aranha tem caminho próprio na tela inicial."
+cor_minima:
+  cor: amarelo
+  motivo: "Toda picada de escorpião precisa de avaliação médica e, muitas vezes, de algumas horas de observação."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Vômito, enjoo forte ou muita saliva na boca
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, p. 1133" }
+    - texto: Suor pelo corpo todo, pele fria ou muito pálida
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, p. 1133" }
+    - texto: Agitação, tremores, sonolência ou confusão
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, p. 1133" }
+        - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+    - texto: Falta de ar ou respiração muito rápida
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, Quadro 3, p. 1133" }
+        - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+    - texto: Convulsão ou desmaio
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, Quadro 3, p. 1133" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Esses sinais mostram que o veneno passou do local da picada e está agindo no corpo todo
+      (envenenamento sistêmico). Ele pode afetar o coração e o pulmão e piorar em poucas horas,
+      principalmente em crianças. O tratamento é o soro antiescorpiônico, feito só no hospital.
+    fontes:
+      - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e 1132; Quadro 3, p. 1133" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+
+passos:
+  - id: afastar
+    texto: Afaste-se do escorpião sem tentar pegá-lo.
+    detalhe: "Se der, tire uma foto de longe para mostrar na unidade de saúde."
+    ilustracao: escorpiao.svg
+    porque:
+      texto: >-
+        Quem socorre não deve ser picado também. A foto ajuda o profissional a confirmar o tipo de animal,
+        mas não vale perder tempo nem correr risco para capturá-lo.
+      fontes:
+        - { ref: SAMU-MS, local: "BTox 13, conduta 6 e observações" }
+        - { ref: GVS-V3, local: "Animais peçonhentos, Definição de caso, p. 1155 (identificação do animal)" }
+
+  - id: lavar
+    texto: Lave o local da picada com água e sabão.
+    ilustracao: lavar-sabao.svg
+    porque:
+      texto: >-
+        Lavar com água e sabão é a primeira medida em qualquer picada de animal peçonhento. Ajuda a evitar
+        infecção no local.
+      fontes:
+        - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 4" }
+
+  - id: nao-fazer
+    texto: Não amarre, não corte, não chupe e não passe nada no local.
+    detalhe: "Nada de pó de café, fumo, ervas, álcool ou querosene."
+    ilustracao: nao-amarrar.svg
+    porque:
+      texto: >-
+        Amarrar (torniquete) pode causar morte do tecido (necrose). Cortar, furar ou chupar não tira o veneno
+        e pode causar infecção. Substâncias no local também favorecem infecção.
+      fontes:
+        - { ref: GVS-V3, local: "Medidas importantes na abordagem aos acidentados, p. 1158" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 5" }
+
+  - id: gelo
+    texto: Para aliviar a dor, use gelo envolto em pano.
+    detalhe: "Faça isso a caminho da unidade de saúde. Nunca gelo direto na pele."
+    ilustracao: gelo.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        A dor forte e imediata é o principal sintoma da picada. Um estudo com adultos picados por escorpião
+        mostrou alívio da dor com gelo no local. O pano evita queimar a pele com o frio. O gelo alivia a dor,
+        mas não trata o veneno: a pessoa ainda precisa ser avaliada.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e551, rec. 5 e texto de apoio 3 a 5", classe: "2a" }
+        - { ref: GVS-V3, local: "Escorpionismo, p. 1131 (dor)" }
+        - { ref: AHA-PS-2024, local: "e569, entorses, rec. 2 (cuidado com o gelo)", classe: "2a" }
+
+perguntas:
+  - id: idade
+    texto: A pessoa picada é uma criança com menos de 10 anos?
+    opcoes:
+      - { texto: "Sim", cor: vermelho }
+      - { texto: "Não" }
+    porque:
+      texto: >-
+        Crianças até 9 anos, principalmente as menores de 7, têm mais risco de envenenamento grave e de
+        morte. O quadro pode piorar em poucas horas, por isso a criança deve chegar ao hospital o quanto
+        antes e ficar em observação de 6 a 12 horas, mesmo que no começo só tenha dor.
+      fontes:
+        - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e 1132; Quadro 3, nota c, p. 1133" }
+        - { ref: SAMU-MS, local: "BTox 13, observações (extremos de idade)" }
+
+final:
+  amarelo:
+    palavra: Vá agora à UPA ou ao hospital
+    para_onde: "UPA 24h ou pronto-socorro de hospital, agora. Se a pessoa precisar de soro, a equipe encaminha para o hospital de referência."
+    o_que_fazer:
+      - Vá agora, mesmo que a dor seja só no local da picada. Não espere a dor passar.
+      - Leve a foto do escorpião, se tiver.
+      - A equipe pode pedir que a pessoa fique em observação por algumas horas. Isso é normal.
+      - "Se aparecer vômito, suor pelo corpo, muita saliva, agitação ou sonolência, ligue 192."
+      - "Dúvidas no caminho: Disque-Intoxicação, 0800 722 6001, ligação gratuita."
+      - "A unidade de saúde registra a picada no sistema de notificação do SUS (Sinan). É obrigatório e ajuda a levar soro para onde há mais casos."
+    fontes:
+      - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+      - { ref: GVS-V3, local: "Escorpionismo, p. 1131 e Quadro 3, p. 1133" }
+      - { ref: AHA-PS-2024, local: "e551, recs. 1 e 2", classe: "1" }
+      - { ref: DISQUE-INTOX, local: "telefone" }
+      - { ref: GVS-V3, local: "Notificação, p. 1155; soros e pontos de referência, p. 1159" }
+  vermelho:
+    para_onde: "SAMU 192. O soro antiescorpiônico é dado no hospital de referência, que a Regulação do SAMU indica."
+    o_que_fazer:
+      - "Ligue 192. Diga que foi picada de escorpião e a idade da pessoa."
+      - "Siga o que o atendente mandar: esperar a ambulância ou levar a pessoa direto ao hospital."
+      - Mantenha a pessoa em repouso até o socorro chegar.
+      - Leve a foto do escorpião, se tiver.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox 13, condutas 3, 6, 7 e 8" }
+      - { ref: GVS-V3, local: "Escorpionismo, Quadro 3, p. 1133; p. 1153" }
+      - { ref: AHA-PS-2024, local: "e551, rec. 1", classe: "1" }
+  sinais_de_alerta:
+    titulo: Sinais de piora nas primeiras horas
+    intro: "Ligue 192 se aparecer, mesmo depois de a dor melhorar:"
+    itens:
+      - Vômitos que não param
+      - Suor pelo corpo todo ou muita saliva
+      - Agitação, tremores ou sonolência
+      - Falta de ar
+      - Convulsão
+    fontes:
+      - { ref: GVS-V3, local: "Escorpionismo, p. 1131 (sintomas em minutos a 2 ou 3 horas) e Quadro 3, p. 1133" }
+  ver_tambem: [o-que-nao-colocar, quando-procurar]

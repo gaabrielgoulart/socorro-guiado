@@ -43,4 +43,4 @@ secoes:
     fontes:
       - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 2" }
 
-ver_tambem: [quando-procurar, baixa-umidade]
+ver_tambem: [insolacao, quando-procurar, baixa-umidade]

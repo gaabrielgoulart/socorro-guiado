@@ -1,0 +1,65 @@
+# Modo estudo: Insolação e mal-estar pelo calor
+# Perguntas tiradas de conteudo/emergencia/insolacao.yaml, com as mesmas fontes e páginas.
+# "certa" é a resposta correta; "erradas" são as alternativas. O site embaralha a ordem.
+
+id: insolacao
+perguntas:
+  - pergunta: O que diferencia a insolação grave (golpe de calor) de um mal-estar comum pelo calor?
+    certa: Alteração da consciência, como confusão, sonolência ou desmaio.
+    erradas:
+      - Suor em excesso.
+      - Pele vermelha.
+      - Sede.
+    explicacao: >-
+      A AHA define a insolação grave como o calor no corpo acompanhado de alteração da consciência. É uma
+      emergência: pode lesar músculos, rins e outros órgãos e levar à morte. Nesse caso, ligue 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e555, introdução; e556, rec. 2 e texto de apoio 2", classe: "1" }
+
+  - pergunta: Qual é o jeito mais rápido de baixar a temperatura de quem tem insolação grave?
+    certa: Mergulhar o corpo em água fria do pescoço para baixo.
+    erradas:
+      - Colocar bolsas de gelo só nas axilas e na virilha.
+      - Deixar a pessoa descansando na sombra, sem molhar.
+      - Cobrir a pessoa com um lençol molhado e esperar a ambulância.
+    explicacao: >-
+      A sobrevivência depende da rapidez do resfriamento. A imersão em água fria resfria mais rápido do que
+      chuveiro, toalhas ou abanar, e bolsas de gelo só nas axilas e na virilha resfriam pouco.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, recs. 3 e 4 e textos de apoio 3 e 4", classe: "2a" }
+
+  - pergunta: Por quanto tempo a AHA indica manter a pessoa em água fria?
+    certa: 15 minutos, ou menos se ela voltar a responder normalmente antes.
+    erradas:
+      - 2 minutos.
+      - 1 hora, sem interromper.
+      - Até a pessoa começar a tremer de frio, seja quanto tempo for.
+    explicacao: >-
+      A recomendação é 15 minutos ou até os sinais neurológicos melhorarem, o que vier primeiro. Vale para
+      adultos e crianças.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, recs. 3 e 5", classe: "2a" }
+
+  - pergunta: Quando não se deve dar água para a pessoa que passou mal no calor?
+    certa: Quando ela está confusa ou não consegue engolir.
+    erradas:
+      - Quando ela está suando muito.
+      - Quando ela diz que não está com sede.
+      - Nunca; água sempre deve ser oferecida.
+    explicacao: >-
+      A reposição de líquido pela boca é indicada só para quem está acordado e consegue engolir. Quem está
+      confuso pode engasgar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e556, rec. 1; e557, rec. 1", classe: "1" }
+
+  - pergunta: Quem tem mais risco de complicação e morte durante uma onda de calor?
+    certa: Crianças, idosos e pessoas com doença crônica que tomam remédio todo dia.
+    erradas:
+      - Só atletas.
+      - Adultos jovens e saudáveis.
+      - Só quem trabalha ao ar livre.
+    explicacao: >-
+      A cartilha da Defesa Civil aponta esses grupos como os de maior risco. Por isso, mesmo melhorando, vale
+      levar a pessoa para avaliação.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 3" }

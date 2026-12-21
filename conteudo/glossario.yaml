@@ -89,5 +89,17 @@ termos:
     fonte: { ref: GVS-V1, local: "Tétano acidental, p. 325" }
   - termo: Torniquete
     ilustracao: torniquete.svg
-    explicacao: "Faixa larga apertada entre a ferida e o tronco para parar sangramento grave de braço ou perna. Só é usado quando a pressão direta não basta."
-    fonte: { ref: AHA-PS-2024, local: "e564, recs. 1 a 3" }
+    explicacao: "Faixa larga apertada entre a ferida e o tronco para parar sangramento grave de braço ou perna. Só é usado quando a pressão direta não basta. Nunca use em picada de cobra, escorpião ou aranha."
+    fonte: { ref: AHA-PS-2024, local: "e564, recs. 1 a 3; e548, rec. 7 (picada de cobra)" }
+  - termo: Animal peçonhento
+    ilustracao: escorpiao.svg
+    explicacao: "Animal que tem veneno e um jeito de injetá-lo no corpo: ferrão (escorpião, abelha), presas (cobra) ou quelíceras (aranha). Toda picada deve ser avaliada por profissional de saúde."
+    fonte: { ref: GVS-V3, local: "Acidentes por animais peçonhentos, p. 1125, 1131, 1137 e 1153" }
+  - termo: Necrose
+    ilustracao: nao-amarrar.svg
+    explicacao: "Morte de uma parte do tecido do corpo, que fica escura. Pode acontecer na picada de jararaca e de aranha-marrom, e piora com o uso de torniquete."
+    fonte: { ref: GVS-V3, local: "Acidente ofídico, p. 1127; Araneísmo, p. 1139; p. 1158" }
+  - termo: Soro antiveneno
+    ilustracao: unidade.svg
+    explicacao: "Medicamento que neutraliza o veneno de cobra, escorpião ou aranha. É dado no hospital de referência, só quando o médico vê sinais de envenenamento. Cada tipo de animal tem o seu soro."
+    fonte: { ref: GVS-V3, local: "Acidente ofídico, p. 1128; Escorpionismo, p. 1133; p. 1153 e 1158" }
