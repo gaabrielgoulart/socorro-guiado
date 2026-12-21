@@ -1,0 +1,71 @@
+# Modo estudo: Queimadura por produto químico
+# Perguntas tiradas de conteudo/emergencia/queimadura-quimica.yaml, com as mesmas fontes e páginas.
+
+id: queimadura-quimica
+perguntas:
+  - pergunta: Por quanto tempo, no mínimo, lavar a pele ou o olho atingido por produto químico?
+    certa: 15 minutos, com bastante água corrente
+    erradas:
+      - 1 minuto, para não espalhar o produto
+      - Só até a pele parar de arder
+      - Não se deve lavar; o certo é cobrir e ir ao hospital
+    explicacao: >-
+      A água tira o produto e diminui a queimadura. A AHA indica pelo menos 15 minutos para pele e olho.
+      O protocolo do SAMU pede 20 minutos no olho; se ainda arder, a lavagem continua até o atendimento.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e561, recs. 1 e 2; e562, olhos, recs. 1 e 2", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7, queimadura química" }
+
+  - pergunta: Por que não passar vinagre, leite ou bicarbonato para neutralizar o produto?
+    certa: Porque a reação de neutralização gera calor e pode causar uma segunda queimadura.
+    erradas:
+      - Porque esses produtos mancham a pele e atrapalham a avaliação.
+      - Porque só funcionam se aplicados depois de 1 hora.
+      - Pode passar; o problema é só usar pomada.
+    explicacao: >-
+      Pôr um ácido sobre uma base, ou o contrário, gera calor. O correto é usar só água e guardar a
+      embalagem, que ajuda o profissional e o CIATox a orientar o tratamento.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, p. 80; cap. 7, p. 65" }
+      - { ref: AHA-PS-2024, local: "e561, rec. 3", classe: "1" }
+
+  - pergunta: O produto é um pó, como cal ou cimento. O que fazer antes de lavar?
+    certa: Tirar o excesso de pó de leve com um pano seco, sem esfregar.
+    erradas:
+      - Molhar logo um pouco para o pó grudar e não espalhar.
+      - Esfregar com força com uma escova.
+      - Nada; pó não causa queimadura.
+    explicacao: >-
+      Alguns pós reagem com a água e esquentam, aumentando a lesão. Tirar o pó antes da água evita isso.
+      Esfregar com força empurra o produto para dentro da pele.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e561, rec. 6", classe: "2a" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 80" }
+
+  - pergunta: Ao lavar um olho atingido, para onde a água deve escorrer?
+    certa: Do canto do nariz para fora, com a cabeça inclinada para o lado do olho atingido.
+    erradas:
+      - De fora para o canto do nariz.
+      - Direto de cima, com a pessoa olhando para o teto.
+      - Tanto faz, desde que a água seja fria.
+    explicacao: >-
+      A água escorre do nariz para fora para não levar o produto até o outro olho. A AHA orienta não
+      espalhar o produto para outras pessoas, outras partes do corpo nem para o outro olho.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e561, texto de fundo; e562, olhos, rec. 3", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7, queimadura química" }
+
+  - pergunta: Produto atingiu só a pele, foi bem lavado e a pessoa está bem. Qual a cor final no site?
+    certa: Amarelo, porque toda queimadura química deve ser avaliada por profissional.
+    erradas:
+      - Verde, porque a lavagem resolve.
+      - Vermelho, sempre.
+      - Verde, se o produto for de uso doméstico.
+    explicacao: >-
+      O manual da SBQ orienta avaliar toda queimadura química, porque ela costuma parecer mais leve do que
+      é e pode continuar aprofundando. A AHA admite que produto de casa, pouco concentrado e bem lavado,
+      às vezes dispensa atendimento; o site segue a orientação mais prudente da SBQ. Se atingiu o olho, a
+      cor é vermelha.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78; cap. 7, p. 63 e 67" }
+      - { ref: AHA-PS-2024, local: "e561, rec. 3 e texto de apoio 3", classe: "1" }

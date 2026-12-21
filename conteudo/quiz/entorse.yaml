@@ -1,0 +1,66 @@
+# Modo estudo: Torção (entorse)
+# Perguntas tiradas de conteudo/emergencia/entorse.yaml, com as mesmas fontes e páginas.
+
+id: entorse
+perguntas:
+  - pergunta: Como usar o gelo na torção?
+    certa: Gelo com água num saco, envolto em pano úmido, por até 20 minutos.
+    erradas:
+      - Gelo direto na pele até a região ficar dormente.
+      - Gelo envolto em pano por 1 hora seguida.
+      - Não usar frio; o certo é bolsa de água quente logo depois da torção.
+    explicacao: >-
+      O frio alivia a dor e o inchaço. A mistura de gelo e água resfria melhor. A AHA limita cada
+      aplicação a 20 a 30 minutos, sem contato direto com a pele, para não causar lesão pelo frio. Pode
+      repetir de 3 a 4 vezes por dia.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
+
+  - pergunta: Qual destes sinais indica ligar 192 em vez de cuidar em casa?
+    certa: Pé abaixo da lesão roxo, pálido ou frio
+    erradas:
+      - Dor ao apoiar o pé, mas consegue andar
+      - Inchaço pequeno no tornozelo
+      - Dor que melhora com gelo
+    explicacao: >-
+      Membro roxo, azulado ou pálido pode estar perdendo a circulação. Osso aparecendo, membro torto ou
+      lesão na coxa, no quadril ou na coluna depois de queda forte também pedem o SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 1 e 2", classe: "1" }
+
+  - pergunta: Depois de enfaixar, os dedos ficaram roxos e dormentes. O que fazer?
+    certa: Afrouxar a faixa.
+    erradas:
+      - Apertar mais, para o inchaço não aumentar.
+      - Manter; é sinal de que a faixa está funcionando.
+      - Colocar gelo sobre os dedos.
+    explicacao: >-
+      A faixa pode dar conforto, mas não acelera a recuperação. Apertada demais, prejudica a circulação.
+      Os dedos devem continuar rosados e quentes.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 3; e570, texto de apoio 3", classe: "2b" }
+
+  - pergunta: A pessoa não consegue apoiar o pé de jeito nenhum. Qual a cor final?
+    certa: Amarelo, porque pode ser fratura e precisa de avaliação.
+    erradas:
+      - Verde, porque toda torção melhora com repouso.
+      - Verde, se não houver mancha roxa.
+      - Amarelo só se doer por mais de uma semana.
+    explicacao: >-
+      Lesão dolorosa que impede o uso do membro deve ser avaliada, porque pode ser fratura. Nem sempre dá
+      para separar torção de fratura sem exame de imagem.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: AHA-PS-2024, local: "e570, texto de fundo (sinais de fratura)" }
+
+  - pergunta: Por que tirar anéis ou o calçado de um membro torcido?
+    certa: Porque a região incha e o que está apertado pode prejudicar a circulação.
+    erradas:
+      - Para a pessoa conseguir andar.
+      - Porque o metal esfria e piora a dor.
+      - Não se deve tirar o calçado; ele funciona como tala.
+    explicacao: >-
+      A região torcida incha (edema). O manual dos Bombeiros do DF orienta expor o membro, retirar
+      adereços e avaliar o pulso.
+    fontes:
+      - { ref: CBMDF, local: "p. 133 (expor o membro e retirar adereços; avaliar o pulso)" }

@@ -280,3 +280,18 @@ h2.grupo { margin: 20px 0 10px; font-size: 20px; }
 .ligar-desastre { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ligar-desastre .btn-199 { margin: 4px 0; }
 .destaque { font-weight: 700; }
+
+/* Modo estudo (quiz) */
+.bloco.estudo { background: #5b3f8c; margin-top: 16px; }
+.opcao-quiz { justify-content: flex-start; text-align: left; gap: 10px; font-weight: 400; }
+.opcao-quiz svg { flex: 0 0 24px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.opcao-quiz:disabled { opacity: 1; cursor: default; }
+.opcao-quiz.certa { background: #e3f3e8; border-color: var(--verde); color: #0f4d27; font-weight: 700; }
+.opcao-quiz.errada { background: #fbe5e8; border-color: var(--vermelho); color: #7a0013; }
+.opcao-quiz.apagada { opacity: .55; }
+.quiz-explica { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border-left: 6px solid var(--verde); background: #f4f6f8; }
+.quiz-explica.nao { border-left-color: var(--vermelho); }
+.quiz-explica h3 { font-size: 16px; margin: 10px 0 4px; }
+.quiz-explica .fonte-item { font-size: 15px; }
+.placar { text-align: center; padding: 20px; margin: 8px 0 16px; background: var(--fundo2); border-radius: 14px; }
+.placar b { display: block; font-size: 40px; color: var(--azul); }

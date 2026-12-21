@@ -157,3 +157,11 @@ desastres:
       - { ref: GVS-V3, local: "Leptospirose, Modo de transmissão e Período de incubação, p. 1054" }
       - { ref: GVS-V3, local: "Leptospirose, Fase precoce, p. 1054 e 1055" }
       - { ref: GVS-V3, local: "Leptospirose, Figura 1 (sinais de alerta e exposição nos 30 dias), p. 1059" }
+
+# Modo estudo (quiz). As perguntas ficam em conteudo/quiz/<id>.yaml.
+estudo:
+  intro: "Perguntas curtas sobre cada situação, para estudar com calma. Cada resposta traz a explicação e a fonte com a página. Não use durante um atendimento: nesse caso, volte ao início e siga o passo a passo."
+  aviso: "O modo estudo é material de aprendizagem. Ele não substitui a aula, o treinamento prático nem o atendimento de um profissional de saúde."
+  tudo_certo: "Você acertou todas. Que tal tentar outro tema?"
+  bom: "Bom resultado. Releia as perguntas que errou e confira as fontes."
+  rever: "Vale rever a situação passo a passo, com o \"Por que fazer isso?\" de cada tela, e tentar de novo."

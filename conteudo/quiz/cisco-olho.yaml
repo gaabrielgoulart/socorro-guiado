@@ -1,0 +1,67 @@
+# Modo estudo: Cisco no olho
+# Perguntas tiradas de conteudo/emergencia/cisco-olho.yaml, com as mesmas fontes e páginas.
+
+id: cisco-olho
+perguntas:
+  - pergunta: Por que não esfregar o olho com cisco?
+    certa: Porque pode arranhar a córnea, a camada transparente da frente do olho.
+    erradas:
+      - Porque espalha o cisco para o outro olho.
+      - Pode esfregar; ajuda o cisco a sair.
+      - Porque aumenta a produção de lágrima.
+    explicacao: >-
+      Esfregar pode arranhar a córnea ou piorar uma lesão que já existe. Por isso a pessoa deve manter as
+      mãos longe do rosto.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 4", classe: "1" }
+
+  - pergunta: Qual é a primeira tentativa para um cisco leve, como poeira ou cílio?
+    certa: Piscar várias vezes para a lágrima levar o cisco e, se não sair, lavar com água da torneira.
+    erradas:
+      - Tirar com a ponta de um cotonete ou da unha.
+      - Soprar o olho com força.
+      - Pingar colírio qualquer que estiver em casa.
+    explicacao: >-
+      Para cisco leve, deixar a lágrima lavar o olho é razoável e muitas vezes resolve. Lavar com água
+      corrente ou soro ajuda a tirar o cisco. Cisco cravado não deve ser tirado em casa.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 6; e576, texto de apoio 6", classe: "2a" }
+      - { ref: SAMU-MS, local: "BT7 (remover só se estiver solto, com irrigação)" }
+
+  - pergunta: O cisco não saiu. Como proteger o olho até o atendimento?
+    certa: Prender um copo de plástico ou papel sobre o olho, sem encostar nele.
+    erradas:
+      - Tapar com algodão bem apertado.
+      - Fazer um curativo compressivo com gaze e esparadrapo.
+      - Deixar descoberto e pedir para a pessoa não piscar.
+    explicacao: >-
+      O copo impede que a pessoa toque ou esfregue o olho sem fazer pressão sobre ele. Pressão no olho
+      pode piorar uma lesão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 5", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7 (não fazer pressão no olho)" }
+
+  - pergunta: Por que quem usa lente de contato e sente "cisco" precisa de avaliação?
+    certa: Porque a lente pode causar arranhão ou úlcera na córnea, que dá a mesma sensação.
+    erradas:
+      - Porque a lente gruda no olho e só sai com cirurgia.
+      - Não precisa; basta trocar a lente por uma nova.
+      - Porque a lente impede a lavagem com água.
+    explicacao: >-
+      A lente deve ser retirada, com as mãos lavadas, e não deve voltar a ser usada até o olho melhorar.
+      Com lente, a sensação de cisco precisa de avaliação.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 3", classe: "1" }
+
+  - pergunta: Uma lasca de esmeril bateu no olho com força. Qual a conduta?
+    certa: Ligar 192, não tentar tirar nada e não apertar o olho.
+    erradas:
+      - Lavar por 2 minutos e esperar melhorar.
+      - Tirar a lasca com pinça.
+      - Pingar colírio e ir à UBS no dia seguinte.
+    explicacao: >-
+      Pancada com força ou velocidade, objeto pontudo, sangue, pupila deformada ou perda de visão podem
+      indicar que o olho foi furado (lesão penetrante), que precisa de atendimento imediato.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7, corpo estranho" }
