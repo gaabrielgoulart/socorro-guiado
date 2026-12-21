@@ -1,0 +1,186 @@
+# Situação: choque elétrico
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   SBQ, cap. 6 (Trauma elétrico), p. 53 a 57; cap. 9, Quadro 1, p. 78 e p. 79 (eletricidade); cap. 10, Quadro 5, p. 90
+#   CBMDF, cap. 12, p. 158 (eletricidade), p. 163 (gravidade) e p. 164 (conduta); cap. 21, p. 246 (gestante)
+#   AHA-PS 2024, e571 e e572 (resfriamento e cobertura de queimadura); e567 (suspeita de lesão na coluna)
+#   GVS v1, Quadro 4, p. 335 (queimadura é ferimento de alto risco para tétano)
+#
+# A AHA-PS 2024 não tem capítulo de choque elétrico. A técnica de cada passo vem da SBQ e do CBMDF;
+# resfriar e cobrir a queimadura seguem a AHA, como em Queimadura por calor.
+# Decisão: todo choque elétrico termina ao menos em amarelo, porque a SBQ recomenda avaliação mesmo em
+# ferimento pequeno (p. 55) e o CBMDF classifica toda queimadura elétrica como grave (p. 163).
+
+id: choque-eletrico
+titulo: Choque elétrico
+secao: emergencia
+resumo: Tomada, fio desencapado, aparelho elétrico, fio da rua ou raio.
+nao_e_este_caminho: "Queimadura por fogo, líquido quente ou objeto quente, sem eletricidade: vá para Queimadura por calor."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Depois de afastar a energia: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Não responde ou não respira normalmente
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 57" }
+        - { ref: CBMDF, local: "cap. 12, p. 158" }
+    - texto: Desmaiou, mesmo que por pouco tempo, ou está confusa
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+    - texto: Dor no peito, falta de ar ou coração disparado
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 56" }
+    - texto: Foi fio da rua, poste, cabine de energia ou raio
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 53, 54 e 56" }
+    - texto: Caiu de altura com o choque
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 56 e 57" }
+    - texto: Está grávida
+      fontes:
+        - { ref: CBMDF, local: "cap. 21, p. 246" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      A corrente elétrica pode desregular o coração (arritmia) e causar parada cardíaca, que é a principal causa
+      de morte no choque elétrico. Fio da rua e raio têm tensão muito alta e causam lesões internas graves. A queda
+      junto com o choque pode fraturar ossos e a coluna. Na gestante, o choque é raro, mas aumenta o risco de morte
+      e exige acompanhamento do coração por longo período. Em todos esses casos, chame o SAMU.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 53 a 57" }
+      - { ref: CBMDF, local: "cap. 12, p. 158; cap. 21, p. 246" }
+
+passos:
+  - id: desligar
+    texto: Não toque na pessoa antes de desligar a energia.
+    detalhe: "Desligue o disjuntor ou o quadro de luz, ou tire o aparelho da tomada. Fio da rua: fique longe e ligue 193."
+    ilustracao: desligar-energia.svg
+    porque:
+      texto: >-
+        Enquanto a pessoa está em contato com a corrente, quem encosta nela também leva o choque. Por isso a energia
+        precisa ser cortada antes de qualquer cuidado. Formigamento nos pés ou nas mãos ao chegar perto indica que o
+        lugar está energizado. Em fio da rua ou outra fonte de alta tensão, ninguém deve se aproximar, nem com material
+        isolante, até a companhia de energia ou os Bombeiros confirmarem que a corrente foi cortada.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 79 (eletricidade)" }
+        - { ref: CBMDF, local: "cap. 12, p. 164" }
+
+  - id: respira
+    texto: Se a pessoa não responde e não respira normalmente, comece a RCP.
+    detalhe: "Ligue 192 no viva-voz: o atendente ensina. Se houver desfibrilador (DEA) por perto, peça que tragam."
+    ilustracao: ver-respiracao.svg
+    opcional: true
+    porque:
+      texto: >-
+        O choque elétrico pode causar parada cardíaca, quase sempre por fibrilação ventricular (o coração treme e
+        deixa de bombear o sangue). Esse ritmo pode voltar ao normal com o desfibrilador (DEA, aparelho que dá um
+        choque controlado no coração), que deve ser usado o mais rápido possível, ainda fora do hospital. Enquanto
+        ele não chega, as compressões no peito mantêm o sangue circulando.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 57" }
+        - { ref: CBMDF, local: "cap. 12, p. 158" }
+
+  - id: resfriar
+    texto: Se ficou queimadura, coloque embaixo de água corrente.
+    detalhe: "Só com a energia já desligada. Use água da torneira, em temperatura ambiente. Não use gelo."
+    ilustracao: resfriar.svg
+    opcional: true
+    cronometro_min: 20
+    rotulo_cronometro: Água
+    aviso_cronometro: "Em criança, pare se ela tremer ou ficar fria."
+    porque:
+      texto: >-
+        A eletricidade vira calor ao passar pelo corpo e queima a pele nos pontos de contato. A água corrente tira o
+        calor e diminui o dano, como em qualquer queimadura. O site usa 20 minutos, o mesmo tempo da Queimadura por
+        calor. Em queimadura grande, o resfriamento longo pode baixar demais a temperatura do corpo (hipotermia),
+        principalmente em criança.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e571, recs. 1 e 2", classe: "1" }
+        - { ref: CBMDF, local: "cap. 12, p. 164" }
+        - { ref: SBQ-2021, local: "cap. 6, p. 53; cap. 9, p. 80" }
+
+  - id: adornos
+    texto: Tire anéis, pulseiras e relógio da mão atingida.
+    detalhe: "Faça isso logo, antes de a região inchar."
+    ilustracao: adornos.svg
+    porque:
+      texto: >-
+        O braço e a mão que receberam a corrente podem inchar muito, porque a lesão por dentro é maior do que a
+        marca na pele. Um anel ou pulseira que fica pode apertar e prejudicar a circulação do sangue (isquemia).
+      fontes:
+        - { ref: CBMDF, local: "cap. 12, p. 164" }
+        - { ref: SBQ-2021, local: "cap. 6, p. 55" }
+
+  - id: cobrir
+    texto: Cubra a queimadura com um pano limpo, sem apertar.
+    detalhe: "Serve gaze, pano de algodão ou fralda de pano limpa. Não passe nada na pele."
+    ilustracao: cobrir.svg
+    opcional: true
+    porque:
+      texto: >-
+        A pele queimada deixa de proteger contra germes. A cobertura limpa e seca protege a ferida até a avaliação.
+        Ela fica frouxa porque a região vai inchar.
+      fontes:
+        - { ref: CBMDF, local: "cap. 12, p. 164" }
+        - { ref: AHA-PS-2024, local: "e572, rec. 6", classe: "2b" }
+
+perguntas:
+  - id: marca
+    texto: Ficou alguma marca na pele, como mancha escura, bolha ou ferida?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: amarelo }
+      - { texto: "Não sei", cor: amarelo }
+    porque:
+      texto: >-
+        No choque elétrico, a marca na pele não mostra o tamanho do problema. A corrente passa por dentro do corpo e
+        pode lesar músculos, nervos e o coração sem deixar quase nada visível, e o dano pode aparecer horas depois.
+        Por isso a SBQ recomenda avaliação mesmo em ferimento pequeno, e o CBMDF classifica toda queimadura elétrica
+        como grave. Com marca ou sem marca, a pessoa deve ser avaliada hoje.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 6, p. 53 a 55; cap. 9, Quadro 1, p. 78" }
+        - { ref: CBMDF, local: "cap. 12, p. 158 e 163" }
+
+final:
+  amarelo:
+    o_que_fazer:
+      - Leve a pessoa para avaliação hoje, mesmo que ela pareça bem.
+      - "Prefira a UPA ou o hospital, que podem examinar o coração."
+      - Mantenha a queimadura coberta com pano limpo, sem apertar.
+      - "Se ela piorar no caminho, ligue 192."
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 55 e 57; cap. 9, Quadro 1, p. 78; cap. 10, Quadro 5, p. 90" }
+      - { ref: CBMDF, local: "cap. 12, p. 163 e 164" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - "Se a pessoa parar de responder ou de respirar normalmente, comece a RCP."
+      - "Se ela caiu de altura, deixe-a o mais parada possível, a não ser para fazer a RCP ou se o lugar for perigoso."
+      - Mantenha a queimadura coberta com pano limpo, sem apertar.
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 56 e 57" }
+      - { ref: CBMDF, local: "cap. 12, p. 158 e 164" }
+      - { ref: AHA-PS-2024, local: "e567, lesão na coluna, rec. 1", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Coração disparado ou batendo fora do ritmo
+      - Dor no peito ou falta de ar
+      - Braço ou perna que incha, fica dormente ou muda de cor
+      - Dor que aumenta no lugar do choque
+      - Urina escura, cor de chá ou de coca-cola
+      - Vermelhidão, pus ou mau cheiro na queimadura
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 6, p. 55 a 58" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+  tetano:
+    texto: >-
+      Se ficou queimadura na pele, confira a caderneta de vacinação. Queimadura conta como ferimento de alto risco
+      para tétano: se a pessoa não tem 3 doses da vacina, não sabe quantas tomou ou se a última dose foi há mais de
+      5 anos, procure a UBS o quanto antes.
+    fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (ferimento de alto risco)" }
+  ver_tambem: [queimadura-em-casa, curativo-aberto-ou-fechado, quando-procurar]

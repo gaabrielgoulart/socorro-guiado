@@ -539,7 +539,7 @@
       (alerta ? '<div class="secao"><h2>' + esc(alerta.titulo || 'Sinais de alerta nos próximos dias') + '</h2><p>' + esc(alerta.intro || 'Procure a UBS ou a UPA se aparecer:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +
       htmlTetano(s.final.tetano) +
-      (s.final.ver_tambem ? '<div class="secao"><h2>Cuidados do dia a dia</h2><ul>' + htmlVerTambem(s.final.ver_tambem) + '</ul></div>' : '') +
+      (s.final.ver_tambem ? '<div class="secao"><h2>Veja também</h2><ul>' + htmlVerTambem(s.final.ver_tambem) + '</ul></div>' : '') +
       '<details class="secao-det"><summary>Fontes desta situação</summary>' + htmlListaFontes(todasAsFontes(s)) +
       (s.revisao && s.revisao.status !== 'revisado' ? '<p class="fontes-lista">Conteúdo em revisão pelos professores.</p>' : '<p class="fontes-lista">Revisado por ' + esc(s.revisao.por) + (s.revisao.data ? ' em ' + esc(s.revisao.data) : '') + '.</p>') + '</details>' +
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
@@ -672,7 +672,7 @@
         '<p><b>' + esc(lepto.urgente.intro) + '</b></p>' + lista(lepto.urgente.itens) +
         '<p class="fontes-lista">Fontes: ' + esc(lepto.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
       htmlRecomendacoesGerais() +
-      (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
+      (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir ou passar mal</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
       '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes([it, extra, t.recomendacoes_gerais])) + '</div>' +
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
     );
