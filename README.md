@@ -1,6 +1,6 @@
 # Socorro Guiado
 
-Plataforma web de primeiros socorros e cuidados com ferimentos, feita por Gabriel, estudante de Enfermagem da UnB Ceilândia, para uso na graduação.
+Plataforma web de primeiros socorros e cuidados com ferimentos, feita por Gabriel Goulart da Silva Barros, estudante de Enfermagem da Universidade de Brasília (UnB), campus Ceilândia, como projeto voltado à comunidade.
 
 Versão 1.0 (dezembro de 2026), com o conteúdo completo da primeira versão:
 
