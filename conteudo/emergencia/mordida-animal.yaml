@@ -13,7 +13,7 @@ id: mordida-animal
 titulo: Mordida de animal
 secao: emergencia
 resumo: Mordida ou arranhão de cão, gato, morcego, macaco ou outro animal.
-nao_e_este_caminho: "Picada de cobra, escorpião ou aranha: ligue 192. Esses casos não estão nesta versão."
+nao_e_este_caminho: "Picada de cobra, escorpião ou aranha: use o caminho próprio na tela inicial."
 revisao:
   status: rascunho
   por: ""

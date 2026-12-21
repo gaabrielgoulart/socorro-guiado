@@ -1,0 +1,146 @@
+# Situação: picada de cobra
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e548 (picada de cobra, recs. 1 a 8) e e549 (texto de apoio)
+#   GVS v3, Acidente ofídico, p. 1125 e 1126 (tipos de cobra e sinais), p. 1127 (complicações, torniquete
+#     e necrose), p. 1128 (tratamento é o soro específico)
+#   GVS v3, Informações complementares para todos os acidentes, p. 1153 (lavar com água e sabão e encaminhar
+#     ao hospital de referência), p. 1155 (notificação compulsória), p. 1158 (o que não fazer), p. 1159
+#     (pontos de referência para soro)
+#   SAMU-MS, BTox 13 (acidentes com animais peçonhentos)
+#
+# A situação é sempre vermelha (ligar_primeiro): a AHA manda acionar o serviço de emergência para toda
+# picada de cobra peçonhenta ou que possa ser peçonhenta (e548, rec. 1, classe 1), e quem está no local
+# não consegue saber se a cobra é peçonhenta.
+# As recomendações da AHA são para cobras da América do Norte. As principais (jararacas e cascavéis, da
+# mesma subfamília) existem no Brasil, e o GVS concorda nos pontos usados aqui (sem torniquete, sem cortar,
+# sem chupar, encaminhar para soro).
+# Não se indica remédio nem dose (regra do projeto).
+
+id: picada-cobra
+titulo: Picada de cobra
+secao: emergencia
+resumo: Jararaca, cascavel, coral ou cobra que você não conhece.
+nao_e_este_caminho: "Picada de escorpião ou de aranha tem caminho próprio na tela inicial."
+ligar_primeiro:
+  motivo: "Toda picada de cobra deve ser tratada como grave até um profissional avaliar."
+  porque:
+    texto: >-
+      O único tratamento para o veneno de cobra é o soro (antiveneno), que só existe no hospital. Quem está
+      no local não consegue saber se a cobra é peçonhenta, e o envenenamento pode causar sangramento,
+      paralisia e parada dos rins. O SAMU dá suporte no caminho e a Regulação indica o hospital que tem soro.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e548, rec. 1; e549, texto de apoio 1", classe: "1" }
+      - { ref: GVS-V3, local: "Acidente ofídico, p. 1125 a 1128" }
+      - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+passos:
+  - id: afastar
+    texto: Afaste-se da cobra. Não tente pegar nem matar.
+    detalhe: "Se der, tire uma foto de longe. Não perca tempo procurando a cobra."
+    ilustracao: cobra.svg
+    porque:
+      texto: >-
+        Tentar pegar a cobra causa novas picadas e atrasa o socorro. A foto ajuda o profissional a confirmar
+        o tipo de cobra, mas o tratamento pode ser decidido pelos sinais da pessoa, mesmo sem ver o animal.
+      fontes:
+        - { ref: SAMU-MS, local: "BTox 13, conduta 6 e observações" }
+        - { ref: GVS-V3, local: "Acidente ofídico, Diagnóstico, p. 1127; Definição de caso, p. 1155" }
+
+  - id: parado
+    texto: Deixe a pessoa sentada ou deitada, sem se mexer.
+    detalhe: "Ela não deve andar nem correr, se isso não atrasar o socorro."
+    ilustracao: cobra-parado.svg
+    porque:
+      texto: >-
+        Andar faz o veneno circular mais rápido pelo corpo. Num estudo, o fluxo de uma substância injetada
+        sob a pele aumentou depois de 10 minutos de caminhada. Manter o braço ou a perna parado ajuda.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e548, rec. 2; e549, texto de apoio 2", classe: "2a" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 3" }
+
+  - id: adornos
+    texto: Tire anéis, pulseiras e relógio do braço ou da perna picada.
+    detalhe: "Afrouxe também calçado ou roupa apertada."
+    ilustracao: adornos.svg
+    porque:
+      texto: >-
+        O veneno de jararaca costuma causar inchaço que sobe pelo braço ou pela perna. Um anel ou uma
+        pulseira podem apertar e prejudicar a circulação depois que o inchaço começa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e548, rec. 3; e549, texto de apoio 3", classe: "2a" }
+        - { ref: GVS-V3, local: "Acidente ofídico, p. 1125 (inchaço que progride pelo membro)" }
+
+  - id: lavar
+    texto: Lave o local com água e sabão.
+    detalhe: "Se não tiver água por perto, não perca tempo: siga para o próximo passo."
+    ilustracao: lavar-sabao.svg
+    porque:
+      texto: >-
+        Lavar com água e sabão é a primeira medida em qualquer picada de animal peçonhento e ajuda a evitar
+        infecção, que é uma das principais complicações da picada de jararaca.
+      fontes:
+        - { ref: GVS-V3, local: "Informações complementares para todos os acidentes, p. 1153" }
+        - { ref: GVS-V3, local: "Acidente ofídico, Complicações, p. 1127 (abscesso)" }
+        - { ref: SAMU-MS, local: "BTox 13, conduta 4" }
+
+  - id: nao-fazer
+    texto: Não amarre, não corte, não chupe e não coloque gelo.
+    detalhe: "Também não passe nada no local, como pó de café, fumo, ervas ou álcool."
+    ilustracao: nao-amarrar.svg
+    porque:
+      texto: >-
+        O torniquete (amarrar o braço ou a perna) não segura o veneno e piora a lesão, podendo levar à morte
+        do tecido (necrose) e até à amputação. Chupar ou cortar não tira o veneno e causa infecção. O gelo não
+        tem benefício comprovado e pode lesar a pele. Faixa apertada em volta do membro também não é
+        recomendada.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e548, recs. 4, 5, 7 e 8; e549, textos de apoio 4 a 8", classe: "3, sem benefício ou prejudicial" }
+        - { ref: GVS-V3, local: "Medidas importantes na abordagem aos acidentados, p. 1158" }
+        - { ref: GVS-V3, local: "Acidente ofídico, Complicações, p. 1127 (necrose)" }
+
+  - id: observar
+    texto: Fique com a pessoa até o socorro chegar.
+    detalhe: "Avise o atendente se ela tiver sangramento na gengiva, pálpebras caindo, visão embaçada, urina escura ou falta de ar."
+    ilustracao: observar.svg
+    porque:
+      texto: >-
+        Esses são sinais de que o veneno está agindo no corpo todo. Sangramento aparece no veneno de jararaca.
+        Pálpebras caídas, visão turva e urina escura aparecem no de cascavel, e a coral pode paralisar a
+        respiração. A Regulação do SAMU usa essa informação para decidir o atendimento.
+      fontes:
+        - { ref: GVS-V3, local: "Acidente ofídico, p. 1125 e 1126" }
+        - { ref: SAMU-MS, local: "BTox 13, condutas 7 e 8" }
+
+final:
+  vermelho:
+    para_onde: "SAMU 192. O soro contra o veneno é dado no hospital de referência, que a Regulação do SAMU indica."
+    o_que_fazer:
+      - "Siga o que o atendente do 192 mandar: esperar a ambulância ou levar a pessoa ao hospital."
+      - O tratamento é o soro contra o veneno, feito no hospital. Remédio caseiro não funciona.
+      - Leve a foto da cobra, se tiver.
+      - Não dê bebida alcoólica à pessoa.
+      - "O hospital registra a picada no sistema de notificação do SUS (Sinan). É obrigatório e ajuda a levar soro para onde há mais casos."
+    fontes:
+      - { ref: SAMU-MS, local: "BTox 13, condutas 6, 7 e 8" }
+      - { ref: GVS-V3, local: "Acidente ofídico, Tratamento, p. 1128" }
+      - { ref: AHA-PS-2024, local: "e549, texto de apoio 1", classe: "1" }
+      - { ref: GVS-V3, local: "p. 1158 (bebida alcoólica); Notificação, p. 1155; pontos de referência, p. 1159" }
+  sinais_de_alerta:
+    titulo: Sinais de que o veneno está agindo
+    intro: "Avise o SAMU ou a equipe do hospital se aparecer:"
+    itens:
+      - Inchaço ou mancha roxa que sobe pelo braço ou pela perna
+      - Bolhas no local da picada
+      - Sangramento na gengiva, no nariz ou na urina
+      - Pálpebras caídas, visão embaçada ou dupla
+      - Urina escura, cor de refrigerante de cola, ou pouca urina
+      - Falta de ar
+    fontes:
+      - { ref: GVS-V3, local: "Acidente ofídico, p. 1125 a 1127" }
+  ver_tambem: [o-que-nao-colocar]

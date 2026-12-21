@@ -30,6 +30,8 @@ checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela fina
 | `secao` | `emergencia` | Sim |
 | `nao_e_este_caminho` | Aviso curto para casos parecidos que não são este | Não |
 | `revisao` | `status` (rascunho ou revisado), `por` (nome do professor) e `data` | Sim |
+| `ligar_primeiro` | Para situações sempre graves (ex.: picada de cobra): abre direto na tela "Ligue 192", mostra os passos e termina no vermelho. Tem `motivo` (frase da tela final) e `porque` (texto e fontes) | Não |
+| `cor_minima` | A cor final nunca fica abaixo desta (`amarelo` ou `vermelho`). Tem `cor` e `motivo` (ex.: escorpião e aranha, que sempre precisam de avaliação) | Não |
 | `gravidade` | `pergunta`, lista de `sinais` (cada um com `texto` e `fontes`), `se_sim: vermelho` e `porque` | Recomendado |
 | `passos` | Lista de passos, na ordem | Sim |
 | `perguntas` | Perguntas que definem a cor final | Não |
@@ -80,10 +82,12 @@ final:
   verde:    { o_que_fazer: [ ... ], fontes: [ ... ] }
   amarelo:  { o_que_fazer: [ ... ], fontes: [ ... ] }
   vermelho: { o_que_fazer: [ ... ], fontes: [ ... ] }
-  sinais_de_alerta: { itens: [ ... ], fontes: [ ... ] }
+  sinais_de_alerta: { itens: [ ... ], fontes: [ ... ] }   # pode ter titulo e intro próprios
   tetano: true          # texto de alto risco de textos-gerais.yaml; "minimo" usa o de risco mínimo; ou um bloco próprio com texto e fonte
   ver_tambem: [curativo-aberto-ou-fechado]   # ids de itens de Cuidados do dia a dia
 ```
+
+Cada cor pode ter `palavra` (troca o título da faixa) e `para_onde` (troca o destino no SUS) quando a situação pede um lugar diferente do padrão, como UPA ou hospital em vez de UBS.
 
 O destino no SUS de cada cor e o significado das cores ficam em `conteudo/textos-gerais.yaml` e valem para todas as situações.
 

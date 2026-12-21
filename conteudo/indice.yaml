@@ -7,6 +7,9 @@ emergencia:
   - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
   - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
   - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }
+  - { id: picada-escorpiao, nome: Picada de escorpião, icone: escorpiao, arquivo: emergencia/picada-escorpiao.yaml, busca: "escorpião amarelo marrom ferroada picou ralo sapato bicho peçonhento veneno soro" }
+  - { id: picada-cobra, nome: Picada de cobra, icone: cobra, arquivo: emergencia/picada-cobra.yaml, busca: "cobra serpente jararaca cascavel coral surucucu mordeu ofídico bicho peçonhento veneno soro" }
+  - { id: picada-aranha, nome: Picada de aranha, icone: aranha, arquivo: emergencia/picada-aranha.yaml, busca: "aranha marrom armadeira viúva-negra caranguejeira picou bicho peçonhento veneno soro" }
   - { id: mordida-animal, nome: Mordida de animal, icone: pata, arquivo: emergencia/mordida-animal.yaml, busca: "cachorro cão gato morcego macaco mordeu mordedura arranhão de gato raiva" }
   - { id: picada-abelha, nome: Picada de abelha, icone: abelha, arquivo: emergencia/picada-abelha.yaml, busca: "abelha vespa marimbondo ferrão ferroada enxame alergia picou inseto" }
   - { id: prego-enferrujado, nome: Prego ou objeto enferrujado, icone: prego, arquivo: emergencia/prego-enferrujado.yaml, busca: "pisei prego ferrugem arame furo perfuração metal tétano" }
