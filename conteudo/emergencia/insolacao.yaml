@@ -16,7 +16,6 @@ id: insolacao
 titulo: Insolação e mal-estar pelo calor
 secao: emergencia
 resumo: Passou mal no sol, em lugar muito quente ou fazendo esforço no calor.
-nao_e_este_caminho: "Pele queimada de sol, com bolhas: vá para Queimadura por calor."
 revisao:
   status: rascunho
   por: ""
@@ -58,7 +57,7 @@ passos:
 
   - id: resfriar-corpo
     texto: "Se ela está confusa ou desmaiou, resfrie o corpo todo com água fria."
-    detalhe: "Do pescoço para baixo, em banheira, tanque ou piscina de plástico, sem soltar a pessoa. Sem isso: chuveiro frio, toalhas molhadas e geladas e abanar."
+    detalhe: "Em banheira ou tanque, do pescoço para baixo, segurando a pessoa. Sem isso: chuveiro frio, toalhas geladas e abanar."
     ilustracao: resfriar-corpo.svg
     opcional: true
     cronometro_min: 15
