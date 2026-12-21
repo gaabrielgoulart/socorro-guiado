@@ -28,7 +28,7 @@ termos:
     fonte: { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
   - termo: Entorse
     explicacao: "Torção brusca de uma articulação além do movimento normal, que estica ou rompe ligamentos."
-    fonte: { ref: CFBP, local: "p. 82" }
+    fonte: { ref: CBMDF, local: "p. 128" }
   - termo: Epistaxe
     explicacao: "Nome técnico do sangramento no nariz."
     fonte: { ref: AHA-PS-2024, local: "e576, texto de fundo" }

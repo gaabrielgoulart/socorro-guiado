@@ -39,16 +39,18 @@ SAMU-SP:
   titulo: "Manual de protocolos operacionais do SAMU 192 São Paulo (SBV e SBV-E)"
   edicao: 2026
 
+CBMDF:
+  sigla: CBMDF
+  titulo: "Manual de Atendimento Pré-Hospitalar do Corpo de Bombeiros Militar do Distrito Federal, 2ª edição revista, atualizada e ampliada"
+  publicacao: "Brasília: CBMDF, 2022. Aprovado pela Portaria nº 38, de 29 de setembro de 2022 (Boletim Geral nº 183, de 30/09/2022)"
+  edicao: 2022
+  observacao: "Manual de bombeiros adotado pelo site. As páginas citadas são as impressas no rodapé (página do PDF menos 2). Não trata de picada de inseto, mordida de animal, sangramento nasal nem cisco no olho."
+
 CBMGO:
   sigla: CBMGO
   titulo: "Manual Operacional de Bombeiros: Resgate Pré-Hospitalar (Corpo de Bombeiros Militar de Goiás)"
   edicao: 2016
-  observacao: "Algumas condutas deste manual (afrouxar o torniquete, elevar o membro) foram atualizadas pela AHA-PS 2024. Nesses pontos o site segue a AHA."
-
-CFBP:
-  sigla: CFBP
-  titulo: "Socorros de Urgência, Curso de Formação de Brigadistas Profissionais (CBMMG)"
-  edicao: 2022
+  observacao: "Substituído pelo manual do CBMDF. Fica só nos pontos que o CBMDF não cobre: quando uma ferida precisa de avaliação profissional (profundidade, contaminação, local) e não dar comida nem bebida a quem sangra muito."
 
 CFM:
   sigla: CFM
