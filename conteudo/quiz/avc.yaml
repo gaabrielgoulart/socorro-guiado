@@ -1,0 +1,80 @@
+# Modo estudo: AVC (derrame)
+# Perguntas tiradas de conteudo/emergencia/avc.yaml, com as mesmas fontes e páginas.
+
+id: avc
+perguntas:
+  - pergunta: Quais são os três sinais do teste rápido de AVC (Escala de Cincinnati)?
+    certa: Rosto torto ao sorrir, braço que cai ao erguer os dois e fala enrolada ou errada.
+    erradas:
+      - Febre, tosse e falta de ar.
+      - Dor no peito, suor frio e enjoo.
+      - Pressão alta, dor de cabeça e sono.
+    explicacao: >-
+      O teste do rosto, do braço e da fala (em inglês, FAST) foi feito para que qualquer pessoa reconheça um
+      AVC. Basta um sinal alterado para ligar 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e534, rec. 2, e e535, Figura 3", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, Tabela 27, p. 200" }
+
+  - pergunta: Que frase o manual do CBMDF usa para testar a fala?
+    certa: "\"O Brasil é o país do futebol\"."
+    erradas:
+      - "\"Bom dia, tudo bem?\"."
+      - "Contar de 1 a 10."
+      - "Dizer o próprio nome."
+    explicacao: >-
+      É a frase da tradução brasileira da Escala de Cincinnati. A fala está alterada se sair enrolada, com
+      palavras erradas, ou se a pessoa não conseguir falar.
+    fontes:
+      - { ref: CBMDF, local: "cap. 16, Tabela 27, p. 200" }
+      - { ref: SAMU-MS, local: "BP15 (Escala de Cincinnati)" }
+
+  - pergunta: Ninguém viu quando os sinais começaram. Que hora informar ao SAMU?
+    certa: A última hora em que a pessoa foi vista bem, sem sintomas.
+    erradas:
+      - A hora em que alguém percebeu os sinais.
+      - A hora da ligação para o 192.
+      - Não precisa informar hora.
+    explicacao: >-
+      Quando ninguém viu o começo, conta a última vez em que a pessoa foi vista sem sintomas. Se acordou
+      assim, vale a hora em que foi dormir. Essa hora decide se ela pode receber o tratamento que desentope o vaso.
+    fontes:
+      - { ref: SAMU-MS, local: "BC14, observações" }
+      - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+
+  - pergunta: Até quanto tempo depois do início o remédio que dissolve o coágulo (trombólise) traz benefício?
+    certa: Até 4 horas e meia.
+    erradas:
+      - Até 30 minutos.
+      - Até 24 horas.
+      - Até 3 dias.
+    explicacao: >-
+      A trombólise ajuda até 4 horas e meia depois do início. A retirada do coágulo por cateter (trombectomia),
+      oferecida pelo SUS, vai até cerca de 8 horas. Por isso tempo é cérebro.
+    fontes:
+      - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+
+  - pergunta: A pessoa com suspeita de AVC está com a pressão alta. O que fazer?
+    certa: Não dar remédio de pressão e esperar a equipe de saúde.
+    erradas:
+      - Dar o remédio de pressão que ela já usa.
+      - Dar água com sal.
+      - Colocar a pessoa para andar.
+    explicacao: >-
+      No AVC, a pressão alta costuma ajudar o sangue a chegar ao cérebro. Baixá-la de repente pode piorar a lesão,
+      e quem decide isso é a equipe de saúde.
+    fontes:
+      - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
+      - { ref: SAMU-SP, local: "POP 040, item 4.3.4, p. 264" }
+
+  - pergunta: O rosto ficou torto por alguns minutos e voltou ao normal. O que fazer?
+    certa: Ligar 192, porque pode ser um ataque isquêmico transitório (AIT).
+    erradas:
+      - Nada, já passou.
+      - Marcar consulta na UBS para o mês que vem.
+      - Dar um remédio para dor de cabeça.
+    explicacao: >-
+      O AIT é um entupimento passageiro e um forte aviso de AVC nas horas, dias ou semanas seguintes.
+    fontes:
+      - { ref: CBMDF, local: "cap. 16, p. 199" }
+      - { ref: SAMU-SP, local: "POP 040, item 1.1.3, p. 263" }

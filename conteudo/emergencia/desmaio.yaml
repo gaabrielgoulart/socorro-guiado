@@ -62,7 +62,6 @@ passos:
   - id: manobra
     texto: Se ela está acordada, peça para cruzar as pernas e apertar os músculos.
     detalhe: "Aperte coxas, barriga e bumbum. Também vale fechar as mãos com força ou ficar de cócoras."
-    ilustracao: desmaio-manobra.svg
     pular_no_vermelho: true
     opcional: true
     porque:

@@ -1,0 +1,67 @@
+# Modo estudo: Dor no peito
+# Perguntas tiradas de conteudo/emergencia/dor-no-peito.yaml, com as mesmas fontes e páginas.
+
+id: dor-no-peito
+perguntas:
+  - pergunta: Um adulto começou a sentir dor no peito agora, sem pancada. Qual a primeira atitude?
+    certa: Ligar 192.
+    erradas:
+      - Esperar uma hora para ver se passa.
+      - Levar de carro até a UBS.
+      - Mandar a pessoa andar para aliviar.
+    explicacao: >-
+      A AHA recomenda chamar o serviço de emergência para todo adulto com dor no peito que começou agora. Ir de
+      ambulância encurta o tempo até o tratamento.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - pergunta: Em quem o infarto costuma aparecer sem dor forte no peito?
+    certa: Em mulheres, pessoas com diabetes e idosos.
+    erradas:
+      - Só em crianças.
+      - Só em atletas.
+      - Em ninguém; o infarto sempre dá dor forte.
+    explicacao: >-
+      Nesses grupos, o infarto pode vir só com falta de ar, dor nas costas, no pescoço, na mandíbula ou no estômago,
+      suor, enjoo ou tontura.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, texto de apoio 1" }
+      - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+
+  - pergunta: Por que não levar a pessoa com dor no peito de carro particular, se o SAMU pode vir?
+    certa: Porque a ambulância encurta o tempo até o tratamento e trata uma parada cardíaca no caminho.
+    erradas:
+      - Porque o carro é mais lento por causa do trânsito.
+      - Porque o hospital não aceita quem chega de carro.
+      - Não há diferença entre os dois.
+    explicacao: >-
+      Num estudo citado pela AHA, cerca de 1 em cada 300 pessoas com dor no peito levadas de carro particular teve
+      parada cardíaca no caminho.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, texto de apoio 1" }
+
+  - pergunta: Qual a melhor posição para a pessoa com dor no peito enquanto espera o SAMU?
+    certa: Sentada, em repouso, na posição em que respira melhor.
+    erradas:
+      - Em pé, andando devagar.
+      - Deitada de bruços.
+      - Subindo escadas para chegar à ambulância.
+    explicacao: >-
+      O esforço aumenta o trabalho do coração. Os protocolos mantêm a pessoa em repouso e com o tronco elevado.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e528, rec. 6", classe: "1" }
+      - { ref: SAMU-SP, local: "POP 033, itens 4.2.1 e 4.2.2, p. 239" }
+
+  - pergunta: Por que este site não indica o AAS (aspirina) na dor no peito?
+    certa: Porque ele pode fazer mal em alguns casos e, havendo dúvida, a AHA acha razoável esperar a equipe.
+    erradas:
+      - Porque o AAS nunca ajuda no infarto.
+      - Porque o AAS só existe no hospital.
+      - Porque o AAS deve ser dado a todos, sem perguntar nada.
+    explicacao: >-
+      O AAS ajuda no infarto, mas não serve para quem tem alergia, risco de sangramento ou orientação médica
+      contrária. No SAMU, ele é dado com autorização do médico regulador. O site deixa essa decisão para o
+      atendente do 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, recs. 2 e 3", classe: "2b" }
+      - { ref: SAMU-SP, local: "POP 033, itens 4.7 e 4.8, p. 241" }
