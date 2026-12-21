@@ -79,12 +79,14 @@
     }).join('');
   }
   var temClasse = function (lista) { return (lista || []).some(function (f) { return f.classe; }); };
-  function abrirPorque(porque, titulo) {
+  function abrirPorque(porque, titulo, fechar) {
     if (!porque) return;
-    document.getElementById('porque-titulo').textContent = titulo || 'Por que fazer isso?';
+    // Sem justificativa, o painel mostra só a fonte, com o título "Fonte".
+    var soFonte = !porque.texto;
+    document.getElementById('porque-titulo').textContent = soFonte ? 'Fonte' : (titulo || 'Por que fazer isso?');
+    document.getElementById('porque-fechar').textContent = fechar || 'Fechar e voltar ao passo';
     document.getElementById('porque-corpo').innerHTML =
-      (porque.texto ? '<p>' + esc(porque.texto) + '</p>' : '') +
-      '<h3>Fontes</h3>' + htmlFontes(porque.fontes) +
+      (soFonte ? '' : '<p>' + esc(porque.texto) + '</p><h3>Fontes</h3>') + htmlFontes(porque.fontes) +
       (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '');
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
   }
@@ -577,7 +579,7 @@
     var porques = [];
     function linkPorque(p, rotulo) {
       porques.push(p);
-      return '<button type="button" class="btn-link" data-acao="porque-item" data-k="' + (porques.length - 1) + '">' + esc(rotulo || 'Por que?') + '</button>';
+      return '<button type="button" class="btn-link" data-acao="porque-item" data-k="' + (porques.length - 1) + '">' + esc(rotulo || 'Por que fazer isso?') + '</button>';
     }
     var passos = (it.passos || []).map(function (p) {
       return '<li><div><b>' + esc(p.texto) + '</b>' + (p.detalhe ? '<span>' + esc(p.detalhe) + '</span>' : '') + (p.porque ? linkPorque(p.porque, 'Por que fazer isso?') : '') + '</div></li>';
@@ -672,7 +674,7 @@
     var el = e.target.closest('[data-acao]');
     if (!el) return;
     var acao = el.getAttribute('data-acao');
-    if (acao === 'porque-item' && itemAtual) return abrirPorque(itemAtual.porques[Number(el.getAttribute('data-k'))], 'Por que?');
+    if (acao === 'porque-item' && itemAtual) return abrirPorque(itemAtual.porques[Number(el.getAttribute('data-k'))], el.textContent, 'Fechar');
     if (guia) acaoGuia(acao, el);
   });
 
