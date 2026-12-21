@@ -1,0 +1,68 @@
+# Modo estudo: Picada de abelha
+# Perguntas tiradas de conteudo/emergencia/picada-abelha.yaml, com as mesmas fontes e páginas.
+
+id: picada-abelha
+perguntas:
+  - pergunta: Qual a forma certa de tirar o ferrão da abelha?
+    certa: Do jeito mais rápido possível, raspando ou puxando; o que importa é a rapidez.
+    erradas:
+      - Só raspando com cartão, porque puxar com os dedos injeta todo o veneno.
+      - Esperar sair sozinho, para não machucar a pele.
+      - Só com pinça, no serviço de saúde.
+    explicacao: >-
+      O ferrão continua soltando veneno por até um minuto. Estudos não mostraram diferença entre raspar e
+      pinçar, então o importante é tirar rápido. Vespas e marimbondos não deixam ferrão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, rec. 5 e texto de apoio 5", classe: "2a" }
+      - { ref: GVS-V3, local: "Himenópteros, p. 1147 (vespas não deixam o ferrão)" }
+
+  - pergunta: Qual destes sinais pode indicar anafilaxia e pede ligar 192?
+    certa: Inchaço na boca ou na língua, falta de ar ou chiado
+    erradas:
+      - Vermelhidão e dor só no local da picada
+      - Coceira leve em volta da picada
+      - Um pequeno inchaço que some em algumas horas
+    explicacao: >-
+      Anafilaxia é uma reação alérgica grave que pode fechar a garganta e derrubar a pressão em minutos,
+      mesmo com uma única picada. Dor, vermelhidão e inchaço no local são a reação comum e somem em horas
+      ou poucos dias.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, texto de fundo e recs. 1 a 3", classe: "1" }
+      - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149" }
+
+  - pergunta: A pessoa tem caneta de adrenalina receitada pelo médico e está com sinais de reação grave. O que fazer?
+    certa: Ela deve usar a caneta, você pode ajudar, e alguém liga 192.
+    erradas:
+      - Esperar o SAMU chegar para decidir se usa.
+      - Usar só se ela desmaiar.
+      - Guardar a caneta e esperar para ver se melhora sozinho.
+    explicacao: >-
+      A AHA recomenda que a pessoa com anafilaxia use a própria caneta de adrenalina e que quem socorre
+      ajude. O SAMU deve ser chamado em todos esses casos.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, recs. 1, 2 e 3", classe: "1" }
+
+  - pergunta: Por quanto tempo observar a pessoa depois de uma picada sem sinais de gravidade?
+    certa: Pelo menos 30 minutos, e ela continua atenta nas horas seguintes.
+    erradas:
+      - Não é preciso observar se não houver dor.
+      - 2 minutos.
+      - Só no dia seguinte.
+    explicacao: >-
+      A reação alérgica grave costuma começar logo depois da picada. As fontes não definem um tempo exato;
+      30 minutos é um cuidado prático adotado pelo site.
+    fontes:
+      - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149; p. 1150" }
+      - { ref: AHA-PS-2024, local: "e544, texto de fundo e rec. 3", classe: "1" }
+
+  - pergunta: Por que um ataque de enxame é emergência mesmo em quem não tem alergia?
+    certa: Porque muitas picadas causam intoxicação pelo veneno.
+    erradas:
+      - Não é emergência se a pessoa não tem alergia.
+      - Porque as abelhas transmitem raiva.
+      - Porque o ferrão sempre infecciona.
+    explicacao: >-
+      Além da alergia, muitas picadas somam uma quantidade grande de veneno no corpo. Abelhas
+      africanizadas, comuns no Brasil, atacam em grupo quando a colmeia é ameaçada.
+    fontes:
+      - { ref: GVS-V3, local: "Himenópteros, p. 1147, 1148 e 1150" }

@@ -1,0 +1,85 @@
+# Modo estudo: Sangramento forte
+# Perguntas tiradas de conteudo/emergencia/sangramento-intenso.yaml, com as mesmas fontes e páginas.
+
+id: sangramento-intenso
+perguntas:
+  - pergunta: Qual é a primeira medida para controlar um sangramento forte?
+    certa: Pressão direta e firme sobre a ferida, com pano limpo
+    erradas:
+      - Apertar um ponto de pressão longe da ferida, como a virilha
+      - Levantar o braço ou a perna acima do coração e esperar
+      - Lavar a ferida com bastante água antes de qualquer coisa
+    explicacao: >-
+      A pressão direta é a forma mais eficaz de parar um sangramento. A AHA não encontrou estudos que
+      mostrem benefício dos pontos de pressão. Luva ou saco plástico ajudam a proteger quem socorre, mas
+      não devem atrasar a pressão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, recs. 1 e 4", classe: "1 e 2b" }
+      - { ref: CBMDF, local: "p. 117 (pressão direta com a mão enluvada, gaze ou pano limpo)" }
+
+  - pergunta: O pano que está sobre a ferida encharcou de sangue. O que fazer?
+    certa: Deixar o pano e colocar outro por cima, sem parar de apertar.
+    erradas:
+      - Tirar o pano encharcado e trocar por um limpo.
+      - Soltar a pressão por alguns segundos para ver de onde sai o sangue.
+      - Tirar o pano e lavar a ferida.
+    explicacao: >-
+      Tirar o pano arranca o coágulo que está se formando e o sangue volta a sair. Por isso o pano
+      encharcado fica e outro vai por cima.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 3", classe: "2b" }
+      - { ref: CBMDF, local: "p. 117 (manter a pressão de 5 a 10 minutos)" }
+
+  - pergunta: Onde fica o torniquete e quando ele pode ser afrouxado?
+    certa: Entre a ferida e o tronco; não se afrouxa até a equipe de saúde assumir.
+    erradas:
+      - Entre a ferida e a mão ou o pé; afrouxar a cada 15 minutos.
+      - Em cima da ferida; afrouxar quando o sangramento parar.
+      - Entre a ferida e o tronco; afrouxar a cada 30 minutos para o membro respirar.
+    explicacao: >-
+      O torniquete fica entre a ferida e o tronco e é apertado até o sangramento parar. O manual dos
+      Bombeiros do DF manda não afrouxar e anotar a hora em que foi apertado, para contar ao SAMU. Faixa
+      larga, de pelo menos 5 cm, funciona melhor que cordão fino.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e564, recs. 1, 2 e 3", classe: "1, 2a e 2a" }
+      - { ref: CBMDF, local: "p. 120, itens 1, 7 e 9 (apertar até parar, anotar a hora, não afrouxar)" }
+
+  - pergunta: Há uma faca cravada na coxa. O que fazer?
+    certa: Não tirar; apertar em volta e prender panos dos lados para ela não mexer.
+    erradas:
+      - Tirar logo, para poder apertar a ferida.
+      - Tirar devagar, girando, para não rasgar.
+      - Empurrar mais para dentro para ela ficar firme.
+    explicacao: >-
+      O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito. Ele
+      deve ser firmado no lugar até o atendimento.
+    fontes:
+      - { ref: CBMDF, local: "p. 117 (não retirar o objeto encravado)" }
+      - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+
+  - pergunta: Como guardar um dedo que foi arrancado?
+    certa: Enrolado em pano limpo úmido, dentro de saco plástico fechado, e o saco sobre gelo.
+    erradas:
+      - Direto no gelo, para conservar melhor.
+      - Num copo com álcool.
+      - Seco, num papel, em temperatura ambiente.
+    explicacao: >-
+      A parte arrancada pode às vezes ser reimplantada se chegar bem conservada. O frio ajuda, mas o gelo
+      em contato direto queima o tecido. Primeiro se controla o sangramento, depois se cuida da parte.
+    fontes:
+      - { ref: SAMU-MS, local: "BT14, item 9" }
+      - { ref: CBMDF, local: "p. 130 (amputações: gaze úmida, gelo sem contato direto)" }
+
+  - pergunta: Por que deitar e cobrir com cobertor quem perdeu muito sangue?
+    certa: Porque a pessoa esfria rápido, e o frio piora o sangramento e o choque.
+    erradas:
+      - Para ela dormir e sentir menos dor.
+      - Para esconder a ferida e acalmar quem está em volta.
+      - Não é indicado; o certo é dar água com açúcar e manter sentada.
+    explicacao: >-
+      Quem perde muito sangue tem risco de hipotermia, e o frio piora o choque. Deitar evita queda em
+      caso de desmaio. Comida e bebida são evitadas porque a pessoa pode precisar de cirurgia.
+    fontes:
+      - { ref: SAMU-MS, local: "BT4 (prevenir hipotermia)" }
+      - { ref: CBMDF, local: "p. 115 (proteger com mantas ou cobertores)" }
+      - { ref: CBMGO, local: "p. 86 (não fornecer líquidos)" }

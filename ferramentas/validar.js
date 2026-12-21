@@ -1,6 +1,6 @@
 /* Confere o conteúdo antes de publicar: node ferramentas/validar.js
    Verifica: YAML válido, siglas de fonte cadastradas, ids de "ver_tambem" e "vai_para",
-   ilustrações existentes, travessões e menção de dose (mg, ml). */
+   ilustrações existentes, travessões, menção de dose (mg, ml) e os quizzes do modo estudo. */
 var fs = require('fs'), path = require('path');
 var raiz = path.join(__dirname, '..');
 global.window = {};
@@ -45,7 +45,28 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   }
   if (o.secao === 'emergencia') (o.ligar_primeiro ? ['vermelho'] : ['amarelo', 'vermelho']).forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
 });
+// Modo estudo: conteudo/quiz/<id>.yaml, com o id de uma situação ou item do índice.
+var pastaQuiz = path.join(raiz, 'conteudo', 'quiz');
+var nQuiz = 0;
+if (fs.existsSync(pastaQuiz)) fs.readdirSync(pastaQuiz).filter(function (f) { return /\.yaml$/.test(f); }).forEach(function (f) {
+  var arq = 'quiz/' + f, q;
+  try { q = ler(arq); } catch (e) { return erro(arq, 'YAML inválido: ' + e.message); }
+  nQuiz++;
+  if (q.id + '.yaml' !== f) erro(arq, 'id diferente do nome do arquivo');
+  if (!ids[q.id] || !ids[q.id].arquivo) erro(arq, 'id não existe no índice ou não tem arquivo: ' + q.id);
+  if (!q.perguntas || !q.perguntas.length) erro(arq, 'sem perguntas');
+  (q.perguntas || []).forEach(function (p, k) {
+    var n = 'pergunta ' + (k + 1);
+    if (!p.pergunta || !p.certa) erro(arq, n + ': falta pergunta ou certa');
+    if (!p.erradas || p.erradas.length < 1) erro(arq, n + ': precisa de ao menos uma resposta errada');
+    if ((p.erradas || []).indexOf(p.certa) >= 0) erro(arq, n + ': a certa aparece entre as erradas');
+    if (!p.explicacao) erro(arq, n + ': falta explicacao');
+    if (!p.fontes || !p.fontes.length) erro(arq, n + ': falta fonte');
+  });
+  varrer(q, arq);
+  if (fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8').indexOf('conteudo/' + arq) < 0) erro('sw.js', 'falta conteudo/' + arq + ' (rode sh ferramentas/atualizar-sw.sh)');
+});
 var sw = fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8');
 indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { if (s.arquivo && sw.indexOf('conteudo/' + s.arquivo) < 0) erro('sw.js', 'falta ' + s.arquivo + ' (rode sh ferramentas/atualizar-sw.sh)'); });
 if (erros.length) { console.log(erros.join('\n')); console.log('\n' + erros.length + ' problema(s).'); process.exit(1); }
-console.log('Tudo certo: ' + Object.keys(ids).length + ' itens conferidos.');
+console.log('Tudo certo: ' + Object.keys(ids).length + ' itens e ' + nQuiz + ' quizzes conferidos.');

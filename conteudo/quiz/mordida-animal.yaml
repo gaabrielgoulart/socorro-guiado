@@ -1,0 +1,68 @@
+# Modo estudo: Mordida de animal
+# Perguntas tiradas de conteudo/emergencia/mordida-animal.yaml, com as mesmas fontes e páginas.
+
+id: mordida-animal
+perguntas:
+  - pergunta: Qual é o cuidado mais importante com a ferida logo depois da mordida?
+    certa: Lavar bem com água corrente e sabão, o mais rápido possível.
+    erradas:
+      - Passar álcool e fechar com esparadrapo bem apertado.
+      - Esperar a consulta para não mexer na ferida.
+      - Espremer a ferida para tirar a saliva.
+    explicacao: >-
+      O Guia de Vigilância diz que a limpeza com água corrente e sabão é imprescindível, deve ser feita o
+      mais rápido possível e repetida na unidade de saúde. Ela diminui o risco de infecção.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1107" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+
+  - pergunta: A mordida deve ser fechada com pontos ou fita em casa?
+    certa: Não. A mordida fica coberta com pano limpo, e só o profissional decide se é preciso suturar.
+    erradas:
+      - Sim, com fita adesiva bem apertada, para não infeccionar.
+      - Sim, com cola instantânea, se for pequena.
+      - Sim, desde que se passe pomada antes.
+    explicacao: >-
+      O Guia de Vigilância não recomenda suturar mordida, salvo quando o profissional achar necessário.
+      Produtos caseiros, como pó de café ou pasta, sujam a ferida.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1108 (não se recomenda a sutura)" }
+
+  - pergunta: Mordida ou arranhão de morcego. Como o Ministério da Saúde classifica?
+    certa: Sempre grave, mesmo que pareça pequeno.
+    erradas:
+      - Leve, se não sangrar.
+      - Só é grave se o morcego estiver morto.
+      - Não precisa de avaliação, porque morcego não transmite raiva.
+    explicacao: >-
+      Para o Ministério da Saúde, mordida ou arranhão de morcego e de qualquer mamífero silvestre é sempre
+      grave, mesmo se o animal for criado em casa. Nesses casos, o tratamento contra raiva costuma ser
+      indicado na hora.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1108, Quadro 2, p. 1110, e p. 1112" }
+
+  - pergunta: Por que anotar o contato do dono do cão ou gato que mordeu?
+    certa: Para observar o animal por 10 dias, o que pode dispensar o tratamento contra raiva.
+    erradas:
+      - Para cobrar as despesas do atendimento.
+      - Porque o animal precisa ser sacrificado para exame.
+      - Não faz diferença para o tratamento.
+    explicacao: >-
+      Cão ou gato que pode ser observado por 10 dias muda a conduta. Se o animal morrer, sumir ou mudar de
+      comportamento nesse tempo, a unidade de saúde deve ser avisada na hora.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, Quadro 2, p. 1110; p. 1112 (animal observável)" }
+
+  - pergunta: Mordida pequena de cão vacinado, que já foi lavada. A pessoa precisa ir a um serviço de saúde?
+    certa: Sim, no mesmo dia, para o profissional avaliar a vacina contra raiva e contra tétano.
+    erradas:
+      - Não, se o cão é vacinado.
+      - Só se aparecer febre nos próximos dias.
+      - Só depois de 10 dias, se o cão adoecer.
+    explicacao: >-
+      Toda mordida ou arranhão de animal deve ser avaliada em serviço de saúde o quanto antes. A decisão
+      sobre vacina e soro depende do animal e da ferida, e só o profissional pode indicar. A raiva quase
+      sempre mata depois que aparecem os sintomas.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+      - { ref: GVS-V3, local: "Raiva, p. 1107 e Quadro 2, p. 1110" }
