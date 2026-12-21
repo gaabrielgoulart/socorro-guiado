@@ -56,9 +56,11 @@ termos:
     explicacao: "Sangramento. Hemorragia grave é a que jorra, forma poça ou não para com pressão."
     fonte: { ref: AHA-PS-2024, local: "e563, texto de fundo" }
   - termo: Hipotermia
+    ilustracao: termo-hipotermia.svg
     explicacao: "Temperatura do corpo baixa demais. Pode acontecer ao resfriar queimaduras grandes, principalmente em crianças."
     fonte: { ref: AHA-PS-2024, local: "e571, rec. 3 e texto de apoio" }
   - termo: Isquemia
+    ilustracao: termo-isquemia.svg
     explicacao: "Falta de sangue em uma parte do corpo, por exemplo por anel ou faixa apertada demais."
     fonte: { ref: AHA-PS-2024, local: "e572, texto de apoio 3" }
   - termo: Profilaxia pós-exposição
@@ -66,12 +68,15 @@ termos:
     explicacao: "Cuidados depois de um acidente para evitar uma doença, como a vacina contra raiva depois de mordida."
     fonte: { ref: GVS-V3, local: "Raiva, p. 1107" }
   - termo: Queimadura de primeiro grau
+    ilustracao: termo-queimadura-1-grau.svg
     explicacao: "Pele vermelha e dolorida, sem bolha. Atinge só a camada de fora."
     fonte: { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
   - termo: Queimadura de segundo grau
+    ilustracao: termo-queimadura-2-grau.svg
     explicacao: "Queimadura com bolha ou pele aberta. Atinge a derme, abaixo da superfície."
     fonte: { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
   - termo: Queimadura de terceiro grau
+    ilustracao: termo-queimadura-3-grau.svg
     explicacao: "Pele branca, escura ou dura, com pouca dor. Destrói todas as camadas da pele e sempre precisa de avaliação."
     fonte: { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
   - termo: Raiva
@@ -79,6 +84,7 @@ termos:
     explicacao: "Doença causada por vírus que passa pela saliva de mamíferos infectados. Depois que aparecem os sintomas, quase sempre leva à morte. A vacina depois do acidente previne."
     fonte: { ref: GVS-V3, local: "Raiva, p. 1107 a 1112" }
   - termo: Tétano
+    ilustracao: termo-tetano.svg
     explicacao: "Doença grave causada pela toxina de uma bactéria que vive na terra e na poeira e entra por feridas. É prevenida pela vacina."
     fonte: { ref: GVS-V1, local: "Tétano acidental, p. 325" }
   - termo: Torniquete
