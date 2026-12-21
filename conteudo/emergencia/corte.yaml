@@ -3,7 +3,8 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e563 (pressão direta), e566 (limpeza, curativo, sinais de infecção)
-#   CBMGO, p. 173 (avaliar profundidade, contaminação; ferida funda não deve ser explorada)
+#   CBMDF, p. 117 (pressão direta por 5 a 10 minutos)
+#   CBMGO, p. 173 (só onde o CBMDF não cobre: avaliar profundidade, contaminação e local da ferida)
 #   GVS v1, Tétano acidental, Quadro 4, p. 335
 #
 # Lacuna conhecida: nenhuma fonte do projeto dá um critério numérico de quando o corte precisa de pontos.
@@ -52,12 +53,12 @@ passos:
     rotulo_cronometro: Pressão
     porque:
       texto: >-
-        A pressão direta para a maioria dos sangramentos. Soltar para olhar desfaz o coágulo. As fontes não
-        definem um tempo para corte; o site usa 10 minutos como referência prática e manda chamar ajuda
-        se o sangramento não parar.
+        A pressão direta para a maioria dos sangramentos. Soltar para olhar desfaz o coágulo. O manual dos
+        Bombeiros do DF orienta manter a pressão de 5 a 10 minutos; o site usa 10 minutos e manda chamar
+        ajuda se o sangramento não parar.
       fontes:
         - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
-        - { ref: CFBP, local: "p. 76" }
+        - { ref: CBMDF, local: "p. 117 (pressão de 5 a 10 minutos)" }
 
   - id: lavar
     texto: Quando parar de sangrar, lave com água corrente.

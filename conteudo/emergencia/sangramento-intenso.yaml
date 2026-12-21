@@ -3,14 +3,16 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e563 (controle de sangramento externo, recs. 1 a 5) e e564 (torniquete, recs. 1 a 3)
-#   CFBP, p. 76 e 77 (compressão direta, curativo compressivo, torniquete)
-#   CBMGO, p. 173 (não retirar gaze encharcada; objeto cravado; parte amputada)
+#   CBMDF, p. 20 (luvas), p. 115 (hipotermia), p. 117 (pressão direta por 5 a 10 min; objeto encravado),
+#     p. 120 (torniquete) e p. 130 (parte amputada)
+#   CBMGO, p. 86 e 173 (só onde o CBMDF não cobre: não dar comida nem bebida; avaliar profundidade da ferida)
 #   SAMU-MS, BT14 (amputação traumática: cuidado com a parte amputada)
 #
-# Divergência registrada: o CBMGO (2016, p. 85) manda elevar o membro e afrouxar o torniquete a cada
-# 10 a 15 minutos. A AHA-PS 2024 (e563, e564) indica pressão direta, considera incerta a utilidade dos
-# pontos de pressão e não trata de elevação; o torniquete é apertado até o sangramento parar. O CFBP
-# (2022, p. 78) manda manter o torniquete até a unidade de saúde. O site segue AHA e CFBP.
+# Divergência registrada: o CBMDF (2022, p. 120, item 1) contraindica torniquete improvisado, porque o
+# socorrista profissional tem torniquete comercial. A AHA-PS 2024 (e564, recs. 2 e 3) diz que o comercial é
+# provavelmente superior, mas admite o improvisado com pelo menos 5 cm de largura. Para o leigo sem
+# torniquete comercial, o site segue a AHA (regra do projeto: técnica de primeiros socorros vale a AHA).
+# CBMDF e AHA concordam em apertar até o sangramento parar, anotar a hora e não afrouxar.
 
 id: sangramento-intenso
 titulo: Sangramento forte
@@ -37,7 +39,7 @@ gravidade:
     - texto: Objeto cravado no corpo, ferida no peito, na barriga ou no pescoço
       fontes:
         - { ref: AHA-PS-2024, local: "e565, ferida aberta no tórax, rec. 1", classe: "1" }
-        - { ref: CBMGO, local: "p. 173" }
+        - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
   se_sim: vermelho
   porque:
     texto: >-
@@ -61,8 +63,8 @@ passos:
         não deve atrasar a pressão.
       fontes:
         - { ref: AHA-PS-2024, local: "e563, recs. 1 e 4", classe: "1 e 2b" }
-        - { ref: CFBP, local: "p. 76" }
-        - { ref: CBMGO, local: "p. 172 (segurança de quem socorre)" }
+        - { ref: CBMDF, local: "p. 117 (pressão direta com a mão enluvada, gaze ou pano limpo)" }
+        - { ref: CBMDF, local: "p. 20 (precaução padrão: luvas)" }
 
   - id: manter
     texto: Não solte e não tire o pano.
@@ -74,9 +76,8 @@ passos:
         encharcado fica e outro vai por cima. Quando o sangramento parar, um curativo bem firme pode
         manter a pressão.
       fontes:
-        - { ref: CFBP, local: "p. 77 (curativo compressivo)" }
-        - { ref: CBMGO, local: "p. 173" }
         - { ref: AHA-PS-2024, local: "e563, rec. 3", classe: "2b" }
+        - { ref: CBMDF, local: "p. 117 (manter a pressão de 5 a 10 minutos)" }
 
   - id: torniquete
     texto: "Braço ou perna sangrando sem parar? Faça um torniquete."
@@ -88,12 +89,12 @@ passos:
         Quando a pressão direta não basta num braço ou numa perna, o torniquete salva vidas e é seguro
         mesmo feito por leigos. Ele fica entre a ferida e o tronco e deve ser apertado até o sangramento
         parar. Faixa larga, de pelo menos 5 cm, funciona melhor e machuca menos que cordão fino. Anote a hora
-        em que apertou e conte ao SAMU. O manual dos brigadistas manda manter o torniquete até a chegada à
-        unidade de saúde. Um manual mais antigo (CBMGO, 2016) mandava afrouxar de tempos em tempos; o site
-        segue as fontes mais recentes.
+        em que apertou e conte ao SAMU. O manual dos Bombeiros do DF manda não afrouxar o torniquete. Esse
+        manual contraindica o torniquete improvisado porque as equipes têm o torniquete comercial; quem não
+        tem o comercial pode improvisar com faixa larga, como admite a AHA.
       fontes:
         - { ref: AHA-PS-2024, local: "e564, recs. 1, 2 e 3", classe: "1, 2a e 2a" }
-        - { ref: CFBP, local: "p. 77 (anotar a hora) e p. 78 (manter até a unidade de saúde)" }
+        - { ref: CBMDF, local: "p. 120, itens 1, 7 e 9 (apertar até parar, anotar a hora, não afrouxar)" }
 
   - id: objeto
     texto: Se houver objeto cravado, não tire.
@@ -105,7 +106,7 @@ passos:
         O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito.
         Ele deve ser firmado no lugar até o atendimento.
       fontes:
-        - { ref: CBMGO, local: "p. 173 (objetos transfixados)" }
+        - { ref: CBMDF, local: "p. 117 (não retirar o objeto encravado)" }
         - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
 
   - id: parte-arrancada
@@ -120,8 +121,7 @@ passos:
         sangramento, depois cuide da parte.
       fontes:
         - { ref: SAMU-MS, local: "BT14, item 9" }
-        - { ref: CBMGO, local: "p. 173" }
-        - { ref: CFBP, local: "p. 90" }
+        - { ref: CBMDF, local: "p. 130 (amputações: gaze úmida, gelo sem contato direto)" }
 
   - id: aquecer
     texto: Deite a pessoa e cubra com um cobertor.
@@ -133,7 +133,8 @@ passos:
         queda em caso de desmaio. Comida e bebida são evitadas porque a pessoa pode precisar de cirurgia.
       fontes:
         - { ref: SAMU-MS, local: "BT4 (prevenir hipotermia)" }
-        - { ref: CBMGO, local: "p. 86 (não fornecer líquidos, manter agasalhada)" }
+        - { ref: CBMDF, local: "p. 115 (proteger com mantas ou cobertores)" }
+        - { ref: CBMGO, local: "p. 86 (não fornecer líquidos)" }
 
 perguntas:
   - id: parou
@@ -176,7 +177,7 @@ final:
       - Se o sangue voltar, aperte de novo e ligue 192.
     fontes:
       - { ref: AHA-PS-2024, local: "e563, recs. 1 e 3", classe: "1 e 2b" }
-      - { ref: CBMGO, local: "p. 173" }
+      - { ref: CBMGO, local: "p. 173 (avaliar profundidade e contaminação)" }
   vermelho:
     o_que_fazer:
       - Ligue 192 e siga as orientações do atendente.
@@ -185,7 +186,7 @@ final:
       - Mantenha a pessoa deitada e aquecida.
     fontes:
       - { ref: AHA-PS-2024, local: "e563 e e564", classe: "1" }
-      - { ref: CFBP, local: "p. 77" }
+      - { ref: CBMDF, local: "p. 120, item 9 (anotar o horário)" }
       - { ref: SAMU-MS, local: "BT4" }
   sinais_de_alerta:
     itens:

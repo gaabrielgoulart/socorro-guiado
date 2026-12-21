@@ -3,7 +3,8 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e563 (pressão direta) e e566 (limpeza, curativo, sinais de infecção)
-#   CBMGO, p. 173 (não remover objeto transfixado; ferida profunda)
+#   CBMDF, p. 117 (não retirar objeto encravado; apertar nas bordas)
+#   CBMGO, p. 173 (só onde o CBMDF não cobre: ferida profunda não deve ser explorada)
 #   GVS v1, Tétano acidental, Quadro 4, p. 335 (ferida puntiforme e suja é de alto risco)
 #
 # Ponto importante para o professor: o risco de tétano não depende de o objeto estar enferrujado. O que
@@ -24,7 +25,7 @@ gravidade:
   sinais:
     - texto: O objeto ainda está cravado e é grande ou está fundo
       fontes:
-        - { ref: CBMGO, local: "p. 173" }
+        - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
     - texto: Ferida no peito, na barriga ou no olho
       fontes:
         - { ref: AHA-PS-2024, local: "e565, ferida aberta no tórax, rec. 1", classe: "1" }
@@ -38,7 +39,7 @@ gravidade:
       Objeto cravado pode estar fechando um vaso de sangue ou ter atingido um órgão. Tirá-lo pode causar
       sangramento grave. Ferida no peito, na barriga ou no olho é emergência.
     fontes:
-      - { ref: CBMGO, local: "p. 173 (objetos transfixados)" }
+      - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
       - { ref: AHA-PS-2024, local: "e565, rec. 1; e575, rec. 1", classe: "1" }
 
 passos:
@@ -49,10 +50,12 @@ passos:
     ilustracao: objeto-cravado.svg
     porque:
       texto: >-
-        O manual dos Bombeiros orienta não remover objetos cravados e sim prendê-los no lugar. Puxar pode
-        rasgar mais o tecido e aumentar o sangramento.
+        O manual dos Bombeiros do DF orienta não retirar o objeto cravado e apertar só nas bordas da
+        ferida. O protocolo do SAMU manda firmar o objeto no lugar. Puxar pode rasgar mais o tecido e
+        aumentar o sangramento.
       fontes:
-        - { ref: CBMGO, local: "p. 173" }
+        - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
+        - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
 
   - id: pressionar
     texto: Se sangrar, aperte com um pano limpo até parar.
@@ -151,7 +154,7 @@ final:
       - Não tire o objeto cravado. Firme com panos dos lados.
       - Aperte em volta da ferida se sangrar.
     fontes:
-      - { ref: CBMGO, local: "p. 173" }
+      - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
       - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
   sinais_de_alerta:
     itens:

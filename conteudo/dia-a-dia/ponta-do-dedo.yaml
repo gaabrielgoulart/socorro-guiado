@@ -2,7 +2,7 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e563 (pressão direta), e566 (limpeza, curativo, sinais de infecção)
-#   SAMU-MS, BT14 (amputação traumática); CFBP, p. 90
+#   SAMU-MS, BT14 (amputação traumática); CBMDF, p. 130 (amputações)
 #   GVS v1, Tétano acidental, Quadro 4, p. 335
 #
 # Lacuna conhecida (fonte parcial): nenhuma fonte do projeto trata da perda de pele da ponta do dedo em
@@ -74,7 +74,7 @@ nao_vale_para:
     link: corte
     fontes:
       - { ref: SAMU-MS, local: "BT14, item 9" }
-      - { ref: CFBP, local: "p. 90" }
+      - { ref: CBMDF, local: "p. 130 (parte amputada: gaze úmida, gelo sem contato direto)" }
   - texto: "Sangramento que não para com 10 minutos de pressão: procure a UPA ou ligue 192."
     link: sangramento-intenso
     fontes:

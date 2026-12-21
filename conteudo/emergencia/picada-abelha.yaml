@@ -3,11 +3,12 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e544 (abelhas e vespas, recs. 1 a 10)
-#   GVS v3, Acidente por himenópteros, p. 1149 (Quadro 1, reações graves), p. 1150 e 1151 (tratamento)
-#   CBMGO, p. 288 e 289 (enxame; raspar o ferrão)
+#   GVS v3, Acidente por himenópteros, p. 1147 (enxames), p. 1148 (múltiplas picadas: quadro tóxico,
+#     rabdomiólise e hemólise), p. 1149 (Quadro 1, reações graves), p. 1150 e 1151 (tratamento; boca e garganta)
+#   O manual do CBMDF não trata de picada de inseto (só cita picada como causa de choque anafilático, p. 110).
 #
-# Divergência registrada: o CBMGO manda raspar o ferrão e não pinçar. A AHA-PS 2024 diz que tanto
-# faz pinçar ou raspar: o que importa é tirar o mais rápido possível. O site segue a AHA (técnica).
+# Sobre o ferrão: a AHA-PS 2024 diz que tanto faz pinçar ou raspar; o que importa é tirar o mais rápido
+# possível. O site segue a AHA (técnica).
 # Não se indica remédio nem dose (regra do projeto).
 
 id: picada-abelha
@@ -38,7 +39,7 @@ gravidade:
         - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149 (graus I e II)" }
     - texto: Muitas picadas (ataque de enxame) ou picada dentro da boca
       fontes:
-        - { ref: CBMGO, local: "p. 288 e 289" }
+        - { ref: GVS-V3, local: "Himenópteros, p. 1148 (múltiplas picadas) e p. 1150 (boca ou garganta)" }
         - { ref: GVS-V3, local: "Himenópteros, p. 1150 (garganta ou boca)" }
   se_sim: vermelho
   porque:
@@ -62,7 +63,6 @@ passos:
         aumenta o número de picadas.
       fontes:
         - { ref: GVS-V3, local: "Himenópteros, p. 1147" }
-        - { ref: CBMGO, local: "p. 288" }
 
   - id: ferrao
     texto: Tire o ferrão o quanto antes.
@@ -71,11 +71,11 @@ passos:
     porque:
       texto: >-
         O ferrão da abelha continua soltando veneno por até um minuto. Quanto mais tempo ele fica, maior a
-        reação. Estudos não mostraram diferença entre raspar e pinçar; o manual dos Bombeiros prefere raspar
-        em ataque de enxame. Vespas e marimbondos não deixam ferrão.
+        reação. Estudos não mostraram diferença entre raspar e pinçar. Vespas e marimbondos não deixam
+        ferrão.
       fontes:
         - { ref: AHA-PS-2024, local: "e544, rec. 5 e texto de apoio 5", classe: "2a" }
-        - { ref: CBMGO, local: "p. 289" }
+        - { ref: GVS-V3, local: "Himenópteros, p. 1147 (vespas não deixam o ferrão)" }
 
   - id: lavar
     texto: Lave o local com água e sabão.
@@ -191,5 +191,5 @@ final:
       - Urina escura ou pouca urina depois de muitas picadas
     fontes:
       - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149; p. 1150" }
-      - { ref: CBMGO, local: "p. 289 (síndrome de envenenamento)" }
+      - { ref: GVS-V3, local: "Himenópteros, p. 1148 (múltiplas picadas: rabdomiólise e hemólise)" }
   ver_tambem: [quando-procurar, o-que-nao-colocar]

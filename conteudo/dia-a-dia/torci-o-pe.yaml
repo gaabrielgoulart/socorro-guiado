@@ -2,7 +2,7 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e569 (recs. 1 a 3 e texto de apoio 2: gelo 20 a 30 min, 3 a 4 vezes por dia) e e570 (texto de apoio 3; fraturas, rec. 2)
-#   CBMGO, p. 108 (entorse)
+#   CBMDF, p. 128 (definição de entorse) e p. 133 (imobilização provisória)
 #
 # Lacuna conhecida: as fontes do projeto não definem quantos dias usar gelo nem quando voltar ao esporte.
 
@@ -25,7 +25,7 @@ resposta:
 termos:
   - termo: Entorse
     explicacao: "Torção brusca de uma articulação além do movimento normal, que estica ou rompe os ligamentos (faixas que prendem um osso ao outro)."
-    fonte: { ref: CFBP, local: "p. 82" }
+    fonte: { ref: CBMDF, local: "p. 128" }
 
 passos:
   - id: poupar
@@ -65,7 +65,7 @@ passos:
         Manter a articulação parada e apoiada traz conforto. As fontes não estudaram a elevação na torção;
         esta é uma orientação prática.
       fontes:
-        - { ref: CBMGO, local: "p. 108 (imobilizar entorses)" }
+        - { ref: CBMDF, local: "p. 133 (imobilização provisória de entorses)" }
 
 quando_procurar_ubs:
   - Não consegue apoiar o pé ou dar alguns passos.

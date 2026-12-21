@@ -2,7 +2,7 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e566 (recs. 1, 3, 4 e 5) e e567 (texto de apoio 4)
-#   CBMGO, p. 173 (limpar no mesmo sentido, com delicadeza)
+#   CBMDF, p. 22 (higienização das mãos)
 #
 # Lacuna conhecida (fonte parcial): nenhuma fonte do projeto define a frequência de troca.
 
@@ -28,10 +28,10 @@ passos:
     detalhe: "Separe o curativo novo antes de começar."
     porque:
       texto: >-
-        Mãos limpas evitam levar sujeira para a ferida. Esta é uma orientação básica de cuidado; as fontes de
-        primeiros socorros do projeto não trazem a técnica de lavagem das mãos.
+        Mãos limpas evitam levar sujeira para a ferida. Para o manual dos Bombeiros do DF, higienizar as
+        mãos é a medida mais comum e econômica para evitar a transmissão de infecções.
       fontes:
-        - { ref: CBMGO, local: "p. 172 (segurança antes de qualquer conduta)" }
+        - { ref: CBMDF, local: "p. 22 (higienização das mãos)" }
 
   - id: tirar
     texto: Tire o curativo velho devagar.
@@ -44,14 +44,13 @@ passos:
 
   - id: lavar
     texto: Lave a ferida com água corrente.
-    detalhe: "Deixe a água correr. Se usar gaze, passe sempre no mesmo sentido, de leve."
+    detalhe: "Deixe a água correr sobre a ferida, sem esfregar."
     porque:
       texto: >-
-        Água da torneira limpa tão bem quanto soro e é mais fácil em casa. Limpar sempre no mesmo sentido,
-        com delicadeza, evita levar sujeira de volta.
+        Água da torneira limpa tão bem quanto soro e é mais fácil em casa. A água corrente leva a sujeira
+        embora sem machucar a pele nova.
       fontes:
         - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
-        - { ref: CBMGO, local: "p. 173" }
 
   - id: olhar
     texto: Olhe a ferida e a pele em volta.

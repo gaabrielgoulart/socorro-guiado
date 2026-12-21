@@ -3,8 +3,9 @@
 #
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e569 (entorses e distensões, recs. 1 a 3) e e570 (fraturas, recs. 1 a 5)
-#   CBMGO, p. 108 (entorse: sinais e condutas; gelo; avaliar o pulso)
-#   CFBP, p. 82 (definição de entorse)
+#   CBMDF, p. 128 (definição de entorse), p. 129 (sinais: dor, edema, deformidade, impotência funcional),
+#     p. 133 e 134 (expor e retirar adereços, avaliar pulso, imobilizar na posição encontrada)
+#   O CBMDF não trata de gelo em entorse; esse passo segue só a AHA.
 #
 # Nota: em primeiros socorros nem sempre dá para saber se é torção ou fratura. Por isso a primeira
 # pergunta de gravidade procura sinais de fratura e de circulação ruim.
@@ -62,7 +63,7 @@ passos:
       texto: >-
         A região torcida incha (edema). Anel, pulseira ou calçado apertado podem prejudicar a circulação.
       fontes:
-        - { ref: CBMGO, local: "p. 108 (sinais: edema; avaliar o pulso)" }
+        - { ref: CBMDF, local: "p. 133 (expor o membro e retirar adereços; avaliar o pulso)" }
         - { ref: AHA-PS-2024, local: "e572, queimaduras, rec. 3 (mesmo princípio)", classe: "1" }
 
   - id: gelo
@@ -79,7 +80,6 @@ passos:
         causar lesão pelo frio. Pode repetir de 3 a 4 vezes por dia.
       fontes:
         - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
-        - { ref: CBMGO, local: "p. 108" }
 
   - id: enfaixar
     texto: Se tiver faixa elástica, enfaixe sem apertar.
@@ -99,9 +99,9 @@ passos:
     porque:
       texto: >-
         Manter a região parada e apoiada reduz a dor. Imobilizar (deixar sem movimento) faz parte do
-        cuidado com torções nos manuais dos Bombeiros.
+        cuidado com torções no manual dos Bombeiros do DF.
       fontes:
-        - { ref: CBMGO, local: "p. 108 (imobilizar entorses)" }
+        - { ref: CBMDF, local: "p. 133 e 134 (imobilizar entorses na posição encontrada)" }
         - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 3", classe: "2a" }
 
 perguntas:
@@ -127,7 +127,7 @@ perguntas:
         separa torção de fratura.
       fontes:
         - { ref: AHA-PS-2024, local: "e570, texto de fundo (sinais de fratura)" }
-        - { ref: CFBP, local: "p. 82 (sinais semelhantes aos de fratura)" }
+        - { ref: CBMDF, local: "p. 129 (sinais semelhantes aos de fratura)" }
 
   - id: inchaco
     texto: Inchou muito ou apareceu mancha roxa no local (hematoma) logo depois?
@@ -139,7 +139,7 @@ perguntas:
         Inchaço grande e mancha roxa logo depois da lesão podem indicar ruptura de ligamento ou fratura.
       fontes:
         - { ref: AHA-PS-2024, local: "e570, texto de fundo" }
-        - { ref: CBMGO, local: "p. 108" }
+        - { ref: CBMDF, local: "p. 129 (edema)" }
 
 final:
   verde:
@@ -157,7 +157,7 @@ final:
       - Não force o apoio até a avaliação.
     fontes:
       - { ref: AHA-PS-2024, local: "e569, rec. 1; e570, rec. 3", classe: "1 e 2a" }
-      - { ref: CBMGO, local: "p. 108" }
+      - { ref: CBMDF, local: "p. 133 e 134 (imobilização provisória)" }
   vermelho:
     o_que_fazer:
       - Ligue 192 e siga as orientações do atendente.
