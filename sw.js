@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v7';
+var VERSAO = 'socorro-guiado-v8';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -64,6 +64,18 @@ var ARQUIVOS = [
   'ilustracoes/copo-olho.svg',
   'ilustracoes/curativo.svg',
   'ilustracoes/deslizamento.svg',
+  'ilustracoes/dia-arranhei-ralei.svg',
+  'ilustracoes/dia-cortei-ha-dias.svg',
+  'ilustracoes/dia-curativo-aberto-ou-fechado.svg',
+  'ilustracoes/dia-depois-da-mordida.svg',
+  'ilustracoes/dia-ferida-infeccionou.svg',
+  'ilustracoes/dia-o-que-nao-colocar.svg',
+  'ilustracoes/dia-ponta-do-dedo.svg',
+  'ilustracoes/dia-quando-procurar.svg',
+  'ilustracoes/dia-queimadura-em-casa.svg',
+  'ilustracoes/dia-torci-o-pe.svg',
+  'ilustracoes/dia-trocar-curativo.svg',
+  'ilustracoes/dia-vacina-tetano.svg',
   'ilustracoes/enfaixar.svg',
   'ilustracoes/enxurrada.svg',
   'ilustracoes/escovar-po.svg',
@@ -91,6 +103,14 @@ var ARQUIVOS = [
   'ilustracoes/pressionar.svg',
   'ilustracoes/repouso.svg',
   'ilustracoes/resfriar.svg',
+  'ilustracoes/termo-anafilaxia.svg',
+  'ilustracoes/termo-antisseptico.svg',
+  'ilustracoes/termo-avulsao.svg',
+  'ilustracoes/termo-choque.svg',
+  'ilustracoes/termo-ciatox.svg',
+  'ilustracoes/termo-cornea.svg',
+  'ilustracoes/termo-fratura.svg',
+  'ilustracoes/termo-hemorragia.svg',
   'ilustracoes/tornado.svg',
   'ilustracoes/torniquete.svg',
   'ilustracoes/unidade.svg',

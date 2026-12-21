@@ -170,7 +170,8 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 .secao { border-top: 2px solid var(--fundo2); padding-top: 14px; margin-top: 16px; }
 .secao ul, .secao ol { padding-left: 1.2em; margin: 0 0 .6em; }
 .secao li { margin-bottom: 6px; }
-.motivos li { font-size: 17px; }
+.motivo-cor { margin: -4px 0 16px; padding: 10px 14px; background: #f4f6f8; border-radius: 10px; font-size: 17px; }
+.motivo-cor ul { margin: 4px 0 0; padding-left: 20px; }
 .fontes-lista { font-size: 15px; color: var(--tinta2); }
 .fontes-lista li { margin-bottom: 6px; }
 .ligar { font-size: 28px; }
@@ -246,6 +247,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .borda-vermelho h2 { border-color: var(--vermelho); }
 .glossario dt { font-weight: 800; font-size: 20px; margin-top: 16px; }
 .glossario dd { margin: 4px 0 0; }
+.ilus-termo { max-width: 280px; margin: 6px 0 8px; }
 @media (min-width: 560px) { .atalhos { grid-template-columns: repeat(3, 1fr); } }
 @media print {
   .sos, .rodape-acao, .cronochip, .busca, .atalhos, #instalar-caixa { display: none !important; }

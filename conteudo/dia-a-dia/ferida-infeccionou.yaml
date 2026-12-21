@@ -8,6 +8,7 @@
 id: ferida-infeccionou
 titulo: Como saber se a ferida infeccionou
 secao: dia-a-dia
+ilustracao: dia-ferida-infeccionou.svg
 vale_para: "Cortes, arranhões, ralados, mordidas e queimaduras em cicatrização."
 revisao:
   status: rascunho

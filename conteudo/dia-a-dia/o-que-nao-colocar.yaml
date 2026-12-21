@@ -8,6 +8,7 @@
 id: o-que-nao-colocar
 titulo: O que não colocar na ferida ou na queimadura
 secao: dia-a-dia
+ilustracao: dia-o-que-nao-colocar.svg
 vale_para: "Cortes, arranhões, ralados e queimaduras."
 revisao:
   status: rascunho

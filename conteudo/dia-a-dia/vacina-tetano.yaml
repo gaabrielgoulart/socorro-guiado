@@ -8,6 +8,7 @@
 id: vacina-tetano
 titulo: "Preciso tomar vacina contra tétano?"
 secao: dia-a-dia
+ilustracao: dia-vacina-tetano.svg
 vale_para: "Qualquer ferida: corte, arranhão, ralado, furo, mordida ou queimadura."
 revisao:
   status: rascunho
