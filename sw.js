@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v11';
+var VERSAO = 'socorro-guiado-v12';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -35,9 +35,14 @@ var ARQUIVOS = [
   'conteudo/dia-a-dia/trocar-curativo.yaml',
   'conteudo/dia-a-dia/vacina-tetano.yaml',
   'conteudo/emergencia/arranhao-ralado.yaml',
+  'conteudo/emergencia/avc.yaml',
   'conteudo/emergencia/cisco-olho.yaml',
+  'conteudo/emergencia/convulsao.yaml',
   'conteudo/emergencia/corte.yaml',
+  'conteudo/emergencia/desmaio.yaml',
+  'conteudo/emergencia/dor-no-peito.yaml',
   'conteudo/emergencia/entorse.yaml',
+  'conteudo/emergencia/hipoglicemia.yaml',
   'conteudo/emergencia/mordida-animal.yaml',
   'conteudo/emergencia/picada-abelha.yaml',
   'conteudo/emergencia/prego-enferrujado.yaml',
