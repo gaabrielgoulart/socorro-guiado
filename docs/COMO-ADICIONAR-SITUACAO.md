@@ -71,7 +71,7 @@ A cor final é a mais grave entre as respostas (vermelho > amarelo > verde). Cad
   porque: { texto: "...", fontes: [ { ref: AHA-PS-2024, local: "e572, rec. 1" } ] }
 ```
 
-A tela final mostra, em "Por que esta cor?", cada pergunta respondida e a cor que ela indicou. Assim a cor nunca sai de um cálculo escondido.
+Quando a cor final é amarela ou vermelha, a tela final mostra logo abaixo da faixa o motivo: as respostas que levaram a essa cor. No verde não aparece motivo, porque não há nada a explicar.
 
 ### Tela final
 
