@@ -25,6 +25,10 @@ emergencia:
     nome: Bombeiros
     quando: "Resgate, fogo, produto perigoso ou vítima presa."
     fonte: { ref: SBQ-2021, local: "cap. 9, p. 77 e 81" }
+  - numero: "199"
+    nome: Defesa Civil
+    quando: "Risco de desastre: alagamento, deslizamento, árvore ou estrutura que pode cair, fios caídos."
+    fonte: { ref: DC-COMO-AGIR, local: "todas as cartilhas, p. 2" }
 
 ligar_192:
   titulo: Ligue 192 agora
@@ -92,9 +96,64 @@ como_usar:
     texto: "Verde: cuide em casa. Amarelo: procure a UBS ou a UPA. Vermelho: ligue 192 ou 193. A cor final é sempre a mais grave entre as suas respostas, e o site mostra o motivo."
   - titulo: Cuidados do dia a dia
     texto: "Dúvidas de quem já passou pelo primeiro atendimento: como cicatrizar, trocar o curativo, saber se infeccionou e quando procurar a UBS."
+  - titulo: Desastres e clima
+    texto: "Orientações da Defesa Civil para chuva forte, vento, calor, tempo seco, incêndio no mato, deslizamento e barragem. Cada tela mostra primeiro o que fazer durante, depois o que fazer quando passar e como se preparar."
   - titulo: Sem internet
     texto: "Depois da primeira visita, o site funciona sem internet. Para ter acesso mais rápido, instale no celular."
 
 instalar:
   android: "No Chrome, toque nos três pontinhos e em Instalar app ou Adicionar à tela inicial."
   iphone: "No Safari, toque no botão Compartilhar e em Adicionar à Tela de Início."
+
+# Seção Desastres e clima: textos da tela de escolha e recomendações comuns a todas as cartilhas.
+desastres:
+  intro: "Orientações da Defesa Civil para se proteger antes, durante e depois de um desastre. Escolha o que está acontecendo."
+  grupos:
+    agua: Chuva e água
+    vento: Vento e granizo
+    seco: Calor e tempo seco
+    terreno: Terreno e barragens
+  recomendacoes_gerais:
+    itens:
+      - Mantenha a calma e siga as orientações da Defesa Civil e das autoridades da sua cidade.
+      - "Acompanhe as informações oficiais: sites, carros de som, rádio e SMS da Defesa Civil."
+      - "Desconfie de mensagens que não são oficiais nas redes sociais. Elas podem ser falsas e causar pânico. Não repasse."
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "última página de cada cartilha (por exemplo, Inundações, p. 5)" }
+
+  # Blocos de saúde usados pelas cartilhas de chuva e água (campo "leptospirose: true" no arquivo).
+  limpeza:
+    titulo: Limpeza da casa depois da água
+    itens:
+      - Use luvas e botas de borracha para tirar a lama. A lama da enchente tem alto poder de transmitir doenças.
+      - "Depois de raspar a lama, lave o local e desinfete com hipoclorito de sódio a 2,5%: duas xícaras de chá para 20 litros de água. Deixe agir por 15 minutos."
+      - Para beber e cozinhar, use só água filtrada, fervida ou clorada. Os canos costumam quebrar nas enchentes.
+      - Jogue fora comida e bebida que tiveram contato com a água da enchente.
+      - Limpe e desinfete a caixa-d'água antes de voltar a usar, mesmo que a água da enchente não tenha chegado nela.
+    fontes:
+      - { ref: GVS-V3, local: "Leptospirose, Medidas relativas às vias de transmissão, p. 1070 e 1071" }
+  leptospirose:
+    titulo: Leptospirose depois do contato com água ou lama
+    texto: >-
+      A água e a lama de enchente podem ter a bactéria da leptospirose, que sai na urina de ratos. Ela entra pela
+      pele com ferida ou pela pele que ficou muito tempo dentro da água. Os sintomas podem aparecer de 1 a 30 dias
+      depois do contato.
+    ubs:
+      intro: "Procure a UBS e conte que teve contato com água de enchente ou lama se aparecer, nos 30 dias seguintes:"
+      itens:
+        - Febre que começou de repente
+        - Dor de cabeça
+        - Dor no corpo, principalmente na batata da perna (panturrilha)
+    urgente:
+      intro: "Procure a UPA ou ligue 192 se, além da febre, aparecer:"
+      itens:
+        - Falta de ar ou tosse
+        - Urinar muito pouco
+        - Sangramento, inclusive tosse com sangue
+        - Pele ou olhos amarelados
+        - Vômitos frequentes
+        - Confusão ou sonolência fora do normal
+    fontes:
+      - { ref: GVS-V3, local: "Leptospirose, Modo de transmissão e Período de incubação, p. 1054" }
+      - { ref: GVS-V3, local: "Leptospirose, Fase precoce, p. 1054 e 1055" }
+      - { ref: GVS-V3, local: "Leptospirose, Figura 1 (sinais de alerta e exposição nos 30 dias), p. 1059" }

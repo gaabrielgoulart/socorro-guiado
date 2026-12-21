@@ -1,0 +1,57 @@
+# Desastres e clima: incêndio no mato ou floresta.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Incêndios Florestais" (Defesa Civil, 2021), p. 2 e 3 do PDF.
+# O número dos Bombeiros vem da cartilha de Baixa Umidade do Ar, p. 2.
+
+id: incendio-florestal
+titulo: Incêndio no mato ou floresta
+secao: desastres
+ilustracao: incendio-florestal.svg
+ilustracao_alt: Mato seco pegando fogo ao longe e pessoa a uma distância segura ligando pelo celular
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É o fogo que se espalha pela vegetação, comum no tempo seco. A fumaça piora a qualidade do ar mesmo longe
+    do fogo.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Incêndios Florestais, p. 2 e 3; Baixa Umidade do Ar, p. 3" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Nunca tente apagar um incêndio sozinho.
+      - Avise logo os Bombeiros (193), a Defesa Civil (199) ou a Polícia Militar (190).
+      - Siga as orientações dos órgãos de emergência e de combate a queimadas.
+      - Beba mais água e líquidos, para manter o nariz e a garganta úmidos e mais protegidos da fumaça.
+      - Evite trabalho pesado e exercício ao ar livre enquanto houver fumaça.
+      - Planeje o dia pelos horários de menos fumaça informados pelos órgãos oficiais.
+      - Se o ar estiver muito ruim, avalie ir para um lugar com ar melhor ou sair da área com fumaça, só se der para fazer isso com segurança.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Incêndios Florestais, p. 3" }
+      - { ref: DC-COMO-AGIR, local: "Baixa Umidade do Ar, p. 2 (telefones)" }
+  - momento: antes
+    itens:
+      - Acompanhe a previsão do tempo, os alertas e os boletins oficiais sobre incêndio e qualidade do ar.
+      - Tenha à mão os telefones de emergência.
+      - Mantenha o quintal livre de lixo, mato seco e alto e outros materiais que pegam fogo.
+      - Faça aceiro em volta de casas e terrenos para o fogo não passar.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Incêndios Florestais, p. 2" }
+  - momento: prevencao
+    itens:
+      - Nunca jogue cigarro ou fósforo aceso no mato.
+      - Não solte balão nem fogos de artifício.
+      - Não queime lixo no quintal.
+      - Evite acender fogueira.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Incêndios Florestais, p. 2" }
+
+termos:
+  - termo: Aceiro
+    explicacao: "Faixa de terreno limpa, sem vegetação, em volta de casas, matas ou plantações, que impede o fogo de passar."
+    fonte: { ref: DC-COMO-AGIR, local: "Incêndios Florestais, p. 2" }
+
+ver_tambem: [queimadura-termica, baixa-umidade]

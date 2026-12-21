@@ -1,0 +1,68 @@
+# Desastres e clima: alagamento.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Alagamentos" (Defesa Civil, 2021), p. 2 a 5 do PDF.
+# Leptospirose e limpeza: GVS v3 (textos-gerais.yaml).
+
+id: alagamento
+titulo: Alagamento
+secao: desastres
+ilustracao: alagamento.svg
+ilustracao_alt: Rua alagada com água até a roda do carro e uma pessoa na calçada alta
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É a água da chuva forte que se acumula em ruas e calçadas porque os bueiros e a drenagem da cidade não dão
+    conta de escoar.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Alagamentos, p. 5" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Nunca atravesse ponte, rua ou avenida alagada, nem de carro, moto ou bicicleta. A força da água pode arrastar você.
+      - Evite contato com a água do alagamento. Ela pode estar contaminada e causar doenças.
+      - Se estiver no trânsito, procure um lugar alto e espere a água baixar. Use rádio ou aplicativo para achar rotas sem alagamento.
+      - Se precisar mesmo passar, cuidado redobrado com buracos e bueiros sem tampa escondidos pela água.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+      - Proteja também os animais de estimação.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Alagamentos, p. 3" }
+  - momento: depois
+    itens:
+      - Procure trincas e paredes estufadas, que mostram risco de a casa desabar.
+      - Raspe a lama e tire o lixo do chão, das paredes, dos móveis e dos utensílios.
+      - Lave e desinfete o chão, as paredes, os objetos e as roupas que molharam.
+      - Evite contato com a água e a lama. Use luvas e botas ou, sem elas, dois sacos plásticos nas mãos e nos pés.
+      - Jogue fora comida e bebida que tiveram contato com a água.
+      - Não use água de poço ou de mina depois do alagamento. Ela pode estar contaminada.
+      - Não use aparelho elétrico que molhou. Há risco de choque e curto-circuito.
+      - Volte para casa durante o dia.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Alagamentos, p. 4" }
+  - momento: antes
+    itens:
+      - Conheça os lugares que costumam alagar na sua cidade e planeje rotas alternativas para dias de chuva.
+      - Guarde documentos e objetos de valor em saco plástico bem fechado, num lugar protegido e fácil de pegar.
+      - Coloque móveis e utensílios no alto.
+      - Desligue os aparelhos elétricos e o quadro geral de energia e feche o registro de entrada de água.
+      - Fique atento à subida da água, também à noite.
+      - Tenha lanterna e pilhas funcionando. Não use vela nem lamparina, pelo risco de incêndio.
+      - Monte um kit com água potável, roupas e remédios, para o caso de precisar sair rápido.
+      - Combine antes para onde ir se tiver que sair de casa, como a casa de parentes ou um abrigo indicado pelo governo local.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Alagamentos, p. 2" }
+  - momento: prevencao
+    itens:
+      - Pergunte à prefeitura se sua casa está em área de risco. No DF, procure a Administração Regional.
+      - Antes da época de chuva, limpe calhas e ralos.
+      - Avise o governo local sobre bueiros entupidos ou sem tampa.
+      - Leve o lixo para o lugar certo de descarte, longe de áreas que alagam.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Alagamentos, p. 2" }
+
+limpeza: true
+leptospirose: true
+ver_tambem: [corte, prego-enferrujado, vacina-tetano]

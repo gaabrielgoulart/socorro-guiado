@@ -29,3 +29,18 @@ dia_a_dia:
   - { id: torci-o-pe, nome: "Torci o pé ontem. O que fazer nos próximos dias?", arquivo: dia-a-dia/torci-o-pe.yaml, busca: "torção entorse tornozelo gelo inchado" }
   - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
   - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
+
+# Seção Desastres e clima (cartilhas "Como agir?" da Defesa Civil). "grupo" usa as chaves de textos-gerais.yaml > desastres > grupos.
+desastres:
+  - { id: alagamento, grupo: agua, nome: Alagamento, icone: alagamento, arquivo: desastres/alagamento.yaml, busca: "rua alagada água chuva carro boiando bueiro" }
+  - { id: chuvas-intensas, grupo: agua, nome: Chuva forte, icone: chuva, arquivo: desastres/chuvas-intensas.yaml, busca: "temporal tempestade chuvarada chuvas intensas raio" }
+  - { id: enxurrada, grupo: agua, nome: Enxurrada, icone: enxurrada, arquivo: desastres/enxurrada.yaml, busca: "correnteza água arrastando rua morro" }
+  - { id: inundacao, grupo: agua, nome: Inundação (enchente), icone: inundacao, arquivo: desastres/inundacao.yaml, busca: "enchente rio transbordou cheia lago" }
+  - { id: vendaval, grupo: vento, nome: Vendaval, icone: vento, arquivo: desastres/vendaval.yaml, busca: "vento forte ventania árvore caiu telhado destelhou" }
+  - { id: tornado, grupo: vento, nome: Tornado, icone: tornado, arquivo: desastres/tornado.yaml, busca: "redemoinho furacão ciclone vento" }
+  - { id: granizo, grupo: vento, nome: Granizo, icone: granizo, arquivo: desastres/granizo.yaml, busca: "chuva de pedra gelo pedras" }
+  - { id: onda-de-calor, grupo: seco, nome: Onda de calor, icone: sol, arquivo: desastres/onda-de-calor.yaml, busca: "calor forte quente temperatura alta insolação" }
+  - { id: baixa-umidade, grupo: seco, nome: Tempo seco (baixa umidade), icone: umidade, arquivo: desastres/baixa-umidade.yaml, busca: "seca ar seco umidade baixa nariz seco garganta" }
+  - { id: incendio-florestal, grupo: seco, nome: Incêndio no mato ou floresta, icone: incendio, arquivo: desastres/incendio-florestal.yaml, busca: "queimada fogo cerrado mato fumaça incêndio florestal" }
+  - { id: deslizamento, grupo: terreno, nome: Deslizamento de terra, icone: deslizamento, arquivo: desastres/deslizamento.yaml, busca: "barranco morro encosta desabamento terra rachadura" }
+  - { id: barragem, grupo: terreno, nome: Rompimento de barragem, icone: barragem, arquivo: desastres/barragem.yaml, busca: "barragem rompeu represa lama sirene" }

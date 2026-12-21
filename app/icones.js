@@ -24,7 +24,21 @@ window.ICONES = {
   livro: '<path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z"/><path d="M24 13v28"/>',
   info: '<circle cx="24" cy="24" r="18"/><path d="M24 22v12M24 15h.01"/>',
   mapa: '<path d="M24 44s14-14 14-24a14 14 0 0 0-28 0c0 10 14 24 14 24z"/><circle cx="24" cy="20" r="5"/>',
-  baixar: '<path d="M24 6v24M14 20l10 10 10-10M8 40h32"/>'
+  baixar: '<path d="M24 6v24M14 20l10 10 10-10M8 40h32"/>',
+  nuvem: '<path d="M14 34a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z"/><path d="M18 40l-2 4M26 40l-2 4M34 40l-2 4"/>',
+  chuva: '<path d="M14 28a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z"/><path d="M16 33l-3 7M24 33l-3 7M32 33l-3 7"/>',
+  alagamento: '<path d="M10 26h28M12 26V16h24v10"/><circle cx="17" cy="27" r="3"/><circle cx="31" cy="27" r="3"/><path d="M4 32c4 3 8 3 12 0s8-3 12 0 8 3 12 0 4-2 4-2M4 40c4 3 8 3 12 0s8-3 12 0 8 3 12 0"/>',
+  enxurrada: '<path d="M6 10c10 2 14 10 18 16s10 10 18 12"/><path d="M6 20c8 2 12 8 15 13s8 8 15 9M30 14l4-2M22 8l4-2"/>',
+  inundacao: '<path d="M10 24L24 12l14 12"/><path d="M14 22v10M34 22v10"/><path d="M4 32c4 3 8 3 12 0s8-3 12 0 8 3 12 0 4-2 4-2M4 40c4 3 8 3 12 0s8-3 12 0 8 3 12 0"/>',
+  vento: '<path d="M6 18h24a5 5 0 1 0-5-5M6 26h32a5 5 0 1 1-5 5M6 34h16"/>',
+  tornado: '<path d="M6 8h36M10 16h28M14 24h20M18 32h12M21 40h6"/>',
+  granizo: '<path d="M14 26a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z"/><circle cx="16" cy="34" r="2.5"/><circle cx="26" cy="38" r="2.5"/><circle cx="34" cy="32" r="2.5"/><circle cx="20" cy="43" r="1.5"/>',
+  sol: '<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/>',
+  umidade: '<path d="M24 6c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/><path d="M18 34l12-12M19 24h.01M29 33h.01"/>',
+  incendio: '<path d="M6 42h36"/><path d="M14 42V30l-5 6M14 34l5-5"/><path d="M30 42c-6 0-8-4-8-8 0-5 4-7 5-12 3 4 9 7 9 12 0 5-2 8-6 8z"/>',
+  deslizamento: '<path d="M4 40h40L22 12 4 30z"/><path d="M18 22l4 5-3 4 3 4M30 36h.01M36 38h.01M26 39h.01"/>',
+  barragem: '<path d="M6 12h10l6 30H6z"/><path d="M22 20c4 2 6 2 10 0s6-2 10 0M24 28c4 2 6 2 9 0s6-2 9 0M26 36c4 2 6 2 8 0s6-2 8 0"/>',
+  sair: '<path d="M20 8H10v32h10"/><path d="M22 24h18M32 16l8 8-8 8"/>'
 };
 
 window.icone = function (nome, viewBox) {

@@ -1,0 +1,46 @@
+# Desastres e clima: granizo.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Granizo" (Defesa Civil, 2021), p. 2 e 3 do PDF.
+
+id: granizo
+titulo: Granizo
+secao: desastres
+ilustracao: granizo.svg
+ilustracao_alt: Pedras de gelo caindo e pessoa abrigada embaixo de uma cobertura de concreto
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É chuva de pedras de gelo, com 5 mm ou mais. Quebra telhados e vidros, derruba árvores, danifica a rede
+    elétrica e deixa o chão escorregadio.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Granizo, p. 3" }
+
+secoes:
+  - momento: durante
+    itens:
+      - Procure um lugar firme, que aguente vento forte e não tenha risco de perder o telhado.
+      - Se estiver longe de casa e em lugar aberto, não se abrigue em construções frágeis.
+      - Não fique embaixo de árvores ou de estruturas de metal. Elas podem cair.
+      - Não estacione perto de torres de transmissão e placas.
+      - Ajude crianças, idosos e pessoas com dificuldade de locomoção que estejam perto.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Granizo, p. 2" }
+  - momento: depois
+    itens:
+      - Ande com cuidado. O granizo deixa o chão escorregadio.
+      - Não suba em telhado molhado. Há risco de queda.
+      - Se o telhado parecer que vai cair, saia na hora e avise as autoridades, como a Defesa Civil (199).
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Granizo, p. 2" }
+  - momento: prevencao
+    itens:
+      - Mantenha a estrutura da casa em bom estado, principalmente a madeira que segura o telhado.
+      - Mantenha as árvores do terreno saudáveis, podadas e longe da rede elétrica.
+      - Avise o governo local sobre árvores doentes na calçada. No DF, procure a Administração Regional.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Granizo, p. 2" }
+
+ver_tambem: [entorse, corte, arranhao-ralado]

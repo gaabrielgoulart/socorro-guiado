@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v7';
+var VERSAO = 'socorro-guiado-v8';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -10,6 +10,18 @@ var ARQUIVOS = [
   'app/estilo.css',
   'app/icones.js',
   'app/vendor/js-yaml.min.js',
+  'conteudo/desastres/alagamento.yaml',
+  'conteudo/desastres/baixa-umidade.yaml',
+  'conteudo/desastres/barragem.yaml',
+  'conteudo/desastres/chuvas-intensas.yaml',
+  'conteudo/desastres/deslizamento.yaml',
+  'conteudo/desastres/enxurrada.yaml',
+  'conteudo/desastres/granizo.yaml',
+  'conteudo/desastres/incendio-florestal.yaml',
+  'conteudo/desastres/inundacao.yaml',
+  'conteudo/desastres/onda-de-calor.yaml',
+  'conteudo/desastres/tornado.yaml',
+  'conteudo/desastres/vendaval.yaml',
   'conteudo/dia-a-dia/arranhei-ralei.yaml',
   'conteudo/dia-a-dia/cortei-ha-dias.yaml',
   'conteudo/dia-a-dia/curativo-aberto-ou-fechado.yaml',
@@ -43,10 +55,15 @@ var ARQUIVOS = [
   'ilustracoes/abelha.svg',
   'ilustracoes/adornos.svg',
   'ilustracoes/afastar.svg',
+  'ilustracoes/alagamento.svg',
+  'ilustracoes/baixa-umidade.svg',
+  'ilustracoes/barragem.svg',
+  'ilustracoes/chuvas-intensas.svg',
   'ilustracoes/cobertor.svg',
   'ilustracoes/cobrir.svg',
   'ilustracoes/copo-olho.svg',
   'ilustracoes/curativo.svg',
+  'ilustracoes/deslizamento.svg',
   'ilustracoes/dia-arranhei-ralei.svg',
   'ilustracoes/dia-cortei-ha-dias.svg',
   'ilustracoes/dia-curativo-aberto-ou-fechado.svg',
@@ -60,9 +77,13 @@ var ARQUIVOS = [
   'ilustracoes/dia-trocar-curativo.svg',
   'ilustracoes/dia-vacina-tetano.svg',
   'ilustracoes/enfaixar.svg',
+  'ilustracoes/enxurrada.svg',
   'ilustracoes/escovar-po.svg',
   'ilustracoes/ferrao.svg',
   'ilustracoes/gelo.svg',
+  'ilustracoes/granizo.svg',
+  'ilustracoes/incendio-florestal.svg',
+  'ilustracoes/inundacao.svg',
   'ilustracoes/lavar-olho.svg',
   'ilustracoes/lavar-sabao.svg',
   'ilustracoes/lente.svg',
@@ -76,6 +97,7 @@ var ARQUIVOS = [
   'ilustracoes/objeto-cravado.svg',
   'ilustracoes/observar.svg',
   'ilustracoes/olho.svg',
+  'ilustracoes/onda-de-calor.svg',
   'ilustracoes/parte-amputada.svg',
   'ilustracoes/pata.svg',
   'ilustracoes/pressionar.svg',
@@ -89,9 +111,11 @@ var ARQUIVOS = [
   'ilustracoes/termo-cornea.svg',
   'ilustracoes/termo-fratura.svg',
   'ilustracoes/termo-hemorragia.svg',
+  'ilustracoes/tornado.svg',
   'ilustracoes/torniquete.svg',
   'ilustracoes/unidade.svg',
-  'ilustracoes/vacina.svg'
+  'ilustracoes/vacina.svg',
+  'ilustracoes/vendaval.svg'
 ];
 
 self.addEventListener('install', function (e) {

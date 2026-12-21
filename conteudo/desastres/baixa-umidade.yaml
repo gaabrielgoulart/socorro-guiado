@@ -1,0 +1,45 @@
+# Desastres e clima: tempo seco (baixa umidade do ar).
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Baixa Umidade do Ar" (Defesa Civil, 2021), p. 2 e 3 do PDF.
+
+id: baixa-umidade
+titulo: Tempo seco (baixa umidade do ar)
+secao: desastres
+ilustracao: baixa-umidade.svg
+ilustracao_alt: Quarto com toalha molhada perto da cama, bacia com água, umidificador e copo de água
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    O ar muito seco resseca o nariz e a garganta, o que facilita crises de asma, alergias e infecções. Também
+    prende a poluição perto do chão e, com o calor, aumenta as queimadas. Com umidade entre 21% e 30%, a Defesa
+    Civil pode declarar estado de atenção; entre 12% e 20%, alerta; abaixo de 12%, emergência.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Baixa Umidade do Ar, p. 3" }
+
+secoes:
+  - momento: durante
+    titulo: Durante o tempo seco
+    itens:
+      - Beba bastante água, mesmo sem sede.
+      - Evite exercício ao ar livre e sol das 10h às 17h.
+      - Evite banho muito quente, que resseca mais a pele. Se precisar, use hidratante.
+      - Use umidificador em casa e no trabalho. Também servem bacias com água ou toalhas molhadas perto da cama.
+      - Evite aglomeração e ficar muito tempo em lugar fechado ou com ar-condicionado. O nariz e a garganta secos pegam infecção com mais facilidade.
+      - Se tiver problema para respirar, procure a UBS.
+      - Se vir fogo no mato, avise logo os Bombeiros (193), a Defesa Civil (199) ou a Polícia Militar (190).
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Baixa Umidade do Ar, p. 2" }
+  - momento: recomendacoes
+    titulo: Para respirar melhor
+    itens:
+      - Mantenha a casa limpa e arejada. O tempo seco aumenta poeira, ácaros e fungos.
+      - Limpe com pano úmido em vez de vassoura, para não levantar pó.
+      - Evite lugares com fumaça de cigarro.
+      - Não queime lixo nem faça queimada.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Baixa Umidade do Ar, p. 2" }
+
+ver_tambem: [onda-de-calor, incendio-florestal, sangramento-nasal]

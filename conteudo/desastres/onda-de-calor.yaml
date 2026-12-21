@@ -1,0 +1,46 @@
+# Desastres e clima: onda de calor.
+# Fonte conferida em 21/12/2026: cartilha "Como agir? Ondas de Calor" (Defesa Civil, 2021), p. 2 e 3 do PDF.
+# A cartilha não traz primeiros socorros para quem passa mal no calor. O site não acrescenta essa conduta
+# sem fonte do projeto; por isso indica 192 e a UBS.
+
+id: onda-de-calor
+titulo: Onda de calor
+secao: desastres
+ilustracao: onda-de-calor.svg
+ilustracao_alt: Pessoa de roupa leve sentada na sombra de uma árvore bebendo água
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É um período de calor extremo. Quando a temperatura do corpo passa de 40 °C, o suor deixa de dar conta,
+    o corpo não consegue se resfriar e perde muita água e sais. Crianças, idosos e pessoas com doença crônica
+    que tomam remédio todo dia correm mais risco.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 3" }
+
+secoes:
+  - momento: durante
+    titulo: Durante o calor
+    itens:
+      - Beba água a cada 2 horas, mesmo sem sede.
+      - Evite o sol nos horários mais quentes.
+      - Não faça exercício ou atividade pesada ao ar livre sem proteção.
+      - Nunca deixe criança ou idoso sozinho dentro de carro estacionado.
+      - Use roupas leves, claras e folgadas.
+      - Tome banho frio. Se for se banhar em rio ou lago, escolha lugar seguro, sem correnteza.
+      - Mantenha a casa fresca. Cubra as janelas durante o dia e use ventilador ou ar-condicionado nas horas mais quentes, com fiação segura.
+      - Prefira comida leve, como frutas e verduras.
+      - Acompanhe os alertas do tempo no rádio e na TV.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 2" }
+  - momento: antes
+    titulo: Quem tem doença crônica
+    itens:
+      - Se você tem doença crônica e toma remédio todo dia, converse com seu médico ou com a equipe da UBS sobre os cuidados no calor.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Ondas de Calor, p. 2" }
+
+ver_tambem: [quando-procurar, baixa-umidade]
