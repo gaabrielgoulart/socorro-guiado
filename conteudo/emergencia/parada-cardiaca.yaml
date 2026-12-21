@@ -1,0 +1,267 @@
+# Situação: parada cardíaca (parada cardiorrespiratória), com RCP feita por leigo
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-SBV 2025 (adulto, Kleinman et al.): S452 (Figura 2, algoritmo para leigos), S455 (reconhecimento),
+#     S456 (início da RCP pelo leigo), S458 (abertura da via aérea), S460 (posição), S462 (pausas e troca a cada 2 min),
+#     S463 (profundidade e frequência), S466 (ventilação), S469 (relação 30:2), S471 (RCP até o DEA)
+#   AHA-SBV-PED 2025 (bebê e criança, Joyner et al.): S425 (faixas de idade), S430 (via aérea), S434 (Figura 8,
+#     sequência para leigos), S437 (início e RCP convencional), S438 (componentes da RCP de qualidade),
+#     S440 (técnica no bebê e na criança), S442 (RCP até o choque), S443 (pás e atenuador pediátrico)
+#   AHA-PS 2024: e528 (posição de recuperação, rec. 8)
+#   SAMU-SP 2026: protocolo 029 (RCP no adulto, p. 207 e 208) e 058 (RCP em pediatria, p. 389 e 390)
+#
+# Divergências registradas:
+#   1. O SAMU-SP 058 (p. 389, item 4.16) traz 30:2 com 2 socorristas e 15:2 com 1. A AHA 2025 (S438, rec. 9)
+#      diz o contrário: 30:2 para um socorrista e 15:2 para dois. O site segue a AHA (regra do projeto) e,
+#      como se dirige ao leigo sozinho, usa sempre 30:2.
+#   2. Os protocolos do SAMU mandam o profissional checar pulso. Para o leigo, a AHA (S455 rec. 1; S437 rec. 1)
+#      manda não checar pulso: basta não responder e não respirar normalmente. O site segue a AHA.
+#   3. O SAMU-SP 058 (p. 390, item 4.24) indica pás infantis de 1 a 8 anos e pede apoio do SAV no bebê. Para o leigo,
+#      a AHA (S443, recs. 1 e 3; S434, Figura 8) manda usar o DEA também no bebê: pás infantis se houver,
+#      e as de adulto se não houver. O site segue a AHA.
+
+id: parada-cardiaca
+titulo: Parada cardíaca (RCP)
+secao: emergencia
+resumo: Desmaiou, não responde e não respira normalmente.
+nao_e_este_caminho: "Engasgo com a pessoa ainda acordada tem caminho próprio: veja Engasgo."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+# Toda parada cardíaca é vermelha: o SAMU sempre precisa ir.
+cor_padrao: vermelho
+motivo_padrao: "Parada cardíaca, ou pessoa desmaiada que não acorda, sempre precisa do SAMU."
+
+publico:
+  pergunta: Quem precisa de ajuda?
+  opcoes:
+    - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
+    - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
+    - { id: bebe, texto: Bebê, detalhe: "Menos de 1 ano" }
+  porque:
+    texto: >-
+      A técnica muda com a idade. O guia de bebê vale para menos de 1 ano, o de criança vai de 1 ano até a
+      puberdade (desenvolvimento dos seios ou pelos nas axilas) e, a partir daí, vale o do adulto. Na dúvida,
+      escolha o que parecer mais perto: começar logo importa mais que acertar a faixa.
+    fontes:
+      - { ref: AHA-SBV-PED-2025, local: "S425, faixas de idade" }
+
+passos:
+  - id: seguro
+    texto: Veja se o local é seguro para você.
+    detalhe: "Olhe se há trânsito, fogo, fio elétrico ou risco de desabar. Se não for seguro, não se aproxime e ligue 193."
+    ilustracao: rcp-local-seguro.svg
+    porque:
+      texto: >-
+        O primeiro passo de qualquer socorro é não virar a segunda vítima. Se o local for perigoso, chame os
+        Bombeiros e espere em lugar seguro.
+      fontes:
+        - { ref: SAMU-SP, local: "protocolo 029, p. 207, item 4.1" }
+        - { ref: AHA-PS-2024, local: "e528, rec. 4", classe: "1" }
+
+  - id: chamar
+    texto: Chame alto e toque nos ombros.
+    detalhe: "Pergunte: \"Você está bem?\". Se ela responder ou se mexer, não é parada cardíaca: fique com ela e ligue 192 se estiver mal."
+    ilustracao: rcp-chamar.svg
+    por_publico:
+      bebe:
+        texto: Chame alto e toque na sola do pé.
+        detalhe: "Se o bebê chorar ou se mexer, não é parada cardíaca: fique com ele e ligue 192 se estiver mal."
+    porque:
+      texto: >-
+        Quem está em parada cardíaca não responde. O leigo reconhece a parada só pela falta de resposta e pela
+        respiração ausente ou anormal, sem precisar sentir o pulso. No bebê, o estímulo é na sola do pé.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S455, rec. 1", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S437, rec. 1", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 058, p. 389, item 4.13" }
+
+  - id: respira
+    texto: Olhe o peito. A pessoa respira normalmente?
+    detalhe: "Olhe por até 10 segundos. Respiração rara, ruidosa ou só em suspiros (gasping) não é normal."
+    ilustracao: rcp-respira.svg
+    botao: "Não respira normalmente"
+    desvio:
+      texto: "Respira normalmente"
+      vai_para: lateral
+    porque:
+      texto: >-
+        Logo depois de uma parada, muita gente faz suspiros lentos e ruidosos (respiração agônica ou gasping).
+        Isso não é respirar e confunde quem socorre, que acaba atrasando a RCP. Se a pessoa não responde e não
+        respira normalmente, trate como parada cardíaca. Fazer compressões em quem não estava em parada traz
+        pouco risco; deixar de fazer em quem estava é muito pior.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S455, rec. 1 e texto de apoio", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S437, rec. 1", classe: "1" }
+
+  - id: ligar
+    texto: Ligue 192 no viva-voz e peça um DEA.
+    detalhe: "Se houver outra pessoa, peça que ela ligue e vá buscar o DEA (desfibrilador, o aparelho de choque de farmácias, shoppings e academias). Você já começa a RCP."
+    ilustracao: rcp-ligar.svg
+    porque:
+      texto: >-
+        Quem está sozinho deve chamar o SAMU primeiro e começar a RCP logo em seguida. Com o celular no viva-voz,
+        dá para fazer as duas coisas ao mesmo tempo, e o atendente ajuda a conduzir a RCP. O DEA (desfibrilador
+        externo automático) é o aparelho que pode reverter a parada com um choque.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S452, Figura 2; S456, recs. 2 e 3", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S434, Figura 8" }
+
+  - id: posicionar
+    texto: Deite a pessoa de costas em chão firme.
+    detalhe: "Ajoelhe ao lado do peito. Afaste ou abra a roupa do peito, se for rápido."
+    ilustracao: rcp-posicionar.svg
+    por_publico:
+      bebe:
+        texto: Deite o bebê de costas em superfície firme.
+        detalhe: "Pode ser o chão ou uma mesa. Fique de frente para o peito dele."
+    porque:
+      texto: >-
+        Comprimir sobre colchão ou sofá perde força, porque a superfície afunda junto. De costas e em superfície
+        firme, as compressões chegam à profundidade certa. Não perca tempo procurando o lugar ideal: o chão
+        resolve.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S460, recs. 3 e 4", classe: "1 e 2a" }
+        - { ref: AHA-SBV-PED-2025, local: "S441, rec. 1", classe: "2a" }
+
+  - id: maos
+    texto: Ponha as mãos no centro do peito.
+    detalhe: "Base de uma mão no meio do peito, sobre o osso do meio (esterno), e a outra mão por cima. Braços esticados, ombros sobre as mãos."
+    ilustracao: rcp-maos.svg
+    por_publico:
+      crianca:
+        detalhe: "Base de uma mão no meio do peito, sobre o osso do meio (esterno). Se precisar de mais força, ponha a outra mão por cima, como no adulto."
+      bebe:
+        texto: Ponha a base de uma mão no meio do peito do bebê.
+        detalhe: "Fica sobre o osso do meio do peito (esterno). Outra forma: abrace o peito com as duas mãos e aperte com os dois polegares juntos."
+        ilustracao: rcp-maos-bebe.svg
+    porque:
+      texto: >-
+        As mãos ficam no centro do peito, na metade de baixo do esterno. No bebê, a AHA 2025 deixou de indicar os
+        dois dedos: use a base de uma mão ou os dois polegares com as mãos em volta do peito, que afundam mais.
+        Na criança, pode ser uma ou duas mãos.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S460, rec. 2", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S440, recs. 1 e 2", classe: "1 e 2b" }
+        - { ref: SAMU-SP, local: "protocolo 029, p. 207, item 4.4.1" }
+
+  - id: comprimir
+    texto: Empurre forte e rápido, no ritmo do som.
+    detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo entre uma e outra. Não pare."
+    ilustracao: rcp-comprimir.svg
+    metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: false, aviso: "Se souber dar sopros, use o modo de 30 compressões e 2 sopros. Se não souber, faça só compressões." }
+    por_publico:
+      crianca:
+        detalhe: "Afunde cerca de 5 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
+        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Criança precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
+      bebe:
+        detalhe: "Afunde cerca de 4 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
+        ilustracao: rcp-maos-bebe.svg
+        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Bebê precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
+    porque:
+      texto: >-
+        A compressão faz o papel do coração e leva sangue ao cérebro. A frequência certa é de 100 a 120 por minuto
+        (o som toca 110). No adulto, afunde pelo menos 5 cm e não mais que 6 cm. Na criança e no bebê, afunde um
+        terço da altura do peito, cerca de 5 cm e 4 cm. Deixar o peito voltar todo permite que o coração se
+        encha de novo. Interrupções diminuem a chance de sobreviver, por isso não pare.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S463, recs. 1, 3 e 4", classe: "1, 2a e 2a" }
+        - { ref: AHA-SBV-PED-2025, local: "S438, recs. 3, 5 e 6", classe: "1, 2a e 2a" }
+        - { ref: SAMU-SP, local: "protocolo 029, p. 208, itens 4.4.2 a 4.4.5" }
+
+  - id: sopros
+    texto: "Se souber, dê 2 sopros a cada 30 compressões."
+    detalhe: "Incline a cabeça para trás e levante o queixo. Tape o nariz, cubra a boca com a sua e sopre por 1 segundo, até o peito subir. Volte logo às compressões."
+    ilustracao: rcp-sopros.svg
+    opcional: true
+    texto_pular: "Não sei ou não posso, pular"
+    por_publico:
+      bebe:
+        detalhe: "Incline a cabeça só um pouco e levante o queixo. Sopre de leve por 1 segundo, só até o peito subir. Volte logo às compressões."
+    porque:
+      texto: >-
+        No adulto, quem não sabe ou não quer dar sopros deve fazer só compressões, que já salvam vidas. Quem é
+        treinado pode somar 2 sopros a cada 30 compressões. Em bebês e crianças a parada costuma vir da falta de
+        ar, e a RCP com sopros dá melhor resultado; ainda assim, só compressões é melhor do que nada. Cada sopro
+        dura 1 segundo e basta para o peito subir. Pausa curta, de menos de 10 segundos.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S456, recs. 1 e 4; S458, rec. 1; S466, recs. 1, 2 e 4; S469, rec. 1", classe: "1, 2a e 2b" }
+        - { ref: AHA-SBV-PED-2025, local: "S430, rec. 1; S437, recs. 1 e 2; S438, recs. 4 e 9", classe: "1 e 2a" }
+
+  - id: dea
+    texto: Quando o DEA chegar, ligue e siga a voz dele.
+    detalhe: "Cole as pás no peito sem roupa, como mostra o desenho nelas. Ninguém toca na pessoa durante a análise e o choque. Depois, volte logo às compressões."
+    ilustracao: rcp-dea.svg
+    opcional: true
+    texto_pular: "Não tem DEA, pular"
+    por_publico:
+      crianca:
+        detalhe: "Use as pás infantis, se houver. Se não houver, use as de adulto, sem deixar uma encostar na outra. Ninguém toca na criança durante o choque. Depois, volte logo às compressões."
+      bebe:
+        detalhe: "Use as pás infantis, se houver. Se não houver, use as de adulto, sem deixar uma encostar na outra (uma pode ir nas costas). Ninguém toca no bebê durante o choque. Depois, volte logo às compressões."
+    porque:
+      texto: >-
+        O DEA analisa o ritmo do coração e só dá choque quando ele é necessário; ele fala o que fazer. A RCP
+        continua até o aparelho estar pronto e recomeça logo depois do choque. Em menores de 8 anos, o ideal é a
+        pá ou o modo infantil, que reduz a carga; sem eles, o DEA de adulto ainda pode salvar a vida.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S452, Figura 2; S471, rec. 1", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S434, Figura 8; S442, recs. 1 e 2; S443, recs. 1 e 3; S444, rec. 2", classe: "1 e 2b" }
+        - { ref: SAMU-SP, local: "protocolo 029, p. 208, itens 4.13 a 4.17" }
+
+  - id: continuar
+    texto: Não pare até a equipe chegar ou a pessoa acordar.
+    detalhe: "Se houver mais alguém, troquem quem comprime a cada 2 minutos. O som avisa. Se ela se mexer ou respirar normalmente, pare e deite de lado."
+    ilustracao: rcp-comprimir.svg
+    desvio:
+      texto: "Ela voltou a respirar normalmente"
+      vai_para: lateral
+    porque:
+      texto: >-
+        A RCP continua até a equipe do SAMU assumir. Comprimir cansa e a qualidade cai depois de uns 2 minutos,
+        por isso a troca a cada 2 minutos ajuda, com a menor pausa possível. Se a pessoa voltar a respirar
+        normalmente, ela vai para a posição de lado enquanto a ajuda chega.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S452, Figura 2; S462, rec. 4", classe: "2a" }
+        - { ref: AHA-SBV-PED-2025, local: "S434, Figura 8; S438, texto de apoio 7" }
+        - { ref: SAMU-SP, local: "protocolo 029, p. 212, item 4.44" }
+
+  - id: lateral
+    so_por_desvio: true
+    depois: fim
+    texto: Deite a pessoa de lado e ligue 192.
+    detalhe: "Vire de lado, com a cabeça apoiada no braço e a boca para baixo. Não faça isso se ela caiu ou levou pancada forte. Fique olhando a respiração."
+    ilustracao: rcp-lateral.svg
+    desvio:
+      texto: "Parou de respirar normalmente"
+      vai_para: ligar
+      perigo: true
+    porque:
+      texto: >-
+        Quem não acorda mas respira normalmente fica de lado (posição de recuperação). Assim a língua não fecha a
+        garganta e, se vomitar, o vômito sai pela boca. Em quem caiu ou levou pancada, pode haver lesão na coluna:
+        deixe na posição em que está, a não ser que corra perigo. O SAMU precisa vir do mesmo jeito. Se a
+        respiração parar ou ficar anormal, comece a RCP.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1, 2 e 8 (posição de lado só sem trauma)", classe: "1 e 2a" }
+        - { ref: AHA-SBV-2025, local: "S455, rec. 1", classe: "1" }
+
+final:
+  amarelo:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e528, rec. 2", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Continue a RCP até a equipe do SAMU assumir.
+      - Se o DEA estiver colado, deixe ligado e siga a voz dele.
+      - Se ela voltar a respirar normalmente, deite de lado e não saia de perto.
+      - Conte à equipe o que aconteceu e há quanto tempo começou a RCP.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S452, Figura 2; S471, rec. 1", classe: "1" }
+      - { ref: AHA-SBV-PED-2025, local: "S434, Figura 8" }
+      - { ref: AHA-PS-2024, local: "e528, rec. 8", classe: "2a" }

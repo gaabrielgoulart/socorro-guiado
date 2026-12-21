@@ -4,6 +4,8 @@
 # A ordem de Emergência agora segue a gravidade (planejamento, tela 2).
 
 emergencia:
+  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: coracao, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }
+  - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace" }
   - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
   - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
   - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }

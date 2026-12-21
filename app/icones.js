@@ -1,6 +1,8 @@
 /* Ícones em SVG (traço), usados nas grades, faixas de cor e botões.
    Para acrescentar um ícone, crie uma chave nova com o conteúdo interno do <svg viewBox="0 0 48 48">. */
 window.ICONES = {
+  coracao: '<path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/><path d="M10 24h8l3-6 4 12 3-6h10"/>',
+  engasgo: '<circle cx="24" cy="14" r="8"/><path d="M18 22v4M30 22v4M10 44c0-10 6-16 14-16s14 6 14 16"/><path d="M16 30l8 4 8-4"/>',
   gota: '<path d="M24 6c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/>',
   chama: '<path d="M24 5c2 8 10 11 10 22a10 10 0 0 1-20 0c0-6 3-9 5-12 1 4 3 6 5 6-2-6-1-11 0-16z"/><path d="M24 30c2 2 4 4 4 7a4 4 0 0 1-8 0c0-3 2-5 4-7z"/>',
   frasco: '<path d="M19 6h10M21 6v12L11 38a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 18V6"/><path d="M15 30h18"/>',

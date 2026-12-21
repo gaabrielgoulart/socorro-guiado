@@ -1,0 +1,237 @@
+# Situação: engasgo (obstrução das vias aéreas por corpo estranho, OVACE)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-SBV 2025 (adulto): S453 (Figura 3, algoritmo de engasgo no adulto), S472 (engasgo no adulto acordado,
+#     recs. 1 a 3 e texto de apoio sobre lesões das compressões abdominais), S473 (adulto desacordado e
+#     situações especiais: gestante e quem não dá para abraçar)
+#   AHA-SBV-PED 2025: S431 e S432 (engasgo em bebê e criança, recs. 1 a 7, Figuras 3 a 7)
+#   SAMU-SP 2026: protocolo 028 (OVACE no adulto, p. 202 a 205) e 057 (OVACE na criança, p. 379 a 384)
+#
+# Mudança da AHA 2025 que o site segue: no adulto e na criança, a sequência começa por 5 tapas nas costas e
+# depois 5 compressões abdominais (antes era só compressão abdominal). No bebê, 5 tapas nas costas e
+# 5 compressões no peito com a base de uma mão (antes eram dois dedos). Nunca compressão abdominal no bebê.
+# O SAMU-SP 2026 (protocolos 028 e 057) já segue essa sequência.
+
+id: engasgo
+titulo: Engasgo
+secao: emergencia
+resumo: Comida ou objeto preso na garganta, sem conseguir respirar.
+nao_e_este_caminho: "Se a pessoa já desmaiou e não respira normalmente, vá direto para Parada cardíaca (RCP)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+publico:
+  pergunta: Quem está engasgado?
+  opcoes:
+    - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
+    - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
+    - { id: bebe, texto: Bebê, detalhe: "Menos de 1 ano" }
+  porque:
+    texto: >-
+      A manobra muda com a idade. No bebê (menos de 1 ano) nunca se aperta a barriga, porque pode machucar os
+      órgãos dele. Da criança de 1 ano em diante, a sequência é a mesma do adulto, com menos força.
+    fontes:
+      - { ref: AHA-SBV-PED-2025, local: "S425, faixas de idade; S431, recs. 2 e 3", classe: "1" }
+
+passos:
+  - id: avaliar
+    texto: A pessoa consegue tossir com força ou falar?
+    detalhe: "Engasgo grave: tosse fraca ou sem som, não consegue falar, leva as mãos ao pescoço, fica roxa."
+    ilustracao: engasgo-sinal.svg
+    botao: "Não, quase sem som ou ficando roxa"
+    desvio:
+      texto: "Sim, tosse com força ou fala"
+      vai_para: tossir
+    por_publico:
+      bebe:
+        texto: O bebê consegue tossir com força ou chorar?
+        detalhe: "Engasgo grave: tosse fraca ou sem som, não chora, faz esforço para respirar, fica roxo."
+        botao: "Não, quase sem som ou ficando roxo"
+        desvio:
+          texto: "Sim, tosse com força ou chora"
+          vai_para: tossir
+    porque:
+      texto: >-
+        No engasgo leve o ar ainda passa: a pessoa tosse com força e faz sons, e a própria tosse costuma tirar o
+        objeto. No engasgo grave o ar não passa: a tosse fica fraca ou some, a pessoa não fala nem chora, pode
+        ficar roxa (cianose) e perder a consciência. Só o engasgo grave pede tapas e compressões.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S453, Figura 3; S472, rec. 3", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, rec. 1 e texto de apoio", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 201, item 1.1" }
+
+  - id: tossir
+    so_por_desvio: true
+    texto: Deixe tossir e fique junto.
+    detalhe: "Não bata nas costas nem aperte a barriga enquanto a tosse for forte. Incentive a tossir."
+    ilustracao: engasgo-tossir.svg
+    botao: "A tosse resolveu"
+    desvio:
+      texto: "Piorou: tosse fraca, sem som ou ficando roxa"
+      vai_para: ligar
+      perigo: true
+    porque:
+      texto: >-
+        Enquanto o ar passa, a tosse é a forma mais eficaz de expulsar o objeto. Mexer nessa hora pode piorar.
+        Fique observando: se aparecerem sinais de engasgo grave, comece as manobras.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S472, rec. 3", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, rec. 1", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 202, item 4.3; protocolo 057, p. 379, item 4.3" }
+
+  - id: ligar
+    texto: Grite por ajuda e peça para ligarem 192.
+    detalhe: "Se estiver sozinho, ligue 192 no viva-voz e comece logo as manobras."
+    ilustracao: rcp-ligar.svg
+    porque:
+      texto: >-
+        Engasgo grave pode virar parada cardíaca em poucos minutos, por isso o SAMU precisa ser chamado logo.
+        As manobras começam sem esperar a ambulância.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S472, rec. 2", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S433, texto de apoio 3" }
+
+  - id: costas
+    texto: Dê 5 tapas fortes nas costas.
+    detalhe: "Fique atrás e um pouco de lado. Apoie o peito com uma mão e incline a pessoa para a frente. Bata com a base da outra mão entre as escápulas."
+    ilustracao: engasgo-costas.svg
+    por_publico:
+      bebe:
+        texto: Deite o bebê de bruços no braço e dê 5 tapas nas costas.
+        detalhe: "Segure o queixo com a mão, sem apertar o pescoço. Apoie o braço na coxa, com a cabeça mais baixa que o corpo. Bata com a base da outra mão entre as escápulas."
+        ilustracao: engasgo-bebe-costas.svg
+    porque:
+      texto: >-
+        A AHA 2025 passou a começar pelos tapas nas costas. Um estudo com mais de 700 casos mostrou que eles
+        desengasgam com mais frequência e machucam menos que as compressões na barriga. No bebê, a cabeça mais
+        baixa ajuda o objeto a sair.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S472, rec. 1 e texto de apoio", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, recs. 2 e 3; S432, texto de apoio", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 202, item 4.5.1; protocolo 057, p. 379 e 380, itens 4.5 a 4.7 e 4.11 e 4.12" }
+
+  - id: compressoes
+    texto: Dê 5 compressões na barriga.
+    detalhe: "Abrace por trás. Mão fechada acima do umbigo e abaixo das costelas, a outra por cima. Puxe para dentro e para cima, com força."
+    ilustracao: engasgo-barriga.svg
+    por_publico:
+      bebe:
+        texto: Vire o bebê de barriga para cima e dê 5 compressões no peito.
+        detalhe: "Apoie no outro braço, com a cabeça mais baixa. Aperte o meio do peito com a base de uma mão. Nunca aperte a barriga do bebê."
+        ilustracao: engasgo-bebe-peito.svg
+    porque:
+      texto: >-
+        A compressão empurra o ar dos pulmões para cima e ajuda a expulsar o objeto. Em grávida no fim da
+        gestação ou em quem não dá para abraçar, as 5 compressões são no meio do peito. No bebê, nunca na barriga,
+        porque pode lesar órgãos: a AHA 2025 indica compressões no peito com a base de uma mão.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S472, rec. 1; S473, situações especiais, recs. 1 e 2", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, recs. 2 e 3", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 202 e 203, itens 4.5.2 e 4.6; protocolo 057, p. 379 e 380, itens 4.8 e 4.13" }
+
+  - id: repetir
+    texto: Repita 5 tapas e 5 compressões até o objeto sair.
+    detalhe: "Não enfie o dedo na boca para procurar o objeto. Só tire se ele aparecer e der para pegar."
+    ilustracao: engasgo-costas.svg
+    botao: "O objeto saiu"
+    desvio:
+      texto: "Desmaiou ou parou de responder"
+      vai_para: desmaiou
+      cor: vermelho
+      motivo: "A pessoa desmaiou durante o engasgo."
+      perigo: true
+    por_publico:
+      bebe:
+        texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
+        ilustracao: engasgo-bebe-costas.svg
+    porque:
+      texto: >-
+        As manobras se repetem até o objeto sair ou a pessoa desmaiar. Procurar o objeto com o dedo às cegas
+        pode empurrá-lo mais para dentro e machucar a garganta. Só retire o que estiver visível.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S472, rec. 1; S473, rec. 3", classe: "1 e 3 (dano)" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, recs. 2 e 3; S432, rec. 7", classe: "1 e 3 (dano)" }
+
+  - id: desmaiou
+    so_por_desvio: true
+    depois: fim
+    texto: Deite no chão e comece a RCP.
+    detalhe: "Comece pelas compressões, sem procurar pulso. Antes dos sopros, olhe a boca e tire o objeto só se ele aparecer."
+    ilustracao: rcp-comprimir.svg
+    atalho:
+      texto: Abrir a RCP com o som de compressões
+      situacao: parada-cardiaca
+      passo: posicionar
+    porque:
+      texto: >-
+        Quando quem está engasgado desmaia, o tratamento passa a ser a RCP, começando pelas compressões. Elas
+        também ajudam a deslocar o objeto. Antes de cada sopro, olhe a boca: se o objeto estiver visível, retire.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S453, Figura 3; S473, recs. 1 e 2", classe: "1" }
+        - { ref: AHA-SBV-PED-2025, local: "S431, rec. 4; S432, rec. 5", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 204, itens 4.7 a 4.10" }
+
+perguntas:
+  - id: como-passou
+    texto: Como o engasgo passou?
+    opcoes:
+      - { texto: "Só com a tosse", cor: verde }
+      - { texto: "Precisei dar tapas ou compressões", cor: amarelo }
+      - { texto: "Ainda não passou", cor: vermelho, vai_para: fim }
+    porque:
+      texto: >-
+        Quando a tosse resolve sozinha, basta observar. As compressões na barriga ou no peito podem causar
+        lesões internas, mesmo quando dão certo; por isso, depois delas, a pessoa precisa ser avaliada. Se o
+        engasgo não passou, o SAMU precisa vir.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S453, Figura 3; S472, recs. 2 e 3 e texto de apoio", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 028, p. 205, itens 4.13 a 4.15" }
+
+  - id: respira-bem
+    texto: Agora a pessoa respira bem e está acordada?
+    opcoes:
+      - { texto: "Sim", cor: verde }
+      - { texto: "Não: falta de ar, chiado, roxa ou sonolenta", cor: vermelho }
+    porque:
+      texto: >-
+        Falta de ar, pele roxa (cianose) ou sonolência são sinais de que o ar ainda não passa bem ou de que o
+        cérebro ficou sem oxigênio. Isso pede o SAMU.
+      fontes:
+        - { ref: AHA-SBV-2025, local: "S453, Figura 3 (sinais de engasgo grave)" }
+        - { ref: AHA-SBV-PED-2025, local: "S432, Figura 6 (sinais de engasgo grave)" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Deixe a pessoa descansar e fique por perto por um tempo.
+      - Observe se volta a tossir forte, faltar ar ou mudar de cor.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S472, rec. 3", classe: "1" }
+  amarelo:
+    o_que_fazer:
+      - Se o 192 foi chamado, avise que o objeto saiu e siga o que o atendente disser.
+      - "Mesmo se a pessoa parecer bem, ela precisa ser avaliada hoje: as compressões podem machucar por dentro."
+      - Se piorar, ligue 192.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S453, Figura 3; S472, texto de apoio" }
+      - { ref: SAMU-SP, local: "protocolo 028, p. 205, itens 4.13 a 4.15" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Se ainda está engasgada e acordada, continue os 5 tapas e as 5 compressões.
+      - Se desmaiou, faça RCP até a equipe chegar.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S453, Figura 3; S472, recs. 1 e 2; S473, rec. 1", classe: "1" }
+      - { ref: AHA-SBV-PED-2025, local: "S431, recs. 2 a 4", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Tosse que volta forte ou não passa
+      - Falta de ar ou chiado ao respirar
+      - Lábios ou pele arroxeados
+      - Sonolência ou confusão
+      - Dor forte na barriga ou no peito depois das compressões
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S453, Figura 3 (sinais de engasgo grave); S472, texto de apoio (lesões das compressões)" }

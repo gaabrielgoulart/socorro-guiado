@@ -141,6 +141,29 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 .crono .crono-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .crono .btn { min-height: 52px; font-size: 18px; }
 .crono.fim output { color: var(--verde); }
+/* Metrônomo de compressões (RCP) */
+.metro { text-align: center; margin: 12px 0; padding: 14px; background: var(--fundo2); border-radius: var(--raio); }
+.metro-bola {
+  width: 150px; height: 150px; margin: 4px auto 8px; border-radius: 50%;
+  background: var(--vermelho); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 0 rgba(179, 0, 27, .5);
+}
+.metro-bola span { font-size: 54px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.metro-bola small { font-size: 17px; font-weight: 700; }
+.metro-bola.bate { animation: metro-bate .3s ease-out; }
+.metro-bola.sopro { background: var(--azul); }
+@keyframes metro-bate {
+  0% { transform: scale(1.12); box-shadow: 0 0 0 0 rgba(179, 0, 27, .55); }
+  100% { transform: scale(1); box-shadow: 0 0 0 18px rgba(179, 0, 27, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .metro-bola.bate { animation: none; } }
+.metro-tempo { font-size: 19px; margin: 0 0 8px; }
+.metro-tempo output { font-weight: 800; font-variant-numeric: tabular-nums; }
+.metro .crono-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.metro .btn { min-height: 52px; font-size: 18px; }
+.metro .metro-modo { margin-top: 8px; width: 100%; font-size: 16px; min-height: 48px; }
+.btn-publico { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; }
+.btn-publico small { font-weight: 400; font-size: 16px; color: var(--tinta2); }
 .cronochip {
   position: fixed; right: 12px; top: calc(var(--barra-sos) + 10px); z-index: 18;
   background: var(--azul); color: #fff; padding: 8px 12px; border-radius: 999px;
