@@ -23,6 +23,8 @@ function varrer(obj, arq) {
   }
 }
 ['fontes.yaml', 'textos-gerais.yaml', 'glossario.yaml'].forEach(function (a) { varrer(ler(a), a); });
+function conferirIlustracao(arq, nome) { if (nome && !fs.existsSync(path.join(raiz, 'ilustracoes', nome))) erro(arq, 'ilustração não existe: ' + nome); }
+(ler('glossario.yaml').termos || []).forEach(function (t) { conferirIlustracao('glossario.yaml', t.ilustracao); });
 indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
   var o;
@@ -31,7 +33,8 @@ indice.emergencia.concat(indice.dia_a_dia).forEach(function (s) {
   varrer(o, s.arquivo);
   (o.ver_tambem || (o.final && o.final.ver_tambem) || []).forEach(function (v) { if (!ids[v]) erro(s.arquivo, 'ver_tambem inexistente: ' + v); });
   (o.nao_vale_para || []).forEach(function (n) { if (n.link && !ids[n.link]) erro(s.arquivo, 'link inexistente: ' + n.link); });
-  (o.passos || []).forEach(function (p) { if (p.ilustracao && !fs.existsSync(path.join(raiz, 'ilustracoes', p.ilustracao))) erro(s.arquivo, 'ilustração não existe: ' + p.ilustracao); });
+  conferirIlustracao(s.arquivo, o.ilustracao);
+  (o.passos || []).forEach(function (p) { conferirIlustracao(s.arquivo, p.ilustracao); });
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
   if (o.secao === 'emergencia') ['amarelo', 'vermelho'].forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });

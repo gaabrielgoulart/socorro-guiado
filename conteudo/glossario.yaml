@@ -1,44 +1,58 @@
 # Glossário: termos técnicos usados no site, em linguagem simples.
 # Cada termo tem fonte. Para acrescentar, copie um bloco.
+# Cada termo pode ter "ilustracao: nome.svg" (pasta ilustracoes/), mostrada no glossário.
 
 termos:
   - termo: Anafilaxia
+    ilustracao: termo-anafilaxia.svg
     explicacao: "Reação alérgica grave e rápida, que pode causar falta de ar, inchaço na garganta, queda da pressão e desmaio. É emergência: ligue 192."
     fonte: { ref: AHA-PS-2024, local: "e544, texto de fundo" }
   - termo: Antisséptico
+    ilustracao: termo-antisseptico.svg
     explicacao: "Produto que mata micróbios na pele, como álcool, iodo (povidona-iodo) e clorexidina."
     fonte: { ref: AHA-PS-2024, local: "e566, rec. 3" }
   - termo: Avulsão
+    ilustracao: termo-avulsao.svg
     explicacao: "Ferida em que um pedaço de pele ou de tecido é arrancado."
     fonte: { ref: SAMU-MS, local: "BT14" }
   - termo: Amputação
+    ilustracao: parte-amputada.svg
     explicacao: "Perda de uma parte do corpo (dedo, mão, pé). A parte deve ser guardada em pano úmido, dentro de saco plástico, sobre gelo, sem contato direto com o gelo."
     fonte: { ref: SAMU-MS, local: "BT14, item 9" }
   - termo: Choque
+    ilustracao: termo-choque.svg
     explicacao: "Situação em que falta sangue e oxigênio para os órgãos. Sinais: pele fria, úmida e pálida, pulso rápido, confusão."
     fonte: { ref: SAMU-MS, local: "BT4" }
   - termo: CIATox
+    ilustracao: termo-ciatox.svg
     explicacao: "Centro de Informação e Assistência Toxicológica. Orienta em casos de intoxicação e de produtos químicos. Disque-Intoxicação: 0800 722 6001."
     fonte: { ref: PRC-3-2017, local: "Anexo III, art. 12-A" }
   - termo: Córnea
+    ilustracao: termo-cornea.svg
     explicacao: "Camada transparente na frente do olho. Esfregar o olho com cisco pode arranhá-la."
     fonte: { ref: AHA-PS-2024, local: "e575, texto de apoio 4 e 5" }
   - termo: Curativo oclusivo
+    ilustracao: dia-cortei-ha-dias.svg
     explicacao: "Curativo que veda a ferida e mantém a umidade, como filme transparente, curativo de gel ou vaselina com gaze por cima."
     fonte: { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
   - termo: Entorse
+    ilustracao: enfaixar.svg
     explicacao: "Torção brusca de uma articulação além do movimento normal, que estica ou rompe ligamentos."
     fonte: { ref: CBMDF, local: "p. 128" }
   - termo: Epistaxe
+    ilustracao: nariz.svg
     explicacao: "Nome técnico do sangramento no nariz."
     fonte: { ref: AHA-PS-2024, local: "e576, texto de fundo" }
   - termo: Escoriação
+    ilustracao: dia-arranhei-ralei.svg
     explicacao: "Nome técnico do ralado: ferida em que só a camada de fora da pele é raspada."
     fonte: { ref: AHA-PS-2024, local: "e566, texto de fundo" }
   - termo: Fratura
+    ilustracao: termo-fratura.svg
     explicacao: "Osso quebrado. Sinais: deformidade, inchaço, mancha roxa, dor forte ao mexer, osso aparecendo."
     fonte: { ref: AHA-PS-2024, local: "e570, texto de fundo" }
   - termo: Hemorragia
+    ilustracao: termo-hemorragia.svg
     explicacao: "Sangramento. Hemorragia grave é a que jorra, forma poça ou não para com pressão."
     fonte: { ref: AHA-PS-2024, local: "e563, texto de fundo" }
   - termo: Hipotermia
@@ -48,6 +62,7 @@ termos:
     explicacao: "Falta de sangue em uma parte do corpo, por exemplo por anel ou faixa apertada demais."
     fonte: { ref: AHA-PS-2024, local: "e572, texto de apoio 3" }
   - termo: Profilaxia pós-exposição
+    ilustracao: dia-vacina-tetano.svg
     explicacao: "Cuidados depois de um acidente para evitar uma doença, como a vacina contra raiva depois de mordida."
     fonte: { ref: GVS-V3, local: "Raiva, p. 1107" }
   - termo: Queimadura de primeiro grau
@@ -60,11 +75,13 @@ termos:
     explicacao: "Pele branca, escura ou dura, com pouca dor. Destrói todas as camadas da pele e sempre precisa de avaliação."
     fonte: { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
   - termo: Raiva
+    ilustracao: pata.svg
     explicacao: "Doença causada por vírus que passa pela saliva de mamíferos infectados. Depois que aparecem os sintomas, quase sempre leva à morte. A vacina depois do acidente previne."
     fonte: { ref: GVS-V3, local: "Raiva, p. 1107 a 1112" }
   - termo: Tétano
     explicacao: "Doença grave causada pela toxina de uma bactéria que vive na terra e na poeira e entra por feridas. É prevenida pela vacina."
     fonte: { ref: GVS-V1, local: "Tétano acidental, p. 325" }
   - termo: Torniquete
+    ilustracao: torniquete.svg
     explicacao: "Faixa larga apertada entre a ferida e o tronco para parar sangramento grave de braço ou perna. Só é usado quando a pressão direta não basta."
     fonte: { ref: AHA-PS-2024, local: "e564, recs. 1 a 3" }

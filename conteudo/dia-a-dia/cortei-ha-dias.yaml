@@ -9,6 +9,7 @@
 id: cortei-ha-dias
 titulo: "Me cortei há alguns dias. Como ajudar a cicatrizar?"
 secao: dia-a-dia
+ilustracao: dia-cortei-ha-dias.svg
 vale_para: "Cortes pequenos e rasos, já sem sangramento, que não precisaram de pontos."
 revisao:
   status: rascunho
