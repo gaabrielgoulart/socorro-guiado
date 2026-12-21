@@ -1,0 +1,31 @@
+# Lista do que aparece nas telas de escolha, na ordem em que aparece.
+# "arquivo" aponta para o YAML da situação ou do item. Item sem arquivo aparece como "Em breve" e não abre.
+# "busca" traz palavras que a pessoa pode digitar na busca (sinônimos e termos populares).
+# A ordem de Emergência agora segue a gravidade (planejamento, tela 2).
+
+emergencia:
+  - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
+  - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
+  - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }
+  - { id: mordida-animal, nome: Mordida de animal, icone: pata, arquivo: emergencia/mordida-animal.yaml, busca: "cachorro cão gato morcego macaco mordeu mordedura arranhão de gato raiva" }
+  - { id: picada-abelha, nome: Picada de abelha, icone: abelha, arquivo: emergencia/picada-abelha.yaml, busca: "abelha vespa marimbondo ferrão ferroada enxame alergia picou inseto" }
+  - { id: prego-enferrujado, nome: Prego ou objeto enferrujado, icone: prego, arquivo: emergencia/prego-enferrujado.yaml, busca: "pisei prego ferrugem arame furo perfuração metal tétano" }
+  - { id: corte, nome: Corte, icone: corte, arquivo: emergencia/corte.yaml, busca: "cortei faca vidro lata navalha estilete talho pontos" }
+  - { id: arranhao-ralado, nome: Arranhão e ralado, icone: arranhao, arquivo: emergencia/arranhao-ralado.yaml, busca: "ralei arranhei tombo queda bicicleta joelho ralado escoriação asfalto" }
+  - { id: entorse, nome: Torção (entorse), icone: tornozelo, arquivo: emergencia/entorse.yaml, busca: "torci o pé tornozelo virou joelho punho torção luxação fratura osso" }
+  - { id: cisco-olho, nome: Cisco no olho, icone: olho, arquivo: emergencia/cisco-olho.yaml, busca: "olho areia poeira cílio sujeira no olho corpo estranho lente" }
+  - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "nariz sangrando epistaxe hemorragia nasal sangue no nariz" }
+
+dia_a_dia:
+  - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, busca: "cicatrizar cicatrização corte casca" }
+  - { id: arranhei-ralei, nome: "Me arranhei ou me ralei. O que faço em casa?", arquivo: dia-a-dia/arranhei-ralei.yaml, busca: "arranhão ralado escoriação" }
+  - { id: ponta-do-dedo, nome: "Arranquei a ponta do dedo e está ardendo. E agora?", arquivo: dia-a-dia/ponta-do-dedo.yaml, busca: "dedo ponta pele arrancada ardendo ralador avulsão" }
+  - { id: curativo-aberto-ou-fechado, nome: "Curativo aberto ou fechado?", arquivo: dia-a-dia/curativo-aberto-ou-fechado.yaml, busca: "curativo deixar respirar ar aberto fechado oclusivo" }
+  - { id: trocar-curativo, nome: "Como trocar o curativo", arquivo: dia-a-dia/trocar-curativo.yaml, busca: "troca curativo gaze limpar ferida" }
+  - { id: ferida-infeccionou, nome: "Como saber se a ferida infeccionou", arquivo: dia-a-dia/ferida-infeccionou.yaml, busca: "infecção infeccionou pus inflamação vermelho febre" }
+  - { id: queimadura-em-casa, nome: "Queimei a pele em casa. Como cuidar nos próximos dias?", arquivo: dia-a-dia/queimadura-em-casa.yaml, busca: "queimadura bolha cuidar casa pomada" }
+  - { id: o-que-nao-colocar, nome: "O que não colocar na ferida ou na queimadura", arquivo: dia-a-dia/o-que-nao-colocar.yaml, busca: "pasta de dente manteiga pó de café álcool água oxigenada iodo mertiolate gelo" }
+  - { id: vacina-tetano, nome: "Preciso tomar vacina contra tétano?", arquivo: dia-a-dia/vacina-tetano.yaml, busca: "tétano vacina antitetânica reforço caderneta dT" }
+  - { id: torci-o-pe, nome: "Torci o pé ontem. O que fazer nos próximos dias?", arquivo: dia-a-dia/torci-o-pe.yaml, busca: "torção entorse tornozelo gelo inchado" }
+  - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
+  - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }

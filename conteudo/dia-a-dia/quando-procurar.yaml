@@ -1,0 +1,76 @@
+# Item de Cuidados do dia a dia: quando procurar a UBS, a UPA ou ligar 192
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   PRC 3/2017, Anexo III: art. 6º (Atenção Básica), art. 7º (SAMU 192), art. 10 (UPA 24h), art. 12-A (CIATox)
+#   AHA-PS 2024 (sinais de gravidade de cada situação, páginas indicadas)
+#
+# Regra do projeto: fluxo no SUS segue o Ministério da Saúde.
+
+id: quando-procurar
+titulo: "Quando procurar a UBS, a UPA ou ligar 192"
+secao: dia-a-dia
+vale_para: "Para decidir para onde ir depois de um ferimento ou acidente."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Ligue 192 quando houver risco à vida ou a uma parte do corpo. Vá à UPA 24h quando precisar de atendimento
+    no mesmo dia e a UBS estiver fechada ou o caso piorar. Procure a UBS para feridas que precisam de avaliação
+    sem pressa, curativos, vacina e sinais de infecção.
+  fontes:
+    - { ref: PRC-3-2017, local: "Anexo III, arts. 6º, 7º e 10" }
+
+termos:
+  - termo: UBS
+    explicacao: "Unidade Básica de Saúde, o posto de saúde. Faz o primeiro cuidado às urgências de menor gravidade, curativos e vacinas, e encaminha quando precisa."
+    fonte: { ref: PRC-3-2017, local: "Anexo III, art. 6º" }
+  - termo: UPA 24h
+    explicacao: "Unidade de Pronto Atendimento. Fica entre a UBS e o hospital e atende quadros agudos a qualquer hora."
+    fonte: { ref: PRC-3-2017, local: "Anexo III, art. 10" }
+  - termo: SAMU 192
+    explicacao: "Serviço de Atendimento Móvel de Urgência. A ligação é gratuita; um profissional orienta e, se precisar, a ambulância vai até a vítima."
+    fonte: { ref: PRC-3-2017, local: "Anexo III, art. 7º" }
+  - termo: CIATox
+    explicacao: "Centro de Informação e Assistência Toxicológica. Orienta por telefone em casos de intoxicação e produtos químicos. Disque-Intoxicação: 0800 722 6001."
+    fonte: { ref: PRC-3-2017, local: "Anexo III, art. 12-A" }
+
+secoes:
+  - titulo: "Vermelho: ligue 192 (ou 193)"
+    cor: vermelho
+    itens:
+      - Sangramento que jorra ou não para com pressão.
+      - Falta de ar, inchaço na boca ou na garganta, desmaio ou confusão.
+      - Queimadura grande, no rosto com fuligem, ou depois de incêndio em lugar fechado.
+      - Parte do corpo arrancada, osso aparecendo ou membro roxo e frio.
+      - Objeto cravado no corpo ou no olho, ferida no peito ou na barriga.
+      - "Ligue 193 (Bombeiros) para fogo, vazamento de produto, vítima presa ou resgate."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, e564, e544, e570, e572 e e575" }
+      - { ref: PRC-3-2017, local: "Anexo III, art. 7º" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77 e 81 (Bombeiros)" }
+  - titulo: "Amarelo: UBS ou UPA no mesmo dia"
+    cor: amarelo
+    itens:
+      - Corte fundo, com bordas abertas, ou que volta a sangrar.
+      - Mordida ou arranhão de animal (sempre no mesmo dia, pela raiva).
+      - Queimadura com bolha maior que a palma da mão ou em rosto, mãos, pés, genitais ou articulação.
+      - Torção em que não consegue apoiar o pé.
+      - Cisco que não sai ou sensação de cisco que continua.
+      - Sangramento no nariz que não para com 15 minutos de pressão.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1107" }
+      - { ref: AHA-PS-2024, local: "e566, e569, e572, e575 e e576" }
+  - titulo: "Verde: cuide em casa e procure a UBS se precisar"
+    cor: verde
+    itens:
+      - Arranhão, ralado ou corte pequeno e limpo.
+      - Queimadura pequena, sem bolha ou com bolha menor que a palma da mão, fora dos lugares de risco.
+      - Para trocar curativo, ver sinais de infecção e atualizar a vacina contra tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566 e e572" }
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+ver_tambem: [vacina-tetano, ferida-infeccionou]

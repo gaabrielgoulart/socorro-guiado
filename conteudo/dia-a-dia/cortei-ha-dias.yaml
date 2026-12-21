@@ -1,0 +1,95 @@
+# Item de Cuidados do dia a dia: me cortei há alguns dias, como ajudar a cicatrizar?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (recs. 1, 3, 4 e 5) e e567 (texto de apoio 4)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+#
+# Lacuna conhecida: as fontes do projeto não trazem prazos de cicatrização nem frequência de troca.
+
+id: cortei-ha-dias
+titulo: "Me cortei há alguns dias. Como ajudar a cicatrizar?"
+secao: dia-a-dia
+vale_para: "Cortes pequenos e rasos, já sem sangramento, que não precisaram de pontos."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Mantenha o corte limpo e coberto com um curativo que conserve a umidade. Ferida úmida e protegida
+    cicatriza melhor do que ferida seca, exposta ao ar ou coberta só com gaze seca.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+    - { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+termos:
+  - termo: Casca (crosta)
+    explicacao: "Camada seca de sangue e secreção que se forma sobre a ferida exposta ao ar. A ferida mantida úmida, coberta, forma menos casca."
+    fonte: { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+passos:
+  - id: lavar
+    texto: Lave o corte com água corrente na troca do curativo.
+    detalhe: "Água e sabão na pele em volta. Não esfregue o corte."
+    porque:
+      texto: >-
+        A limpeza com água tira sujeira e secreção. Água da torneira funciona tão bem quanto soro, e
+        antisséptico como iodo não mostrou vantagem.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+
+  - id: cobrir
+    texto: Cubra com curativo que mantém a umidade.
+    detalhe: "Curativo adesivo comum, filme transparente ou uma camada fina de vaselina com gaze por cima."
+    porque:
+      texto: >-
+        Curativos oclusivos (filme, vaselina, gel) cicatrizam melhor que curativos secos. Pomada com
+        antibiótico não mostrou vantagem em ferida limpa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+  - id: nao-arrancar
+    texto: Não arranque a casca nem os pontinhos de pele.
+    detalhe: "Se coçar, não coce com a unha. A coceira faz parte da cicatrização."
+    porque:
+      texto: >-
+        Arrancar a casca abre a ferida de novo e leva sujeira para dentro. As fontes do projeto não tratam
+        da coceira; esta é uma orientação prática de cuidado.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+  - id: observar
+    texto: Olhe o corte todos os dias.
+    detalhe: "Vermelhidão que aumenta, pus, dor que piora ou febre são sinais de infecção."
+    porque:
+      texto: >-
+        Infecção na ferida costuma precisar de avaliação e às vezes de antibiótico, que só um profissional
+        pode receitar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+troca:
+  texto: >-
+    As fontes usadas neste site não dizem de quanto em quanto tempo trocar. Troque quando o curativo molhar,
+    sujar ou soltar, e na dúvida pergunte na UBS.
+
+quando_procurar_ubs:
+  - Apareceu um sinal de alerta.
+  - O corte abriu de novo ou não está fechando.
+  - A vacina contra tétano não está em dia.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  itens:
+    - Vermelhidão ou inchaço que aumenta
+    - Pus ou secreção com mau cheiro
+    - Dor que piora
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+tetano: minimo
+ver_tambem: [trocar-curativo, ferida-infeccionou, curativo-aberto-ou-fechado]

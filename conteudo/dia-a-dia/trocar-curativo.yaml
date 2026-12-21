@@ -1,0 +1,105 @@
+# Item de Cuidados do dia a dia: como trocar o curativo
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (recs. 1, 3, 4 e 5) e e567 (texto de apoio 4)
+#   CBMGO, p. 173 (limpar no mesmo sentido, com delicadeza)
+#
+# Lacuna conhecida (fonte parcial): nenhuma fonte do projeto define a frequência de troca.
+
+id: trocar-curativo
+titulo: Como trocar o curativo
+secao: dia-a-dia
+vale_para: "Cortes, arranhões, ralados e queimaduras pequenas cuidadas em casa."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Lave as mãos, tire o curativo com cuidado, lave a ferida com água corrente, olhe se há sinais de infecção
+    e coloque um curativo novo que mantém a umidade.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, recs. 1, 3, 4 e 5", classe: "1 e 2a" }
+
+passos:
+  - id: maos
+    texto: Lave bem as mãos com água e sabão.
+    detalhe: "Separe o curativo novo antes de começar."
+    porque:
+      texto: >-
+        Mãos limpas evitam levar sujeira para a ferida. Esta é uma orientação básica de cuidado; as fontes de
+        primeiros socorros do projeto não trazem a técnica de lavagem das mãos.
+      fontes:
+        - { ref: CBMGO, local: "p. 172 (segurança antes de qualquer conduta)" }
+
+  - id: tirar
+    texto: Tire o curativo velho devagar.
+    detalhe: "Se grudar, molhe com água corrente e espere soltar. Não arranque."
+    porque:
+      texto: >-
+        Arrancar o curativo grudado tira junto a pele nova e pode voltar a sangrar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+  - id: lavar
+    texto: Lave a ferida com água corrente.
+    detalhe: "Deixe a água correr. Se usar gaze, passe sempre no mesmo sentido, de leve."
+    porque:
+      texto: >-
+        Água da torneira limpa tão bem quanto soro e é mais fácil em casa. Limpar sempre no mesmo sentido,
+        com delicadeza, evita levar sujeira de volta.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+        - { ref: CBMGO, local: "p. 173" }
+
+  - id: olhar
+    texto: Olhe a ferida e a pele em volta.
+    detalhe: "Vermelhidão que aumenta, pus, mau cheiro ou mais dor: procure a UBS."
+    porque:
+      texto: >-
+        A troca é o melhor momento para ver se a ferida está infeccionando.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+  - id: secar
+    texto: Seque só a pele em volta, com toques leves.
+    detalhe: "A ferida pode ficar úmida. O curativo adesivo precisa de pele seca para colar."
+    porque:
+      texto: >-
+        O objetivo é manter a ferida úmida e coberta, que cicatriza melhor. A pele em volta seca ajuda o
+        curativo a ficar no lugar. Esta parte é orientação prática.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+
+  - id: novo
+    texto: Coloque um curativo novo que mantém a umidade.
+    detalhe: "Curativo adesivo, filme, gel ou vaselina com gaze por cima."
+    porque:
+      texto: >-
+        Curativos oclusivos cicatrizam melhor que gaze seca. Pomada com antibiótico não mostrou vantagem em
+        ferida limpa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+troca:
+  texto: >-
+    As fontes usadas neste site não dizem de quanto em quanto tempo trocar o curativo. Troque sempre que
+    molhar, sujar ou soltar. Se a UBS deu outra orientação para a sua ferida, siga a da UBS.
+
+quando_procurar_ubs:
+  - Apareceu um sinal de alerta.
+  - A ferida não melhora ou aumenta.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+sinais_de_alerta:
+  itens:
+    - Vermelhidão ou inchaço que aumenta
+    - Pus ou secreção com mau cheiro
+    - Dor que piora
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+ver_tambem: [curativo-aberto-ou-fechado, ferida-infeccionou, o-que-nao-colocar]

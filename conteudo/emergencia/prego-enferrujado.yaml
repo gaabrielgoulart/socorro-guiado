@@ -1,0 +1,167 @@
+# Situação: ferida por prego ou objeto enferrujado (ferida perfurante)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e563 (pressão direta) e e566 (limpeza, curativo, sinais de infecção)
+#   CBMGO, p. 173 (não remover objeto transfixado; ferida profunda)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335 (ferida puntiforme e suja é de alto risco)
+#
+# Ponto importante para o professor: o risco de tétano não depende de o objeto estar enferrujado. O que
+# importa é a ferida ser funda, fina (puntiforme) ou suja de terra. O texto explica isso.
+
+id: prego-enferrujado
+titulo: Prego ou objeto enferrujado
+secao: emergencia
+resumo: Pisou em prego, furou com arame, faca suja ou objeto de metal.
+nao_e_este_caminho: "Corte limpo e raso: veja Corte. Sangramento forte: veja Sangramento forte."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: O objeto ainda está cravado e é grande ou está fundo
+      fontes:
+        - { ref: CBMGO, local: "p. 173" }
+    - texto: Ferida no peito, na barriga ou no olho
+      fontes:
+        - { ref: AHA-PS-2024, local: "e565, ferida aberta no tórax, rec. 1", classe: "1" }
+        - { ref: AHA-PS-2024, local: "e575, olho, rec. 1", classe: "1" }
+    - texto: Sangramento forte que não para com pressão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Objeto cravado pode estar fechando um vaso de sangue ou ter atingido um órgão. Tirá-lo pode causar
+      sangramento grave. Ferida no peito, na barriga ou no olho é emergência.
+    fontes:
+      - { ref: CBMGO, local: "p. 173 (objetos transfixados)" }
+      - { ref: AHA-PS-2024, local: "e565, rec. 1; e575, rec. 1", classe: "1" }
+
+passos:
+  - id: objeto
+    texto: Se o objeto ainda está preso, não puxe.
+    detalhe: "Firme com panos dos lados e vá para o atendimento."
+    opcional: true
+    ilustracao: objeto-cravado.svg
+    porque:
+      texto: >-
+        O manual dos Bombeiros orienta não remover objetos cravados e sim prendê-los no lugar. Puxar pode
+        rasgar mais o tecido e aumentar o sangramento.
+      fontes:
+        - { ref: CBMGO, local: "p. 173" }
+
+  - id: pressionar
+    texto: Se sangrar, aperte com um pano limpo até parar.
+    ilustracao: pressionar.svg
+    porque:
+      texto: A pressão direta é a forma mais eficaz de parar o sangramento.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+
+  - id: lavar
+    texto: Lave bem com água corrente.
+    detalhe: "Deixe a água correr sobre o furo até não ver mais terra ou sujeira. Não enfie nada no furo."
+    ilustracao: lavar-sabao.svg
+    cronometro_min: 5
+    rotulo_cronometro: Lavagem
+    porque:
+      texto: >-
+        Lavar tira a sujeira que causa infecção. Água da torneira serve tão bem quanto soro. Ferida funda
+        não deve ser explorada em casa, para não empurrar sujeira e não soltar o coágulo. As fontes não
+        definem um tempo; o cronômetro é um lembrete para lavar com calma.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+        - { ref: CBMGO, local: "p. 173 (ferimento profundo)" }
+
+  - id: cobrir
+    texto: Cubra com curativo limpo.
+    detalhe: "Não passe pó de café, pasta, pomada caseira nem álcool."
+    ilustracao: cobrir.svg
+    porque:
+      texto: >-
+        A cobertura protege da sujeira. Produtos caseiros sujam a ferida e não previnem tétano.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+
+  - id: vacina
+    texto: Confira a vacina contra tétano.
+    detalhe: "Procure a caderneta. Furo por prego ou objeto é ferida de alto risco para tétano."
+    ilustracao: vacina.svg
+    porque:
+      texto: >-
+        O tétano é causado por uma bactéria que vive na terra e na poeira, não pela ferrugem. Ferida fina e
+        funda (puntiforme) ou suja tem pouco oxigênio, o ambiente em que a bactéria cresce. Por isso o
+        Ministério da Saúde classifica essas feridas como de alto risco: se a pessoa não tem 3 doses, não
+        sabe ou a última foi há mais de 5 anos, precisa de vacina.
+      fontes:
+        - { ref: GVS-V1, local: "Tétano acidental, p. 325 (agente e reservatório)" }
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+perguntas:
+  - id: vacina
+    texto: Como está a vacina contra tétano?
+    opcoes:
+      - { texto: "3 doses ou mais, a última há menos de 5 anos", cor: verde }
+      - { texto: "Última dose há mais de 5 anos", cor: amarelo }
+      - { texto: "Menos de 3 doses ou não sei", cor: amarelo }
+    porque:
+      texto: >-
+        Para ferida de alto risco, o Quadro 4 do Guia de Vigilância indica vacina se a última dose foi há
+        mais de 5 anos, e vacina (com avaliação de soro ou imunoglobulina) se a pessoa não tem 3 doses ou
+        não sabe. A aplicação é feita na UBS.
+      fontes:
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+  - id: ferida
+    texto: Como é a ferida?
+    opcoes:
+      - { texto: "Funda, na sola do pé atravessando o tênis, ou com sujeira que não saiu", cor: amarelo }
+      - { texto: "Pequena, rasa e limpa depois de lavar", cor: verde }
+    porque:
+      texto: >-
+        Ferida funda, com sujeira que não saiu ou com pedaço de objeto dentro precisa de limpeza feita por
+        profissional. Furo no pé através do calçado pode levar pedaços de borracha e tecido para dentro.
+      fontes:
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (corpos estranhos)" }
+        - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Mantenha o curativo limpo.
+      - Troque se molhar ou sujar.
+      - Observe os sinais de alerta por 2 semanas.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 4 e 5", classe: "2a" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UBS hoje ou amanhã para a vacina e para avaliar a ferida.
+      - Leve a caderneta de vacinação.
+      - Mantenha o curativo limpo até lá.
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Não tire o objeto cravado. Firme com panos dos lados.
+      - Aperte em volta da ferida se sangrar.
+    fontes:
+      - { ref: CBMGO, local: "p. 173" }
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Vermelhidão, inchaço ou calor que aumenta
+      - Pus ou secreção com mau cheiro
+      - Febre
+      - Dor que piora
+      - "Rigidez na boca ou no pescoço, dificuldade para abrir a boca ou engolir (procure a UPA na hora)"
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+      - { ref: GVS-V1, local: "Tétano acidental, p. 326 (manifestações clínicas)" }
+  tetano: true
+  ver_tambem: [vacina-tetano, ferida-infeccionou, trocar-curativo]

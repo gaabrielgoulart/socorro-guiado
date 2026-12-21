@@ -1,0 +1,83 @@
+# Item de Cuidados do dia a dia: fui mordido, o que acontece depois do primeiro atendimento?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   GVS v3, Raiva: p. 1107 e 1108 (limpeza, sutura, antisséptico uma vez, tétano), p. 1108 (esquema da vacina:
+#     dias 0, 3, 7 e 14), p. 1110 (Quadro 2), p. 1112 (observação do cão ou gato por 10 dias)
+#   AHA-PS 2024, e566 (rec. 5) e e567 (texto de apoio 2: antibiótico em mordida de alto risco)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+#
+# Regra do projeto: não indicar doses. O item fala dos dias da vacina, não do volume da dose.
+
+id: depois-da-mordida
+titulo: "Fui mordido. O que acontece depois do primeiro atendimento?"
+secao: dia-a-dia
+vale_para: "Quem já lavou a ferida e foi atendido na UBS ou na UPA depois de mordida ou arranhão de animal."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Depende do que o profissional decidiu. Se o animal for cão ou gato que possa ser observado, a pessoa pode
+    só acompanhar o animal por 10 dias. Se a vacina contra raiva foi indicada, são 4 doses, nos dias 0, 3, 7
+    e 14. Não falte a nenhuma.
+  fontes:
+    - { ref: GVS-V3, local: "Raiva, p. 1108 e Quadro 2, p. 1110" }
+
+termos:
+  - termo: Raiva
+    explicacao: "Doença causada por vírus que passa pela saliva de mamíferos infectados, por mordida, arranhão ou lambida em ferida ou mucosa. Depois que os sintomas aparecem, quase sempre leva à morte. Por isso a prevenção depois do acidente é tão importante."
+    fonte: { ref: GVS-V3, local: "Raiva, p. 1107 a 1112" }
+  - termo: Profilaxia pós-exposição
+    explicacao: "Conjunto de cuidados depois do acidente para evitar a raiva: limpeza da ferida, vacina e, em casos graves, soro ou imunoglobulina."
+    fonte: { ref: GVS-V3, local: "Raiva, p. 1107" }
+  - termo: Animal observável
+    explicacao: "Cão ou gato sem sinais de raiva que pode ser acompanhado por 10 dias, para ver se continua comendo, bebendo e se comportando normalmente."
+    fonte: { ref: GVS-V3, local: "Raiva, p. 1112" }
+
+secoes:
+  - titulo: "Se pediram para observar o cão ou o gato"
+    itens:
+      - Observe o animal por 10 dias depois da mordida.
+      - "Se ele continuar vivo e saudável no 10º dia, o caso é encerrado."
+      - "Se ele morrer, sumir ou mudar de comportamento (não beber água, babar muito, ficar paralisado, se esconder, ficar agitado), volte à unidade de saúde no mesmo dia."
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, Quadro 2, p. 1110; p. 1112" }
+  - titulo: "Se a vacina contra raiva foi indicada"
+    itens:
+      - São 4 doses, nos dias 0, 3, 7 e 14 depois do primeiro atendimento.
+      - Volte nas datas marcadas, mesmo que a ferida já esteja boa.
+      - Em acidente grave, o soro ou a imunoglobulina é aplicado no primeiro dia, na unidade de saúde.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1108 e Quadro 2, p. 1110" }
+  - titulo: "Cuidados com a ferida em casa"
+    itens:
+      - Lave com água corrente e sabão nas trocas de curativo.
+      - Use o antisséptico só se o profissional orientar. O Guia indica antisséptico apenas na primeira consulta.
+      - "Mordida em geral não leva pontos. Se levou, siga a orientação de quem atendeu."
+      - Se o médico receitou antibiótico, siga a receita.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1107 e 1108" }
+      - { ref: AHA-PS-2024, local: "e567, texto de apoio 2" }
+
+quando_procurar_ubs:
+  - Faltou a uma dose da vacina. Procure a UBS logo para reorganizar as datas.
+  - Apareceu um sinal de infecção.
+  - O animal observado morreu, sumiu ou mudou de comportamento.
+fontes_ubs:
+  - { ref: GVS-V3, local: "Raiva, Quadro 2, p. 1110" }
+  - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+sinais_de_alerta:
+  intro: "Procure a UBS ou a UPA se aparecer:"
+  itens:
+    - Vermelhidão, inchaço ou calor que aumenta em volta da mordida
+    - Pus ou secreção com mau cheiro
+    - Febre
+    - Dor que piora
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+tetano: true
+ver_tambem: [mordida-animal, vacina-tetano, ferida-infeccionou]

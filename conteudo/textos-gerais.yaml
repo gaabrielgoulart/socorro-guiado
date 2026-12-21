@@ -1,0 +1,100 @@
+# Textos que aparecem em todo o site: aviso legal, números de emergência,
+# significado das cores e destinos no SUS.
+
+site:
+  nome: Socorro Guiado
+  descricao: Primeiros socorros e cuidados com ferimentos, passo a passo.
+  autoria: "Feito por Gabriel, estudante de Enfermagem da UnB Ceilândia, para uso na graduação."
+  versao: "Versão 1.0 (dezembro de 2026)"
+
+# Aviso legal da versão 1.0. Revisar com os professores na etapa 4.
+aviso_legal:
+  curto: "Este site orienta os primeiros cuidados e não substitui o atendimento de um profissional de saúde. Em caso de risco à vida, ligue 192."
+  completo: >-
+    O Socorro Guiado é um material educativo, feito para estudantes de Enfermagem e para quem
+    precisa de orientação nos primeiros minutos de um acidente. As orientações seguem as fontes
+    citadas em cada passo e não substituem a avaliação de um profissional de saúde. O site não
+    indica remédios nem doses. Se houver risco à vida, ligue 192 (SAMU) ou 193 (Bombeiros).
+
+emergencia:
+  - numero: "192"
+    nome: SAMU
+    quando: "Atendimento de saúde de urgência que vai até a vítima."
+    fonte: { ref: PRC-3-2017, local: "Anexo III, art. 7º" }
+  - numero: "193"
+    nome: Bombeiros
+    quando: "Resgate, fogo, produto perigoso ou vítima presa."
+    fonte: { ref: SBQ-2021, local: "cap. 9, p. 77 e 81" }
+
+ligar_192:
+  titulo: Ligue 192 agora
+  o_que_dizer:
+    - O endereço, com um ponto de referência.
+    - O que aconteceu e há quanto tempo.
+    - Quantas pessoas estão feridas e como elas estão.
+  continuar: "Continue os passos enquanto a ajuda chega. Não desligue até o atendente mandar."
+
+cores:
+  verde:
+    palavra: Cuide em casa
+    icone: casa
+    significado: Os passos feitos bastam.
+    para_onde: "Casa. Procure a UBS se aparecer um sinal de alerta ou para atualizar a vacina."
+  amarelo:
+    palavra: Procure a UBS ou a UPA
+    icone: unidade
+    significado: Precisa de avaliação profissional, sem risco imediato.
+    para_onde: "UBS no horário de funcionamento. UPA 24h fora desse horário ou se piorar."
+  vermelho:
+    palavra: Ligue 192 ou 193
+    icone: telefone
+    significado: Risco à vida ou a uma parte do corpo.
+    para_onde: "SAMU 192 para atendimento de saúde. Bombeiros 193 para resgate, fogo, produto perigoso ou vítima presa."
+
+destinos_sus:
+  texto: >-
+    A UBS (Unidade Básica de Saúde, o posto de saúde) faz o primeiro cuidado às urgências e encaminha
+    quando precisa. A UPA 24h fica entre a UBS e o hospital e atende quadros agudos a qualquer hora.
+    O SAMU 192 vai até a vítima.
+  fontes:
+    - { ref: PRC-3-2017, local: "Anexo III, arts. 6º, 7º e 10" }
+
+# Textos da tela de vacina contra tétano, usados por várias situações.
+# "tetano: true" no arquivo da situação usa o texto de alto risco; "tetano: minimo" usa o de risco mínimo.
+tetano:
+  texto: >-
+    Confira a caderneta de vacinação. Se a pessoa não tem 3 doses da vacina contra tétano, não sabe quantas tomou
+    ou se a última dose foi há mais de 5 anos, procure a UBS o quanto antes. Quem não tem as 3 doses pode
+    precisar também de soro ou imunoglobulina, que não deve esperar.
+  fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (ferimento de alto risco)" }
+
+tetano_minimo:
+  texto: >-
+    Confira a caderneta de vacinação. Ferida limpa e superficial: procure a UBS se a pessoa não tem 3 doses
+    da vacina contra tétano, não sabe quantas tomou ou tomou a última há 10 anos ou mais. Se a ferida estiver
+    suja de terra ou funda, a regra muda: procure a UBS se a última dose foi há mais de 5 anos.
+  fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+# Telefone de orientação sobre intoxicações (usado na tela Sobre e em produtos químicos).
+intoxicacao:
+  numero: "0800 722 6001"
+  nome: Disque-Intoxicação
+  quando: "Dúvida sobre produto químico, remédio ou planta. Ligação gratuita, atendida pela rede de CIATox."
+  fonte: { ref: DISQUE-INTOX, local: "Anvisa" }
+
+# Tela "Como usar".
+como_usar:
+  - titulo: Emergência agora
+    texto: "Escolha o que aconteceu. O site mostra um passo por tela. Faça o passo e toque em Feito, próximo. Quando o passo tem tempo, use o cronômetro: ele avisa com som e vibração."
+  - titulo: Por que fazer isso?
+    texto: "Cada passo tem a explicação técnica e a fonte, com página. Serve para o estudante conferir e para o professor revisar. Quem tem pressa pode ignorar."
+  - titulo: A cor no final
+    texto: "Verde: cuide em casa. Amarelo: procure a UBS ou a UPA. Vermelho: ligue 192 ou 193. A cor final é sempre a mais grave entre as suas respostas, e o site mostra o motivo."
+  - titulo: Cuidados do dia a dia
+    texto: "Dúvidas de quem já passou pelo primeiro atendimento: como cicatrizar, trocar o curativo, saber se infeccionou e quando procurar a UBS."
+  - titulo: Sem internet
+    texto: "Depois da primeira visita, o site funciona sem internet. Para ter acesso mais rápido, instale no celular."
+
+instalar:
+  android: "No Chrome, toque nos três pontinhos e em Instalar app ou Adicionar à tela inicial."
+  iphone: "No Safari, toque no botão Compartilhar e em Adicionar à Tela de Início."

@@ -1,0 +1,154 @@
+# Situação: sangramento no nariz (epistaxe)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e576 (epistaxe, recs. 1 a 5 e texto de apoio)
+#   SAMU-MS, BC24 (epistaxe)
+#
+# Divergência registrada: o SAMU-MS (BC24) indica compressão por 5 a 10 minutos e compressa gelada.
+# A AHA-PS 2024 indica 10 a 15 minutos e diz que o benefício do gelo é desconhecido (classe 2b).
+# O site segue a AHA (técnica): 10 minutos, mais 5 se continuar, e não indica gelo.
+
+id: sangramento-nasal
+titulo: Sangramento no nariz
+secao: emergencia
+resumo: Sangue saindo pelo nariz, com ou sem pancada.
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Bateu a cabeça e está confusa, vomitou ou desmaiou
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 3 e texto de apoio 3", classe: "1" }
+    - texto: Nariz torto depois de pancada, ou rosto deformado
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 3", classe: "1" }
+    - texto: Está tonta, pálida ou com falta de ar
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 2", classe: "1" }
+    - texto: Sangue em grande quantidade, saindo pela boca também
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, texto de apoio 1 e 2" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Sangramento no nariz depois de pancada na cabeça pode vir com lesão no cérebro ou fratura do rosto.
+      Tontura indica que a pessoa perdeu bastante sangue. Nesses casos, chame o SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, recs. 2 e 3", classe: "1" }
+
+passos:
+  - id: sentar
+    texto: Sente a pessoa com a cabeça um pouco para a frente.
+    detalhe: "Não incline a cabeça para trás e não deite."
+    ilustracao: nariz.svg
+    porque:
+      texto: >-
+        Com a cabeça para a frente, o sangue sai pelo nariz em vez de descer para a garganta. Sangue engolido
+        pode causar vômito, e sangue na via aérea pode atrapalhar a respiração.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: apertar
+    texto: Aperte a parte mole do nariz com dois dedos.
+    detalhe: "Aperte logo abaixo do osso, sem soltar. Respire pela boca e cuspa o sangue."
+    ilustracao: nariz.svg
+    cronometro_min: 10
+    rotulo_cronometro: Nariz
+    aviso_cronometro: "Não solte para olhar antes do tempo."
+    porque:
+      texto: >-
+        A pressão contínua na parte mole do nariz ajuda o sangue a coagular. Na grande maioria dos casos, só
+        isso resolve. A AHA indica de 10 a 15 minutos; o protocolo do SAMU fala em 5 a 10. O site começa com
+        10 minutos, que atende às duas fontes, e acrescenta mais 5 se precisar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 1 e texto de apoio 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BC24" }
+
+  - id: mais-cinco
+    texto: Ainda sangra? Aperte de novo por mais 5 minutos.
+    detalhe: "Se parou, passe para o próximo passo."
+    ilustracao: nariz.svg
+    cronometro_min: 5
+    rotulo_cronometro: Nariz
+    porque:
+      texto: >-
+        A AHA aceita até 15 minutos de pressão contínua. Se depois disso o sangramento não parar, a pessoa
+        precisa de atendimento.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, recs. 1 e 2", classe: "1" }
+
+  - id: depois
+    texto: Depois que parar, evite assoar o nariz.
+    detalhe: "Não coloque algodão, papel ou gelo dentro do nariz."
+    ilustracao: nao-passar.svg
+    porque:
+      texto: >-
+        O coágulo que se formou pode se soltar e o sangramento voltar. A AHA diz que o benefício do gelo é
+        desconhecido; por isso o site não indica gelo.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 5", classe: "2b" }
+
+perguntas:
+  - id: parou
+    texto: O sangramento parou depois de 15 minutos apertando?
+    opcoes:
+      - { texto: "Parou", vai_para: remedio }
+      - { texto: "Não parou", cor: amarelo, vai_para: fim }
+    porque:
+      texto: >-
+        Sangramento que não para depois de 15 minutos de pressão contínua deve ser avaliado por um
+        profissional.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 2", classe: "1" }
+
+  - id: remedio
+    texto: A pessoa usa remédio para afinar o sangue ou tem problema de coagulação?
+    ajuda: "Por exemplo: anticoagulante, AAS (aspirina) todos os dias, hemofilia."
+    opcoes:
+      - { texto: "Sim", cor: verde }
+      - { texto: "Não ou não sabe", cor: verde }
+    porque:
+      texto: >-
+        Quem usa anticoagulante ou antiagregante (remédios que diminuem a coagulação) tem mais risco de
+        sangramento grave. A AHA orienta procurar um profissional, a menos que o sangramento tenha parado.
+        Como aqui ele já parou, a cor não muda, mas o site lembra de avisar o médico que acompanha a pessoa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 4 e texto de apoio 4", classe: "2a" }
+        - { ref: SAMU-MS, local: "BC24 (uso de anticoagulantes)" }
+
+
+final:
+  verde:
+    o_que_fazer:
+      - Evite assoar o nariz e fazer esforço nas próximas horas.
+      - Se voltar a sangrar, sente, incline para a frente e aperte de novo.
+      - "Se a pessoa usa remédio para afinar o sangue, conte ao médico que a acompanha. Se o sangramento voltar e não parar, procure a UPA."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 1", classe: "1" }
+  amarelo:
+    o_que_fazer:
+      - Continue apertando o nariz no caminho.
+      - Procure a UPA agora se não parou. Se já parou, procure a UBS.
+      - Leve a lista dos remédios que a pessoa usa.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, recs. 2 e 4", classe: "1 e 2a" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Mantenha a pessoa sentada, inclinada para a frente, se ela estiver acordada.
+      - Continue apertando o nariz.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, recs. 1 a 3", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Sangramento que volta e não para com 15 minutos de pressão
+      - Tontura, palidez ou cansaço fora do normal
+      - Dor de cabeça forte, vômitos ou sonolência depois de pancada
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, recs. 2 e 3 e texto de apoio 3", classe: "1" }
+  ver_tambem: [quando-procurar]

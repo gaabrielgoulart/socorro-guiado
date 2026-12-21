@@ -1,0 +1,202 @@
+# Situação: sangramento forte (hemorragia externa)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e563 (controle de sangramento externo, recs. 1 a 5) e e564 (torniquete, recs. 1 a 3)
+#   CFBP, p. 76 e 77 (compressão direta, curativo compressivo, torniquete)
+#   CBMGO, p. 173 (não retirar gaze encharcada; objeto cravado; parte amputada)
+#   SAMU-MS, BT14 (amputação traumática: cuidado com a parte amputada)
+#
+# Divergência registrada: o CBMGO (2016, p. 85) manda elevar o membro e afrouxar o torniquete a cada
+# 10 a 15 minutos. A AHA-PS 2024 (e563, e564) indica pressão direta, considera incerta a utilidade dos
+# pontos de pressão e não trata de elevação; o torniquete é apertado até o sangramento parar. O CFBP
+# (2022, p. 78) manda manter o torniquete até a unidade de saúde. O site segue AHA e CFBP.
+
+id: sangramento-intenso
+titulo: Sangramento forte
+secao: emergencia
+resumo: Sangue que jorra, escorre sem parar ou forma poça.
+nao_e_este_caminho: "Sangramento no nariz tem caminho próprio. Corte pequeno que para com pressão: veja Corte."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Sangue jorrando ou formando poça no chão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+    - texto: Está tonta, sonolenta, pálida ou desmaiou
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+    - texto: Parte do corpo foi arrancada (dedo, mão, pé)
+      fontes:
+        - { ref: SAMU-MS, local: "BT14, amputação traumática" }
+    - texto: Objeto cravado no corpo, ferida no peito, na barriga ou no pescoço
+      fontes:
+        - { ref: AHA-PS-2024, local: "e565, ferida aberta no tórax, rec. 1", classe: "1" }
+        - { ref: CBMGO, local: "p. 173" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Sangramento grave pode matar em poucos minutos. Sangue que jorra, poça no chão ou tontura e
+      sonolência mostram que a pessoa já perdeu muito sangue (choque hemorrágico, quando falta sangue
+      para os órgãos). O SAMU precisa sair logo, enquanto você controla o sangramento.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+      - { ref: SAMU-MS, local: "BT4, choque" }
+
+passos:
+  - id: pressionar
+    texto: Aperte a ferida com força, usando um pano limpo.
+    detalhe: "Use as duas mãos e o peso do corpo. Pode ser gaze, toalha ou camiseta. Se tiver luva ou saco plástico à mão, use, mas não perca tempo."
+    ilustracao: pressionar.svg
+    porque:
+      texto: >-
+        A pressão direta sobre a ferida é a forma mais eficaz de parar um sangramento. A AHA não encontrou
+        estudos que mostrem benefício em apertar outros pontos do corpo (pontos de pressão). Por isso o site
+        indica só a pressão direta. A proteção das mãos é útil porque o sangue pode transmitir doenças, mas
+        não deve atrasar a pressão.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, recs. 1 e 4", classe: "1 e 2b" }
+        - { ref: CFBP, local: "p. 76" }
+        - { ref: CBMGO, local: "p. 172 (segurança de quem socorre)" }
+
+  - id: manter
+    texto: Não solte e não tire o pano.
+    detalhe: "Se o pano encharcar, coloque outro por cima e continue apertando."
+    ilustracao: pressionar.svg
+    porque:
+      texto: >-
+        Tirar o pano arranca o coágulo que está se formando e o sangue volta a sair. Por isso o pano
+        encharcado fica e outro vai por cima. Quando o sangramento parar, um curativo bem firme pode
+        manter a pressão.
+      fontes:
+        - { ref: CFBP, local: "p. 77 (curativo compressivo)" }
+        - { ref: CBMGO, local: "p. 173" }
+        - { ref: AHA-PS-2024, local: "e563, rec. 3", classe: "2b" }
+
+  - id: torniquete
+    texto: "Braço ou perna sangrando sem parar? Faça um torniquete."
+    detalhe: "Amarre uma faixa larga (cerca de 5 cm, a largura de 3 dedos) entre a ferida e o tronco. Dê um nó, ponha uma caneta ou um pedaço de pau sobre o nó e gire até o sangue parar. Não afrouxe."
+    opcional: true
+    ilustracao: torniquete.svg
+    porque:
+      texto: >-
+        Quando a pressão direta não basta num braço ou numa perna, o torniquete salva vidas e é seguro
+        mesmo feito por leigos. Ele fica entre a ferida e o tronco e deve ser apertado até o sangramento
+        parar. Faixa larga, de pelo menos 5 cm, funciona melhor e machuca menos que cordão fino. Anote a hora
+        em que apertou e conte ao SAMU. O manual dos brigadistas manda manter o torniquete até a chegada à
+        unidade de saúde. Um manual mais antigo (CBMGO, 2016) mandava afrouxar de tempos em tempos; o site
+        segue as fontes mais recentes.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e564, recs. 1, 2 e 3", classe: "1, 2a e 2a" }
+        - { ref: CFBP, local: "p. 77 (anotar a hora) e p. 78 (manter até a unidade de saúde)" }
+
+  - id: objeto
+    texto: Se houver objeto cravado, não tire.
+    detalhe: "Aperte em volta dele e prenda panos dos lados para ele não mexer."
+    ilustracao: objeto-cravado.svg
+    opcional: true
+    porque:
+      texto: >-
+        O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito.
+        Ele deve ser firmado no lugar até o atendimento.
+      fontes:
+        - { ref: CBMGO, local: "p. 173 (objetos transfixados)" }
+        - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+
+  - id: parte-arrancada
+    texto: Se uma parte do corpo foi arrancada, guarde-a.
+    detalhe: "Enrole num pano limpo úmido, ponha num saco plástico fechado e o saco sobre gelo. Nunca gelo direto."
+    ilustracao: parte-amputada.svg
+    opcional: true
+    porque:
+      texto: >-
+        A parte arrancada (segmento amputado) pode às vezes ser reimplantada se chegar ao hospital bem
+        conservada. O frio ajuda, mas o gelo em contato direto queima o tecido. Primeiro controle o
+        sangramento, depois cuide da parte.
+      fontes:
+        - { ref: SAMU-MS, local: "BT14, item 9" }
+        - { ref: CBMGO, local: "p. 173" }
+        - { ref: CFBP, local: "p. 90" }
+
+  - id: aquecer
+    texto: Deite a pessoa e cubra com um cobertor.
+    detalhe: "Não dê comida nem bebida. Fique ao lado dela até a ajuda chegar."
+    ilustracao: cobertor.svg
+    porque:
+      texto: >-
+        Quem perde muito sangue esfria rápido, e o frio piora o sangramento e o choque. Deitar evita
+        queda em caso de desmaio. Comida e bebida são evitadas porque a pessoa pode precisar de cirurgia.
+      fontes:
+        - { ref: SAMU-MS, local: "BT4 (prevenir hipotermia)" }
+        - { ref: CBMGO, local: "p. 86 (não fornecer líquidos, manter agasalhada)" }
+
+perguntas:
+  - id: parou
+    texto: O sangramento parou com a pressão?
+    opcoes:
+      - { texto: "Sim, parou", vai_para: tamanho }
+      - { texto: "Não parou ou precisei de torniquete", cor: vermelho, vai_para: fim }
+    porque:
+      texto: >-
+        Sangramento que não para com pressão direta é risco de vida. Torniquete sempre exige
+        atendimento no hospital.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo; e564, rec. 1", classe: "1" }
+
+  - id: tamanho
+    texto: Como é a ferida?
+    opcoes:
+      - { texto: "Funda, com bordas abertas ou maior que 2 cm", cor: amarelo }
+      - { texto: "Pequena e rasa", cor: verde }
+      - { texto: "Não sei avaliar", cor: amarelo }
+    porque:
+      texto: >-
+        Sangramento forte que parou costuma vir de ferida que precisa ser avaliada, limpa e às vezes
+        fechada com pontos por um profissional. Na dúvida, o site indica avaliação.
+      fontes:
+        - { ref: CBMGO, local: "p. 173 (avaliar profundidade e contaminação)" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Lave a ferida com água corrente quando o sangramento parar.
+      - Cubra com curativo limpo.
+      - Observe os sinais de alerta nos próximos dias.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 1 e 4", classe: "1 e 2a" }
+  amarelo:
+    o_que_fazer:
+      - Mantenha o curativo firme, sem tirar.
+      - Leve a pessoa para avaliação hoje, de preferência nas próximas horas.
+      - Se o sangue voltar, aperte de novo e ligue 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, recs. 1 e 3", classe: "1 e 2b" }
+      - { ref: CBMGO, local: "p. 173" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Continue apertando a ferida ou mantenha o torniquete apertado.
+      - Anote a hora do torniquete e conte à equipe.
+      - Mantenha a pessoa deitada e aquecida.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563 e e564", classe: "1" }
+      - { ref: CFBP, local: "p. 77" }
+      - { ref: SAMU-MS, local: "BT4" }
+  sinais_de_alerta:
+    itens:
+      - O sangramento volta
+      - Vermelhidão ou inchaço que aumenta em volta da ferida
+      - Pus ou secreção com mau cheiro
+      - Dor que piora
+      - Febre
+      - Dedos frios, roxos ou dormentes abaixo do curativo
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+      - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2 (membro roxo ou pálido)", classe: "1" }
+  tetano: true
+  ver_tambem: [cortei-ha-dias, trocar-curativo, ferida-infeccionou, vacina-tetano]

@@ -1,0 +1,106 @@
+# Item de Cuidados do dia a dia: arranquei a ponta do dedo e está ardendo
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e563 (pressão direta), e566 (limpeza, curativo, sinais de infecção)
+#   SAMU-MS, BT14 (amputação traumática); CFBP, p. 90
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+#
+# Lacuna conhecida (fonte parcial): nenhuma fonte do projeto trata da perda de pele da ponta do dedo em
+# casa. O item usa as regras de ferida superficial da AHA e separa o que precisa de atendimento.
+
+id: ponta-do-dedo
+titulo: "Arranquei a ponta do dedo e está ardendo. E agora?"
+secao: dia-a-dia
+vale_para: "Quando saiu só um pedaço de pele da ponta do dedo (faca, ralador, porta), sem osso e sem unha arrancada."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    A ardência é esperada, porque a ponta do dedo tem muitos nervos e a pele de proteção saiu. Lave com
+    água corrente, cubra com curativo que mantém a umidade e proteja o dedo. Se saiu um pedaço com osso ou
+    unha, ou se o sangramento não para, procure atendimento agora.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, recs. 1 e 4", classe: "1 e 2a" }
+    - { ref: SAMU-MS, local: "BT14" }
+
+termos:
+  - termo: Avulsão
+    explicacao: "Ferida em que um pedaço de pele ou de outro tecido é arrancado. Quando sai uma parte do dedo com osso, chama-se amputação."
+    fonte: { ref: SAMU-MS, local: "BT14, amputação traumática" }
+
+passos:
+  - id: sangue
+    texto: Se ainda sangra, aperte com gaze por 10 minutos.
+    detalhe: "Aperte sem soltar para olhar."
+    porque:
+      texto: >-
+        A pressão direta é a forma mais eficaz de parar o sangramento. Soltar para olhar desfaz o coágulo.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+
+  - id: lavar
+    texto: Lave com água corrente, sem esfregar.
+    detalhe: "Não passe álcool nem água oxigenada. Eles aumentam a ardência e não ajudam."
+    porque:
+      texto: >-
+        Água da torneira limpa tão bem quanto soro. Antisséptico não mostrou vantagem.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+
+  - id: cobrir
+    texto: Cubra com uma camada de vaselina e gaze, ou curativo de gel.
+    detalhe: "O curativo úmido não gruda na ferida e diminui a ardência ao trocar."
+    porque:
+      texto: >-
+        Curativo que mantém a umidade (oclusivo) cicatriza melhor que gaze seca. Gaze seca gruda na ferida
+        e arranca a pele nova na troca.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+  - id: proteger
+    texto: Proteja o dedo de batidas nos primeiros dias.
+    detalhe: "Uma dedeira ou um curativo um pouco mais grosso ajuda."
+    porque:
+      texto: >-
+        Orientação prática: a pele nova é fina e sensível. As fontes do projeto não tratam desse ponto.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, texto de fundo" }
+
+nao_vale_para:
+  - texto: "Saiu um pedaço com osso ou com a unha: guarde o pedaço num pano úmido, dentro de saco plástico, sobre gelo, e vá à UPA agora."
+    link: corte
+    fontes:
+      - { ref: SAMU-MS, local: "BT14, item 9" }
+      - { ref: CFBP, local: "p. 90" }
+  - texto: "Sangramento que não para com 10 minutos de pressão: procure a UPA ou ligue 192."
+    link: sangramento-intenso
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+
+troca:
+  texto: >-
+    As fontes do projeto não dizem de quanto em quanto tempo trocar. Troque quando molhar, sujar ou soltar.
+    Se o curativo grudar, molhe com água antes de tirar.
+
+quando_procurar_ubs:
+  - A área sem pele é maior que a unha.
+  - Apareceu um sinal de alerta.
+  - A vacina contra tétano não está em dia.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  itens:
+    - Vermelhidão ou inchaço que sobe pelo dedo
+    - Pus ou secreção com mau cheiro
+    - Dor latejante que piora
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+tetano: minimo
+ver_tambem: [trocar-curativo, ferida-infeccionou, curativo-aberto-ou-fechado]

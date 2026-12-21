@@ -1,0 +1,179 @@
+# Situação: queimadura por produto químico (pele e olhos)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e561 (pele, recs. 1 a 6) e e562 (olhos, recs. 1 a 5)
+#   SBQ, cap. 7, p. 65 e 67 (primeiros socorros e encaminhamento); cap. 9, p. 80 (escovar pó, sem jato, não neutralizar)
+#   SAMU-MS, BT7 (trauma ocular: lavar do canto do nariz para fora)
+#   PRC 3/2017, Anexo III, art. 12-A (CIATox)
+#
+# Divergência registrada: o SAMU-MS (BT7) indica lavar o olho por no mínimo 20 minutos; a AHA-PS 2024
+# indica 15 minutos para pele e olho. O site usa 15 minutos (AHA, regra do projeto para técnica) e diz
+# para continuar se a dor ou o produto persistirem.
+
+id: queimadura-quimica
+titulo: Queimadura por produto químico
+secao: emergencia
+resumo: Água sanitária, soda cáustica, cal, ácido, produto de limpeza na pele ou no olho.
+nao_e_este_caminho: "Se a pessoa engoliu o produto, não provoque vômito e ligue 192."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Falta de ar, tosse forte, chiado ou rouquidão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, rec. 5", classe: "1" }
+    - texto: Tontura, vômito, confusão ou desmaio
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, rec. 5", classe: "1" }
+    - texto: Produto espalhado em grande parte do corpo
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, rec. 5", classe: "1" }
+    - texto: Engoliu o produto
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 7, p. 65 e 67 (toxicidade sistêmica)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Alguns produtos passam pela pele ou pelo ar e intoxicam o corpo todo (toxicidade sistêmica).
+      Sinais na respiração, tontura ou exposição grande precisam do SAMU. Se houver vazamento de produto
+      ou fumaça, o resgate é dos Bombeiros (193). Não se exponha ao produto.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e561, rec. 5 e texto de fundo", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 7, p. 65" }
+
+passos:
+  - id: proteger
+    texto: Proteja-se antes de tocar no produto.
+    detalhe: "Use luva ou saco plástico nas mãos. Abra janelas se houver cheiro forte."
+    ilustracao: luvas.svg
+    porque:
+      texto: >-
+        Quem socorre pode se queimar com o mesmo produto. A AHA orienta não espalhar o produto para
+        outras pessoas, para outras partes do corpo nem para o outro olho.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, texto de fundo; e562, olhos, rec. 3", classe: "1" }
+
+  - id: tirar-roupa
+    texto: Tire a roupa, os anéis e o relógio sujos de produto.
+    detalhe: "Corte a roupa se precisar. Não puxe roupa suja pela cabeça, para não atingir o rosto."
+    ilustracao: adornos.svg
+    porque:
+      texto: >-
+        Roupa e acessórios molhados de produto mantêm o químico encostado na pele e a queimadura continua.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, rec. 4", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 7, p. 65" }
+
+  - id: po
+    texto: Se o produto for pó, tire o excesso com um pano seco.
+    detalhe: "Cal, cimento ou pó de limpeza. Passe de leve, sem esfregar. Depois lave."
+    ilustracao: escovar-po.svg
+    porque:
+      texto: >-
+        Alguns pós reagem com a água e esquentam, aumentando a lesão. Tirar o pó antes da água evita
+        isso. Esfregar com força empurra o produto para dentro da pele.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, rec. 6", classe: "2a" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 80" }
+
+  - id: lavar
+    texto: Lave com muita água corrente por 15 minutos.
+    detalhe: "Água da torneira ou do chuveiro, sem jato forte. Se for no olho, segure a pálpebra aberta."
+    ilustracao: resfriar.svg
+    cronometro_min: 15
+    rotulo_cronometro: Lavagem
+    aviso_cronometro: "Olho: incline a cabeça para o lado do olho atingido e deixe a água correr do nariz para fora."
+    porque:
+      texto: >-
+        A água tira o produto e diminui a queimadura. Quanto antes começar, menor o dano. A AHA indica
+        pelo menos 15 minutos para pele e olho. O protocolo do SAMU pede 20 minutos no olho; se ainda
+        arder, continue lavando até o atendimento. O jato forte pode empurrar o produto para dentro da
+        pele. No olho, a água deve escorrer do canto do nariz para fora, para não atingir o outro olho.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e561, recs. 1 e 2; e562, olhos, recs. 1 e 2", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 80" }
+        - { ref: SAMU-MS, local: "BT7, queimadura química" }
+
+  - id: nao-neutralizar
+    texto: Não passe vinagre, leite, bicarbonato nem pomada.
+    detalhe: "Só água. Guarde a embalagem do produto para mostrar no atendimento."
+    ilustracao: nao-passar.svg
+    porque:
+      texto: >-
+        Tentar neutralizar (por exemplo, pôr um ácido sobre uma base) gera calor e causa uma segunda
+        queimadura. A embalagem ajuda o profissional e o Centro de Informação e Assistência Toxicológica
+        (CIATox) a orientar o tratamento certo para aquele produto.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 80; cap. 7, p. 65" }
+        - { ref: AHA-PS-2024, local: "e561, rec. 3 (consultar centro de toxicologia)", classe: "1" }
+        - { ref: PRC-3-2017, local: "Anexo III, art. 12-A (CIATox)" }
+
+  - id: cobrir
+    texto: Cubra a pele com pano limpo, sem apertar.
+    detalhe: "No olho, não esfregue. Feche com uma gaze solta se arder muito."
+    ilustracao: cobrir.svg
+    porque:
+      texto: >-
+        A cobertura protege a ferida da sujeira até a avaliação. Esfregar o olho pode piorar a lesão da
+        córnea (camada transparente da frente do olho).
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 80" }
+        - { ref: AHA-PS-2024, local: "e575, rec. 4", classe: "1" }
+
+perguntas:
+  - id: olho
+    texto: O produto atingiu o olho?
+    opcoes:
+      - { texto: "Sim", cor: vermelho, vai_para: fim }
+      - { texto: "Não, só na pele", cor: amarelo }
+    porque:
+      texto: >-
+        Queimadura química no olho pode levar à perda da visão e precisa de avaliação urgente, mesmo depois
+        de bem lavada. O site indica o SAMU, que orienta para onde levar a pessoa. Na pele, o manual da SBQ
+        orienta que toda queimadura por produto químico seja avaliada por profissional, porque ela costuma
+        parecer mais leve do que é e pode continuar aprofundando. A AHA admite que produto de casa, pouco
+        concentrado e bem lavado, às vezes não precisa de atendimento; o site prefere a orientação mais
+        prudente da SBQ.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 7, p. 66 (complicações nos olhos)" }
+        - { ref: SAMU-MS, local: "BT7" }
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78; cap. 7, p. 63 e 67" }
+        - { ref: AHA-PS-2024, local: "e561, rec. 3 e texto de apoio 3", classe: "1" }
+
+
+final:
+  amarelo:
+    o_que_fazer:
+      - Cubra com pano limpo, sem apertar.
+      - Leve a pessoa para avaliação hoje.
+      - Leve a embalagem ou o nome do produto.
+      - "Para dúvidas sobre o produto, ligue para o Disque-Intoxicação: 0800 722 6001."
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 7, p. 67; cap. 9, Quadro 1, p. 78" }
+      - { ref: DISQUE-INTOX, local: "Anvisa" }
+      - { ref: AHA-PS-2024, local: "e561, rec. 3", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Continue lavando com água enquanto a ajuda não chega, se a pessoa estiver bem.
+      - Leve a embalagem ou o nome do produto.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e561, rec. 5; e562, olhos", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 80 (lavagem prolongada)" }
+  sinais_de_alerta:
+    itens:
+      - Dor que piora ou bolhas que aparecem depois
+      - Visão embaçada, olho vermelho ou dor no olho
+      - Vermelhidão que aumenta, pus ou mau cheiro
+      - Febre
+      - Falta de ar, tontura ou vômito
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 7, p. 64 e 66" }
+      - { ref: AHA-PS-2024, local: "e561, rec. 5; e575, rec. 2", classe: "1" }
+  tetano: true
+  ver_tambem: [queimadura-em-casa, o-que-nao-colocar, cisco-olho]

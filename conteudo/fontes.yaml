@@ -1,0 +1,73 @@
+# Catálogo de fontes do Socorro Guiado.
+# Cada passo, sinal de gravidade e critério de cor cita uma destas siglas no campo "ref".
+# Para acrescentar uma fonte, copie um bloco e troque os dados. A sigla não pode repetir.
+
+AHA-PS-2024:
+  sigla: AHA-PS 2024
+  titulo: "2024 American Heart Association and American Red Cross Guidelines for First Aid (Hewett Brumberg et al.)"
+  publicacao: "Circulation. 2024;150:e519-e579"
+  edicao: 2024
+  link: https://doi.org/10.1161/CIR.0000000000001281
+  observacao: "Fonte principal de técnica. Em divergência, vale sobre as demais. As páginas seguem a numeração da revista (e5xx)."
+
+SBQ-2021:
+  sigla: SBQ
+  titulo: "Manual de Queimaduras para Estudantes (Sociedade Brasileira de Queimaduras e ESCS)"
+  edicao: 2021
+  observacao: "As páginas citadas são as impressas no rodapé do manual."
+
+GVS-V1:
+  sigla: GVS v1
+  titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 1 (Ministério da Saúde)"
+  edicao: 2024
+  observacao: "Tétano acidental, Quadro 4 (p. 335): conduta com ferimentos e vacina."
+
+PRC-3-2017:
+  sigla: PRC 3/2017
+  titulo: "Portaria de Consolidação GM/MS nº 3, de 28 de setembro de 2017, Anexo III (Rede de Atenção às Urgências)"
+  edicao: "Texto compilado"
+  observacao: "Define os componentes da rede de urgência do SUS: Atenção Básica (art. 6º), SAMU 192 (art. 7º), UPA 24h (art. 10) e CIATox (art. 12-A, redação da PRT GM/MS nº 12.151/2026)."
+
+SAMU-MS:
+  sigla: SAMU-MS
+  titulo: "Protocolos de Suporte Básico de Vida do SAMU 192 (Ministério da Saúde)"
+  edicao: 2016
+  observacao: "Citado pelo código do protocolo (por exemplo, BC24 Epistaxe, BT7 Trauma ocular, BT14 Amputação)."
+
+SAMU-SP:
+  sigla: SAMU-SP
+  titulo: "Manual de protocolos operacionais do SAMU 192 São Paulo (SBV e SBV-E)"
+  edicao: 2026
+
+CBMGO:
+  sigla: CBMGO
+  titulo: "Manual Operacional de Bombeiros: Resgate Pré-Hospitalar (Corpo de Bombeiros Militar de Goiás)"
+  edicao: 2016
+  observacao: "Algumas condutas deste manual (afrouxar o torniquete, elevar o membro) foram atualizadas pela AHA-PS 2024. Nesses pontos o site segue a AHA."
+
+CFBP:
+  sigla: CFBP
+  titulo: "Socorros de Urgência, Curso de Formação de Brigadistas Profissionais (CBMMG)"
+  edicao: 2022
+
+CFM:
+  sigla: CFM
+  titulo: "Tratamento de emergência das queimaduras (Conselho Federal de Medicina)"
+  edicao: "s.d."
+
+NT-35-2026:
+  sigla: NT 35/2026
+  titulo: "Nota Técnica Conjunta nº 35/2026 (Ministério da Saúde): soro antirrábico"
+  edicao: 2026
+
+GVS-V3:
+  sigla: GVS v3
+  titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 3 (Ministério da Saúde)"
+  edicao: 2024
+  observacao: "Raiva (p. 1091 a 1122; Quadro 2, p. 1110) e Acidente por himenópteros (p. 1147 a 1151)."
+
+DISQUE-INTOX:
+  sigla: Disque-Intoxicação
+  titulo: "Disque-Intoxicação, serviço telefônico nacional da Anvisa ligado à rede de CIATox (0800 722 6001)"
+  edicao: "Número conferido em 21/12/2026"
+  observacao: "Só o número de telefone vem desta fonte. A orientação de conduta vem das demais fontes."

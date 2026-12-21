@@ -1,0 +1,112 @@
+# Item de Cuidados do dia a dia: curativo aberto ou fechado?
+#
+# Fontes conferidas nos PDFs do projeto em 20/12/2026:
+#   AHA-PS 2024, e566 (Superficial Wounds, recs. 1 a 5) e e567 (texto de apoio)
+#   GVS v1, Quadro 4, p. 335 (tétano)
+#
+# Lacuna conhecida: nenhuma fonte do projeto diz de quanto em quanto tempo trocar o curativo.
+
+id: curativo-aberto-ou-fechado
+titulo: Curativo aberto ou fechado?
+secao: dia-a-dia
+vale_para: "Cortes pequenos, arranhões e ralados limpos. Para queimadura, mordida ou ferida funda, veja os avisos abaixo."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Fechado. Um ferimento superficial limpo cicatriza melhor coberto por um curativo que mantém a
+    umidade do que deixado ao ar ou coberto só com gaze seca.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+    - { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+termos:
+  - termo: Curativo oclusivo
+    explicacao: "Curativo que veda a ferida e mantém a umidade. Exemplos: filme transparente adesivo, curativo de gel (hidrogel) ou uma camada fina de vaselina coberta por curativo."
+    fonte: { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+passos:
+  - id: lavar
+    texto: Lave a ferida com água corrente.
+    detalhe: "Lave até não ver mais sujeira, terra ou areia."
+    porque:
+      texto: >-
+        A limpeza tira a sujeira que pode causar infecção. Água da torneira funciona tão bem quanto
+        soro fisiológico.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+        - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, texto de apoio 3", classe: "2a" }
+
+  - id: sem-antisseptico
+    texto: Não precisa passar antisséptico.
+    detalhe: "Água corrente basta. Antisséptico à base de iodo (povidona-iodo) não mostrou vantagem nos estudos."
+    porque:
+      texto: >-
+        Estudos não mostraram vantagem em limpar com povidona-iodo (antisséptico) além de lavar com
+        água. A AHA considera razoável usar água da torneira no lugar do antisséptico.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, texto de apoio 3", classe: "2a" }
+
+  - id: cobrir
+    texto: Cubra com um curativo que mantém a umidade.
+    detalhe: "Filme transparente, curativo de gel ou vaselina coberta por curativo. Gaze seca sozinha cicatriza pior."
+    porque:
+      texto: >-
+        Curativos oclusivos (filme, vaselina, hidrogel, colágeno) cicatrizam melhor que curativos
+        secos. Curativo ou pomada com antibiótico não mostrou vantagem em ferida limpa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+        - { ref: AHA-PS-2024, local: "e567, texto de apoio 4" }
+
+  - id: observar
+    texto: Olhe a ferida se aparecer algum sinal de alerta.
+    detalhe: "Se surgir um dos sinais abaixo, tire o curativo, olhe a ferida e procure atendimento."
+    porque:
+      texto: >-
+        Infecção na ferida costuma precisar de antibiótico, que só um profissional de saúde pode
+        receitar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 5; e567, texto de apoio 5", classe: "2a" }
+
+troca:
+  texto: >-
+    As fontes usadas neste site não dizem de quanto em quanto tempo trocar o curativo. Se tiver
+    dúvida, peça orientação na UBS.
+
+nao_vale_para:
+  - texto: "Mordida de animal ou de pessoa, ou ferida com saliva: procure um serviço de saúde o quanto antes."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+  - texto: "Queimadura: siga o caminho de queimadura, que tem cuidados próprios."
+    link: queimadura-termica
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, recs. 5 e 6", classe: "2b" }
+
+quando_procurar_ubs:
+  - Não conseguiu tirar toda a sujeira da ferida.
+  - A vacina contra tétano não está em dia.
+  - Apareceu um sinal de alerta.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, recs. 1 e 5" }
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  itens:
+    - Vermelhidão ou inchaço que aumenta
+    - Secreção com mau cheiro
+    - Dor que piora
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+# Aqui o texto do tétano é próprio, porque ferida superficial limpa é de risco mínimo no Quadro 4.
+tetano:
+  texto: >-
+    Confira a caderneta de vacinação. Ferida limpa e superficial: procure a UBS se a pessoa não tem
+    3 doses da vacina contra tétano, não sabe quantas tomou ou tomou a última há 10 anos ou mais.
+    Ferida suja, com terra ou com pedaços de objeto: procure a UBS se a última dose foi há mais de 5 anos.
+  fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+ver_tambem: [trocar-curativo, ferida-infeccionou, vacina-tetano]

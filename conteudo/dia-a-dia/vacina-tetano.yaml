@@ -1,0 +1,86 @@
+# Item de Cuidados do dia a dia: preciso tomar vacina contra tétano?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   GVS v1, Tétano acidental, p. 325 (agente e reservatório), p. 335 (Quadro 4 e reforço a cada 10 anos)
+#
+# Regra do projeto: vacina e fluxo no SUS seguem o Ministério da Saúde.
+
+id: vacina-tetano
+titulo: "Preciso tomar vacina contra tétano?"
+secao: dia-a-dia
+vale_para: "Qualquer ferida: corte, arranhão, ralado, furo, mordida ou queimadura."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Depende do tipo de ferida e de quantas doses a pessoa já tomou. Confira a caderneta. Na dúvida, procure a
+    UBS: a vacina é gratuita no SUS.
+  fontes:
+    - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+termos:
+  - termo: Tétano
+    explicacao: "Doença grave causada pela toxina de uma bactéria (Clostridium tetani) que vive na terra, na poeira e nas fezes de animais. Ela entra por feridas. Não passa de uma pessoa para outra e é prevenida pela vacina."
+    fonte: { ref: GVS-V1, local: "Tétano acidental, p. 325" }
+  - termo: Esquema básico
+    explicacao: "As 3 primeiras doses da vacina. Depois delas, é preciso um reforço a cada 10 anos."
+    fonte: { ref: GVS-V1, local: "Tétano acidental, p. 335" }
+
+secoes:
+  - titulo: "Ferida limpa e superficial"
+    texto: "Corte ou arranhão raso, limpo, sem terra e sem pedaços de objeto."
+    itens:
+      - "Menos de 3 doses ou não sabe: tome a vacina."
+      - "3 doses ou mais, a última há 10 anos ou mais: tome um reforço."
+      - "3 doses ou mais, a última há menos de 10 anos: não precisa agora."
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (ferimentos com risco mínimo)" }
+  - titulo: "Ferida de alto risco"
+    texto: "Ferida funda, suja de terra, furo por prego ou objeto, mordida, queimadura ou ferida com pedaço de objeto dentro."
+    itens:
+      - "Menos de 3 doses ou não sabe: tome a vacina. O profissional avalia se também precisa de soro ou imunoglobulina."
+      - "3 doses ou mais, a última há mais de 5 anos: tome um reforço."
+      - "3 doses ou mais, a última há menos de 5 anos: não precisa agora."
+    fontes:
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335 (ferimentos com alto risco)" }
+
+passos:
+  - id: caderneta
+    texto: Procure a caderneta de vacinação.
+    detalhe: "Se não achar, diga na UBS que não sabe. Isso conta como situação incerta."
+    porque:
+      texto: >-
+        A conduta depende do número de doses e da data da última. Sem a informação, o Ministério da Saúde
+        considera a situação vacinal incerta.
+      fontes:
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+  - id: ubs
+    texto: Vá à UBS se precisar de dose.
+    detalhe: "Leve a caderneta e conte como foi a ferida."
+    porque:
+      texto: >-
+        A UBS aplica a vacina e agenda as próximas doses para completar o esquema. A cada 10 anos é preciso
+        um reforço.
+      fontes:
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, nota c, e p. 335" }
+
+quando_procurar_ubs:
+  - Não sabe quantas doses tomou.
+  - A última dose passou do prazo para o tipo de ferida.
+  - A ferida é funda, suja, por mordida, por furo ou queimadura.
+fontes_ubs:
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  intro: "Procure a UPA na hora se aparecer:"
+  itens:
+    - Dificuldade para abrir a boca
+    - Rigidez no pescoço, nas costas ou na barriga
+    - Dificuldade para engolir ou espasmos nos músculos
+  fontes:
+    - { ref: GVS-V1, local: "Tétano acidental, p. 326 (manifestações clínicas)" }
+
+ver_tambem: [quando-procurar, prego-enferrujado]

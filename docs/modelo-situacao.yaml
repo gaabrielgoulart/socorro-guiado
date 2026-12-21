@@ -1,0 +1,65 @@
+# MODELO de situação de Emergência agora.
+# Copie para conteudo/emergencia/<id>.yaml, troque os textos entre colchetes e apague os comentários que não servirem.
+
+id: "[id-da-situacao]"
+titulo: "[Nome curto da situação]"
+secao: emergencia
+nao_e_este_caminho: "[Opcional: casos parecidos que têm outro caminho]"
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: "[Sinal de perigo 1]"
+      fontes:
+        - { ref: AHA-PS-2024, local: "[página, rec.]", classe: "[1, 2a ou 2b]" }
+    - texto: "[Sinal de perigo 2]"
+      fontes:
+        - { ref: SAMU-MS, local: "[protocolo]" }
+  se_sim: vermelho
+  porque:
+    texto: "[Por que esses sinais pedem 192]"
+    fontes:
+      - { ref: AHA-PS-2024, local: "[página, rec.]" }
+
+passos:
+  - id: "[passo-1]"
+    texto: "[Frase principal, até 12 palavras]"
+    detalhe: "[Detalhe opcional, até 20 palavras]"
+    ilustracao: "[arquivo.svg]"
+    # cronometro_min: 10
+    # rotulo_cronometro: "[Nome do cronômetro]"
+    porque:
+      texto: "[Justificativa em 2 a 4 frases]"
+      fontes:
+        - { ref: AHA-PS-2024, local: "[página, rec.]", classe: "[classe]" }
+
+perguntas:
+  - id: "[pergunta-1]"
+    texto: "[Pergunta curta]"
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: "[Por que a resposta muda a cor]"
+      fontes:
+        - { ref: AHA-PS-2024, local: "[página, rec.]" }
+
+final:
+  verde:
+    o_que_fazer: ["[Cuidado em casa]"]
+    fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+  amarelo:
+    o_que_fazer: ["[O que fazer até chegar à UBS ou UPA]"]
+    fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+  vermelho:
+    o_que_fazer: ["Ligue 192 e siga as orientações do atendente."]
+    fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+  sinais_de_alerta:
+    itens: ["[Sinal 1]", "[Sinal 2]"]
+    fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+  tetano: false
+  ver_tambem: []

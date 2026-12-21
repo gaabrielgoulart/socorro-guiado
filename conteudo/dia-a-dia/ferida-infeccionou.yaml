@@ -1,0 +1,70 @@
+# Item de Cuidados do dia a dia: como saber se a ferida infeccionou
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (rec. 5) e e567 (texto de apoio 5)
+#   SBQ, cap. 9, Quadro 1, p. 78 (sinais de infecção em queimadura)
+#   GVS v1, Tétano acidental, p. 326 (primeiros sinais do tétano)
+
+id: ferida-infeccionou
+titulo: Como saber se a ferida infeccionou
+secao: dia-a-dia
+vale_para: "Cortes, arranhões, ralados, mordidas e queimaduras em cicatrização."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Desconfie de infecção se aparecer vermelhidão ou inchaço que aumenta, secreção com mau cheiro (pus), dor
+    que piora em vez de melhorar ou febre. Nesses casos, tire o curativo, olhe a ferida e procure a UBS.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+    - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+termos:
+  - termo: Pus
+    explicacao: "Secreção grossa, amarelada ou esverdeada, muitas vezes com mau cheiro, formada pelo corpo ao combater bactérias."
+    fonte: { ref: AHA-PS-2024, local: "e566, rec. 5" }
+  - termo: Inflamação normal
+    explicacao: "Nos primeiros dias, um pouco de vermelhidão e inchaço só na borda da ferida é parte da cicatrização. O que preocupa é o que aumenta com os dias."
+    fonte: { ref: AHA-PS-2024, local: "e566, rec. 5" }
+
+secoes:
+  - titulo: "Normal na cicatrização"
+    itens:
+      - Borda um pouco rosada nos primeiros dias, que vai clareando.
+      - Pouca secreção clara ou rosada, sem cheiro.
+      - Dor que diminui a cada dia.
+      - Coceira quando a ferida começa a fechar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5 (o que muda é o aumento)" }
+  - titulo: "Sinais de infecção"
+    itens:
+      - Vermelhidão que se espalha ou aumenta de um dia para o outro.
+      - Inchaço e calor que aumentam.
+      - Pus ou secreção com mau cheiro.
+      - Dor que piora ou começa a latejar.
+      - Febre.
+      - Riscos vermelhos subindo a partir da ferida.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+quando_procurar_ubs:
+  - Qualquer sinal de infecção da lista acima.
+  - Ferida que não melhora depois de alguns dias.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, rec. 5 e texto de apoio 5", classe: "2a" }
+
+sinais_de_alerta:
+  intro: "Procure a UPA ou ligue 192 na hora se aparecer:"
+  itens:
+    - Febre alta com tremores ou muito mal-estar
+    - Vermelhidão que se espalha rápido
+    - Dificuldade para abrir a boca, rigidez no pescoço ou para engolir (sinais iniciais de tétano)
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+    - { ref: GVS-V1, local: "Tétano acidental, p. 326" }
+
+ver_tambem: [trocar-curativo, quando-procurar, vacina-tetano]

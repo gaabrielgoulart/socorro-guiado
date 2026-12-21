@@ -1,0 +1,64 @@
+# Item de Cuidados do dia a dia: o que não colocar na ferida ou na queimadura
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   SBQ, cap. 9, p. 77 e 78 (quadro Atenção: não usar óleos, pasta de dente, cremes, manteiga, borra de café, graxa; sem gelo)
+#   SBQ, cap. 9, p. 80 (queimadura química: não neutralizar)
+#   AHA-PS 2024, e566 (rec. 3 e texto de apoio 4), e571 (gelo em queimadura), e572 (rec. 5)
+
+id: o-que-nao-colocar
+titulo: O que não colocar na ferida ou na queimadura
+secao: dia-a-dia
+vale_para: "Cortes, arranhões, ralados e queimaduras."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Na queimadura, não use gelo direto, pasta de dente, manteiga, óleo, borra de café nem graxa. Na
+    ferida, não precisa de álcool, iodo, água oxigenada, pó ou pomada com antibiótico. Água corrente e um
+    curativo limpo bastam na maioria dos casos.
+  fontes:
+    - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção)" }
+    - { ref: AHA-PS-2024, local: "e566, recs. 3 e 4; e567, texto de apoio 4", classe: "2a" }
+
+secoes:
+  - titulo: "Na queimadura"
+    itens:
+      - "Gelo direto na pele: pode causar lesão pelo frio. Use água corrente em temperatura ambiente. Sem água corrente, a AHA aceita gelo envolto em pano por até 10 minutos, só em pele sem bolha."
+      - "Pasta de dente, manteiga, óleo, creme, borra de café, graxa: sujam a ferida e atrasam o atendimento."
+      - "Estourar bolhas: a bolha protege a pele de baixo."
+      - "Em queimadura química, vinagre, leite ou bicarbonato: a reação gera calor e piora a lesão."
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção) e p. 80" }
+      - { ref: AHA-PS-2024, local: "e571, rec. 4; e572, texto de apoio 4", classe: "2b" }
+  - titulo: "No corte, arranhão ou ralado"
+    itens:
+      - "Álcool, iodo, água oxigenada: ardem e não mostraram vantagem sobre lavar com água."
+      - "Pomada ou curativo com antibiótico: não mostrou vantagem em ferida limpa."
+      - "Pó de café, açúcar, terra ou outros produtos caseiros: sujam a ferida e aumentam o risco de infecção e de tétano."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, textos de apoio 3 e 4", classe: "2a" }
+      - { ref: GVS-V1, local: "Tétano acidental, p. 325 (esporos na terra e na poeira)" }
+  - titulo: "O que funciona"
+    itens:
+      - Lavar com água corrente até sair a sujeira.
+      - Cobrir com curativo limpo que mantém a umidade.
+      - Na queimadura, resfriar com água corrente por 20 minutos logo depois do acidente.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 1 e 4; e571, recs. 1 e 2", classe: "1 e 2a" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77" }
+
+termos:
+  - termo: Antisséptico
+    explicacao: "Produto que mata micróbios na pele, como álcool, iodo (povidona-iodo) e clorexidina. Em ferida pequena e limpa, a AHA prefere lavar com água."
+    fonte: { ref: AHA-PS-2024, local: "e566, rec. 3", classe: "2a" }
+
+nao_vale_para:
+  - texto: "Mordida de animal: o Ministério da Saúde orienta lavar com água e sabão, e no serviço de saúde pode ser usado antisséptico."
+    link: mordida-animal
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, p. 1107" }
+
+ver_tambem: [queimadura-em-casa, curativo-aberto-ou-fechado, trocar-curativo]

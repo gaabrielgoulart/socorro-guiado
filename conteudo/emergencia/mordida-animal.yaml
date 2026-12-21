@@ -1,0 +1,158 @@
+# Situação: mordida ou arranhão de animal
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (rec. 2: mordida deve ser avaliada em serviço de saúde o quanto antes) e e563 (pressão direta)
+#   GVS v3, Raiva: p. 1107 (lavar com água corrente abundante e sabão), p. 1108 (acidente leve e grave),
+#     p. 1110 (Quadro 2), p. 1112 (animal observável, animais silvestres e morcego)
+#   GVS v1, Tétano, Quadro 4, p. 335 (mordedura é ferimento de alto risco)
+#
+# Regra do projeto: fluxo no SUS e vacina seguem o Ministério da Saúde.
+
+id: mordida-animal
+titulo: Mordida de animal
+secao: emergencia
+resumo: Mordida ou arranhão de cão, gato, morcego, macaco ou outro animal.
+nao_e_este_caminho: "Picada de cobra, escorpião ou aranha: ligue 192. Esses casos não estão nesta versão."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Sangramento forte que não para
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+    - texto: Muitas mordidas, ferida muito funda ou parte do corpo arrancada
+      fontes:
+        - { ref: GVS-V3, local: "Raiva, p. 1108 (acidente grave)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Ataques com muitas mordidas ou feridas fundas podem causar sangramento grave e lesões de nervos,
+      tendões e vasos. Nesses casos, o primeiro problema é o sangramento e o SAMU deve vir logo.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+      - { ref: GVS-V3, local: "Raiva, p. 1108" }
+
+passos:
+  - id: afastar
+    texto: Afaste-se do animal com segurança.
+    detalhe: "Não tente segurar o animal. Se for de alguém, peça para prender e anote o contato do dono."
+    ilustracao: pata.svg
+    porque:
+      texto: >-
+        Quem socorre não deve ser a próxima vítima. Saber quem é o dono permite observar o cão ou gato por
+        10 dias, o que pode dispensar o tratamento contra raiva.
+      fontes:
+        - { ref: GVS-V3, local: "Raiva, p. 1112 (animal observável)" }
+
+  - id: pressionar
+    texto: Se sangrar, aperte com um pano limpo.
+    detalhe: "Aperte até parar. Depois lave."
+    ilustracao: pressionar.svg
+    porque:
+      texto: A pressão direta é a forma mais eficaz de parar o sangramento.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+
+  - id: lavar
+    texto: Lave bem a ferida com água corrente e sabão.
+    detalhe: "Lave por vários minutos, com cuidado, até tirar a sujeira e a saliva. Faça isso logo."
+    ilustracao: lavar-sabao.svg
+    cronometro_min: 5
+    rotulo_cronometro: Lavagem
+    porque:
+      texto: >-
+        Lavar com bastante água corrente e sabão diminui o risco de infecção, como mostram os estudos citados
+        pelo Ministério da Saúde. O Guia de Vigilância diz que essa limpeza é imprescindível e deve ser feita o mais rápido
+        possível e repetida na unidade de saúde. O guia não define um tempo; o cronômetro de 5 minutos é
+        só um lembrete para lavar com calma.
+      fontes:
+        - { ref: GVS-V3, local: "Raiva, p. 1107" }
+        - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+
+  - id: cobrir
+    texto: Cubra com pano ou gaze limpa.
+    detalhe: "Não feche a ferida com fita ou cola. Não passe pó de café, pasta ou pomada."
+    ilustracao: cobrir.svg
+    porque:
+      texto: >-
+        A mordida não deve ser fechada em casa. O Guia de Vigilância não recomenda costurar (suturar)
+        mordida, salvo quando o profissional achar necessário. Produtos caseiros sujam a ferida.
+      fontes:
+        - { ref: GVS-V3, local: "Raiva, p. 1108 (não se recomenda a sutura)" }
+
+  - id: servico
+    texto: Leve a pessoa a um serviço de saúde hoje.
+    detalhe: "UBS ou UPA. Lá avaliam a vacina contra raiva e contra tétano."
+    ilustracao: unidade.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        Toda mordida ou arranhão de animal, ou ferida lambida por animal, deve ser avaliada em serviço de
+        saúde o quanto antes. A decisão sobre vacina e soro contra raiva depende do animal e do tipo de
+        ferida, e só o profissional pode indicar. A raiva quase sempre mata depois que aparecem os
+        sintomas, por isso a avaliação não pode esperar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+        - { ref: GVS-V3, local: "Raiva, p. 1107 e Quadro 2, p. 1110" }
+
+perguntas:
+  - id: animal
+    texto: Qual animal mordeu ou arranhou?
+    opcoes:
+      - { texto: "Morcego, macaco, sagui, raposa ou outro animal silvestre", cor: amarelo, vai_para: fim }
+      - { texto: "Cão ou gato", cor: amarelo }
+      - { texto: "Boi, cavalo, porco, cabra ou ovelha", cor: amarelo, vai_para: fim }
+      - { texto: "Não sei", cor: amarelo, vai_para: fim }
+    porque:
+      texto: >-
+        Para o Ministério da Saúde, mordida ou arranhão de morcego e de qualquer mamífero silvestre é
+        sempre grave, mesmo se o animal for criado em casa. Nesses casos e com animais de criação, o
+        tratamento contra raiva costuma ser indicado na hora. Com cão ou gato, depende do animal e da ferida:
+        mordida no rosto, cabeça, mãos, pés ou mucosas, funda ou múltipla é grave. Em todos os casos a pessoa
+        deve ser avaliada no mesmo dia, porque só o profissional decide se o animal será observado ou se a
+        vacina começa logo.
+      fontes:
+        - { ref: GVS-V3, local: "Raiva, p. 1108, Quadro 2, p. 1110, e p. 1112" }
+        - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+
+
+final:
+  verde:
+    o_que_fazer:
+      - Procure a UBS hoje para avaliar vacina contra raiva e tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+  amarelo:
+    o_que_fazer:
+      - Vá hoje à UBS ou, fora do horário, à UPA 24h. Não espere a ferida piorar.
+      - "Conte qual foi o animal, se ele tem dono, se é vacinado e se parecia doente."
+      - "Se for cão ou gato com dono, observe o animal por 10 dias. Se ele morrer, sumir ou mudar de comportamento, avise a unidade de saúde na hora."
+      - Volte nas datas marcadas para a vacina, se ela for indicada.
+    fontes:
+      - { ref: GVS-V3, local: "Raiva, Quadro 2, p. 1110; p. 1112" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Continue apertando a ferida que sangra.
+      - Conte à equipe qual foi o animal.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+      - { ref: GVS-V3, local: "Raiva, p. 1107" }
+  sinais_de_alerta:
+    itens:
+      - Vermelhidão, inchaço ou calor que aumenta em volta da mordida
+      - Pus ou secreção com mau cheiro
+      - Febre
+      - Dor que piora
+      - O animal morreu, sumiu ou mudou de comportamento nos 10 dias
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+      - { ref: GVS-V3, local: "Raiva, Quadro 2, p. 1110; p. 1112" }
+  tetano: true
+  ver_tambem: [depois-da-mordida, vacina-tetano, ferida-infeccionou]

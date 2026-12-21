@@ -1,0 +1,661 @@
+/* Socorro Guiado: motor do site.
+   Este arquivo não tem conteúdo de saúde. Todo o texto vem dos arquivos em conteudo/.
+   Para acrescentar uma situação, veja docs/COMO-ADICIONAR-SITUACAO.md. */
+(function () {
+  'use strict';
+
+  var dados = { fontes: {}, textos: {}, indice: {} };
+  var cache = {};
+  var tela = document.getElementById('tela');
+  var dialogo = document.getElementById('porque');
+  var chip = document.getElementById('cronochip');
+  var GRAVIDADE_COR = { verde: 1, amarelo: 2, vermelho: 3 };
+
+  /* ---------- utilidades ---------- */
+  function esc(t) {
+    return String(t == null ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function carregarYaml(caminho) {
+    if (cache[caminho]) return Promise.resolve(cache[caminho]);
+    // A pré-visualização no Claude não serve arquivos .yaml; nela, cada YAML tem uma cópia com final .txt.
+    function buscar(url) {
+      return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(); return r.text(); });
+    }
+    return buscar('conteudo/' + caminho).catch(function () {
+      return buscar('conteudo/' + caminho + '.txt');
+    }).catch(function () {
+      throw new Error('Não foi possível abrir ' + caminho);
+    }).then(function (txt) {
+      var obj = jsyaml.load(txt);
+      cache[caminho] = obj;
+      return obj;
+    });
+  }
+  function mmss(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function botaoVoltar(rotulo) {
+    return '<button type="button" class="voltar" data-acao="voltar">' + icone('voltar') + esc(rotulo || 'Voltar') + '</button>';
+  }
+  function rodape(html) {
+    return '<div class="rodape-acao"><div>' + html + '</div></div>';
+  }
+  function mostrar(html) {
+    tela.innerHTML = html;
+    window.scrollTo(0, 0);
+    tela.focus({ preventScroll: true });
+  }
+  function itemDoIndice(id) {
+    var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []]];
+    for (var i = 0; i < listas.length; i++) {
+      for (var j = 0; j < listas[i][1].length; j++) {
+        if (listas[i][1][j].id === id) return { secao: listas[i][0], item: listas[i][1][j] };
+      }
+    }
+    return null;
+  }
+
+  /* ---------- fontes e painel "Por que fazer isso?" ---------- */
+  function textoFonte(f) {
+    var cat = dados.fontes[f.ref];
+    var sigla = cat ? cat.sigla : f.ref;
+    var t = sigla + (f.local ? ', ' + f.local : '');
+    if (f.classe) t += ' (classe ' + f.classe + ')';
+    return t;
+  }
+  function htmlFontes(lista) {
+    return (lista || []).map(function (f) {
+      var cat = dados.fontes[f.ref] || {};
+      return '<div class="fonte-item"><b>' + esc(cat.sigla || f.ref) + '</b>' +
+        (f.local ? ', ' + esc(f.local) : '') +
+        (f.classe ? '. Classe da recomendação: ' + esc(f.classe) : '') +
+        (cat.titulo ? '<br>' + esc(cat.titulo) + (cat.publicacao ? '. ' + esc(cat.publicacao) : '') + (cat.edicao ? ' (' + esc(cat.edicao) + ')' : '') : '') +
+        '</div>';
+    }).join('');
+  }
+  var temClasse = function (lista) { return (lista || []).some(function (f) { return f.classe; }); };
+  function abrirPorque(porque, titulo) {
+    if (!porque) return;
+    document.getElementById('porque-titulo').textContent = titulo || 'Por que fazer isso?';
+    document.getElementById('porque-corpo').innerHTML =
+      (porque.texto ? '<p>' + esc(porque.texto) + '</p>' : '') +
+      '<h3>Fontes</h3>' + htmlFontes(porque.fontes) +
+      (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '');
+    if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
+  }
+  function fecharPorque() {
+    if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
+  }
+  document.getElementById('porque-fechar').addEventListener('click', fecharPorque);
+  dialogo.addEventListener('click', function (e) { if (e.target === dialogo) fecharPorque(); });
+
+  /* ---------- tela acesa (Wake Lock) ---------- */
+  var trava = null;
+  var querTela = false;
+  function manterTelaAcesa(sim) {
+    querTela = sim;
+    if (sim && 'wakeLock' in navigator && !trava) {
+      navigator.wakeLock.request('screen').then(function (t) {
+        trava = t;
+        t.addEventListener('release', function () { trava = null; });
+      }).catch(function () {});
+    }
+    if (!sim && trava) { trava.release().catch(function () {}); trava = null; }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && querTela) manterTelaAcesa(true);
+  });
+
+  /* ---------- cronômetro ---------- */
+  var crono = null; // { passoId, total, restante, rodando, inicio, avisou }
+  var tique = null;
+  function cronoRestante() {
+    if (!crono) return 0;
+    return crono.rodando ? crono.restante - (Date.now() - crono.inicio) : crono.restante;
+  }
+  function bip() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx();
+      [0, 0.45, 0.9].forEach(function (t) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.25, ctx.currentTime + t);
+        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3);
+      });
+    } catch (e) { /* sem som disponível */ }
+    if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
+  }
+  function atualizarCrono() {
+    if (!crono) { chip.hidden = true; return; }
+    var r = cronoRestante();
+    if (r <= 0 && crono.rodando) {
+      crono.rodando = false; crono.restante = 0;
+      if (!crono.avisou) { crono.avisou = true; bip(); }
+    }
+    var saida = document.getElementById('crono-saida');
+    var caixa = document.getElementById('crono-caixa');
+    if (saida) {
+      saida.textContent = mmss(r);
+      caixa.classList.toggle('fim', r <= 0);
+      var bInicio = document.getElementById('crono-inicio');
+      var bPausa = document.getElementById('crono-pausa');
+      bInicio.textContent = r <= 0 ? 'Tempo completo' : (crono.rodando ? 'Contando...' : (crono.restante < crono.total ? 'Continuar' : 'Começar'));
+      bInicio.disabled = crono.rodando || r <= 0;
+      bPausa.disabled = !crono.rodando;
+      var prox = document.getElementById('btn-proximo');
+      if (prox) prox.textContent = r > 0 && r < crono.total ? 'Feito, próximo (faltam ' + mmss(r) + ')' : 'Feito, próximo';
+      chip.hidden = true;
+    } else {
+      chip.hidden = !(crono.rodando || (r > 0 && crono.restante < crono.total));
+      chip.textContent = crono.rotulo + ': ' + mmss(r);
+    }
+  }
+  function iniciarTique() {
+    if (!tique) tique = setInterval(atualizarCrono, 250);
+  }
+  function pararCrono() {
+    crono = null;
+    clearInterval(tique); tique = null;
+    chip.hidden = true;
+  }
+
+  /* ---------- telas gerais ---------- */
+  function cartaoEmergencia(s) {
+    if (s.arquivo) return '<a class="cartao ativo" href="#' + esc(s.id) + '">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span></a>';
+    return '<div class="cartao breve" aria-disabled="true">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span><small>Em breve</small></div>';
+  }
+  function itemDiaADia(s) {
+    if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + esc(s.nome) + '</a></li>';
+    return '<li><span>' + esc(s.nome) + '<small>Em breve</small></span></li>';
+  }
+  function semAcento(t) {
+    return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function buscar(termo) {
+    var palavras = semAcento(termo).split(/\s+/).filter(function (p) { return p.length > 1; });
+    if (!palavras.length) return null;
+    function casa(s) {
+      var alvo = semAcento(s.nome + ' ' + (s.busca || '') + ' ' + s.id.replace(/-/g, ' '));
+      return palavras.every(function (p) { return alvo.indexOf(p) >= 0; });
+    }
+    return {
+      emergencia: (dados.indice.emergencia || []).filter(casa),
+      dia: (dados.indice.dia_a_dia || []).filter(casa)
+    };
+  }
+  function desenharBusca(termo) {
+    var saida = document.getElementById('busca-resultado');
+    var inicioResto = document.getElementById('inicio-resto');
+    if (!saida) return;
+    var r = buscar(termo);
+    if (!r) { saida.innerHTML = ''; saida.hidden = true; inicioResto.hidden = false; return; }
+    saida.hidden = false; inicioResto.hidden = true;
+    var html = '';
+    if (r.emergencia.length) html += '<h2>Emergência agora</h2><div class="grade">' + r.emergencia.map(cartaoEmergencia).join('') + '</div>';
+    if (r.dia.length) html += '<h2>Cuidados do dia a dia</h2><ul class="lista-perg">' + r.dia.map(itemDiaADia).join('') + '</ul>';
+    if (!html) html = '<p>Nada encontrado para "' + esc(termo) + '". Tente outra palavra, como corte, queimadura ou olho.</p><p class="aviso">Se houver risco à vida, ligue 192.</p>';
+    saida.innerHTML = html;
+  }
+  function telaInicio() {
+    var t = dados.textos;
+    document.title = t.site.nome;
+    mostrar(
+      '<div class="marca"><img src="icones/icone.svg" alt=""><div><h1>' + esc(t.site.nome) + '</h1><p>' + esc(t.site.descricao) + '</p></div></div>' +
+      '<label class="busca"><span class="sr">Buscar</span>' + icone('lupa') +
+      '<input id="busca" type="search" inputmode="search" autocomplete="off" placeholder="Buscar: corte, queimadura, olho..."></label>' +
+      '<div id="busca-resultado" class="busca-resultado" hidden aria-live="polite"></div>' +
+      '<div id="inicio-resto">' +
+      '<h2 class="titulo-secao">' + icone('sirene') + 'Emergência agora</h2>' +
+      '<p class="aviso aviso-forte">Se a pessoa não responde ou não respira, <a href="tel:192">ligue 192</a> agora.</p>' +
+      '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
+      '<div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>' +
+      '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
+      '<nav class="atalhos" aria-label="Mais">' +
+      '<a href="#como-usar">' + icone('ajuda') + 'Como usar</a>' +
+      '<a href="#glossario">' + icone('livro') + 'Glossário</a>' +
+      '<a href="#sobre">' + icone('info') + 'Fontes e aviso legal</a>' +
+      '</nav>' +
+      '<div id="instalar-caixa"></div>' +
+      '<p class="aviso-legal">' + esc(t.aviso_legal.curto) + '</p>' +
+      '<p class="creditos">' + esc(t.site.autoria) + ' ' + esc(t.site.versao) + '.</p>' +
+      '<p class="creditos" id="offline-status"></p>' +
+      '</div>'
+    );
+    var campo = document.getElementById('busca');
+    campo.addEventListener('input', function () { desenharBusca(campo.value); });
+    desenharInstalar();
+    mostrarStatusOffline();
+  }
+  function telaEmergencia() {
+    document.title = 'Emergência agora · ' + dados.textos.site.nome;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Emergência agora</h1><p>O que aconteceu?</p>' +
+      '<div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>' +
+      '<p class="aviso" style="margin-top:16px">Se a pessoa não responde ou não respira, ligue 192 agora.</p>'
+    );
+  }
+  function telaDiaADia() {
+    document.title = 'Cuidados do dia a dia · ' + dados.textos.site.nome;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Cuidados do dia a dia</h1><p>Escolha a sua dúvida. Aqui não tem pressa: leia com calma.</p>' +
+      '<ul class="lista-perg">' + (dados.indice.dia_a_dia || []).map(itemDiaADia).join('') + '</ul>' +
+      '<p class="aviso">Aconteceu agora? Volte ao início e escolha a situação em Emergência agora.</p>'
+    );
+  }
+  function telaComoUsar() {
+    var t = dados.textos;
+    document.title = 'Como usar · ' + t.site.nome;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Como usar</h1>' +
+      (t.como_usar || []).map(function (c) { return '<div class="secao"><h2>' + esc(c.titulo) + '</h2><p>' + esc(c.texto) + '</p></div>'; }).join('') +
+      '<div class="secao"><h2>As cores</h2>' + ['verde', 'amarelo', 'vermelho'].map(function (k) {
+        var c = t.cores[k];
+        return '<div class="faixa ' + k + ' mini">' + icone(c.icone) + '<div><b>' + esc(c.palavra) + '</b><span>' + esc(c.para_onde) + '</span></div></div>';
+      }).join('') + '</div>' +
+      '<div class="secao"><h2>Instalar no celular</h2><p><b>Android:</b> ' + esc(t.instalar.android) + '</p><p><b>iPhone:</b> ' + esc(t.instalar.iphone) + '</p></div>' +
+      '<a class="btn btn-pri" href="#inicio">Começar</a>'
+    );
+  }
+  function telaGlossario() {
+    document.title = 'Glossário · ' + dados.textos.site.nome;
+    tela.innerHTML = '<p class="carregando">Abrindo...</p>';
+    carregarYaml('glossario.yaml').then(function (g) {
+      var termos = (g.termos || []).slice().sort(function (a, b) { return a.termo.localeCompare(b.termo, 'pt'); });
+      mostrar(
+        '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+        '<h1>Glossário</h1><p>Termos técnicos usados no site, em linguagem simples.</p>' +
+        '<dl class="glossario">' + termos.map(function (x) {
+          return '<dt>' + esc(x.termo) + '</dt><dd>' + esc(x.explicacao) + '<br><span class="fontes-lista">Fonte: ' + esc(textoFonte(x.fonte)) + '</span></dd>';
+        }).join('') + '</dl>'
+      );
+    }).catch(function (err) { telaErro(err.message); });
+  }
+  function telaSobre() {
+    var t = dados.textos;
+    document.title = 'Fontes e aviso legal · ' + t.site.nome;
+    var fontes = Object.keys(dados.fontes).map(function (k) {
+      var f = dados.fontes[k];
+      return '<li><b>' + esc(f.sigla) + '</b>: ' + esc(f.titulo) + (f.publicacao ? '. ' + esc(f.publicacao) : '') + (f.edicao ? ' (' + esc(f.edicao) + ')' : '') + '.' +
+        (f.link ? ' <a href="' + esc(f.link) + '" rel="noopener" target="_blank">Link</a>' : '') +
+        (f.observacao ? '<br><span class="fontes-lista">' + esc(f.observacao) + '</span>' : '') + '</li>';
+    }).join('');
+    var tel = (t.emergencia || []).concat(t.intoxicacao ? [t.intoxicacao] : []).map(function (n) {
+      return '<li><a href="tel:' + esc(String(n.numero).replace(/\D/g, '')) + '"><b>' + esc(n.numero) + '</b></a> ' + esc(n.nome) + ': ' + esc(n.quando) + '</li>';
+    }).join('');
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Fontes e aviso legal</h1>' +
+      '<div class="secao"><h2>Aviso legal</h2><p>' + esc(t.aviso_legal.completo) + '</p></div>' +
+      '<div class="secao"><h2>Telefones úteis</h2><ul>' + tel + '</ul></div>' +
+      '<div class="secao"><h2>Como as fontes foram usadas</h2><p>Toda orientação cita a fonte e a página. Quando as fontes divergem, vale a diretriz da AHA e da Cruz Vermelha (2024) para a técnica de primeiros socorros, e o Ministério da Saúde para o fluxo no SUS, vacinas e notificação. Cada divergência está explicada no "Por que fazer isso?" do passo.</p>' +
+      '<p class="fontes-lista">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p></div>' +
+      '<div class="secao"><h2>Fontes</h2><ul class="fontes-lista">' + fontes + '</ul></div>' +
+      '<div class="secao"><h2>Autoria</h2><p>' + esc(t.site.autoria) + '</p><p>' + esc(t.site.versao) + '. O conteúdo está em revisão pelos professores.</p></div>'
+    );
+  }
+  function telaErro(msg) {
+    mostrar('<h1>Algo deu errado</h1><p>' + esc(msg) + '</p><a class="btn btn-pri" href="#inicio">Voltar ao início</a>');
+  }
+
+  /* ---------- modo guiado (Emergência agora) ---------- */
+  var guia = null; // { s, historico: [], tela: {...}, respostas: [], vermelhoImediato }
+
+  function iniciarSituacao(s) {
+    pararCrono();
+    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: false };
+    document.title = s.titulo + ' · ' + dados.textos.site.nome;
+    manterTelaAcesa(true);
+    irPara({ tipo: s.gravidade ? 'gravidade' : 'passo', i: 0 }, true);
+  }
+  function irPara(t, semHistorico) {
+    if (guia.atual && !semHistorico) guia.historico.push({ atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato });
+    guia.atual = t;
+    desenharGuia();
+  }
+  function voltarGuia() {
+    var ant = guia.historico.pop();
+    if (!ant) { location.hash = 'inicio'; return; }
+    guia.atual = ant.atual; guia.respostas = ant.respostas; guia.vermelhoImediato = ant.vermelhoImediato;
+    desenharGuia();
+  }
+  function proximoPasso(i) {
+    var ps = guia.s.passos;
+    for (var j = i; j < ps.length; j++) if (!(guia.vermelhoImediato && ps[j].pular_no_vermelho)) return j;
+    return -1;
+  }
+  function proximoDepoisDosPassos() {
+    var s = guia.s;
+    if (guia.vermelhoImediato) return { tipo: 'final' };
+    if (s.perguntas && s.perguntas.length) return { tipo: 'pergunta', id: s.perguntas[0].id };
+    return { tipo: 'final' };
+  }
+  function desenharGuia() {
+    var s = guia.s, t = guia.atual;
+    var topo = '<div class="topo">' + botaoVoltar() + '<a class="voltar sair" href="#inicio">Sair</a></div>';
+    if (t.tipo === 'gravidade') return desenharGravidade(s, topo);
+    if (t.tipo === 'vermelho') return desenharVermelho(s, topo);
+    if (t.tipo === 'passo') return desenharPasso(s, t.i, topo);
+    if (t.tipo === 'pergunta') return desenharPergunta(s, t.id, topo);
+    if (t.tipo === 'final') return desenharFinal(s, topo);
+  }
+
+  function desenharGravidade(s, topo) {
+    var g = s.gravidade;
+    var sinais = g.sinais.map(function (x) { return '<li>' + icone('alerta') + '<span>' + esc(x.texto) + '</span></li>'; }).join('');
+    guia.porqueAtual = { texto: g.porque && g.porque.texto, fontes: (g.porque && g.porque.fontes) || [].concat.apply([], g.sinais.map(function (x) { return x.fontes || []; })) };
+    mostrar(topo +
+      '<p class="progresso">' + esc(s.titulo) + '</p>' +
+      '<h1 class="frase">' + esc(g.pergunta) + '</h1>' +
+      '<ul class="sinais">' + sinais + '</ul>' +
+      (s.nao_e_este_caminho ? '<p class="detalhe">' + esc(s.nao_e_este_caminho) + '</p>' : '') +
+      '<button type="button" class="btn-link" data-acao="porque">Por que fazer isso?</button>' +
+      rodape(
+        '<button type="button" class="btn btn-perigo" data-acao="grav-sim">Sim, tem um ou mais</button>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+        '<button type="button" class="btn btn-sec" data-acao="grav-naosei">Não sei</button>' +
+        '<button type="button" class="btn btn-pri" data-acao="grav-nao">Não</button></div>'
+      )
+    );
+  }
+
+  function desenharVermelho(s, topo) {
+    var l = dados.textos.ligar_192;
+    var cor = dados.textos.cores.vermelho;
+    guia.porqueAtual = s.gravidade && s.gravidade.porque;
+    mostrar(topo +
+      '<div class="faixa vermelho">' + icone(cor.icone) + '<div><b>' + esc(l.titulo) + '</b><span>' + esc(cor.significado) + '</span></div></div>' +
+      '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a>' +
+      '<p class="detalhe" style="text-align:center">Se o celular não abrir a ligação, disque 192.</p>' +
+      '<a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' +
+      '<div class="secao"><h2>O que dizer ao atendente</h2><ul>' + l.o_que_dizer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p>' + esc(l.continuar) + '</p></div>' +
+      (guia.porqueAtual ? '<button type="button" class="btn-link" data-acao="porque">Por que ligar?</button>' : '') +
+      rodape('<button type="button" class="btn btn-pri" data-acao="continuar-passos">Continuar os passos</button>')
+    );
+  }
+
+  function desenharPasso(s, i, topo) {
+    var p = s.passos[i];
+    var n = s.passos.length;
+    guia.porqueAtual = p.porque;
+    var cronoHtml = '';
+    if (p.cronometro_min) {
+      if (!crono || crono.passoId !== p.id) {
+        crono = { passoId: p.id, rotulo: p.rotulo_cronometro || 'Cronômetro', total: p.cronometro_min * 60000, restante: p.cronometro_min * 60000, rodando: false, inicio: 0, avisou: false };
+      }
+      iniciarTique();
+      cronoHtml = '<div class="crono" id="crono-caixa"><output id="crono-saida" aria-live="off">' + mmss(cronoRestante()) + '</output>' +
+        '<div class="crono-botoes"><button type="button" class="btn btn-pri" id="crono-inicio" data-acao="crono-inicio">Começar</button>' +
+        '<button type="button" class="btn btn-sec" id="crono-pausa" data-acao="crono-pausa">Pausar</button></div>' +
+        (p.aviso_cronometro ? '<p class="alerta-crianca" style="margin:10px 0 0">' + esc(p.aviso_cronometro) + '</p>' : '') + '</div>';
+    }
+    mostrar(topo +
+      '<p class="progresso">' + esc(s.titulo) + ' · Passo ' + (i + 1) + ' de ' + n + '</p>' +
+      '<div class="barra" aria-hidden="true"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div>' +
+      (p.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(p.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
+      '<h1 class="frase">' + esc(p.texto) + '</h1>' +
+      (p.detalhe ? '<p class="detalhe">' + esc(p.detalhe) + '</p>' : '') +
+      cronoHtml +
+      (p.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que fazer isso?</button>' : '') +
+      rodape('<button type="button" class="btn btn-pri" id="btn-proximo" data-acao="proximo">Feito, próximo</button>' +
+        (p.opcional ? '<button type="button" class="btn btn-sec" data-acao="proximo">Não se aplica, pular</button>' : ''))
+    );
+    atualizarCrono();
+  }
+
+  function acharPergunta(s, id) {
+    for (var i = 0; i < s.perguntas.length; i++) if (s.perguntas[i].id === id) return i;
+    return -1;
+  }
+  function desenharPergunta(s, id, topo) {
+    var idx = acharPergunta(s, id);
+    var q = s.perguntas[idx];
+    guia.porqueAtual = q.porque;
+    var botoes = q.opcoes.map(function (o, k) {
+      return '<button type="button" class="btn btn-sec" data-acao="opcao" data-k="' + k + '">' + esc(o.texto) + '</button>';
+    }).join('');
+    mostrar(topo +
+      '<p class="progresso">' + esc(s.titulo) + ' · Para saber onde procurar ajuda</p>' +
+      '<h1 class="frase">' + esc(q.texto) + '</h1>' +
+      (q.ajuda ? '<p class="detalhe">' + esc(q.ajuda) + '</p>' : '') +
+      '<div class="opcoes">' + botoes + '</div>' +
+      (q.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que esta pergunta?</button>' : '')
+    );
+  }
+  function responder(k) {
+    var s = guia.s;
+    var idx = acharPergunta(s, guia.atual.id);
+    var q = s.perguntas[idx];
+    var o = q.opcoes[k];
+    guia.respostas.push({ pergunta: q, opcao: o });
+    var prox = o.vai_para || (s.perguntas[idx + 1] && s.perguntas[idx + 1].id);
+    irPara(prox && prox !== 'fim' ? { tipo: 'pergunta', id: prox } : { tipo: 'final' });
+  }
+
+  function corFinal() {
+    var cor = 'verde';
+    if (guia.vermelhoImediato) cor = 'vermelho';
+    guia.respostas.forEach(function (r) {
+      if (r.opcao.cor && GRAVIDADE_COR[r.opcao.cor] > GRAVIDADE_COR[cor]) cor = r.opcao.cor;
+    });
+    return cor;
+  }
+  function todasAsFontes(obj, acc) {
+    acc = acc || {};
+    if (Array.isArray(obj)) obj.forEach(function (x) { todasAsFontes(x, acc); });
+    else if (obj && typeof obj === 'object') {
+      if (obj.ref && dados.fontes[obj.ref]) acc[obj.ref] = dados.fontes[obj.ref];
+      Object.keys(obj).forEach(function (k) { todasAsFontes(obj[k], acc); });
+    }
+    return acc;
+  }
+  function htmlVerTambem(ids) {
+    return (ids || []).map(function (id) {
+      var achado = itemDoIndice(id);
+      if (!achado) return '';
+      if (achado.item.arquivo) return '<li><a href="#' + esc(id) + '">' + esc(achado.item.nome) + '</a></li>';
+      return '<li>' + esc(achado.item.nome) + ' <small>(em breve)</small></li>';
+    }).join('');
+  }
+  function htmlListaFontes(acc) {
+    return '<ul class="fontes-lista">' + Object.keys(acc).map(function (k) {
+      var f = acc[k];
+      return '<li><b>' + esc(f.sigla) + '</b>: ' + esc(f.titulo) + (f.publicacao ? '. ' + esc(f.publicacao) : '') + (f.edicao ? ' (' + esc(f.edicao) + ')' : '') + '.</li>';
+    }).join('') + '</ul>';
+  }
+  function htmlTetano(tet) {
+    if (!tet) return '';
+    var t = typeof tet === 'object' ? tet : (tet === 'minimo' ? dados.textos.tetano_minimo : dados.textos.tetano);
+    return '<div class="secao"><h2>Vacina contra tétano</h2><p>' + esc(t.texto) + '</p>' + fontesRecolhidas([t.fonte], 'Ver fonte') + '</div>';
+  }
+
+  function fontesRecolhidas(lista, rotulo) {
+    return '<details class="ver-fontes"><summary>' + esc(rotulo || 'Ver fontes') + '</summary><p class="fontes-lista">' + esc(lista.map(textoFonte).join('; ')) + '</p></details>';
+  }
+  function desenharFinal(s, topo) {
+    pararCrono();
+    var cor = corFinal();
+    var c = dados.textos.cores[cor];
+    var f = s.final[cor] || {};
+    var motivos = [];
+    if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
+    guia.respostas.forEach(function (r) {
+      motivos.push(r.pergunta.texto + ' Resposta: ' + r.opcao.texto + (r.opcao.cor ? ' (' + dados.textos.cores[r.opcao.cor].palavra.toLowerCase() + ')' : '') + '.');
+    });
+    var alerta = s.final.sinais_de_alerta;
+    mostrar(topo +
+      '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
+      (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
+      (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
+      '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
+      '<div class="secao"><h2>Para onde ir no SUS</h2><p><b>' + esc(c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
+      fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
+      (motivos.length ? '<details><summary>Por que esta cor?</summary><ul class="motivos">' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><p class="fontes-lista">A cor final é a mais grave entre as respostas.</p></details>' : '') +
+      (alerta ? '<div class="secao"><h2>Sinais de alerta nos próximos dias</h2><p>Procure a UBS ou a UPA se aparecer:</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        fontesRecolhidas(alerta.fontes) + '</div>' : '') +
+      htmlTetano(s.final.tetano) +
+      (s.final.ver_tambem ? '<div class="secao"><h2>Cuidados do dia a dia</h2><ul>' + htmlVerTambem(s.final.ver_tambem) + '</ul></div>' : '') +
+      '<details class="secao-det"><summary>Fontes desta situação</summary>' + htmlListaFontes(todasAsFontes(s)) +
+      (s.revisao && s.revisao.status !== 'revisado' ? '<p class="fontes-lista">Conteúdo em revisão pelos professores.</p>' : '<p class="fontes-lista">Revisado por ' + esc(s.revisao.por) + (s.revisao.data ? ' em ' + esc(s.revisao.data) : '') + '.</p>') + '</details>' +
+      '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      '<button type="button" class="btn btn-sec" data-acao="recomecar">Recomeçar</button>' +
+      '<a class="btn btn-pri" href="#inicio">Início</a></div>'
+    );
+  }
+
+  function acaoGuia(acao, el) {
+    var s = guia.s, t = guia.atual;
+    switch (acao) {
+      case 'voltar': return voltarGuia();
+      case 'porque': return abrirPorque(guia.porqueAtual, el.textContent);
+      case 'grav-sim':
+      case 'grav-naosei':
+        irPara({ tipo: 'vermelho' });
+        guia.vermelhoImediato = true;
+        return;
+      case 'grav-nao': return irPara({ tipo: 'passo', i: 0 });
+      case 'continuar-passos': return irPara({ tipo: 'passo', i: Math.max(0, proximoPasso(0)) });
+      case 'proximo':
+        var prox = proximoPasso(t.i + 1);
+        if (prox >= 0) return irPara({ tipo: 'passo', i: prox });
+        return irPara(proximoDepoisDosPassos());
+      case 'opcao': return responder(Number(el.getAttribute('data-k')));
+      case 'crono-inicio':
+        if (crono && !crono.rodando && cronoRestante() > 0) { crono.rodando = true; crono.inicio = Date.now(); }
+        return atualizarCrono();
+      case 'crono-pausa':
+        if (crono && crono.rodando) { crono.restante = cronoRestante(); crono.rodando = false; }
+        return atualizarCrono();
+      case 'recomecar': return iniciarSituacao(s);
+    }
+  }
+
+  /* ---------- Cuidados do dia a dia ---------- */
+  var itemAtual = null;
+  function desenharItem(it) {
+    itemAtual = it;
+    document.title = it.titulo + ' · ' + dados.textos.site.nome;
+    var porques = [];
+    function linkPorque(p, rotulo) {
+      porques.push(p);
+      return '<button type="button" class="btn-link" data-acao="porque-item" data-k="' + (porques.length - 1) + '">' + esc(rotulo || 'Por que?') + '</button>';
+    }
+    var passos = (it.passos || []).map(function (p) {
+      return '<li><div><b>' + esc(p.texto) + '</b>' + (p.detalhe ? '<span>' + esc(p.detalhe) + '</span>' : '') + (p.porque ? linkPorque(p.porque, 'Por que fazer isso?') : '') + '</div></li>';
+    }).join('');
+    var termos = (it.termos || []).map(function (t) {
+      return '<details><summary>O que é ' + esc(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]/.test(t.termo) ? t.termo.charAt(0).toLowerCase() + t.termo.slice(1) : t.termo) + '?</summary><p>' + esc(t.explicacao) + '</p><p class="fontes-lista">Fonte: ' + esc(textoFonte(t.fonte)) + '</p></details>';
+    }).join('');
+    var naoVale = (it.nao_vale_para || []).map(function (n) {
+      var achado = n.link && itemDoIndice(n.link);
+      return '<li>' + esc(n.texto) + (achado && achado.item.arquivo ? ' <a href="#' + esc(n.link) + '">Abrir</a>' : '') +
+        (n.fontes ? '<br><span class="fontes-lista">Fonte: ' + esc(n.fontes.map(textoFonte).join('; ')) + '</span>' : '') + '</li>';
+    }).join('');
+    var alerta = it.sinais_de_alerta;
+    itemAtual.porques = porques;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#dia-a-dia">' + icone('voltar') + 'Cuidados do dia a dia</a></div>' +
+      '<h1>' + esc(it.titulo) + '</h1>' +
+      (it.vale_para ? '<p class="detalhe">' + esc(it.vale_para) + '</p>' : '') +
+      '<p class="resposta">' + esc(it.resposta.texto) + '</p>' +
+      linkPorque({ texto: null, fontes: it.resposta.fontes }, 'Ver a fonte') +
+      termos +
+      (passos ? '<div class="secao"><h2>Passo a passo</h2><ol class="passos-dia">' + passos + '</ol></div>' : '') +
+      (it.troca ? '<div class="secao"><h2>De quanto em quanto tempo trocar?</h2><p>' + esc(it.troca.texto) + '</p></div>' : '') +
+      (it.secoes || []).map(function (sc) {
+        return '<div class="secao' + (sc.cor ? ' borda-' + esc(sc.cor) : '') + '"><h2>' + esc(sc.titulo) + '</h2>' + (sc.texto ? '<p>' + esc(sc.texto) + '</p>' : '') +
+          (sc.itens ? '<ul>' + sc.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+          (sc.fontes ? '<p class="fontes-lista">Fontes: ' + esc(sc.fontes.map(textoFonte).join('; ')) + '</p>' : '') + '</div>';
+      }).join('') +
+      (naoVale ? '<div class="secao"><h2>Quando isto não vale</h2><ul>' + naoVale + '</ul></div>' : '') +
+      (alerta ? '<div class="secao"><h2>Sinais de alerta</h2><p>' + esc(alerta.intro || 'Se aparecer um destes sinais, tire o curativo, olhe a ferida e procure a UBS ou a UPA:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<p class="fontes-lista">Fontes: ' + esc(alerta.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
+      (it.quando_procurar_ubs ? '<div class="secao"><h2>Quando procurar a UBS</h2><ul>' + it.quando_procurar_ubs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        (it.fontes_ubs ? '<p class="fontes-lista">Fontes: ' + esc(it.fontes_ubs.map(textoFonte).join('; ')) + '</p>' : '') + '</div>' : '') +
+      htmlTetano(it.tetano) +
+      (it.ver_tambem ? '<div class="secao"><h2>Veja também</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
+      '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes(it)) + '</div>' +
+      '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
+    );
+  }
+
+  /* ---------- cliques ---------- */
+  tela.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-acao]');
+    if (!el) return;
+    var acao = el.getAttribute('data-acao');
+    if (acao === 'porque-item' && itemAtual) return abrirPorque(itemAtual.porques[Number(el.getAttribute('data-k'))], 'Por que?');
+    if (guia) acaoGuia(acao, el);
+  });
+
+  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #<id>) ---------- */
+  function rota() {
+    fecharPorque();
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (h !== (guia && guia.s.id)) { guia = null; manterTelaAcesa(false); pararCrono(); }
+    itemAtual = null;
+    if (!h || h === 'inicio') return telaInicio();
+    if (h === 'emergencia') return telaEmergencia();
+    if (h === 'dia-a-dia') return telaDiaADia();
+    if (h === 'como-usar') return telaComoUsar();
+    if (h === 'glossario') return telaGlossario();
+    if (h === 'sobre') return telaSobre();
+    var achado = itemDoIndice(h);
+    if (!achado || !achado.item.arquivo) return telaInicio();
+    tela.innerHTML = '<p class="carregando">Abrindo...</p>';
+    carregarYaml(achado.item.arquivo).then(function (obj) {
+      if (achado.secao === 'emergencia') iniciarSituacao(obj); else desenharItem(obj);
+    }).catch(function (err) { telaErro(err.message); });
+  }
+
+  Promise.all([carregarYaml('fontes.yaml'), carregarYaml('textos-gerais.yaml'), carregarYaml('indice.yaml')])
+    .then(function (r) {
+      dados.fontes = r[0]; dados.textos = r[1]; dados.indice = r[2];
+      window.addEventListener('hashchange', rota);
+      rota();
+    })
+    .catch(function (err) { telaErro(err.message + '. Verifique a conexão e recarregue a página.'); });
+
+  /* ---------- instalar e sem internet ---------- */
+  var pedidoInstalar = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedidoInstalar = e; desenharInstalar(); });
+  window.addEventListener('appinstalled', function () { pedidoInstalar = null; desenharInstalar(); });
+  function desenharInstalar() {
+    var caixa = document.getElementById('instalar-caixa');
+    if (!caixa) return;
+    var instalado = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    if (instalado) { caixa.innerHTML = ''; return; }
+    if (pedidoInstalar) {
+      caixa.innerHTML = '<button type="button" class="btn btn-sec" id="btn-instalar">' + icone('baixar') + 'Instalar no celular</button>';
+      document.getElementById('btn-instalar').addEventListener('click', function () {
+        pedidoInstalar.prompt();
+        pedidoInstalar.userChoice.finally(function () { pedidoInstalar = null; desenharInstalar(); });
+      });
+    } else {
+      caixa.innerHTML = '<p class="detalhe"><a href="#como-usar">Como instalar no celular</a> para abrir mais rápido e usar sem internet.</p>';
+    }
+  }
+  function mostrarStatusOffline() {
+    var el = document.getElementById('offline-status');
+    if (!el) return;
+    if (!navigator.onLine) { el.textContent = 'Sem internet agora. Usando a cópia guardada no aparelho.'; return; }
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) el.textContent = 'Pronto para usar sem internet.';
+  }
+  window.addEventListener('online', mostrarStatusOffline);
+  window.addEventListener('offline', mostrarStatusOffline);
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|claudeusercontent/.test(location.hostname)) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+})();

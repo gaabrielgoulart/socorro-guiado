@@ -1,0 +1,87 @@
+# Item de Cuidados do dia a dia: torci o pé ontem, o que fazer nos próximos dias?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e569 (recs. 1 a 3 e texto de apoio 2: gelo 20 a 30 min, 3 a 4 vezes por dia) e e570 (texto de apoio 3; fraturas, rec. 2)
+#   CBMGO, p. 108 (entorse)
+#
+# Lacuna conhecida: as fontes do projeto não definem quantos dias usar gelo nem quando voltar ao esporte.
+
+id: torci-o-pe
+titulo: "Torci o pé ontem. O que fazer nos próximos dias?"
+secao: dia-a-dia
+vale_para: "Torção de tornozelo sem osso aparecendo, sem deformidade e com o pé de cor normal."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Poupe o pé, evite o que dói e use gelo envolto em pano por 20 minutos, de 3 a 4 vezes por dia. Uma faixa
+    elástica sem apertar pode dar conforto. Se não consegue apoiar o pé, procure avaliação.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e569, recs. 1 a 3 e texto de apoio 2", classe: "1, 2a e 2b" }
+
+termos:
+  - termo: Entorse
+    explicacao: "Torção brusca de uma articulação além do movimento normal, que estica ou rompe os ligamentos (faixas que prendem um osso ao outro)."
+    fonte: { ref: CFBP, local: "p. 82" }
+
+passos:
+  - id: poupar
+    texto: Evite as atividades que causam dor.
+    detalhe: "Ande pouco e com calma. Se doer para pisar, não force."
+    porque:
+      texto: >-
+        Usar a articulação machucada pode piorar a lesão. Como torção e fratura podem ser parecidas, limitar
+        o uso é o mais seguro.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: gelo
+    texto: Use gelo com água num saco, envolto em pano úmido.
+    detalhe: "20 minutos por vez, de 3 a 4 vezes por dia. Nunca gelo direto na pele."
+    porque:
+      texto: >-
+        O frio alivia dor e inchaço. Especialistas recomendam limitar a 20 a 30 minutos, de 3 a 4 vezes por
+        dia, sem contato direto, para evitar lesão pelo frio. O gelo não acelera a recuperação, só alivia.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
+
+  - id: faixa
+    texto: Se tiver faixa elástica, enfaixe sem apertar.
+    detalhe: "Os dedos devem ficar rosados e quentes. Tire a faixa para dormir se apertar."
+    porque:
+      texto: >-
+        A faixa pode dar conforto, mas não reduz o inchaço nem acelera a recuperação. Apertada demais,
+        prejudica a circulação.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 3; e570, texto de apoio 3", classe: "2b" }
+
+  - id: apoiar
+    texto: Deixe o pé apoiado numa almofada quando estiver sentado ou deitado.
+    porque:
+      texto: >-
+        Manter a articulação parada e apoiada traz conforto. As fontes não estudaram a elevação na torção;
+        esta é uma orientação prática.
+      fontes:
+        - { ref: CBMGO, local: "p. 108 (imobilizar entorses)" }
+
+quando_procurar_ubs:
+  - Não consegue apoiar o pé ou dar alguns passos.
+  - Um ponto do osso dói muito ao apertar.
+  - A dor e o inchaço não melhoram com os dias.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }
+  - { ref: AHA-PS-2024, local: "e570, texto de fundo (sinais de fratura)" }
+
+sinais_de_alerta:
+  intro: "Procure a UPA na hora se aparecer:"
+  itens:
+    - Pé roxo, azulado, pálido ou frio
+    - Dormência nos dedos
+    - Dor muito forte que piora
+  fontes:
+    - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+
+ver_tambem: [entorse, quando-procurar]

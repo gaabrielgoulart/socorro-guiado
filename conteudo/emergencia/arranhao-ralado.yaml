@@ -1,0 +1,138 @@
+# Situação: arranhão e ralado (ferida superficial e escoriação)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (feridas superficiais, recs. 1 a 5) e e567 (texto de apoio)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+#   GVS v3, Raiva, p. 1108 e Quadro 2, p. 1110 (arranhão de animal)
+
+id: arranhao-ralado
+titulo: Arranhão e ralado
+secao: emergencia
+resumo: Queda de bicicleta, tombo no asfalto, arranhão em galho ou muro.
+nao_e_este_caminho: "Arranhão de gato, cão, morcego ou outro animal: veja Mordida de animal."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Bateu a cabeça e vomitou, está confusa ou sonolenta
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, texto de apoio 3 (sinais de lesão no cérebro)" }
+    - texto: Braço ou perna torto, ou não consegue apoiar
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 2 a 4", classe: "1, 2a e 2b" }
+    - texto: Sangramento forte que não para
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Quedas que causam ralado podem também causar lesão na cabeça ou fratura (osso quebrado). Vômito,
+      confusão ou sonolência depois de bater a cabeça indicam possível lesão no cérebro e pedem o SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, texto de apoio 3; e570, fraturas" }
+
+passos:
+  - id: lavar
+    texto: Lave o ralado com bastante água corrente.
+    detalhe: "Deixe a água correr até sair toda a areia e a terra. Se precisar, use uma gaze molhada com delicadeza."
+    ilustracao: lavar-sabao.svg
+    porque:
+      texto: >-
+        Ralados costumam ter areia, terra e pedrinhas. A AHA recomenda lavar até não haver sujeira
+        visível. Água da torneira serve tão bem quanto soro fisiológico.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+        - { ref: AHA-PS-2024, local: "e567, texto de apoio 3" }
+
+  - id: sem-produto
+    texto: Não passe álcool, iodo, água oxigenada nem pó.
+    detalhe: "A água basta. Esses produtos ardem e não ajudam a cicatrizar."
+    ilustracao: nao-passar.svg
+    porque:
+      texto: >-
+        Lavar com antisséptico como iodo (povidona-iodo) não mostrou vantagem sobre lavar só com água.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, texto de apoio 3", classe: "2a" }
+
+  - id: cobrir
+    texto: Cubra com curativo que mantém a pele úmida.
+    detalhe: "Filme transparente, curativo de gel ou vaselina com gaze por cima."
+    ilustracao: curativo.svg
+    porque:
+      texto: >-
+        Ralado limpo coberto por curativo que mantém a umidade (oclusivo) cicatriza melhor do que exposto ao
+        ar. A casca seca atrasa a cicatrização.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+perguntas:
+  - id: sujeira
+    texto: Ficou areia, asfalto ou pedrinha presa na pele?
+    opcoes:
+      - { texto: "Sim, não consegui tirar", cor: amarelo }
+      - { texto: "Não, está limpo", cor: verde }
+    porque:
+      texto: >-
+        Sujeira presa na pele aumenta o risco de infecção e pode deixar marca escura na cicatriz. Precisa
+        de limpeza feita por profissional. Ferida suja também é de alto risco para tétano.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+  - id: tamanho
+    texto: O ralado é muito grande ou no rosto?
+    ajuda: "Muito grande: maior que a palma de duas mãos."
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        As fontes não definem um tamanho limite para ralado. O site usa uma referência prática: ralado muito
+        grande ou no rosto deve ser avaliado na UBS para orientar o curativo e evitar cicatriz.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, texto de fundo" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Mantenha o curativo limpo.
+      - Troque se molhar, sujar ou soltar.
+      - Confira a vacina contra tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 4 e 5", classe: "2a" }
+  amarelo:
+    o_que_fazer:
+      - Cubra com pano limpo.
+      - Procure a UBS hoje para limpar e avaliar a ferida.
+      - Leve a caderneta de vacinação.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Não mexa no braço ou na perna torta. Deixe na posição em que está.
+      - Se bateu a cabeça, mantenha a pessoa parada e observe.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 4", classe: "2b" }
+      - { ref: AHA-PS-2024, local: "e567, coluna, rec. 1", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Vermelhidão ou inchaço que aumenta
+      - Pus ou secreção com mau cheiro
+      - Dor que piora
+      - Febre
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+  tetano:
+    texto: >-
+      Confira a caderneta de vacinação. Ralado limpo: procure a UBS se a pessoa não tem 3 doses da vacina
+      contra tétano, não sabe quantas tomou ou tomou a última há 10 anos ou mais. Ralado sujo de terra ou com
+      sujeira presa: procure a UBS se a última dose foi há mais de 5 anos.
+    fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+  ver_tambem: [arranhei-ralei, curativo-aberto-ou-fechado, trocar-curativo, ferida-infeccionou]

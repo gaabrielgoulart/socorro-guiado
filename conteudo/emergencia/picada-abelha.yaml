@@ -1,0 +1,195 @@
+# Situação: picada de abelha, vespa ou marimbondo
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e544 (abelhas e vespas, recs. 1 a 10)
+#   GVS v3, Acidente por himenópteros, p. 1149 (Quadro 1, reações graves), p. 1150 e 1151 (tratamento)
+#   CBMGO, p. 288 e 289 (enxame; raspar o ferrão)
+#
+# Divergência registrada: o CBMGO manda raspar o ferrão e não pinçar. A AHA-PS 2024 diz que tanto
+# faz pinçar ou raspar: o que importa é tirar o mais rápido possível. O site segue a AHA (técnica).
+# Não se indica remédio nem dose (regra do projeto).
+
+id: picada-abelha
+titulo: Picada de abelha
+secao: emergencia
+resumo: Abelha, vespa ou marimbondo.
+nao_e_este_caminho: "Picada de escorpião, aranha ou cobra: ligue 192. Esses casos não estão nesta versão."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Falta de ar, chiado, rouquidão ou dificuldade para engolir
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149 (grau III)" }
+        - { ref: AHA-PS-2024, local: "e544, texto de fundo" }
+    - texto: Inchaço na boca, na língua ou na garganta
+      fontes:
+        - { ref: AHA-PS-2024, local: "e544, texto de fundo" }
+    - texto: Tontura, desmaio, confusão ou pele azulada
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149 (grau IV)" }
+    - texto: Placas vermelhas que coçam pelo corpo todo, vômito ou dor na barriga
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149 (graus I e II)" }
+    - texto: Muitas picadas (ataque de enxame) ou picada dentro da boca
+      fontes:
+        - { ref: CBMGO, local: "p. 288 e 289" }
+        - { ref: GVS-V3, local: "Himenópteros, p. 1150 (garganta ou boca)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Esses sinais podem ser anafilaxia, uma reação alérgica grave que fecha a garganta e derruba a pressão
+      em minutos. Ela pode acontecer com uma única picada. Se a pessoa tem caneta de adrenalina receitada
+      pelo médico, ela deve usar, e você pode ajudar. Ataques com muitas picadas causam intoxicação pelo
+      veneno. Em todos esses casos, o SAMU deve ser chamado.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, recs. 1, 2 e 3", classe: "1" }
+      - { ref: GVS-V3, local: "Himenópteros, p. 1149 e 1150" }
+
+passos:
+  - id: afastar
+    texto: Afaste-se das abelhas, andando rápido.
+    detalhe: "Vá para um lugar fechado ou longe da colmeia. Não balance os braços."
+    ilustracao: abelha.svg
+    porque:
+      texto: >-
+        Abelhas africanizadas, comuns no Brasil, atacam em grupo quando a colmeia é ameaçada. Ficar perto
+        aumenta o número de picadas.
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, p. 1147" }
+        - { ref: CBMGO, local: "p. 288" }
+
+  - id: ferrao
+    texto: Tire o ferrão o quanto antes.
+    detalhe: "Raspe com a unha ou um cartão, ou puxe com os dedos. O importante é tirar rápido."
+    ilustracao: ferrao.svg
+    porque:
+      texto: >-
+        O ferrão da abelha continua soltando veneno por até um minuto. Quanto mais tempo ele fica, maior a
+        reação. Estudos não mostraram diferença entre raspar e pinçar; o manual dos Bombeiros prefere raspar
+        em ataque de enxame. Vespas e marimbondos não deixam ferrão.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e544, rec. 5 e texto de apoio 5", classe: "2a" }
+        - { ref: CBMGO, local: "p. 289" }
+
+  - id: lavar
+    texto: Lave o local com água e sabão.
+    ilustracao: lavar-sabao.svg
+    pular_no_vermelho: true
+    porque:
+      texto: A limpeza ajuda a evitar infecção no local da picada.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e544, rec. 8", classe: "2a" }
+
+  - id: frio
+    texto: Coloque gelo envolto em pano sobre a picada.
+    detalhe: "Deixe de 10 a 20 minutos. Nunca gelo direto na pele."
+    ilustracao: gelo.svg
+    pular_no_vermelho: true
+    cronometro_min: 15
+    rotulo_cronometro: Gelo
+    porque:
+      texto: >-
+        O frio alivia a dor e o inchaço. As fontes não definem o tempo para picada; o site usa 15 minutos,
+        dentro do limite que a AHA dá para o gelo (até 20 a 30 minutos por vez, sem contato direto, para
+        não queimar a pele).
+      fontes:
+        - { ref: AHA-PS-2024, local: "e544, rec. 10", classe: "2b" }
+        - { ref: GVS-V3, local: "Himenópteros, p. 1150" }
+        - { ref: AHA-PS-2024, local: "e569, entorses, rec. 2 (tempo e cuidado com o gelo)", classe: "2a" }
+
+  - id: observar
+    texto: Fique perto da pessoa por pelo menos 30 minutos.
+    detalhe: "Se aparecer falta de ar, inchaço na boca, tontura ou placas pelo corpo, ligue 192."
+    ilustracao: observar.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        A reação alérgica grave costuma começar logo depois da picada. Os sinais aparecem na pele, na
+        respiração, no estômago e na pressão. As fontes não definem um tempo exato de observação; 30 minutos
+        é um cuidado prático, e a pessoa deve continuar atenta nas horas seguintes.
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149; p. 1150" }
+        - { ref: AHA-PS-2024, local: "e544, texto de fundo e rec. 3", classe: "1" }
+
+perguntas:
+  - id: local
+    texto: A picada foi no olho ou dentro da boca?
+    opcoes:
+      - { texto: "No olho (não na pálpebra)", cor: amarelo }
+      - { texto: "Dentro da boca ou na garganta", cor: vermelho, vai_para: fim }
+      - { texto: "Não, foi em outro lugar", cor: verde }
+    porque:
+      texto: >-
+        Picada no próprio olho pode causar perda da visão e deve ser avaliada por profissional. Picada na
+        boca ou na garganta pode inchar e fechar a passagem do ar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e544, rec. 4", classe: "1" }
+        - { ref: GVS-V3, local: "Himenópteros, p. 1150" }
+
+  - id: alergia
+    texto: A pessoa já teve reação forte a picada antes?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não ou não sabe", cor: verde }
+    porque:
+      texto: >-
+        Quem já teve reação alérgica grave a picada tem mais risco de ter outra parecida. Mesmo sem sinais
+        agora, vale ser avaliado e conversar sobre prevenção.
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, p. 1150" }
+
+  - id: inchaco
+    texto: O inchaço está muito grande ou passou da articulação mais próxima?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        A maioria das picadas causa só dor, vermelhidão e inchaço que somem em horas ou poucos dias.
+        Reação local grande pode durar dias e merece avaliação.
+      fontes:
+        - { ref: GVS-V3, local: "Himenópteros, p. 1149 (reações locais)" }
+        - { ref: AHA-PS-2024, local: "e544, texto de fundo" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Use gelo envolto em pano se doer ou inchar.
+      - Não coce e não fure a pele.
+      - "Para dor ou coceira, peça orientação na farmácia ou na UBS."
+      - Se surgir falta de ar, inchaço na boca ou tontura, ligue 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, recs. 3, 6, 7, 9 e 10", classe: "1, 2a e 2b" }
+      - { ref: GVS-V3, local: "Himenópteros, p. 1150" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UBS ou a UPA hoje.
+      - Continue com gelo envolto em pano.
+      - Se surgir falta de ar, inchaço na boca ou tontura, ligue 192.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, recs. 3 e 4", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Se a pessoa tem caneta de adrenalina, ajude-a a usar.
+      - Deixe a pessoa sentada se tiver falta de ar, ou deitada se estiver tonta.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e544, recs. 1 a 3", classe: "1" }
+      - { ref: AHA-PS-2024, local: "e543, pré-síncope, rec. 1 (posição segura)", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Falta de ar, chiado ou rouquidão
+      - Inchaço na boca, na língua ou no rosto
+      - Placas vermelhas pelo corpo
+      - Vermelhidão, calor e pus no local depois de alguns dias
+      - Urina escura ou pouca urina depois de muitas picadas
+    fontes:
+      - { ref: GVS-V3, local: "Himenópteros, Quadro 1, p. 1149; p. 1150" }
+      - { ref: CBMGO, local: "p. 289 (síndrome de envenenamento)" }
+  ver_tambem: [quando-procurar, o-que-nao-colocar]

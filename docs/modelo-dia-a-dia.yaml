@@ -1,0 +1,44 @@
+# MODELO de item de Cuidados do dia a dia.
+# Copie para conteudo/dia-a-dia/<id>.yaml e troque os textos entre colchetes.
+
+id: "[id-do-item]"
+titulo: "[Pergunta como a pessoa faria]"
+secao: dia-a-dia
+vale_para: "[Para que tipo de ferida vale]"
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: "[Resposta direta em 2 ou 3 frases]"
+  fontes:
+    - { ref: AHA-PS-2024, local: "[página, rec.]", classe: "[classe]" }
+
+termos:
+  - termo: "[Termo técnico]"
+    explicacao: "[Explicação simples]"
+    fonte: { ref: AHA-PS-2024, local: "[página]" }
+
+passos:
+  - id: "[passo-1]"
+    texto: "[Frase principal]"
+    detalhe: "[Detalhe]"
+    porque:
+      texto: "[Justificativa]"
+      fontes:
+        - { ref: AHA-PS-2024, local: "[página, rec.]" }
+
+nao_vale_para:
+  - texto: "[Quando não seguir este item]"
+    fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+
+quando_procurar_ubs: ["[Motivo 1]", "[Motivo 2]"]
+fontes_ubs: [ { ref: AHA-PS-2024, local: "[página]" } ]
+
+sinais_de_alerta:
+  itens: ["[Sinal 1]"]
+  fontes: [ { ref: AHA-PS-2024, local: "[página]" } ]
+
+tetano: false
+ver_tambem: []

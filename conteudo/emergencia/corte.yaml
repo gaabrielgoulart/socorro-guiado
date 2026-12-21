@@ -1,0 +1,163 @@
+# Situação: corte
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e563 (pressão direta), e566 (limpeza, curativo, sinais de infecção)
+#   CBMGO, p. 173 (avaliar profundidade, contaminação; ferida funda não deve ser explorada)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+#
+# Lacuna conhecida: nenhuma fonte do projeto dá um critério numérico de quando o corte precisa de pontos.
+# A pergunta usa sinais práticos (bordas abertas, fundo, sangue que volta) e manda avaliar na dúvida.
+
+id: corte
+titulo: Corte
+secao: emergencia
+resumo: Faca, vidro, lata, papel ou outro objeto cortante.
+nao_e_este_caminho: "Se o sangue jorra ou não para, veja Sangramento forte. Furo por prego: veja Prego ou objeto enferrujado."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Sangue jorrando ou que não para depois de 10 minutos de pressão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+    - texto: Pedaço do dedo ou de outra parte foi arrancado
+      fontes:
+        - { ref: SAMU-MS, local: "BT14, amputação traumática" }
+    - texto: Corte no pescoço, no peito, na barriga ou no olho
+      fontes:
+        - { ref: AHA-PS-2024, local: "e565, rec. 1; e575, rec. 1", classe: "1" }
+    - texto: Está tonta, pálida ou desmaiou
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Sangramento que não para, parte arrancada ou corte em lugar com órgãos importantes são emergências.
+      O SAMU deve vir enquanto você aperta a ferida.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563 e e565", classe: "1" }
+      - { ref: SAMU-MS, local: "BT14" }
+
+passos:
+  - id: pressionar
+    texto: Aperte o corte com um pano limpo.
+    detalhe: "Aperte firme, sem soltar para olhar."
+    ilustracao: pressionar.svg
+    cronometro_min: 10
+    rotulo_cronometro: Pressão
+    porque:
+      texto: >-
+        A pressão direta para a maioria dos sangramentos. Soltar para olhar desfaz o coágulo. As fontes não
+        definem um tempo para corte; o site usa 10 minutos como referência prática e manda chamar ajuda
+        se o sangramento não parar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+        - { ref: CFBP, local: "p. 76" }
+
+  - id: lavar
+    texto: Quando parar de sangrar, lave com água corrente.
+    detalhe: "Lave até sair toda a sujeira. Não precisa de álcool, iodo ou água oxigenada."
+    ilustracao: lavar-sabao.svg
+    porque:
+      texto: >-
+        A limpeza com água tira a sujeira que causa infecção. Água da torneira funciona tão bem quanto soro
+        fisiológico, e antisséptico (como iodo) não mostrou vantagem.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3", classe: "1 e 2a" }
+
+  - id: cobrir
+    texto: Cubra com curativo que mantém a ferida úmida.
+    detalhe: "Curativo adesivo, filme ou vaselina com gaze por cima."
+    ilustracao: curativo.svg
+    porque:
+      texto: >-
+        Ferida limpa coberta por curativo que mantém a umidade (oclusivo) cicatriza melhor do que deixada ao
+        ar ou só com gaze seca.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4", classe: "2a" }
+
+perguntas:
+  - id: aspecto
+    texto: Como está o corte?
+    opcoes:
+      - { texto: "Bordas abertas, fundo, ou dá para ver gordura", cor: amarelo }
+      - { texto: "O sangue volta quando solta a pressão", cor: amarelo }
+      - { texto: "Raso, bordas juntas, parou de sangrar", cor: verde }
+    porque:
+      texto: >-
+        Corte fundo ou com bordas abertas pode precisar de pontos e de limpeza feita por profissional. As
+        fontes do projeto não trazem um tamanho exato; na dúvida, o site indica avaliação.
+      fontes:
+        - { ref: CBMGO, local: "p. 173 (profundidade e complexidade)" }
+
+  - id: local
+    texto: O corte é na mão, no rosto, numa articulação ou a pessoa não consegue mexer o dedo?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Nesses lugares o corte pode atingir tendões e nervos (que movem e dão sensibilidade aos dedos) ou
+        deixar cicatriz que atrapalha. Por isso é melhor avaliar.
+      fontes:
+        - { ref: CBMGO, local: "p. 173 (localização e lesões associadas)" }
+
+  - id: sujeira
+    texto: Ficou sujeira, vidro ou terra que não saiu na lavagem?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        A ferida deve ser lavada até não haver sujeira visível. Se não sair, precisa de limpeza profissional,
+        e a ferida passa a ser de alto risco para tétano.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+        - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Mantenha o curativo limpo e seco por fora.
+      - Troque se molhar, sujar ou soltar.
+      - Confira a vacina contra tétano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, recs. 4 e 5", classe: "2a" }
+  amarelo:
+    o_que_fazer:
+      - Mantenha o curativo firme.
+      - Procure a UBS ou a UPA hoje. Se precisar de pontos, quanto antes melhor.
+      - Leve a caderneta de vacinação.
+    fontes:
+      - { ref: CBMGO, local: "p. 173" }
+      - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Continue apertando a ferida.
+      - "Se uma parte foi arrancada, guarde-a num pano úmido, dentro de saco plástico, sobre gelo."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BT14, item 9" }
+  sinais_de_alerta:
+    itens:
+      - Vermelhidão ou inchaço que aumenta
+      - Pus ou secreção com mau cheiro
+      - Dor que piora
+      - Febre
+      - Dormência ou dificuldade para mexer os dedos
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+      - { ref: CBMGO, local: "p. 173 (lesões associadas)" }
+  tetano:
+    texto: >-
+      Confira a caderneta de vacinação. Corte limpo e raso: procure a UBS se a pessoa não tem 3 doses da
+      vacina contra tétano, não sabe quantas tomou ou tomou a última há 10 anos ou mais. Corte fundo ou
+      sujo: procure a UBS se a última dose foi há mais de 5 anos.
+    fonte: { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+  ver_tambem: [cortei-ha-dias, curativo-aberto-ou-fechado, trocar-curativo, ferida-infeccionou]

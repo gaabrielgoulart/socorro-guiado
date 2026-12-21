@@ -1,0 +1,168 @@
+# Situação: cisco no olho (corpo estranho no olho)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e575 (corpo estranho no olho, recs. 1 a 7) e e576 (texto de apoio)
+#   SAMU-MS, BT7 (trauma ocular: não remover corpo estranho cravado; não pressionar o olho)
+#
+# Produto químico no olho tem caminho próprio (Queimadura por produto químico).
+
+id: cisco-olho
+titulo: Cisco no olho
+secao: emergencia
+resumo: Poeira, areia, cílio ou sujeira que entrou no olho.
+nao_e_este_caminho: "Produto químico no olho: vá para Queimadura por produto químico e lave agora."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: aconteceu algum destes?"
+  sinais:
+    - texto: Algo bateu no olho com força ou velocidade (esmeril, martelo, máquina, prego)
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 1", classe: "1" }
+    - texto: Objeto cravado no olho ou corte no olho
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BT7" }
+    - texto: Sangue no olho, pupila (bolinha preta) torta ou perda da visão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 1", classe: "1" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Pancada com força, objeto pontudo, sangue, pupila deformada ou perda de visão podem indicar que o olho
+      foi furado (lesão penetrante). Isso precisa de atendimento imediato. Não tente tirar o objeto e não
+      aperte o olho.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7, corpo estranho" }
+
+passos:
+  - id: nao-esfregar
+    texto: Não esfregue o olho.
+    detalhe: "Peça para a pessoa manter as mãos longe do rosto."
+    ilustracao: nao-esfregar.svg
+    porque:
+      texto: >-
+        Esfregar pode arranhar a córnea (camada transparente da frente do olho) ou piorar uma lesão.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 4", classe: "1" }
+
+  - id: lente
+    texto: Se usar lente de contato, tire a lente.
+    detalhe: "Lave as mãos antes. Não volte a usar a lente até o olho melhorar."
+    ilustracao: lente.svg
+    porque:
+      texto: >-
+        A lente pode arranhar ou causar úlcera na córnea, que dá a mesma sensação de cisco. Com a lente,
+        a sensação de cisco precisa de avaliação.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 3", classe: "1" }
+
+  - id: piscar
+    texto: Pisque várias vezes para a lágrima levar o cisco.
+    ilustracao: olho.svg
+    porque:
+      texto: >-
+        Para cisco leve (poeira, areia, cílio), deixar a própria lágrima lavar o olho é razoável e muitas
+        vezes resolve.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 6", classe: "2a" }
+
+  - id: lavar
+    texto: Lave o olho com água da torneira.
+    detalhe: "Incline a cabeça para o lado do olho com cisco. Segure a pálpebra aberta e deixe a água correr do nariz para fora."
+    ilustracao: lavar-olho.svg
+    cronometro_min: 2
+    rotulo_cronometro: Lavagem
+    porque:
+      texto: >-
+        Lavar o olho com água corrente ou soro ajuda a tirar o cisco e alivia a dor. Algumas pessoas precisam
+        de ajuda para manter a pálpebra aberta. As fontes não definem tempo para cisco; o cronômetro é só um
+        guia. Cisco cravado não deve ser tirado em casa.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 6; e576, texto de apoio 6", classe: "2a" }
+        - { ref: SAMU-MS, local: "BT7 (remover só se estiver solto, com irrigação)" }
+
+  - id: proteger
+    texto: Se o cisco não sair, cubra o olho com um copo.
+    detalhe: "Prenda um copo de plástico ou papel com fita sobre o olho, sem encostar nele."
+    ilustracao: copo-olho.svg
+    porque:
+      texto: >-
+        O copo impede que a pessoa toque ou esfregue o olho até o atendimento, sem fazer pressão sobre ele.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 5", classe: "1" }
+        - { ref: SAMU-MS, local: "BT7 (não fazer pressão no olho)" }
+
+perguntas:
+  - id: melhorou
+    texto: A sensação de cisco passou depois de lavar?
+    opcoes:
+      - { texto: "Passou", cor: verde }
+      - { texto: "Continua", cor: amarelo }
+    porque:
+      texto: >-
+        Sensação de cisco que continua depois de lavar pode ser cisco preso ou arranhão na córnea e deve ser
+        avaliada logo por um profissional.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 2 e texto de apoio 2", classe: "1" }
+
+  - id: lente2
+    texto: A pessoa usa lente de contato?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Sensação de cisco em quem usa lente precisa de avaliação, porque pode ser lesão na córnea causada
+        pela lente.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 3", classe: "1" }
+
+  - id: visao
+    texto: A visão está embaçada ou a luz incomoda muito?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Mudança na visão depois de um cisco pode indicar lesão na córnea e merece avaliação.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e575, rec. 1 e texto de apoio 1", classe: "1" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Evite esfregar o olho nas próximas horas.
+      - Se a sensação de cisco voltar, lave de novo e procure a UBS se não passar.
+      - "Para desconforto, peça orientação na farmácia ou na UBS."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, recs. 2, 4 e 7", classe: "1 e 2a" }
+  amarelo:
+    o_que_fazer:
+      - Mantenha o olho protegido com o copo e sem esfregar.
+      - Procure a UBS ou a UPA hoje.
+      - Leve a lente de contato e o estojo, se usar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, recs. 2, 3 e 5", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Não tire o objeto e não aperte o olho.
+      - Cubra o olho com um copo preso com fita.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, recs. 1 e 5", classe: "1" }
+      - { ref: SAMU-MS, local: "BT7" }
+  sinais_de_alerta:
+    itens:
+      - Sensação de cisco que não passa
+      - Olho muito vermelho ou com secreção
+      - Visão embaçada ou dor ao olhar para a luz
+      - Dor que piora
+    fontes:
+      - { ref: AHA-PS-2024, local: "e575, recs. 1 e 2", classe: "1" }
+  ver_tambem: [quando-procurar]

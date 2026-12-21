@@ -1,0 +1,83 @@
+# Item de Cuidados do dia a dia: me arranhei ou me ralei, o que faço em casa?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e566 (recs. 1 a 5) e e567 (textos de apoio 3 e 4)
+#   GVS v3, Raiva, p. 1108 (arranhadura por animal)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335
+
+id: arranhei-ralei
+titulo: "Me arranhei ou me ralei. O que faço em casa?"
+secao: dia-a-dia
+vale_para: "Arranhões e ralados de queda, galho, muro ou asfalto. Não vale para arranhão de animal."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Lave com bastante água corrente até sair toda a sujeira e cubra com um curativo que mantém a umidade.
+    Não precisa passar álcool, iodo ou água oxigenada.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, recs. 1, 3 e 4", classe: "1 e 2a" }
+
+termos:
+  - termo: Escoriação
+    explicacao: "Nome técnico do ralado: ferida em que só a camada mais de fora da pele (epiderme) é raspada por atrito."
+    fonte: { ref: AHA-PS-2024, local: "e566, texto de fundo" }
+
+passos:
+  - id: lavar
+    texto: Lave com água corrente até sair toda a sujeira.
+    detalhe: "Areia e pedrinhas saem melhor com a água correndo. Use gaze molhada com delicadeza se precisar."
+    porque:
+      texto: >-
+        A AHA recomenda lavar até não haver sujeira visível. Água da torneira tem a mesma taxa de infecção
+        que soro fisiológico.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, recs. 1 e 3; e567, texto de apoio 3", classe: "1 e 2a" }
+
+  - id: sem-produto
+    texto: Não passe álcool, iodo, água oxigenada nem pó.
+    porque:
+      texto: >-
+        Antisséptico não mostrou vantagem sobre a água e arde. Produtos caseiros sujam a ferida.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 3", classe: "2a" }
+
+  - id: cobrir
+    texto: Cubra com curativo que mantém a umidade.
+    detalhe: "Filme transparente, curativo de gel ou vaselina com gaze por cima. Ralado grande pode ser coberto com gaze e atadura."
+    porque:
+      texto: >-
+        Ferida superficial limpa cicatriza melhor coberta por curativo oclusivo do que exposta ao ar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e566, rec. 4; e567, texto de apoio 4", classe: "2a" }
+
+nao_vale_para:
+  - texto: "Arranhão de gato, cão, morcego ou outro animal: lave com água e sabão e procure a UBS hoje."
+    link: mordida-animal
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
+      - { ref: GVS-V3, local: "Raiva, p. 1108" }
+
+quando_procurar_ubs:
+  - Ficou areia ou asfalto preso na pele.
+  - O ralado é muito grande ou no rosto.
+  - Apareceu um sinal de alerta.
+  - A vacina contra tétano não está em dia.
+fontes_ubs:
+  - { ref: AHA-PS-2024, local: "e566, recs. 1 e 5", classe: "1 e 2a" }
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  itens:
+    - Vermelhidão ou inchaço que aumenta
+    - Pus ou secreção com mau cheiro
+    - Dor que piora
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+tetano: minimo
+ver_tambem: [arranhao-ralado, trocar-curativo, ferida-infeccionou]

@@ -1,0 +1,123 @@
+# Item de Cuidados do dia a dia: queimei a pele em casa, como cuidar nos próximos dias?
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e572 (cuidado após resfriar, recs. 1, 4, 5 e 6)
+#   SBQ, cap. 9, p. 77 e 78 (quadro Atenção e Quadro 1)
+#   GVS v1, Tétano acidental, Quadro 4, p. 335 (queimadura é ferimento de alto risco)
+#
+# Divergência registrada: a AHA aceita vaselina, mel ou babosa (aloe vera) com curativo não aderente em
+# queimadura pequena com bolha rompida, cuidada em casa (classe 2b). A SBQ pede para não usar produtos
+# sem recomendação médica. Aqui o site cita as duas e indica conversar na UBS antes de usar qualquer produto.
+
+id: queimadura-em-casa
+titulo: "Queimei a pele em casa. Como cuidar nos próximos dias?"
+secao: dia-a-dia
+vale_para: "Queimaduras pequenas (menores que a palma da mão), já resfriadas, fora do rosto, mãos, pés, genitais e articulações."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Mantenha a queimadura limpa e coberta com pano limpo ou curativo que não gruda, sem apertar. Não estoure
+    as bolhas, não passe produtos caseiros e não deixe a queimadura no sol.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e572, rec. 6", classe: "2b" }
+    - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção)" }
+
+termos:
+  - termo: Curativo não aderente
+    explicacao: "Curativo que não gruda na ferida, como gaze com vaselina ou curativos próprios de farmácia. Ele sai sem arrancar a pele nova."
+    fonte: { ref: AHA-PS-2024, local: "e572, recs. 5 e 6" }
+  - termo: Queimadura de segundo grau
+    explicacao: "Queimadura com bolha ou pele aberta. Atinge a derme, a camada abaixo da superfície da pele."
+    fonte: { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
+
+passos:
+  - id: limpar
+    texto: Lave com água corrente na troca do curativo.
+    detalhe: "Água em temperatura ambiente, sem esfregar."
+    porque:
+      texto: >-
+        Limpar a ferida faz parte dos cuidados básicos que bastam para a maioria das queimaduras pequenas.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 78" }
+
+  - id: bolhas
+    texto: Não estoure as bolhas.
+    detalhe: "Se uma bolha estourar sozinha, lave e cubra."
+    porque:
+      texto: >-
+        A bolha protege a pele que está se refazendo embaixo. Estourar abre a porta para infecção.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção)" }
+
+  - id: cobrir
+    texto: Cubra com curativo que não gruda, sem apertar.
+    detalhe: "Gaze com vaselina ou curativo próprio para queimadura."
+    porque:
+      texto: >-
+        A AHA considera razoável cobrir com curativo seco não aderente ou pano limpo. Para bolha rompida em
+        queimadura pequena, a AHA aceita vaselina, mel ou babosa com curativo não aderente. O manual da SBQ
+        pede para não usar produtos sem recomendação médica. Por isso, antes de usar qualquer produto, peça
+        orientação na UBS.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, recs. 5 e 6", classe: "2b" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção)" }
+
+  - id: sol
+    texto: Proteja a área do sol.
+    detalhe: "Use roupa por cima. A pele queimada mancha com facilidade."
+    porque:
+      texto: O manual da SBQ orienta não expor a queimadura ao sol.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 78 (quadro Atenção)" }
+
+  - id: dor
+    texto: Para a dor, peça orientação na farmácia ou na UBS.
+    detalhe: "Este site não indica remédios nem doses."
+    porque:
+      texto: >-
+        A AHA considera razoável usar remédio para dor vendido sem receita. A escolha e a dose devem ser
+        orientadas por um profissional.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 4", classe: "2a" }
+
+nao_vale_para:
+  - texto: "Queimadura com bolha maior que a palma da mão, no rosto, mãos, pés, genitais, articulação ou em volta de um membro: precisa de avaliação."
+    link: queimadura-termica
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 1", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+  - texto: "Criança menor de 5 anos ou idoso maior de 70: procure a UBS."
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+troca:
+  texto: >-
+    As fontes do projeto não dizem de quanto em quanto tempo trocar. Troque quando molhar, sujar ou soltar.
+    Se grudar, molhe com água antes de tirar.
+
+quando_procurar_ubs:
+  - A queimadura ficou branca, escura, dura ou sem dor.
+  - Apareceu um sinal de alerta.
+  - A vacina contra tétano não está em dia.
+fontes_ubs:
+  - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+  - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
+
+sinais_de_alerta:
+  intro: "Se aparecer um destes sinais, procure a UBS ou a UPA:"
+  itens:
+    - Vermelhidão que aumenta em volta da queimadura
+    - Dor que piora em vez de melhorar
+    - Pus ou secreção com mau cheiro
+    - Pele em volta muito quente
+    - Febre
+  fontes:
+    - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+tetano: true
+ver_tambem: [o-que-nao-colocar, trocar-curativo, ferida-infeccionou]

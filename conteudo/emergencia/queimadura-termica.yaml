@@ -1,0 +1,224 @@
+# Situação: queimadura por calor (queimadura térmica)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 20/12/2026:
+#   AHA-PS 2024, e571 (resfriamento) e e572 (cuidado após resfriar)
+#   SBQ, cap. 9, p. 76 a 81 (primeiros socorros para a população, Quadro 1)
+#   SBQ, cap. 4, p. 39 e 43 (profundidade e uso da palma da mão)
+#   GVS v1, Quadro 4, p. 335 (queimadura é ferimento de alto risco para tétano)
+#
+# Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.
+
+id: queimadura-termica
+titulo: Queimadura por calor
+secao: emergencia
+resumo: Fogo, líquido quente, vapor, panela ou ferro quente.
+nao_e_este_caminho: "Produto químico: vá para Queimadura por produto químico. Choque elétrico: ligue 192."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Falta de ar, rouquidão ou tosse com catarro preto
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 2", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+    - texto: Rosto queimado, pelos do nariz chamuscados ou fuligem no nariz ou na boca
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 2", classe: "1" }
+    - texto: Estava em incêndio em lugar fechado
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+    - texto: Está confusa, desmaiou ou não responde
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 77 (condição que ameaça a vida)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Fumaça quente pode inchar a garganta e fechar a passagem do ar em pouco tempo. Esses sinais
+      também podem indicar intoxicação por monóxido de carbono (gás da fumaça). Por isso o SAMU
+      deve ser chamado logo.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 2 e texto de apoio 2", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+passos:
+  - id: afastar
+    texto: Afaste a pessoa do que causou a queimadura.
+    detalhe: "Desligue o fogo. Se a roupa pegar fogo, a pessoa deve deitar e rolar no chão. Tire roupa molhada de líquido quente."
+    ilustracao: afastar.svg
+    porque:
+      texto: >-
+        Enquanto a pele está em contato com o calor, a queimadura continua a aprofundar. Quem socorre
+        não deve se colocar no mesmo perigo: em incêndio, o resgate é dos Bombeiros (193).
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, p. 76, 77 e 79" }
+
+  - id: resfriar
+    texto: Coloque a queimadura embaixo de água corrente.
+    detalhe: "Use água da torneira, em temperatura ambiente. Não use gelo direto na pele."
+    ilustracao: resfriar.svg
+    cronometro_min: 20
+    rotulo_cronometro: Água
+    aviso_cronometro: "Em criança, pare se ela tremer ou ficar fria."
+    porque:
+      texto: >-
+        A água corrente tira o calor da pele e diminui o dano. A AHA aceita de 5 a 20 minutos e o
+        manual da SBQ indica 20 minutos; o site usa 20 minutos, que atende às duas. Criança perde
+        calor mais rápido e pode ter hipotermia (temperatura do corpo baixa demais), por isso deve
+        ser observada. Sobre o gelo, as fontes divergem: a SBQ não recomenda; a AHA aceita gelo envolto em
+        pano, por no máximo 10 minutos, só em pele sem bolha e quando não há água corrente. Água corrente é
+        sempre a primeira escolha.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e571, recs. 1 a 4; e572, texto de apoio 4", classe: "1, 1, 2b e 2b" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 77, 78 e 80" }
+
+  - id: adornos
+    texto: Tire anéis, pulseiras, relógio e cinto perto da queimadura.
+    detalhe: "Faça isso logo, antes de a região inchar."
+    ilustracao: adornos.svg
+    porque:
+      texto: >-
+        A pele queimada incha. Um anel ou pulseira que fica pode apertar e prejudicar a circulação
+        do sangue (isquemia).
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 3", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 77" }
+
+  - id: nao-passar-nada
+    texto: Não estoure as bolhas e não passe nada na pele.
+    detalhe: "Nada de pasta de dente, manteiga, óleo, pó de café ou creme."
+    ilustracao: nao-passar.svg
+    porque:
+      texto: >-
+        A bolha protege a pele de baixo. Produtos caseiros sujam a ferida e atrasam o atendimento.
+        A AHA aceita alguns produtos em queimadura pequena tratada em casa, depois do resfriamento;
+        no atendimento imediato o site segue a SBQ e não indica nenhum.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, quadro Atenção, p. 78" }
+        - { ref: AHA-PS-2024, local: "e572, rec. 5", classe: "2b" }
+
+  - id: cobrir
+    texto: Cubra com um pano limpo, sem apertar.
+    detalhe: "Serve gaze, pano de algodão ou fralda de pano limpa."
+    ilustracao: cobrir.svg
+    porque:
+      texto: >-
+        A cobertura protege a ferida da sujeira enquanto a pessoa aguarda avaliação. Ela fica frouxa
+        porque a região vai inchar. Plástico não é o mais indicado.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 6", classe: "2b" }
+        - { ref: SBQ-2021, local: "cap. 9, p. 80 e 81" }
+
+# Perguntas que definem a cor final. A cor final é a mais grave entre as respostas.
+# Cada opção pode ter "cor" e "vai_para" (id da próxima pergunta). Sem "vai_para", segue a próxima da lista.
+perguntas:
+  - id: bolhas
+    texto: Apareceram bolhas ou a pele abriu?
+    opcoes:
+      - { texto: "Sim", vai_para: tamanho }
+      - { texto: "Não, só ficou vermelha", vai_para: profundidade }
+    porque:
+      texto: >-
+        Pele só vermelha, sem bolha, é queimadura de primeiro grau, que atinge só a camada de fora.
+        Bolha ou pele aberta indica queimadura de segundo grau (espessura parcial), que atinge a derme.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e571, texto de fundo" }
+        - { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39" }
+
+  - id: tamanho
+    texto: Qual o tamanho da área com bolhas ou pele aberta?
+    ajuda: "Compare com a palma da mão da pessoa queimada, com os dedos juntos."
+    opcoes:
+      - { texto: "Menor que a palma da mão", cor: verde }
+      - { texto: "Maior que 1 palma e menor que 10 palmas (5 em criança)", cor: amarelo }
+      - { texto: "10 palmas ou mais (5 ou mais em criança), ou um braço, uma perna ou o tronco inteiro", cor: vermelho }
+    porque:
+      texto: >-
+        A palma da mão da própria pessoa, com os dedos, corresponde a cerca de 1% da superfície do
+        corpo. Bolha maior que a palma precisa de avaliação profissional. Queimaduras acima de 10% do
+        corpo (5% em crianças) precisam de centro especializado; por isso o site indica ligar 192.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 1 e texto de apoio 1", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 4, p. 43" }
+
+  - id: profundidade
+    texto: Alguma parte está branca, escura, dura ou quase sem dor?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+      - { texto: "Não sei", cor: amarelo }
+    porque:
+      texto: >-
+        Pele branca, escura ou endurecida e com pouca dor indica queimadura de terceiro grau
+        (espessura total), que destrói todas as camadas da pele. Ela sempre precisa de avaliação,
+        mesmo se for pequena.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 1", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 4, Quadro 1, p. 39; cap. 9, Quadro 1, p. 78" }
+
+  - id: local
+    texto: "A queimadura pega rosto, pescoço, mãos, pés, genitais ou uma dobra do corpo, ou dá a volta em um braço, perna ou no peito?"
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Queimaduras nesses lugares podem deixar sequela de movimento ou de função e às vezes precisam
+        de cirurgia. A que dá a volta no membro pode apertar a circulação quando incha.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e572, rec. 1 e texto de apoio 1", classe: "1" }
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+  - id: idade
+    texto: A pessoa tem menos de 5 anos ou mais de 70?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: Crianças pequenas e idosos têm mais risco de complicação e devem ser avaliados.
+      fontes:
+        - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Mantenha a queimadura limpa e coberta, sem apertar.
+      - Não estoure as bolhas e não passe produtos caseiros.
+      - Não deixe a queimadura no sol.
+      - "Para a dor, peça orientação na farmácia ou na UBS."
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, p. 77 e 78" }
+      - { ref: AHA-PS-2024, local: "e572, recs. 4 a 6" }
+  amarelo:
+    o_que_fazer:
+      - Mantenha a queimadura coberta com pano limpo, sem apertar.
+      - Leve a pessoa para avaliação hoje.
+      - "Se pegou rosto, pescoço, mãos, pés, genitais ou articulação, prefira a UPA ou o hospital, que podem encaminhar a um centro de queimados."
+      - "Para a dor, peça orientação no atendimento."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, recs. 1 e 6", classe: "1 e 2b" }
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Mantenha a queimadura coberta com pano limpo, sem apertar.
+      - "Em queimadura grande, cubra a pessoa com um lençol ou cobertor limpo para não perder calor."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e572, rec. 2", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77 e 80" }
+  sinais_de_alerta:
+    itens:
+      - Vermelhidão que aumenta em volta da queimadura
+      - Dor que piora em vez de melhorar
+      - Pus ou secreção com mau cheiro
+      - Pele em volta muito quente
+      - Febre
+    fontes:
+      - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
+      - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+  tetano: true
+  ver_tambem: [curativo-aberto-ou-fechado, queimadura-em-casa, o-que-nao-colocar]

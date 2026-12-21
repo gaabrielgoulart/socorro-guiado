@@ -1,0 +1,119 @@
+# Como adicionar uma situação nova
+
+Este guia vale para as duas seções do site. Nenhuma delas exige mexer no código: tudo é feito nos arquivos da pasta `conteudo/`.
+
+## Resumo em 5 passos
+
+1. Copie o modelo `docs/modelo-situacao.yaml` (Emergência agora) ou `docs/modelo-dia-a-dia.yaml` (Cuidados do dia a dia).
+2. Salve a cópia em `conteudo/emergencia/<id>.yaml` ou `conteudo/dia-a-dia/<id>.yaml`. O `<id>` usa só letras minúsculas sem acento, números e hífen (exemplo: `sangramento-nasal`).
+3. Preencha os textos e as fontes. Toda frase de orientação precisa de pelo menos uma fonte com página.
+4. Em `conteudo/indice.yaml`, ache a linha da situação e acrescente `arquivo: emergencia/<id>.yaml`. Sem esse campo, o botão continua como "Em breve".
+5. Rode `sh ferramentas/atualizar-sw.sh`. Ele refaz a lista de arquivos guardados para uso sem internet (`sw.js`) e aumenta a `VERSAO`.
+6. Rode `node ferramentas/validar.js`. Ele confere se o YAML abre, se toda fonte está cadastrada e tem página, se os links e ilustrações existem e se há travessão ou dose no texto.
+
+Depois, abra o site, faça o caminho inteiro e confira cada "Por que fazer isso?".
+
+## Estrutura de uma situação de Emergência agora
+
+O modo guiado segue sempre a mesma ordem:
+
+```
+checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela final com a cor
+        │
+        └─ "Sim" ou "Não sei"  →  tela "Ligue 192 agora"  →  continua os passos (a cor final fica vermelha)
+```
+
+| Campo | O que é | Obrigatório |
+| --- | --- | --- |
+| `id` | Igual ao nome do arquivo e ao `id` em `indice.yaml` | Sim |
+| `titulo` | Nome que aparece no topo de cada tela | Sim |
+| `secao` | `emergencia` | Sim |
+| `nao_e_este_caminho` | Aviso curto para casos parecidos que não são este | Não |
+| `revisao` | `status` (rascunho ou revisado), `por` (nome do professor) e `data` | Sim |
+| `gravidade` | `pergunta`, lista de `sinais` (cada um com `texto` e `fontes`), `se_sim: vermelho` e `porque` | Recomendado |
+| `passos` | Lista de passos, na ordem | Sim |
+| `perguntas` | Perguntas que definem a cor final | Não |
+| `final` | Textos para `verde`, `amarelo` e `vermelho`, `sinais_de_alerta`, `tetano` e `ver_tambem` | Sim |
+
+### Passo
+
+```yaml
+- id: resfriar                       # nome curto, sem espaço
+  texto: Coloque a queimadura embaixo de água corrente.   # ordem direta, até 12 palavras
+  detalhe: "Use água da torneira, em temperatura ambiente."  # opcional, até 20 palavras
+  ilustracao: resfriar.svg           # opcional, arquivo em ilustracoes/
+  cronometro_min: 20                 # opcional: mostra o cronômetro
+  rotulo_cronometro: Água            # opcional: nome do cronômetro quando a pessoa avança
+  aviso_cronometro: "Em criança, pare se ela tremer."   # opcional
+  opcional: true                     # opcional: mostra também o botão "Não se aplica, pular" (ex.: torniquete)
+  pular_no_vermelho: true            # opcional: some quando a checagem inicial deu vermelho (ex.: gelo na anafilaxia)
+  porque:
+    texto: Justificativa em 2 a 4 frases, com termo técnico explicado entre parênteses.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e571, rec. 1", classe: "1" }
+      - { ref: SBQ-2021, local: "cap. 9, p. 77" }
+```
+
+### Pergunta
+
+A cor final é a mais grave entre as respostas (vermelho > amarelo > verde). Cada opção pode ter:
+
+* `cor`: `verde`, `amarelo` ou `vermelho`;
+* `vai_para`: o `id` da próxima pergunta. Sem esse campo, segue a próxima pergunta da lista. Use `vai_para: fim` para ir direto à tela final.
+
+```yaml
+- id: tamanho
+  texto: Qual o tamanho da área com bolhas?
+  ajuda: "Compare com a palma da mão da pessoa."   # opcional
+  opcoes:
+    - { texto: "Menor que a palma da mão", cor: verde }
+    - { texto: "Maior que a palma da mão", cor: amarelo }
+  porque: { texto: "...", fontes: [ { ref: AHA-PS-2024, local: "e572, rec. 1" } ] }
+```
+
+A tela final mostra, em "Por que esta cor?", cada pergunta respondida e a cor que ela indicou. Assim a cor nunca sai de um cálculo escondido.
+
+### Tela final
+
+```yaml
+final:
+  verde:    { o_que_fazer: [ ... ], fontes: [ ... ] }
+  amarelo:  { o_que_fazer: [ ... ], fontes: [ ... ] }
+  vermelho: { o_que_fazer: [ ... ], fontes: [ ... ] }
+  sinais_de_alerta: { itens: [ ... ], fontes: [ ... ] }
+  tetano: true          # texto de alto risco de textos-gerais.yaml; "minimo" usa o de risco mínimo; ou um bloco próprio com texto e fonte
+  ver_tambem: [curativo-aberto-ou-fechado]   # ids de itens de Cuidados do dia a dia
+```
+
+O destino no SUS de cada cor e o significado das cores ficam em `conteudo/textos-gerais.yaml` e valem para todas as situações.
+
+## Estrutura de um item de Cuidados do dia a dia
+
+Os itens são lidos com calma, em uma página só. Campos: `titulo`, `vale_para`, `resposta` (texto curto e fontes), `termos` (glossário), `secoes` (blocos livres com `titulo`, `texto`, `itens`, `fontes` e, se quiser, `cor`), `passos` (cada um com `texto`, `detalhe` e `porque`), `troca`, `nao_vale_para`, `quando_procurar_ubs`, `sinais_de_alerta` (pode ter `intro`, a frase antes da lista), `tetano` e `ver_tambem`.
+
+Quando a checagem inicial dá vermelho, o modo guiado mostra a tela "Ligue 192", depois só os passos que não têm `pular_no_vermelho` e vai direto para a tela final vermelha, sem as perguntas. Veja o exemplo completo em `conteudo/dia-a-dia/curativo-aberto-ou-fechado.yaml`.
+
+## Fontes
+
+* Termos técnicos gerais ficam em `conteudo/glossario.yaml` e aparecem na tela Glossário.
+* Use só as siglas cadastradas em `conteudo/fontes.yaml`. Para uma fonte nova, acrescente um bloco nesse arquivo.
+* `local` traz a página, o protocolo ou a recomendação. Na AHA-PS 2024, use a página da revista (e5xx) e o número da recomendação.
+* `classe` é a classe da recomendação da AHA: 1 (recomendada), 2a (razoável), 2b (pode ser razoável).
+* Quando a AHA e uma fonte brasileira concordam, cite as duas, a AHA primeiro.
+* Em divergência, vale a AHA-PS 2024 para técnica e o Ministério da Saúde para fluxo no SUS, vacina e notificação. Registre a decisão no texto do `porque`.
+* Não escreva nome de remédio com dose.
+
+## Ícones e ilustrações
+
+* Ícones da grade: chave `icone` em `indice.yaml`. Os ícones disponíveis estão em `app/icones.js`.
+* Ilustrações dos passos: arquivos SVG em `ilustracoes/`, com proporção 4:3 (viewBox `0 0 400 300`) e fundo `#eef3f8`.
+
+## Conferir antes de publicar
+
+* [ ] O arquivo abre sem erro (o site mostra "Algo deu errado" se o YAML tiver erro de recuo).
+* [ ] Cada passo, sinal e critério de cor tem fonte com página.
+* [ ] Frases curtas, em português, sem travessão.
+* [ ] Nenhum remédio com dose.
+* [ ] O caminho completo foi testado no celular, incluindo "Sim" na checagem e cada cor final.
+* [ ] `indice.yaml` atualizado (com palavras de `busca`) e `sh ferramentas/atualizar-sw.sh` rodado.
+* [ ] `node ferramentas/validar.js` sem problemas.
