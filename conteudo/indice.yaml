@@ -1,7 +1,7 @@
 # Lista do que aparece nas telas de escolha, na ordem em que aparece.
 # "arquivo" aponta para o YAML da situação ou do item. Item sem arquivo aparece como "Em breve" e não abre.
 # "busca" traz palavras que a pessoa pode digitar na busca (sinônimos e termos populares).
-# A ordem de Emergência agora segue a gravidade (planejamento, tela 2).
+# Emergência agora aparece em ordem alfabética: o app.js ordena pelo nome, então a ordem abaixo não importa.
 
 emergencia:
   - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }

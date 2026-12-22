@@ -1071,6 +1071,8 @@
   Promise.all([carregarYaml('fontes.yaml'), carregarYaml('textos-gerais.yaml'), carregarYaml('indice.yaml')])
     .then(function (r) {
       dados.fontes = r[0]; dados.textos = r[1]; dados.indice = r[2];
+      // Emergência agora aparece em ordem alfabética em todas as telas (pedido do Gabriel, dez. 2026).
+      if (dados.indice.emergencia) dados.indice.emergencia.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
       window.addEventListener('hashchange', rota);
       rota();
     })
