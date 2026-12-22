@@ -98,14 +98,15 @@ perguntas:
         - { ref: CBMGO, local: "p. 173 (profundidade e complexidade)" }
 
   - id: local
-    texto: O corte é na mão, no rosto, numa articulação ou a pessoa não consegue mexer o dedo?
+    texto: O corte é no rosto, ou a pessoa não consegue mexer bem um dedo ou sente formigamento depois do corte?
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }
     porque:
       texto: >-
-        Nesses lugares o corte pode atingir tendões e nervos (que movem e dão sensibilidade aos dedos) ou
-        deixar cicatriz que atrapalha. Por isso é melhor avaliar.
+        Dedo que não mexe direito ou formiga depois do corte sugere lesão de tendão ou de nervo (que movem e
+        dão sensibilidade aos dedos). No rosto, o corte pode deixar cicatriz que atrapalha. Por isso é melhor
+        avaliar.
       fontes:
         - { ref: CBMGO, local: "p. 173 (localização e lesões associadas)" }
 

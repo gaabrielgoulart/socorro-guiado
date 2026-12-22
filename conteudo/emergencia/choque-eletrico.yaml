@@ -130,22 +130,12 @@ passos:
         - { ref: CBMDF, local: "cap. 12, p. 164" }
         - { ref: AHA-PS-2024, local: "e572, rec. 6", classe: "2b" }
 
-perguntas:
-  - id: marca
-    texto: Ficou alguma marca na pele, como mancha escura, bolha ou ferida?
-    opcoes:
-      - { texto: "Sim", cor: amarelo }
-      - { texto: "Não", cor: amarelo }
-      - { texto: "Não sei", cor: amarelo }
-    porque:
-      texto: >-
-        No choque elétrico, a marca na pele não mostra o tamanho do problema. A corrente passa por dentro do corpo e
-        pode lesar músculos, nervos e o coração sem deixar quase nada visível, e o dano pode aparecer horas depois.
-        Por isso a SBQ recomenda avaliação mesmo em ferimento pequeno, e o CBMDF classifica toda queimadura elétrica
-        como grave. Com marca ou sem marca, a pessoa deve ser avaliada hoje.
-      fontes:
-        - { ref: SBQ-2021, local: "cap. 6, p. 53 a 55; cap. 9, Quadro 1, p. 78" }
-        - { ref: CBMDF, local: "cap. 12, p. 158 e 163" }
+cor_minima:
+  cor: amarelo
+  motivo: "Toda pessoa que levou choque deve ser avaliada hoje, com marca na pele ou sem: a corrente pode lesar músculos, nervos e o coração por dentro, e o dano pode aparecer horas depois."
+  fontes:
+    - { ref: SBQ-2021, local: "cap. 6, p. 53 a 55; cap. 9, Quadro 1, p. 78" }
+    - { ref: CBMDF, local: "cap. 12, p. 158 e 163" }
 
 final:
   amarelo:

@@ -99,36 +99,14 @@ passos:
         - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
         - { ref: GVS-V3, local: "Raiva, p. 1107 e Quadro 2, p. 1110" }
 
-perguntas:
-  - id: animal
-    texto: Qual animal mordeu ou arranhou?
-    opcoes:
-      - { texto: "Morcego, macaco, sagui, raposa ou outro animal silvestre", cor: amarelo, vai_para: fim }
-      - { texto: "Cão ou gato", cor: amarelo }
-      - { texto: "Boi, cavalo, porco, cabra ou ovelha", cor: amarelo, vai_para: fim }
-      - { texto: "Não sei", cor: amarelo, vai_para: fim }
-    porque:
-      texto: >-
-        Para o Ministério da Saúde, mordida ou arranhão de morcego e de qualquer mamífero silvestre é
-        sempre grave, mesmo se o animal for criado em casa. Nesses casos e com animais de criação, o
-        tratamento contra raiva costuma ser indicado na hora. Com cão ou gato, depende do animal e da ferida:
-        mordida no rosto, cabeça, mãos, pés ou mucosas, funda ou múltipla é grave. Em todos os casos a pessoa
-        deve ser avaliada no mesmo dia, porque só o profissional decide se o animal será observado ou se a
-        vacina começa logo.
-      fontes:
-        - { ref: GVS-V3, local: "Raiva, p. 1108, Quadro 2, p. 1110, e p. 1112" }
-        - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
-
+cor_minima:
+  cor: amarelo
+  motivo: "Toda mordida ou arranhão de animal precisa de avaliação no mesmo dia: só o profissional decide se o animal será observado ou se a vacina contra raiva começa logo. Morcego e outros animais silvestres são sempre graves, mesmo criados em casa."
+  fontes:
+    - { ref: GVS-V3, local: "Raiva, p. 1108, Quadro 2, p. 1110, e p. 1112" }
+    - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
 
 final:
-  verde:
-    palavra: Cuide da ferida e vá à UBS hoje
-    significado: "A ferida é simples, mas a vacina contra raiva precisa ser avaliada."
-    para_onde: "Sim, à UBS hoje, para avaliar a vacina contra raiva e tétano."
-    o_que_fazer:
-      - Procure a UBS hoje para avaliar vacina contra raiva e tétano.
-    fontes:
-      - { ref: AHA-PS-2024, local: "e566, rec. 2", classe: "1" }
   amarelo:
     o_que_fazer:
       - Vá hoje à UBS ou, fora do horário, à UPA 24h. Não espere a ferida piorar.
