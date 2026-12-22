@@ -11,6 +11,8 @@ Este guia vale para as duas seções do site. Nenhuma delas exige mexer no códi
 5. Rode `sh ferramentas/atualizar-sw.sh`. Ele refaz a lista de arquivos guardados para uso sem internet (`sw.js`) e aumenta a `VERSAO`.
 6. Rode `node ferramentas/validar.js`. Ele confere se o YAML abre, se toda fonte está cadastrada e tem página, se os links e ilustrações existem e se há travessão ou dose no texto.
 
+Se for um caso em que cada minuto conta, avalie incluir o `id` na lista `graves` do `conteudo/indice.yaml`, que aparece em destaque no topo.
+
 Depois, abra o site, faça o caminho inteiro e confira cada "Por que fazer isso?".
 
 ## Estrutura de uma situação de Emergência agora

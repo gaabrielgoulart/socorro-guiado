@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v32';
+var VERSAO = 'socorro-guiado-v33';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -257,7 +257,7 @@ self.addEventListener('activate', function (e) {
 });
 
 /* Cópia guardada primeiro, para o guia abrir na hora mesmo com sinal fraco. A rede atualiza a cópia por
-   trás, e o conteúdo novo aparece na abertura seguinte. O que não está guardado vem da rede. */
+   trás. Quando a VERSAO muda, o app.js avisa e a pessoa toca em Atualizar; sem isso, o novo aparece na abertura seguinte. O que não está guardado vem da rede. */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   var daRede = fetch(e.request).then(function (r) {
