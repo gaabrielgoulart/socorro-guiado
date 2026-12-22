@@ -5,9 +5,9 @@
 id: choque-eletrico
 perguntas:
   - pergunta: Qual é o primeiro cuidado ao encontrar alguém que levou choque e ainda está encostado no fio?
-    certa: Desligar a energia no disjuntor ou no quadro de luz, ou tirar o aparelho da tomada, antes de tocar na pessoa.
+    certa: "Desligar o disjuntor ou tirar o aparelho da tomada antes de tocar na pessoa."
     erradas:
-      - Puxar a pessoa pelo braço o mais rápido possível.
+      - "Puxar a pessoa pelo braço o mais rápido possível, porque cada segundo de choque conta."
       - Jogar água na pessoa para esfriar a queimadura.
       - Começar a RCP ainda com a pessoa encostada no fio.
     explicacao: >-
@@ -32,7 +32,7 @@ perguntas:
   - pergunta: Qual é a principal causa de morte no choque elétrico?
     certa: Parada cardíaca por fibrilação ventricular
     erradas:
-      - Infecção da queimadura
+      - "Infecção da queimadura nos dias seguintes ao choque"
       - Perda de sangue pela ferida
       - Desidratação
     explicacao: >-
@@ -45,7 +45,7 @@ perguntas:
   - pergunta: A pessoa levou choque de uma tomada, está bem e ficou só uma marca pequena. Qual a orientação?
     certa: Levar para avaliação hoje, de preferência na UPA ou no hospital.
     erradas:
-      - Cuidar em casa, porque a marca é pequena.
+      - "Cuidar em casa como uma queimadura comum, porque a marca na pele é pequena."
       - Só procurar a UBS se a marca infeccionar.
       - Não precisa de nada se a pessoa não desmaiou.
     explicacao: >-
@@ -57,7 +57,7 @@ perguntas:
       - { ref: CBMDF, local: "cap. 12, p. 163" }
 
   - pergunta: Por que tirar anéis e pulseiras da mão que levou o choque?
-    certa: Porque a região pode inchar muito e o adorno passa a apertar e prejudicar a circulação.
+    certa: "Porque a região incha e o adorno passa a prejudicar a circulação."
     erradas:
       - Porque o metal continua dando choque depois que a energia foi desligada.
       - Porque o hospital não atende pessoas com adornos.

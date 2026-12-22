@@ -32,7 +32,7 @@ perguntas:
     certa: Porque a ambulância encurta o tempo até o tratamento e trata uma parada cardíaca no caminho.
     erradas:
       - Porque o carro é mais lento por causa do trânsito.
-      - Porque o hospital não aceita quem chega de carro.
+      - "Porque o hospital não aceita quem chega de carro particular, mesmo que a pessoa esteja passando mal."
       - Não há diferença entre os dois.
     explicacao: >-
       Num estudo citado pela AHA, cerca de 1 em cada 300 pessoas com dor no peito levadas de carro particular teve
@@ -43,7 +43,7 @@ perguntas:
   - pergunta: Qual a melhor posição para a pessoa com dor no peito enquanto espera o SAMU?
     certa: Sentada, em repouso, na posição em que respira melhor.
     erradas:
-      - Em pé, andando devagar.
+      - "Em pé, andando devagar, para o sangue circular melhor no coração."
       - Deitada de bruços.
       - Subindo escadas para chegar à ambulância.
     explicacao: >-
@@ -53,10 +53,10 @@ perguntas:
       - { ref: SAMU-SP, local: "POP 033, itens 4.2.1 e 4.2.2, p. 239" }
 
   - pergunta: Por que este site não indica o AAS (aspirina) na dor no peito?
-    certa: Porque ele pode fazer mal em alguns casos e, havendo dúvida, a AHA acha razoável esperar a equipe.
+    certa: "Porque pode fazer mal em alguns casos e, na dúvida, a AHA acha razoável esperar a equipe."
     erradas:
       - Porque o AAS nunca ajuda no infarto.
-      - Porque o AAS só existe no hospital.
+      - "Porque o AAS só existe no hospital e só pode ser aplicado na veia, por um médico ou enfermeiro."
       - Porque o AAS deve ser dado a todos, sem perguntar nada.
     explicacao: >-
       O AAS ajuda no infarto, mas não serve para quem tem alergia, risco de sangramento ou orientação médica

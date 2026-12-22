@@ -7,7 +7,7 @@ perguntas:
     certa: Rosto torto ao sorrir, braço que cai ao erguer os dois e fala enrolada ou errada.
     erradas:
       - Febre, tosse e falta de ar.
-      - Dor no peito, suor frio e enjoo.
+      - "Dor forte no peito, suor frio e enjoo que pioram quando a pessoa faz algum esforço."
       - Pressão alta, dor de cabeça e sono.
     explicacao: >-
       O teste do rosto, do braço e da fala (em inglês, FAST) foi feito para que qualquer pessoa reconheça um
@@ -19,7 +19,7 @@ perguntas:
   - pergunta: Que frase o manual do CBMDF usa para testar a fala?
     certa: "\"O Brasil é o país do futebol\"."
     erradas:
-      - "\"Bom dia, tudo bem?\"."
+      - "\"Bom dia, como você está se sentindo hoje?\"."
       - "Contar de 1 a 10."
       - "Dizer o próprio nome."
     explicacao: >-
@@ -32,7 +32,7 @@ perguntas:
   - pergunta: Ninguém viu quando os sinais começaram. Que hora informar ao SAMU?
     certa: A última hora em que a pessoa foi vista bem, sem sintomas.
     erradas:
-      - A hora em que alguém percebeu os sinais.
+      - "A hora em que alguém percebeu os sinais, mesmo que ela já tenha acordado assim."
       - A hora da ligação para o 192.
       - Não precisa informar hora.
     explicacao: >-
@@ -57,7 +57,7 @@ perguntas:
   - pergunta: A pessoa com suspeita de AVC está com a pressão alta. O que fazer?
     certa: Não dar remédio de pressão e esperar a equipe de saúde.
     erradas:
-      - Dar o remédio de pressão que ela já usa.
+      - "Dar o remédio de pressão que ela já usa, para a pressão baixar logo."
       - Dar água com sal.
       - Colocar a pessoa para andar.
     explicacao: >-
@@ -71,7 +71,7 @@ perguntas:
     certa: Ligar 192, porque pode ser um ataque isquêmico transitório (AIT).
     erradas:
       - Nada, já passou.
-      - Marcar consulta na UBS para o mês que vem.
+      - "Marcar consulta na UBS para o mês que vem, porque os sinais já passaram."
       - Dar um remédio para dor de cabeça.
     explicacao: >-
       O AIT é um entupimento passageiro e um forte aviso de AVC nas horas, dias ou semanas seguintes.

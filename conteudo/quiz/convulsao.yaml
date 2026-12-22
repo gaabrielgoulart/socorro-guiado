@@ -68,7 +68,7 @@ perguntas:
     certa: Não. Deixa a criança mais confortável, mas não previne a crise.
     erradas:
       - Sim, sempre.
-      - Sim, se dado durante a crise.
+      - "Sim, se for dado durante a crise, assim que os tremores começarem."
       - Sim, se dado com água gelada.
     explicacao: Dois estudos de revisão mostraram que o antitérmico não previne nova crise febril.
     fontes:

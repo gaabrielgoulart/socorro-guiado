@@ -14,30 +14,35 @@ SBQ-2021:
   sigla: SBQ
   titulo: "Manual de Queimaduras para Estudantes (Sociedade Brasileira de Queimaduras e ESCS)"
   edicao: 2021
+  link: https://www.saude.df.gov.br/documents/37101/177964/Manual-de-Queimaduras-para-Estudantes-2.pdf
   observacao: "As páginas citadas são as impressas no rodapé do manual."
 
 GVS-V1:
   sigla: GVS v1
   titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 1 (Ministério da Saúde)"
   edicao: 2024
+  link: https://prefeitura.sp.gov.br/documents/d/saude/guia-de-vigilancia-em-saude-vol-1-pdf
   observacao: "Tétano acidental, Quadro 4 (p. 335): conduta com ferimentos e vacina."
 
 PRC-3-2017:
   sigla: PRC 3/2017
   titulo: "Portaria de Consolidação GM/MS nº 3, de 28 de setembro de 2017, Anexo III (Rede de Atenção às Urgências)"
   edicao: "Texto compilado"
+  link: https://www.gov.br/saude/pt-br/composicao/saes/dahu/atencao-de-urgencia/legislacao/portaria-de-consolidacao-no-3-de-28-de-setembro-de-2017
   observacao: "Define os componentes da rede de urgência do SUS: Atenção Básica (art. 6º), SAMU 192 (art. 7º), UPA 24h (art. 10) e CIATox (art. 12-A, redação da PRT GM/MS nº 12.151/2026)."
 
 SAMU-MS:
   sigla: SAMU-MS
   titulo: "Protocolos de Suporte Básico de Vida do SAMU 192 (Ministério da Saúde)"
   edicao: 2016
+  link: https://www.gov.br/saude/pt-br/composicao/saes/samu-192/publicacoes/protocolo-de-suporte-basico-de-vida-1-2.pdf
   observacao: "Citado pelo código do protocolo (por exemplo, BC24 Epistaxe, BT7 Trauma ocular, BT14 Amputação)."
 
 SAMU-SP:
   sigla: SAMU-SP
   titulo: "Manual de protocolos operacionais do SAMU 192 São Paulo (SBV e SBV-E)"
   edicao: 2026
+  link: https://prefeitura.sp.gov.br/documents/d/saude/manual-sbv-sbv-e-2026-atualizado-10-03-2026-pdf-1
   observacao: "Citado pelo número do protocolo e pela página impressa no rodapé (página do PDF menos 1). Protocolos 028 e 029 (adulto) e 057 e 058 (pediatria), versão de 02/02/2026."
 
 CBMDF:
@@ -45,40 +50,47 @@ CBMDF:
   titulo: "Manual de Atendimento Pré-Hospitalar do Corpo de Bombeiros Militar do Distrito Federal, 2ª edição revista, atualizada e ampliada"
   publicacao: "Brasília: CBMDF, 2022. Aprovado pela Portaria nº 38, de 29 de setembro de 2022 (Boletim Geral nº 183, de 30/09/2022)"
   edicao: 2022
-  observacao: "Manual de bombeiros adotado pelo site. As páginas citadas são as impressas no rodapé (página do PDF menos 2). Não trata de picada de inseto, mordida de animal, sangramento nasal nem cisco no olho."
+  link: https://bombeiros.pb.gov.br/wp-content/uploads/2025/02/1.-MANUAL-DE-APH-ATUALIZADO.pdf
+  observacao: "Manual de bombeiros adotado pelo site. O link abre a cópia publicada pelo Corpo de Bombeiros da Paraíba. As páginas citadas são as impressas no rodapé (página do PDF menos 2). Não trata de picada de inseto, mordida de animal, sangramento nasal nem cisco no olho."
 
 CBMGO:
   sigla: CBMGO
   titulo: "Manual Operacional de Bombeiros: Resgate Pré-Hospitalar (Corpo de Bombeiros Militar de Goiás)"
   edicao: 2016
+  link: https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
   observacao: "Substituído pelo manual do CBMDF. Fica só nos pontos que o CBMDF não cobre: quando uma ferida precisa de avaliação profissional (profundidade, contaminação, local) e não dar comida nem bebida a quem sangra muito."
 
 CFM:
   sigla: CFM
   titulo: "Tratamento de emergência das queimaduras (Conselho Federal de Medicina)"
   edicao: "s.d."
+  link: https://portal.cfm.org.br/images/stories/pdf/protocolodequeimadosdocfm.pdf
 
 NT-35-2026:
   sigla: NT 35/2026
   titulo: "Nota Técnica Conjunta nº 35/2026 (Ministério da Saúde): soro antirrábico"
   edicao: 2026
+  link: https://www.gov.br/saude/pt-br/composicao/svsa/pni/notas-tecnicas/2026/nota-tecnica-conjunta-no-35-2026-cggi-cgici-dpni-cgzha-dedt-svsa-ms-e-cgzha-dedt-svsa-ms
 
 GVS-V3:
   sigla: GVS v3
   titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 3 (Ministério da Saúde)"
   edicao: 2024
+  link: https://prefeitura.sp.gov.br/documents/d/saude/guia-de-vigilancia-em-saude-vol-3-pdf
   observacao: "Raiva (p. 1091 a 1122; Quadro 2, p. 1110), Acidente por himenópteros (p. 1147 a 1151) e Leptospirose (p. 1053 a 1071, usada na seção Desastres e clima). Páginas impressas (PDF + 1011)."
 
 DISQUE-INTOX:
   sigla: Disque-Intoxicação
   titulo: "Disque-Intoxicação, serviço telefônico nacional da Anvisa ligado à rede de CIATox (0800 722 6001)"
   edicao: "Número conferido em 21/12/2026"
-  observacao: "Só o número de telefone vem desta fonte. A orientação de conduta vem das demais fontes."
+  link: https://portal.cfm.org.br/noticias/anvisa-cria-disque-intoxicacao/
+  observacao: "O link abre a notícia do CFM sobre o serviço. Só o número de telefone vem desta fonte. A orientação de conduta vem das demais fontes."
 
 DC-COMO-AGIR:
   sigla: Defesa Civil
   titulo: "Como agir? Recomendações federais de autoproteção (Ministério do Desenvolvimento Regional, Defesa Civil Nacional), 12 cartilhas divulgadas pela Defesa Civil do DF"
   edicao: 2021
+  link: https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba-como-agir
   observacao: "Fonte da seção Desastres e clima. As cartilhas não têm número de página impresso: a página citada é a do PDF de cada uma. Onde a cartilha diz prefeitura, o site lembra que no DF esse papel é da Administração Regional."
 
 AHA-SBV-2025:

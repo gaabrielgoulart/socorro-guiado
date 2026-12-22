@@ -48,7 +48,7 @@ perguntas:
     certa: Não tirar; apertar em volta e prender panos dos lados para ela não mexer.
     erradas:
       - Tirar logo, para poder apertar a ferida.
-      - Tirar devagar, girando, para não rasgar.
+      - "Tirar devagar, girando, para não rasgar, e só depois apertar a ferida com um pano."
       - Empurrar mais para dentro para ela ficar firme.
     explicacao: >-
       O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito. Ele
@@ -60,7 +60,7 @@ perguntas:
   - pergunta: Como guardar um dedo que foi arrancado?
     certa: Enrolado em pano limpo úmido, dentro de saco plástico fechado, e o saco sobre gelo.
     erradas:
-      - Direto no gelo, para conservar melhor.
+      - "Direto no gelo, porque o frio encostado na pele é o que conserva melhor a parte arrancada."
       - Num copo com álcool.
       - Seco, num papel, em temperatura ambiente.
     explicacao: >-

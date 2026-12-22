@@ -6,7 +6,7 @@ perguntas:
   - pergunta: Como o leigo reconhece uma parada cardíaca?
     certa: A pessoa não responde e não respira normalmente (ou só faz suspiros, o gasping).
     erradas:
-      - Sentindo a falta de pulso no pescoço por 30 segundos.
+      - "Sentindo a falta de pulso no pescoço por 30 segundos e depois confirmando no punho."
       - A pessoa está pálida e suando frio, mesmo acordada.
       - Esperando 1 minuto para ver se ela acorda sozinha.
     explicacao: >-
@@ -30,10 +30,10 @@ perguntas:
       - { ref: AHA-SBV-2025, local: "S463, recs. 1, 3 e 4", classe: "1, 2a e 2a" }
 
   - pergunta: Segundo a AHA 2025, como comprimir o peito de um bebê?
-    certa: Com a base de uma mão ou com os dois polegares e as mãos em volta do peito, afundando cerca de 4 cm.
+    certa: "Com a base de uma mão ou com os dois polegares, afundando cerca de 4 cm."
     erradas:
       - Com dois dedos, afundando cerca de 1 cm.
-      - Com as duas mãos sobrepostas, como no adulto, afundando 6 cm.
+      - "Com as duas mãos sobrepostas e os braços esticados, como no adulto, afundando 6 cm."
       - Apertando a barriga com a ponta dos dedos.
     explicacao: >-
       A técnica dos dois dedos deixou de ser indicada em 2025, porque afunda menos. A profundidade no bebê é um
@@ -71,7 +71,7 @@ perguntas:
     certa: Deitada de lado (posição de recuperação), observando a respiração até o SAMU chegar.
     erradas:
       - Sentada, com a cabeça entre os joelhos.
-      - De costas, com um travesseiro alto sob a cabeça.
+      - "De costas, com um travesseiro alto sob a cabeça, para respirar melhor até o SAMU chegar."
       - De bruços, com o rosto virado para o chão.
     explicacao: >-
       De lado, a língua não fecha a garganta e o vômito sai pela boca. Se a respiração parar ou ficar anormal,
@@ -84,7 +84,7 @@ perguntas:
     erradas:
       - Virar a grávida de lado e fazer as compressões nessa posição.
       - Apertar a barriga junto com o peito a cada compressão.
-      - Esperar o SAMU sem comprimir, para não machucar o bebê.
+      - "Esperar o SAMU sem comprimir o peito, porque a compressão pode machucar o bebê dentro da barriga."
     explicacao: >-
       Deitada de costas, o útero grande aperta as veias da barriga e diminui o sangue que volta ao coração.
       Empurrar o útero para a esquerda com as mãos alivia esse aperto e mantém a grávida de costas para as
@@ -95,7 +95,7 @@ perguntas:
   - pergunta: Uma pessoa obesa está em parada cardíaca na cama, e tirá-la de lá vai demorar. O que fazer?
     certa: Começar as compressões logo, fazendo mais força se preciso, e só levar ao chão se for rápido.
     erradas:
-      - Esperar ajuda para levá-la ao chão antes de qualquer compressão.
+      - "Esperar ajuda para levá-la ao chão antes de qualquer compressão, porque na cama a RCP não funciona."
       - Usar uma técnica diferente, com as mãos mais baixas, na barriga.
       - Fazer só sopros, porque a compressão não funciona em pessoas obesas.
     explicacao: >-

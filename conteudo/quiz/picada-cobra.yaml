@@ -6,7 +6,7 @@ perguntas:
   - pergunta: Qual a primeira atitude diante de uma picada de cobra?
     certa: Ligar 192, porque toda picada de cobra deve ser tratada como grave.
     erradas:
-      - Esperar para ver se aparece inchaço antes de ligar.
+      - "Esperar para ver se aparece inchaço, porque muitas picadas não têm veneno."
       - Ligar só se a cobra for venenosa com certeza.
       - Procurar a UBS no dia seguinte.
     explicacao: >-
@@ -45,7 +45,7 @@ perguntas:
     certa: O soro antiveneno específico, dado no hospital de referência.
     erradas:
       - Chupar o veneno logo depois da picada.
-      - Colocar gelo por várias horas no local.
+      - "Colocar gelo por várias horas no local, para o veneno não chegar ao coração."
       - Beber bebida alcoólica para cortar o efeito.
     explicacao: >-
       O tratamento é o soro específico para cada tipo de cobra, de acordo com a gravidade. Chupar, gelo e

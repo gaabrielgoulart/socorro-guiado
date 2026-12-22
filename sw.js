@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v31';
+var VERSAO = 'socorro-guiado-v32';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -247,7 +247,7 @@ var ARQUIVOS = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
@@ -256,16 +256,15 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
-/* Rede primeiro, para o conteúdo revisado chegar logo; sem internet, usa a cópia guardada. */
+/* Cópia guardada primeiro, para o guia abrir na hora mesmo com sinal fraco. A rede atualiza a cópia por
+   trás, e o conteúdo novo aparece na abertura seguinte. O que não está guardado vem da rede. */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request).then(function (r) {
-      var copia = r.clone();
-      caches.open(VERSAO).then(function (c) { c.put(e.request, copia); });
-      return r;
-    }).catch(function () {
-      return caches.match(e.request, { ignoreSearch: true });
-    })
-  );
+  var daRede = fetch(e.request).then(function (r) {
+    if (!r.ok) return r;
+    var copia = r.clone();
+    return caches.open(VERSAO).then(function (c) { return c.put(e.request, copia); }).then(function () { return r; }, function () { return r; });
+  });
+  e.waitUntil(daRede.catch(function () {}));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (guardada) { return guardada || daRede; }));
 });

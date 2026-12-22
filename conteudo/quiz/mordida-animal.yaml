@@ -17,9 +17,9 @@ perguntas:
       - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
 
   - pergunta: A mordida deve ser fechada com pontos ou fita em casa?
-    certa: Não. A mordida fica coberta com pano limpo, e só o profissional decide se é preciso suturar.
+    certa: "Não. Cobrir com pano limpo e deixar o profissional decidir se precisa de pontos."
     erradas:
-      - Sim, com fita adesiva bem apertada, para não infeccionar.
+      - "Sim, com fita adesiva bem apertada, para a ferida não infeccionar nem deixar cicatriz grande."
       - Sim, com cola instantânea, se for pequena.
       - Sim, desde que se passe pomada antes.
     explicacao: >-
@@ -45,7 +45,7 @@ perguntas:
     certa: Para observar o animal por 10 dias, o que pode dispensar o tratamento contra raiva.
     erradas:
       - Para cobrar as despesas do atendimento.
-      - Porque o animal precisa ser sacrificado para exame.
+      - "Porque o animal precisa ser sacrificado para exame antes de a pessoa começar o tratamento."
       - Não faz diferença para o tratamento.
     explicacao: >-
       Cão ou gato que pode ser observado por 10 dias muda a conduta. Se o animal morrer, sumir ou mudar de
@@ -58,7 +58,7 @@ perguntas:
     erradas:
       - Não, se o cão é vacinado.
       - Só se aparecer febre nos próximos dias.
-      - Só depois de 10 dias, se o cão adoecer.
+      - "Só depois de 10 dias, se o cão adoecer, porque antes disso não existe risco para a pessoa."
     explicacao: >-
       Toda mordida ou arranhão de animal deve ser avaliada em serviço de saúde o quanto antes. A decisão
       sobre vacina e soro depende do animal e da ferida, e só o profissional pode indicar. A raiva quase

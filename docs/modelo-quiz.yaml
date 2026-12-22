@@ -1,8 +1,9 @@
 # Modelo de quiz do Modo estudo.
 # Salve a cópia em conteudo/quiz/<id>.yaml, com o mesmo id da situação (ou do item do dia a dia).
 # As perguntas devem sair do próprio conteúdo da situação e citar as mesmas fontes, com página.
-# "certa" é a resposta correta; "erradas" são as alternativas. O site embaralha perguntas e alternativas,
-# então não use alternativas como "todas as anteriores".
+# "certa" é a resposta correta; "erradas" são as alternativas.
+# Cuide do tamanho: a resposta certa não pode ser sempre a mais longa, senão dá para acertar sem saber.
+# O site embaralha perguntas e alternativas, então não use alternativas como "todas as anteriores".
 
 id: id-da-situacao
 perguntas:

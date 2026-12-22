@@ -4,9 +4,9 @@
 id: arranhao-ralado
 perguntas:
   - pergunta: Qual é o principal cuidado com um ralado de asfalto?
-    certa: Lavar com bastante água corrente até sair toda a areia e a terra.
+    certa: "Lavar com água corrente até sair toda a sujeira."
     erradas:
-      - Passar álcool para desinfetar.
+      - "Passar álcool ou iodo para desinfetar antes de cobrir."
       - Deixar secar ao sol para formar casca.
       - Cobrir logo, sem lavar, para não arder.
     explicacao: >-
@@ -17,10 +17,10 @@ perguntas:
       - { ref: AHA-PS-2024, local: "e567, texto de apoio 3" }
 
   - pergunta: Por que o site não indica iodo, álcool ou água oxigenada no ralado?
-    certa: Porque lavar com antisséptico não mostrou vantagem sobre lavar só com água, e esses produtos ardem.
+    certa: "Porque não limpam melhor que a água, e ainda ardem."
     erradas:
       - Porque são caros.
-      - Porque só funcionam em corte, não em ralado.
+      - "Porque esses produtos só funcionam em corte, não em ralado."
       - O site indica; o certo é passar os três.
     explicacao: >-
       Lavar com antisséptico como a povidona-iodo não mostrou vantagem sobre lavar só com água. A água
@@ -29,9 +29,9 @@ perguntas:
       - { ref: AHA-PS-2024, local: "e566, rec. 3; e567, texto de apoio 3", classe: "2a" }
 
   - pergunta: Deixar o ralado "respirar" ao ar livre ajuda a cicatrizar?
-    certa: Não. Curativo que mantém a pele úmida cicatriza melhor, e a casca seca atrasa a cicatrização.
+    certa: "Não. A pele úmida, coberta por curativo, cicatriza melhor."
     erradas:
-      - Sim, a casca é a melhor proteção.
+      - "Sim, porque a casca seca é a melhor proteção contra infecção."
       - Sim, o curativo abafa e infecciona.
       - Tanto faz; o tempo de cicatrização é o mesmo.
     explicacao: >-
@@ -57,7 +57,7 @@ perguntas:
     erradas:
       - Deixar; a pele expulsa sozinha sem deixar marca.
       - Esfregar com escova até sair, em casa.
-      - Cobrir e só tirar o curativo depois de uma semana.
+      - "Cobrir com curativo fechado e só olhar depois de uma semana, quando a pedrinha já tiver saído."
     explicacao: >-
       Sujeira presa na pele aumenta o risco de infecção e pode deixar marca escura na cicatriz. Precisa de
       limpeza feita por profissional. Ferida suja também é de alto risco para tétano.

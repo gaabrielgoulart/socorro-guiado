@@ -6,7 +6,7 @@ perguntas:
   - pergunta: Qual a posição correta da cabeça em quem sangra pelo nariz?
     certa: Sentado, com a cabeça um pouco para a frente.
     erradas:
-      - Cabeça inclinada para trás.
+      - "Cabeça inclinada para trás, para o sangue não escorrer pela roupa."
       - Deitado de barriga para cima.
       - Em pé, olhando para cima.
     explicacao: >-
@@ -18,7 +18,7 @@ perguntas:
   - pergunta: Onde apertar o nariz?
     certa: Na parte mole, logo abaixo do osso, com dois dedos e sem soltar.
     erradas:
-      - No osso, entre os olhos.
+      - "No osso, entre os olhos, com força e soltando de vez em quando para ver se parou."
       - Na testa, com um pano gelado.
       - Na nuca.
     explicacao: >-
@@ -32,7 +32,7 @@ perguntas:
     certa: 10 minutos e, se ainda sangrar, mais 5, somando 15 minutos de pressão contínua.
     erradas:
       - 1 minuto.
-      - 3 minutos, soltando a cada minuto para ver se parou.
+      - "3 minutos, soltando a cada minuto para ver se parou, e repetir até o nariz parar de sangrar."
       - 1 hora.
     explicacao: >-
       A AHA indica de 10 a 15 minutos; o protocolo do SAMU fala em 5 a 10. O site começa com 10 minutos e
@@ -54,10 +54,10 @@ perguntas:
       - { ref: AHA-PS-2024, local: "e576, rec. 5", classe: "2b" }
 
   - pergunta: Por que perguntar se a pessoa usa remédio para afinar o sangue?
-    certa: Porque quem usa anticoagulante tem mais risco de sangramento grave e deve avisar o médico que o acompanha.
+    certa: "Porque o anticoagulante aumenta o risco de sangramento grave."
     erradas:
       - Porque nesse caso não se deve apertar o nariz.
-      - Porque o remédio deve ser suspenso por conta própria.
+      - "Porque o remédio deve ser suspenso por conta própria assim que o nariz começar a sangrar."
       - Não faz diferença no sangramento.
     explicacao: >-
       Anticoagulantes e antiagregantes diminuem a coagulação. A AHA orienta procurar um profissional, a

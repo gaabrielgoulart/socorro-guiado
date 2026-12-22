@@ -19,7 +19,7 @@ perguntas:
   - pergunta: Por que não passar vinagre, leite ou bicarbonato para neutralizar o produto?
     certa: Porque a reação de neutralização gera calor e pode causar uma segunda queimadura.
     erradas:
-      - Porque esses produtos mancham a pele e atrapalham a avaliação.
+      - "Porque esses produtos mancham a pele e atrapalham a avaliação do médico no hospital."
       - Porque só funcionam se aplicados depois de 1 hora.
       - Pode passar; o problema é só usar pomada.
     explicacao: >-
@@ -46,7 +46,7 @@ perguntas:
     certa: Do canto do nariz para fora, com a cabeça inclinada para o lado do olho atingido.
     erradas:
       - De fora para o canto do nariz.
-      - Direto de cima, com a pessoa olhando para o teto.
+      - "Direto de cima, com a pessoa olhando para o teto, para a água cobrir os dois olhos por igual."
       - Tanto faz, desde que a água seja fria.
     explicacao: >-
       A água escorre do nariz para fora para não levar o produto até o outro olho. A AHA orienta não
@@ -60,7 +60,7 @@ perguntas:
     erradas:
       - Verde, porque a lavagem resolve.
       - Vermelho, sempre.
-      - Verde, se o produto for de uso doméstico.
+      - "Verde, se o produto for de uso doméstico, porque esses produtos são sempre fracos."
     explicacao: >-
       O manual da SBQ orienta avaliar toda queimadura química, porque ela costuma parecer mais leve do que
       é e pode continuar aprofundando. A AHA admite que produto de casa, pouco concentrado e bem lavado,
