@@ -16,10 +16,10 @@ perguntas:
       - { ref: AHA-PS-2024, local: "e543, rec. 1 e texto de apoio 1", classe: "1" }
 
   - pergunta: O que são as manobras de contrapressão?
-    certa: Contrair músculos, como cruzar as pernas apertando coxas, barriga e bumbum, para evitar o desmaio.
+    certa: "Cruzar as pernas e contrair coxas, barriga e bumbum para evitar o desmaio."
     erradas:
       - Apertar o peito da pessoa com força.
-      - Pressionar o pescoço para acordar a pessoa.
+      - "Pressionar o pescoço e beliscar a pessoa para ela acordar mais rápido depois do desmaio."
       - Massagear os pés até ela melhorar.
     explicacao: >-
       Contrair os músculos empurra o sangue de volta ao coração e sobe a pressão. Nos estudos, reduziu o desmaio
@@ -43,7 +43,7 @@ perguntas:
     certa: Se não melhorar em 1 a 2 minutos, se chegar a desmaiar ou se piorar ou voltar.
     erradas:
       - Nunca; desmaio sempre é benigno.
-      - Só depois de 1 hora.
+      - "Só depois de 1 hora de tontura, porque antes disso o desmaio costuma passar sozinho."
       - Só se a pessoa pedir.
     explicacao: >-
       Desmaio pode vir de arritmia (batimento irregular) ou de outra causa grave. Por isso a AHA orienta chamar

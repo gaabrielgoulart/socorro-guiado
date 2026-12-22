@@ -18,7 +18,7 @@ perguntas:
   - pergunta: Furo por prego é ferida de alto risco para tétano. Quando a pessoa precisa de vacina?
     certa: Se não tem 3 doses, não sabe quantas tomou ou a última foi há mais de 5 anos.
     erradas:
-      - Só se a última dose foi há mais de 10 anos.
+      - "Só se a última dose foi há mais de 10 anos, mesmo que o furo seja fundo e sujo de terra."
       - Só se o prego estava enferrujado.
       - Nunca, se a ferida foi bem lavada.
     explicacao: >-
@@ -32,7 +32,7 @@ perguntas:
     certa: Não puxar; firmar com panos dos lados e ir ao atendimento.
     erradas:
       - Puxar de uma vez, para doer menos.
-      - Puxar e espremer o furo para sair o sangue sujo.
+      - "Puxar e espremer o furo, para sair o sangue sujo e evitar o tétano."
       - Puxar e passar álcool dentro do furo.
     explicacao: >-
       O manual dos Bombeiros do DF orienta não retirar o objeto cravado e apertar só nas bordas. O
@@ -45,7 +45,7 @@ perguntas:
     certa: Deixar a água corrente cair sobre o furo, sem enfiar nada dentro dele.
     erradas:
       - Enfiar um cotonete com álcool até o fundo.
-      - Abrir o furo com agulha para limpar melhor.
+      - "Abrir o furo com uma agulha limpa, para a água conseguir chegar até o fundo dele."
       - Não lavar, para não levar sujeira para dentro.
     explicacao: >-
       Lavar tira a sujeira que causa infecção, e água da torneira serve tão bem quanto soro. Ferida funda
@@ -58,7 +58,7 @@ perguntas:
     certa: Porque pode levar pedaços de borracha e tecido para dentro do furo.
     erradas:
       - Porque o tênis absorve o veneno do prego.
-      - Não merece; o tênis protege da infecção.
+      - "Não merece; o tênis limpa o prego na passagem e protege o pé da infecção."
       - Porque sempre quebra um osso do pé.
     explicacao: >-
       Ferida funda, com sujeira que não saiu ou com pedaço de objeto dentro precisa de limpeza feita por

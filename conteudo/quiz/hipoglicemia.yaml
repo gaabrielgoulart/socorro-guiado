@@ -6,7 +6,7 @@ perguntas:
   - pergunta: Quais sinais sugerem açúcar baixo no sangue?
     certa: Tremor, suor frio, fraqueza, coração acelerado e confusão.
     erradas:
-      - Febre alta e manchas na pele.
+      - "Febre alta, manchas vermelhas na pele, dor no corpo e tosse seca."
       - Coceira e espirros.
       - Dor ao urinar.
     explicacao: >-
@@ -19,7 +19,7 @@ perguntas:
   - pergunta: A pessoa está acordada e engole bem. O que dar?
     certa: Açúcar para engolir, como uma colher de sopa de açúcar ou mel, ou suco comum.
     erradas:
-      - Refrigerante diet.
+      - "Refrigerante diet ou adoçante, porque o açúcar comum faz mal para quem tem diabetes."
       - Um copo de água.
       - Nada; só esperar.
     explicacao: >-
@@ -33,7 +33,7 @@ perguntas:
     certa: Não dar nada pela boca, ligar 192 e deixar de lado se respirar.
     erradas:
       - Colocar açúcar na boca dela.
-      - Dar suco com canudo.
+      - "Dar suco com canudo, aos poucos, levantando a cabeça para não engasgar."
       - Jogar água no rosto e dar refrigerante.
     explicacao: >-
       Dar açúcar pela boca a quem não está acordado ou não engole pode causar engasgo. A glicose precisa ser dada

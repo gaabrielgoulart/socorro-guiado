@@ -1,32 +1,33 @@
 # Lista do que aparece nas telas de escolha, na ordem em que aparece.
 # "arquivo" aponta para o YAML da situação ou do item. Item sem arquivo aparece como "Em breve" e não abre.
 # "busca" traz palavras que a pessoa pode digitar na busca (sinônimos e termos populares).
+# A busca aceita frases e outras formas da palavra ("engasgando" acha "engasgou"), então não precisa repetir cada forma.
 # Emergência agora aparece em ordem alfabética: o app.js ordena pelo nome, então a ordem abaixo não importa.
 
 emergencia:
-  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }
-  - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace" }
-  - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
+  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado bebê criança adulto inconsciente desacordado não acorda não reage não responde coração parou afogamento afogou" }
+  - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace criança neném não respira não consegue respirar sufocando sufocou falta de ar tossindo roxo" }
+  - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada sangrando sangra sangue não para jorra cortou veia" }
   - { id: avc, nome: AVC (derrame), icone: cerebro, arquivo: emergencia/avc.yaml, busca: "derrame boca torta rosto torto braço fraco fala enrolada formigamento paralisia AVE isquemia" }
   - { id: dor-no-peito, nome: Dor no peito, icone: coracao, arquivo: emergencia/dor-no-peito.yaml, busca: "infarto ataque cardíaco coração aperto no peito angina dor no braço falta de ar" }
   - { id: convulsao, nome: Convulsão, icone: crise, arquivo: emergencia/convulsao.yaml, busca: "ataque epilepsia crise epiléptica se debatendo espumando ataque convulsivo febre criança" }
-  - { id: hipoglicemia, nome: Açúcar baixo no sangue, icone: acucar, arquivo: emergencia/hipoglicemia.yaml, busca: "hipoglicemia diabetes diabético glicose baixa insulina tremedeira suor frio fraqueza" }
-  - { id: desmaio, nome: Desmaio ou tontura forte, icone: tontura, arquivo: emergencia/desmaio.yaml, busca: "desmaiei apagou síncope tontura vista escura pressão baixa mal súbito queda" }
-  - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
-  - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }
+  - { id: hipoglicemia, nome: Açúcar baixo no sangue, icone: acucar, arquivo: emergencia/hipoglicemia.yaml, busca: "hipoglicemia diabetes diabético glicose baixa insulina tremedeira suor frio fraqueza açúcar" }
+  - { id: desmaio, nome: Desmaio ou tontura forte, icone: tontura, arquivo: emergencia/desmaio.yaml, busca: "desmaiei apagou síncope tontura vista escura pressão baixa mal súbito queda desacordado inconsciente bateu a cabeça pancada na cabeça" }
+  - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura queimado queimou mão braço" }
+  - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho bebeu engoliu veneno envenenamento intoxicação" }
   - { id: choque-eletrico, nome: Choque elétrico, icone: raio, arquivo: emergencia/choque-eletrico.yaml, busca: "choque eletrocussão eletricidade tomada fio desencapado poste fio da rua raio descarga elétrica levou choque" }
   - { id: insolacao, nome: Insolação e mal-estar pelo calor, icone: sol, arquivo: emergencia/insolacao.yaml, busca: "insolação intermação calor sol desmaio no calor hipertermia golpe de calor exaustão desidratação" }
   - { id: picada-escorpiao, nome: Picada de escorpião, icone: escorpiao, arquivo: emergencia/picada-escorpiao.yaml, busca: "escorpião amarelo marrom ferroada picou ralo sapato bicho peçonhento veneno soro" }
   - { id: picada-cobra, nome: Picada de cobra, icone: cobra, arquivo: emergencia/picada-cobra.yaml, busca: "cobra serpente jararaca cascavel coral surucucu mordeu ofídico bicho peçonhento veneno soro" }
   - { id: picada-aranha, nome: Picada de aranha, icone: aranha, arquivo: emergencia/picada-aranha.yaml, busca: "aranha marrom armadeira viúva-negra caranguejeira picou bicho peçonhento veneno soro" }
-  - { id: mordida-animal, nome: Mordida de animal, icone: pata, arquivo: emergencia/mordida-animal.yaml, busca: "cachorro cão gato morcego macaco mordeu mordedura arranhão de gato raiva" }
+  - { id: mordida-animal, nome: Mordida de animal, icone: pata, arquivo: emergencia/mordida-animal.yaml, busca: "cachorro cão gato morcego macaco mordeu mordedura arranhão de gato raiva mordida mordido" }
   - { id: picada-abelha, nome: Picada de abelha, icone: abelha, arquivo: emergencia/picada-abelha.yaml, busca: "abelha vespa marimbondo ferrão ferroada enxame alergia picou inseto" }
   - { id: prego-enferrujado, nome: Prego ou objeto enferrujado, icone: prego, arquivo: emergencia/prego-enferrujado.yaml, busca: "pisei prego ferrugem arame furo perfuração metal tétano" }
-  - { id: corte, nome: Corte, icone: corte, arquivo: emergencia/corte.yaml, busca: "cortei faca vidro lata navalha estilete talho pontos" }
-  - { id: arranhao-ralado, nome: Arranhão e ralado, icone: arranhao, arquivo: emergencia/arranhao-ralado.yaml, busca: "ralei arranhei tombo queda bicicleta joelho ralado escoriação asfalto" }
-  - { id: entorse, nome: Torção (entorse), icone: tornozelo, arquivo: emergencia/entorse.yaml, busca: "torci o pé tornozelo virou joelho punho torção luxação fratura osso" }
+  - { id: corte, nome: Corte, icone: corte, arquivo: emergencia/corte.yaml, busca: "cortei faca vidro lata navalha estilete talho pontos cortou cortado sangrando mão dedo pé" }
+  - { id: arranhao-ralado, nome: Arranhão e ralado, icone: arranhao, arquivo: emergencia/arranhao-ralado.yaml, busca: "ralei arranhei tombo queda bicicleta joelho ralado escoriação asfalto caiu caí machucado machuquei bateu a cabeça pancada na cabeça" }
+  - { id: entorse, nome: Torção (entorse), icone: tornozelo, arquivo: emergencia/entorse.yaml, busca: "torci o pé tornozelo virou joelho punho torção luxação fratura osso torceu quebrei quebrou quebrado braço perna dedo inchado" }
   - { id: cisco-olho, nome: Cisco no olho, icone: olho, arquivo: emergencia/cisco-olho.yaml, busca: "olho areia poeira cílio sujeira no olho corpo estranho lente" }
-  - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "nariz sangrando epistaxe hemorragia nasal sangue no nariz" }
+  - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "nariz sangrando epistaxe hemorragia nasal sangue no nariz sangrando sangra" }
 
 dia_a_dia:
   - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, ilustracao: dia-cortei-ha-dias.svg, busca: "cicatrizar cicatrização corte casca" }

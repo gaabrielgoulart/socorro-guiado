@@ -47,9 +47,46 @@
   }
   function mostrar(html) {
     tela.innerHTML = html;
+    botaoMais.hidden = true;
     window.scrollTo(0, 0);
     tela.focus({ preventScroll: true });
   }
+  /* Encaixa a tela do guia: o rodapé fixo nunca pode cobrir a frase, o detalhe ou a lista de sinais.
+     Primeiro diminui a ilustração; se ainda não couber, os botões descem para depois do texto e
+     aparece o botão "Ver o resto". */
+  var botaoMais = document.getElementById('ver-mais');
+  function encaixar() {
+    var rod = tela.querySelector('.rodape-acao');
+    botaoMais.hidden = true;
+    if (!rod || !guia) return;
+    var img = tela.querySelector('.ilus');
+    rod.classList.remove('solto');
+    if (img) { img.style.maxHeight = ''; img.hidden = false; }
+    var alvos = tela.querySelectorAll('.frase, .frase + .detalhe, .sinais, .ligar');
+    var rolado = window.scrollY;
+    var fim = alvos[alvos.length - 1].getBoundingClientRect().bottom + rolado;
+    var sobra = fim + 8 - rod.getBoundingClientRect().top;
+    if (sobra > 0 && img) {
+      var alt = img.getBoundingClientRect().height;
+      var nova = Math.max(Math.min(alt, 88), alt - sobra);
+      img.style.maxHeight = nova + 'px';
+      sobra -= alt - nova;
+    }
+    if (sobra > 0) {
+      rod.classList.add('solto');
+      // Tela muito baixa (letra ampliada): a frase vale mais que a ilustração.
+      if (img) img.hidden = window.innerHeight < 480;
+    }
+    atualizarMais();
+  }
+  function atualizarMais() {
+    var rod = tela.querySelector('.rodape-acao.solto');
+    botaoMais.hidden = !rod || rod.getBoundingClientRect().top < window.innerHeight - 70;
+  }
+  function mostrarGuia(html) { mostrar(html); encaixar(); }
+  window.addEventListener('scroll', atualizarMais, { passive: true });
+  window.addEventListener('resize', encaixar);
+  botaoMais.addEventListener('click', function () { window.scrollBy({ top: window.innerHeight * 0.55, behavior: 'smooth' }); });
   function itemDoIndice(id) {
     var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []], ['desastres', dados.indice.desastres || []]];
     for (var i = 0; i < listas.length; i++) {
@@ -87,7 +124,7 @@
     document.getElementById('porque-fechar').textContent = fechar || 'Fechar e voltar ao passo';
     document.getElementById('porque-corpo').innerHTML =
       (soFonte ? '' : '<p>' + esc(porque.texto) + '</p><h3>Fontes</h3>') + htmlFontes(porque.fontes) +
-      (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '');
+      (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável; 3 = não fazer, porque não traz benefício ou faz mal.</p>' : '');
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
   }
   // Ilustração da tela: no máximo uma, e só quando ajuda a fazer o passo ou a responder.
@@ -295,18 +332,42 @@
   function semAcento(t) {
     return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
+  // Palavras que não ajudam a achar a situação. "Meu bebê engasgou" vira "bebe engasgou".
+  var VAZIAS = ' a o as os um uma uns umas de do da dos das no na nos nas em e ou que se com sem por pra para pro ao eu ele ela eles elas me meu minha meus minhas seu sua esta estou estao ta to foi fui tem tenho ter ser nao mais aqui agora hoje ontem fazer faco como quando esse essa isso alguem pessoa ajuda socorro consegue consigo ';
+  // Compara pelo começo da palavra, para "engasgando" achar "engasgou" e "sangrando" achar "sangramento".
+  function mesmaPalavra(p, alvo) {
+    if (alvo.indexOf(p) === 0) return true;
+    var n = 0, maior = Math.max(p.length, alvo.length);
+    while (n < p.length && n < alvo.length && p[n] === alvo[n]) n++;
+    return n >= 4 && n >= maior * 0.5 && (n > 4 || maior <= 6);
+  }
+  function separar(t) { return semAcento(t).split(/[^a-z0-9]+/).filter(Boolean); }
+  // Mostra o que combina com o maior número de palavras. O nome da situação vale mais que os sinônimos.
   function buscar(termo) {
-    var palavras = semAcento(termo).split(/\s+/).filter(function (p) { return p.length > 1; });
-    if (!palavras.length) return null;
-    function casa(s) {
-      var alvo = semAcento(s.nome + ' ' + (s.busca || '') + ' ' + s.id.replace(/-/g, ' '));
-      return palavras.every(function (p) { return alvo.indexOf(p) >= 0; });
+    var todas = separar(termo).filter(function (p) { return p.length > 1; });
+    if (!todas.length) return null;
+    var palavras = todas.filter(function (p) { return VAZIAS.indexOf(' ' + p + ' ') < 0; });
+    if (!palavras.length) return todas.length > 1 ? { emergencia: [], dia: [], desastres: [] } : null;
+    var melhor = 0;
+    function pontuar(lista) {
+      return (lista || []).map(function (s) {
+        var nome = separar(s.nome), busca = separar(s.busca), pontos = 0, achadas = 0;
+        palavras.forEach(function (p) {
+          var bate = function (x) { return mesmaPalavra(p, x); };
+          // "sangue" quase sempre quer dizer sangramento, e não "Açúcar baixo no sangue".
+          var v = p === 'sangue' && nome.indexOf('sangramento') >= 0 ? 2 : (nome.some(bate) ? 1.5 : (busca.some(bate) ? 1 : 0));
+          pontos += v; if (v) achadas++;
+        });
+        if (achadas > melhor) melhor = achadas;
+        return { s: s, pontos: pontos, achadas: achadas };
+      });
     }
-    return {
-      emergencia: (dados.indice.emergencia || []).filter(casa),
-      dia: (dados.indice.dia_a_dia || []).filter(casa),
-      desastres: (dados.indice.desastres || []).filter(casa)
-    };
+    var r = [dados.indice.emergencia, dados.indice.dia_a_dia, dados.indice.desastres].map(pontuar);
+    function escolher(l) {
+      return l.filter(function (x) { return x.achadas && x.achadas === melhor; })
+        .sort(function (a, b) { return b.pontos - a.pontos; }).map(function (x) { return x.s; });
+    }
+    return { emergencia: escolher(r[0]), dia: escolher(r[1]), desastres: escolher(r[2]) };
   }
   function desenharBusca(termo) {
     var saida = document.getElementById('busca-resultado');
@@ -319,7 +380,14 @@
     if (r.emergencia.length) html += '<h2>Emergência agora</h2><div class="grade">' + r.emergencia.map(cartaoEmergencia).join('') + '</div>';
     if (r.dia.length) html += '<h2>Cuidados do dia a dia</h2><ul class="lista-perg">' + r.dia.map(itemDiaADia).join('') + '</ul>';
     if (r.desastres.length) html += '<h2>Desastres e clima</h2><div class="grade">' + r.desastres.map(cartaoEmergencia).join('') + '</div>';
-    if (!html) html = '<p>Nada encontrado para "' + esc(termo) + '". Tente outra palavra, como corte, queimadura ou olho.</p><p class="aviso">Se houver risco à vida, ligue 192.</p>';
+    if (html) html += '<p class="aviso">Não é nenhuma destas? Se houver risco à vida, <a href="tel:192">ligue 192</a>.</p>';
+    else {
+      var tox = dados.textos.intoxicacao;
+      html = '<p>Não achei um guia para "' + esc(termo) + '".</p>' +
+        '<a class="btn btn-perigo ligar" href="tel:192">Risco à vida? Ligar 192</a>' +
+        (tox ? '<p>' + esc(tox.quando) + ' <a href="tel:' + esc(tox.numero.replace(/\D/g, '')) + '"><b>' + esc(tox.nome) + ' ' + esc(tox.numero) + '</b></a></p>' : '') +
+        '<h2>Veja se é uma destas</h2><div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>';
+    }
     saida.innerHTML = html;
   }
   function telaInicio() {
@@ -440,8 +508,8 @@
       '<h1>Fontes e aviso legal</h1>' +
       '<div class="secao"><h2>Aviso legal</h2><p>' + esc(t.aviso_legal.completo) + '</p></div>' +
       '<div class="secao"><h2>Telefones úteis</h2><ul>' + tel + '</ul></div>' +
-      '<div class="secao"><h2>Como as fontes foram usadas</h2><p>Toda orientação cita a fonte e a página. Quando as fontes divergem, vale a diretriz da AHA e da Cruz Vermelha (2024) para a técnica de primeiros socorros, e o Ministério da Saúde para o fluxo no SUS, vacinas e notificação. Cada divergência está explicada no "Por que fazer isso?" do passo.</p>' +
-      '<p class="fontes-lista">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p></div>' +
+      '<div class="secao"><h2>Como as fontes foram usadas</h2><p>Toda orientação cita a fonte e a página. Quando as fontes divergem, valem a diretriz da AHA e da Cruz Vermelha de 2024 para a técnica de primeiros socorros, as diretrizes da AHA de 2025 para RCP e engasgo, e o Ministério da Saúde para o fluxo no SUS, vacinas e notificação. Cada divergência está explicada no "Por que fazer isso?" do passo.</p>' +
+      '<p class="fontes-lista">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável; 3 = não fazer, porque não traz benefício ou faz mal.</p></div>' +
       '<div class="secao"><h2>Fontes</h2><ul class="fontes-lista">' + fontes + '</ul></div>' +
       '<div class="secao"><h2>Autoria</h2><p>' + esc(t.site.autoria) + '</p><p>' + esc(t.site.versao) + '. O conteúdo está em revisão pelos professores.</p></div>'
     );
@@ -451,39 +519,107 @@
   }
 
   /* ---------- modo guiado (Emergência agora) ---------- */
-  var guia = null; // { s, historico: [], tela: {...}, respostas: [], vermelhoImediato }
+  var guia = null; // { s, telas: [], pos, atual: {...}, respostas: [], vermelhoImediato }
+  var navegou = false; // true depois da primeira troca de página dentro do site
 
   // Atalho de outra situação (campo "atalho" de um passo): abre já com o público e o passo escolhidos.
   var inicioPendente = null;
+  // Cada tela do guia é uma entrada no histórico do navegador (history.state = { sg: id, n: posição }).
+  // Assim o botão "voltar" do celular volta um passo. As telas ficam também no sessionStorage, para
+  // continuar do mesmo ponto se a página recarregar ou se a pessoa sair e voltar.
+  function chaveGuia(id) { return 'sg-guia-' + id; }
+  function retrato() {
+    return { atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato, publico: guia.publico, corDesvio: guia.corDesvio, motivoDesvio: guia.motivoDesvio };
+  }
+  function aplicarRetrato(r) {
+    guia.atual = r.atual; guia.respostas = r.respostas.slice(); guia.vermelhoImediato = r.vermelhoImediato;
+    guia.publico = r.publico; guia.corDesvio = r.corDesvio; guia.motivoDesvio = r.motivoDesvio;
+  }
+  function salvarGuia() {
+    try {
+      sessionStorage.setItem(chaveGuia(guia.s.id), JSON.stringify({ hora: guia.hora, telas: guia.telas.map(function (r) {
+        var c = {}; Object.keys(r).forEach(function (k) { c[k] = r[k]; });
+        c.respostas = r.respostas.map(function (x) { return [x.pergunta.id, x.pergunta.opcoes.indexOf(x.opcao)]; });
+        return c;
+      }) }));
+    } catch (e) { /* sem armazenamento: o guia funciona, só não retoma depois de recarregar */ }
+  }
+  function lerGuia(s) {
+    try {
+      var g = JSON.parse(sessionStorage.getItem(chaveGuia(s.id)));
+      g.telas.forEach(function (r) {
+        r.respostas = r.respostas.map(function (x) {
+          var q = s.perguntas[acharPergunta(s, x[0])];
+          if (!q.opcoes[x[1]]) throw new Error();
+          return { pergunta: q, opcao: q.opcoes[x[1]] };
+        });
+        if (r.atual.tipo === 'passo' && !s.passos[r.atual.i]) throw new Error();
+        if (r.atual.tipo === 'pergunta' && acharPergunta(s, r.atual.id) < 0) throw new Error();
+      });
+      return g.telas.length ? g : null;
+    } catch (e) { return null; }
+  }
+  function zerarRespostas() {
+    var s = guia.s;
+    guia.respostas = []; guia.vermelhoImediato = !!s.ligar_primeiro; guia.publico = null; guia.corDesvio = null; guia.motivoDesvio = null; guia.hora = '';
+  }
+  function primeiraTela() {
+    var s = guia.s;
+    if (s.ligar_primeiro) return { tipo: 'vermelho', i: 0 };
+    if (s.publico) return { tipo: 'publico' };
+    return { tipo: s.gravidade ? 'gravidade' : 'passo', i: Math.max(0, proximoPasso(0)) };
+  }
   function iniciarSituacao(s) {
     pararCrono();
     pararMetro();
     // "ligar_primeiro": a situação é sempre vermelha (ex.: picada de cobra) e abre direto na tela Ligue 192.
-    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro, publico: null, corDesvio: null, motivoDesvio: null, hora: '' };
+    guia = { s: s, telas: [], pos: 0, atual: null };
+    zerarRespostas();
     document.title = s.titulo + ' · ' + dados.textos.site.nome;
     manterTelaAcesa(true);
     var pend = inicioPendente; inicioPendente = null;
+    var est = history.state;
+    if (est && est.sg === s.id) {
+      var salvo = lerGuia(s);
+      if (salvo && salvo.telas[est.n]) {
+        guia.telas = salvo.telas; guia.hora = salvo.hora || ''; guia.pos = est.n;
+        aplicarRetrato(guia.telas[est.n]);
+        return desenharGuia();
+      }
+    }
+    var primeira = null;
     if (pend && pend.id === s.id) {
       guia.publico = pend.publico || null;
       var k = indicePasso(pend.passo);
-      if (k >= 0) return irPara({ tipo: 'passo', i: k }, true);
+      if (k >= 0) primeira = { tipo: 'passo', i: k };
     }
-    if (s.ligar_primeiro) return irPara({ tipo: 'vermelho', i: 0 }, true);
-    if (s.publico) return irPara({ tipo: 'publico' }, true);
-    irPara({ tipo: s.gravidade ? 'gravidade' : 'passo', i: Math.max(0, proximoPasso(0)) }, true);
+    guia.atual = primeira || primeiraTela();
+    guia.telas = [retrato()];
+    history.replaceState({ sg: s.id, n: 0, dentro: navegou }, '');
+    salvarGuia();
+    desenharGuia();
   }
-  function irPara(t, semHistorico) {
-    if (guia.atual && !semHistorico) guia.historico.push({ atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato, publico: guia.publico, corDesvio: guia.corDesvio, motivoDesvio: guia.motivoDesvio });
+  function irPara(t) {
     guia.atual = t;
+    guia.pos++;
+    guia.telas.length = guia.pos;
+    guia.telas.push(retrato());
+    history.pushState({ sg: guia.s.id, n: guia.pos, dentro: true }, '');
+    salvarGuia();
     desenharGuia();
   }
   function voltarGuia() {
-    var ant = guia.historico.pop();
-    if (!ant) { location.hash = 'inicio'; return; }
-    guia.atual = ant.atual; guia.respostas = ant.respostas; guia.vermelhoImediato = ant.vermelhoImediato;
-    guia.publico = ant.publico; guia.corDesvio = ant.corDesvio; guia.motivoDesvio = ant.motivoDesvio;
-    desenharGuia();
+    if (history.state && history.state.dentro) history.back(); else location.hash = 'inicio';
   }
+  window.addEventListener('popstate', function (e) {
+    var est = e.state;
+    // Ao trocar de situação, quem cuida é a rota (hashchange), que retoma pelo sessionStorage.
+    if (!guia || decodeURIComponent(location.hash.slice(1)) !== guia.s.id || !est || est.sg !== guia.s.id || !guia.telas[est.n]) return;
+    fecharPorque();
+    guia.pos = est.n;
+    aplicarRetrato(guia.telas[est.n]);
+    desenharGuia();
+  });
   function indicePasso(id) {
     var ps = guia.s.passos || [];
     for (var j = 0; j < ps.length; j++) if (ps[j].id === id) return j;
@@ -548,7 +684,7 @@
     var g = s.gravidade;
     var sinais = g.sinais.map(function (x) { return '<li>' + icone('alerta') + '<span>' + esc(x.texto) + '</span></li>'; }).join('');
     guia.porqueAtual = { texto: g.porque && g.porque.texto, fontes: (g.porque && g.porque.fontes) || [].concat.apply([], g.sinais.map(function (x) { return x.fontes || []; })) };
-    mostrar(topo +
+    mostrarGuia(topo +
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
       htmlIlus(g.ilustracao, 'ilus-sinais') +
       '<h1 class="frase">' + esc(g.pergunta) + '</h1>' +
@@ -568,7 +704,7 @@
     var l = dados.textos.ligar_192;
     var cor = dados.textos.cores.vermelho;
     guia.porqueAtual = (s.ligar_primeiro && s.ligar_primeiro.porque) || (s.gravidade && s.gravidade.porque);
-    mostrar(topo +
+    mostrarGuia(topo +
       '<div class="faixa vermelho">' + icone(cor.icone) + '<div><b>' + esc(l.titulo) + '</b><span>' + esc(cor.significado) + '</span></div></div>' +
       '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a>' +
       '<p class="detalhe" style="text-align:center">Se o celular não abrir a ligação, disque 192.</p>' +
@@ -610,7 +746,7 @@
         (p.metronomo.aviso ? '<p class="detalhe" style="margin:8px 0 0">' + esc(p.metronomo.aviso) + '</p>' : '') + '</div>';
     }
     var botaoPrincipal = p.botao || (p.metronomo ? 'Próximo (o som continua)' : 'Feito, próximo');
-    mostrar(topo +
+    mostrarGuia(topo +
       '<p class="progresso">' + esc(s.titulo) + (pos >= 0 ? ' · Passo ' + (pos + 1) + ' de ' + n : '') + '</p>' +
       '<div class="barra" aria-hidden="true"><i style="width:' + (pos >= 0 ? Math.round((pos + 1) / n * 100) : 100) + '%"></i></div>' +
       htmlIlus(p.ilustracao) +
@@ -634,6 +770,7 @@
   }
   function anotarHora(valor) {
     guia.hora = valor || '';
+    salvarGuia();
     var ok = document.getElementById('hora-ok');
     if (ok) ok.textContent = guia.hora ? 'Anotado: ' + guia.hora + '. Conte ao atendente.' : '';
   }
@@ -783,9 +920,8 @@
       case 'porque': return abrirPorque(guia.porqueAtual, el.textContent);
       case 'grav-sim':
       case 'grav-naosei':
-        irPara({ tipo: 'vermelho' });
         guia.vermelhoImediato = true;
-        return;
+        return irPara({ tipo: 'vermelho' });
       case 'grav-nao':
         var primeiro = proximoPasso(0);
         return irPara(primeiro >= 0 ? { tipo: 'passo', i: primeiro } : proximoDepoisDosPassos());
@@ -832,7 +968,9 @@
         var campo = document.getElementById('hora-inicio');
         if (campo) campo.value = hh;
         return anotarHora(hh);
-      case 'recomecar': return iniciarSituacao(s);
+      case 'recomecar':
+        pararCrono(); pararMetro(); zerarRespostas();
+        return irPara(primeiraTela());
     }
   }
 
@@ -1020,7 +1158,7 @@
     if (r) {
       expl = '<div class="quiz-explica ' + (r.certa ? 'ok' : 'nao') + '" role="status"><b>' + (r.certa ? 'Resposta certa.' : 'Não é essa.') + '</b>' +
         '<p>' + esc(p.explicacao) + '</p><h3>Fontes</h3>' + htmlFontes(p.fontes) +
-        (temClasse(p.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '') + '</div>';
+        (temClasse(p.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável; 3 = não fazer, porque não traz benefício ou faz mal.</p>' : '') + '</div>';
     }
     mostrar(
       '<div class="topo"><a class="voltar" href="#estudo">' + icone('voltar') + 'Modo estudo</a><a class="voltar sair" href="#' + esc(quiz.id) + '">Ver a situação</a></div>' +
@@ -1106,7 +1244,7 @@
       dados.fontes = r[0]; dados.textos = r[1]; dados.indice = r[2];
       // Emergência agora aparece em ordem alfabética em todas as telas (pedido do Gabriel, dez. 2026).
       if (dados.indice.emergencia) dados.indice.emergencia.sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
-      window.addEventListener('hashchange', rota);
+      window.addEventListener('hashchange', function () { navegou = true; rota(); });
       rota();
     })
     .catch(function (err) { telaErro(err.message + '. Verifique a conexão e recarregue a página.'); });

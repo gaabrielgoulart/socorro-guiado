@@ -45,7 +45,7 @@ perguntas:
   - pergunta: Por quanto tempo observar a pessoa depois de uma picada sem sinais de gravidade?
     certa: Pelo menos 30 minutos, e ela continua atenta nas horas seguintes.
     erradas:
-      - Não é preciso observar se não houver dor.
+      - "Não é preciso observar se não houver dor, porque a reação grave sempre começa na hora."
       - 2 minutos.
       - Só no dia seguinte.
     explicacao: >-

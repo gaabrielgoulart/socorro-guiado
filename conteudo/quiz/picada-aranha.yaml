@@ -6,7 +6,7 @@ perguntas:
   - pergunta: Por que a picada da aranha-marrom engana quem foi picado?
     certa: Porque quase não dói no começo e a ferida piora nas horas seguintes.
     erradas:
-      - Porque dói muito, mas passa sozinha em minutos.
+      - "Porque dói muito na hora, mas passa sozinha em minutos e não deixa ferida."
       - Porque não deixa nenhuma marca na pele.
       - Porque só causa sintomas depois de um mês.
     explicacao: >-
@@ -19,7 +19,7 @@ perguntas:
     certa: Ao calçar sapatos ou mexer em entulho, lenha e material de construção.
     erradas:
       - Só quando a pessoa entra no mato fechado.
-      - Quando a pessoa passa perto da teia dela, no jardim.
+      - "Quando a pessoa passa perto da teia dela, que costuma ficar no jardim ou na varanda."
       - Só durante o dia, ao sol.
     explicacao: >-
       A armadeira tem hábito noturno, não faz teia geométrica e muitas picadas acontecem dentro de casa, ao
@@ -32,7 +32,7 @@ perguntas:
     erradas:
       - Vermelhidão pequena no local
       - Coceira leve perto da picada
-      - Dor leve que melhora em pouco tempo
+      - "Dor leve e vermelhidão no local, que melhoram em pouco tempo sem tratamento."
     explicacao: >-
       Sinais no corpo todo mostram envenenamento sistêmico, que pode precisar de soro. A AHA manda acionar o
       serviço de emergência quando há dificuldade para respirar, rigidez muscular, tontura ou confusão.
@@ -41,9 +41,9 @@ perguntas:
       - { ref: GVS-V3, local: "Araneísmo, p. 1138 e Quadro 4, p. 1141" }
 
   - pergunta: Por que o site manda procurar atendimento mesmo quando a picada de aranha parece pequena?
-    certa: Porque o Ministério da Saúde manda encaminhar toda picada de animal peçonhento para avaliação médica.
+    certa: "Porque o Ministério da Saúde manda avaliar toda picada de animal peçonhento."
     erradas:
-      - Porque toda picada de aranha precisa de soro.
+      - "Porque toda picada de aranha precisa de soro, que só é aplicado no hospital de referência."
       - Porque a AHA manda ir ao hospital em qualquer picada de aranha.
       - Porque toda aranha brasileira é perigosa.
     explicacao: >-
@@ -57,7 +57,7 @@ perguntas:
   - pergunta: Qual destas condutas está certa logo depois da picada de aranha?
     certa: Lavar o local com água e sabão, sem amarrar e sem passar nada.
     erradas:
-      - Fazer curativo bem fechado para o veneno não sair.
+      - "Fazer curativo bem fechado e apertado, para o veneno não se espalhar."
       - Passar álcool ou ervas no local.
       - Furar o local para tirar o veneno.
     explicacao: >-

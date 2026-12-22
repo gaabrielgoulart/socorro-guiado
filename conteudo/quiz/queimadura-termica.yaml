@@ -36,7 +36,7 @@ perguntas:
     erradas:
       - Pele vermelha que arde
       - Uma bolha pequena na mão
-      - Dor que melhora com a água corrente
+      - "Dor forte que melhora quando a pessoa coloca a mão na água corrente"
     explicacao: >-
       Rouquidão, falta de ar, fuligem ou pelos chamuscados sugerem que a pessoa inalou fumaça quente. A
       garganta pode inchar e fechar a passagem do ar em pouco tempo, e pode haver intoxicação por
@@ -46,9 +46,9 @@ perguntas:
       - { ref: SBQ-2021, local: "cap. 9, Quadro 1, p. 78" }
 
   - pergunta: Como estimar o tamanho de uma queimadura com bolhas?
-    certa: Com a palma da mão da própria pessoa queimada, com os dedos juntos, que vale cerca de 1% do corpo.
+    certa: "Com a palma da mão da pessoa queimada, com os dedos juntos, que vale cerca de 1% do corpo."
     erradas:
-      - Com a palma da mão de quem está socorrendo, que vale cerca de 10% do corpo.
+      - "Com a palma da mão de quem está socorrendo, com os dedos abertos, que vale cerca de 10% do corpo."
       - Contando quantas bolhas apareceram.
       - Medindo com régua; só vale avaliação acima de 30 cm.
     explicacao: >-
@@ -60,11 +60,11 @@ perguntas:
       - { ref: SBQ-2021, local: "cap. 4, p. 43" }
 
   - pergunta: Uma parte da queimadura está branca, dura e quase sem dor. O que isso indica?
-    certa: Queimadura de terceiro grau (espessura total), que sempre precisa de avaliação, mesmo pequena.
+    certa: "Queimadura de terceiro grau, que sempre precisa de avaliação."
     erradas:
       - Queimadura leve, porque quase não dói.
       - Que a queimadura já está cicatrizando.
-      - Queimadura de primeiro grau, que atinge só a camada de fora.
+      - "Queimadura de primeiro grau, que atinge só a camada de fora da pele."
     explicacao: >-
       Pele branca, escura ou endurecida e com pouca dor indica que todas as camadas da pele foram
       destruídas, inclusive as terminações nervosas. Por isso dói pouco. Primeiro grau é a pele só
@@ -76,7 +76,7 @@ perguntas:
   - pergunta: O que fazer com as bolhas no atendimento imediato?
     certa: Não estourar e não passar nada; só cobrir com pano limpo, sem apertar.
     erradas:
-      - Estourar com agulha limpa para aliviar a pressão.
+      - "Estourar com agulha limpa para aliviar a pressão e depois passar uma pomada."
       - Passar pasta de dente ou manteiga para refrescar.
       - Cobrir com plástico bem apertado.
     explicacao: >-

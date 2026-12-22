@@ -7,7 +7,7 @@ perguntas:
   - pergunta: O que diferencia a insolação grave (golpe de calor) de um mal-estar comum pelo calor?
     certa: Alteração da consciência, como confusão, sonolência ou desmaio.
     erradas:
-      - Suor em excesso.
+      - "Suor em excesso e pele vermelha, mesmo que a pessoa converse normalmente."
       - Pele vermelha.
       - Sede.
     explicacao: >-
@@ -57,7 +57,7 @@ perguntas:
     erradas:
       - Só atletas.
       - Adultos jovens e saudáveis.
-      - Só quem trabalha ao ar livre.
+      - "Só quem trabalha ao ar livre, porque em casa o calor não chega a causar complicações."
     explicacao: >-
       A cartilha da Defesa Civil aponta esses grupos como os de maior risco. Por isso, mesmo melhorando, vale
       levar a pessoa para avaliação.
