@@ -1,9 +1,14 @@
 # Prepare-se: perdido na mata ou na trilha.
 # Fontes conferidas em 22/12/2026:
+#   CBMSP-2026 (parar, não sair da trilha, 193, avisar alguém, lanterna, bateria externa, primeiros socorros)
+#   CBMGO-2025 (calma, poupar bateria, sinalizar), CBMMG-ECO (guia, grupo, avisar, tempo, mapa, lanterna, agasalho)
 #   CBMPR-2024 e CBMPR-2025 (não andar sem direção, água, apito, bateria, 193, tempo de resgate, preparo)
 #   CBMSC-2025 (ficar perto da trilha, mandar a localização, sinais, abrigo e roupa seca, racionar)
 #   AHA-PS-2024, e552 (frio: isolar do chão, cobrir cabeça e pescoço, proteger do vento)
 #   GVS-V1, p. 384 e 385 (água)
+# Divergências registradas: CBMMG-ECO sugere se orientar por pontos conhecidos e sons, mas CBMSP-2026 e CBMPR mandam
+# parar, e o site segue a orientação de parar. CBMSP-2026 lista pederneira para fazer fogo; CBMMG-ECO e CBMPR-2024
+# desaconselham fogueira, e o site segue essas.
 # O pano colorido é exemplo do site para "sinais físicos" (CBMSC-2025).
 # Fora de propósito: caça, armadilha, planta comestível e fogueira. A CBMPR-2024 diz para não fazer fogueira.
 
@@ -23,6 +28,7 @@ o_que_e:
   texto: >-
     Pare e fique onde está. Andar sem direção aumenta o risco de acidente e dificulta o trabalho de quem procura você.
   fontes:
+    - { ref: CBMSP-2026, local: "orientação a quem se perde" }
     - { ref: CBMPR-2024, local: "o que fazer ao se perder" }
     - { ref: CBMPR-2025, local: "Preparo para imprevistos" }
 
@@ -38,6 +44,8 @@ secoes:
       - Deixe sinais que a equipe de resgate possa ver, como um pano colorido em um galho.
       - Se der, fique em um lugar com água por perto, mas não na beira do rio. Com chuva, ele pode subir de repente.
     fontes:
+      - { ref: CBMSP-2026, local: "orientação a quem se perde" }
+      - { ref: CBMGO-2025, local: "orientação por telefone ao grupo" }
       - { ref: CBMPR-2024, local: "o que fazer ao se perder" }
       - { ref: CBMPR-2025, local: "Planejamento e Preparo para imprevistos" }
       - { ref: CBMSC-2025, local: "em caso de acidente ou desorientação" }
@@ -54,6 +62,7 @@ secoes:
       - { ref: CBMSC-2025, local: "em caso de acidente ou desorientação" }
       - { ref: AHA-PS-2024, local: "e552, hipotermia, rec. 1 e 2", classe: "1" }
       - { ref: GVS-V1, local: "p. 384 e 385" }
+      - { ref: CBMMG-ECO, local: "fogueiras" }
       - { ref: CBMPR-2024, local: "alerta sobre fogueiras" }
   - momento: durante
     titulo: Ligue 192 ou 193 e avise que é urgente se
@@ -75,6 +84,8 @@ secoes:
       - Leve água, comida, apito, lanterna com pilhas extras, carregador portátil, agasalho, repelente, protetor solar e kit de primeiros socorros.
       - Siga a trilha marcada. Não pegue atalho nem saia dela para tirar foto.
     fontes:
+      - { ref: CBMMG-ECO, local: "planejamento e material" }
+      - { ref: CBMSP-2026, local: "antes da trilha e itens essenciais" }
       - { ref: CBMPR-2024, local: "planejamento e material" }
       - { ref: CBMPR-2025, local: "Planejamento e Preparo para imprevistos" }
 

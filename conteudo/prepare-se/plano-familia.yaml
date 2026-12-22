@@ -1,8 +1,8 @@
 # Prepare-se: plano da família.
 # Fontes conferidas em 22/12/2026:
-#   DC-PR-2024 (plano, ponto de encontro, papel de cada um), DC-COMO-AGIR (rotas, abrigo, documentos, telefones),
+#   DC-SP-PLANO (riscos do lugar, lugar de encontro, desligar água, luz e gás, simulação), DC-COMO-AGIR (rotas, abrigo, documentos, telefones),
 #   PLANO-FAMILIA-2013 (dois pontos de encontro, registros, contato de fora da cidade, treino, pessoas e animais),
-#   MIDR-KIT-2026 (SMS 40199, WhatsApp, Defesa Civil Alerta)
+#   DC-PR-2024 (papel de cada um), MIDR-KIT-2026 (SMS 40199, WhatsApp, Defesa Civil Alerta)
 
 id: plano-familia
 titulo: Plano da família
@@ -20,6 +20,7 @@ o_que_e:
     É uma conversa em casa para combinar, antes de precisar, o que cada pessoa faz, como todos se comunicam e onde
     se encontram.
   fontes:
+    - { ref: DC-SP-PLANO, local: "plano familiar" }
     - { ref: DC-PR-2024, local: "plano de emergência familiar" }
 
 secoes:
@@ -29,7 +30,7 @@ secoes:
       - Veja o que pode acontecer onde você mora, como inundação, deslizamento, vendaval ou queimada.
       - Pergunte à Defesa Civil (199) se sua casa está em área de risco. No DF, procure também a Administração Regional.
     fontes:
-      - { ref: DC-PR-2024, local: "plano de emergência familiar" }
+      - { ref: DC-SP-PLANO, local: "introdução" }
       - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
   - momento: recomendacoes
     titulo: "2. Combine onde se encontrar"
@@ -38,6 +39,7 @@ secoes:
       - Planeje por onde sair de casa e do bairro, com um caminho alternativo.
       - Combine para onde ir se tiver que sair, como a casa de parentes ou um abrigo indicado pelo governo local.
     fontes:
+      - { ref: DC-SP-PLANO, local: "plano familiar" }
       - { ref: PLANO-FAMILIA-2013, local: "p. 44" }
       - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
   - momento: recomendacoes
@@ -48,9 +50,9 @@ secoes:
       - Escolha um parente ou amigo que more em outra cidade para receber notícias de todos.
       - Para receber avisos da Defesa Civil, envie um SMS com o seu CEP para 40199. É gratuito.
     fontes:
+      - { ref: DC-SP-PLANO, local: "kit de emergência" }
       - { ref: PLANO-FAMILIA-2013, local: "p. 44" }
       - { ref: DC-COMO-AGIR, local: "Vendavais, p. 2" }
-      - { ref: DC-MACEIO-2026, local: "O que deve ter no kit de emergência" }
       - { ref: MIDR-KIT-2026, local: "Mecanismos de alerta" }
   - momento: recomendacoes
     titulo: "4. Separe os documentos"
@@ -59,6 +61,7 @@ secoes:
       - Deixe cópias no kit de emergência.
     fontes:
       - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
+      - { ref: DC-SP-PLANO, local: "kit de emergência" }
       - { ref: DC-PR-2024, local: "itens fundamentais para o kit" }
   - momento: recomendacoes
     titulo: "5. Divida as tarefas"
@@ -68,6 +71,7 @@ secoes:
       - Combine com um vizinho de um verificar se o outro está bem.
       - Decida quem leva os animais de estimação e a caixa de transporte.
     fontes:
+      - { ref: DC-SP-PLANO, local: "plano familiar" }
       - { ref: PLANO-FAMILIA-2013, local: "p. 44 e 46" }
       - { ref: DC-PR-2024, local: "plano de emergência familiar" }
   - momento: recomendacoes
@@ -76,6 +80,7 @@ secoes:
       - Pratique o plano com a família de tempos em tempos.
       - Participe dos simulados da Defesa Civil, se houver na sua região.
     fontes:
+      - { ref: DC-SP-PLANO, local: "revisão e simulação" }
       - { ref: PLANO-FAMILIA-2013, local: "p. 44" }
       - { ref: DC-COMO-AGIR, local: "Rompimento ou Colapso de Barragens, p. 2" }
 

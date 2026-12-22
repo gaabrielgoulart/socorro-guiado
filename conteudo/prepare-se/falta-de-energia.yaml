@@ -2,7 +2,9 @@
 # Fontes conferidas em 22/12/2026:
 #   SVS-ENCHENTES, seção 6, e MS-ALIMENTOS-2017 (geladeira 4 horas, freezer 24 horas, acima de 5 °C por mais de 2 horas)
 #   SAMU-MS BTox 5, CBMDF p. 179, CONASS-CO-2024 e POA-2026 (monóxido de carbono)
-#   SES-RS-2026 (insulina e outros remédios de geladeira), ARSESP (aparelhos vitais), DC-COMO-AGIR (vela, fio caído)
+#   SES-RS-2026 (insulina e outros remédios de geladeira), NEOENERGIA-DF e ARSESP (aparelhos vitais),
+#   DC-SP-ENERGIA (geladeira fechada, lanterna, remédio de geladeira), DC-COMO-AGIR (vela, fio caído)
+# Insulina e gerador: não achei página do DF, GO, SP ou MG que desse para conferir. Ficaram SES-RS-2026 e POA-2026.
 # Sem dose de medicamento: só conservação.
 
 id: falta-de-energia
@@ -58,6 +60,7 @@ secoes:
       - Na dúvida, jogue fora. Não prove para testar.
     fontes:
       - { ref: SVS-ENCHENTES, local: "seção 6" }
+      - { ref: DC-SP-ENERGIA, local: "durante e depois" }
       - { ref: MS-ALIMENTOS-2017, local: "Como proteger os alimentos na falta de energia elétrica" }
   - momento: recomendacoes
     titulo: Insulina e outros remédios de geladeira
@@ -75,7 +78,9 @@ secoes:
       - Se alguém da casa usa aparelho vital, peça à companhia de energia o cadastro de cliente que depende do aparelho. É preciso relatório médico.
       - O cadastro dá direito a aviso antes de desligamento programado e prioridade na volta da luz, mas não impede que ela falte. Tenha bateria reserva.
     fontes:
-      - { ref: POA-2026, local: "p. 4" }
+      - { ref: DC-SP-ENERGIA, local: "antes" }
+      - { ref: NEOENERGIA-DF, local: "documentos e direitos do cadastro" }
       - { ref: ARSESP, local: "cadastro e dicas para falta de energia" }
+      - { ref: POA-2026, local: "p. 4" }
 
 ver_tambem: [choque-eletrico, queimadura-termica, hipoglicemia, desmaio]
