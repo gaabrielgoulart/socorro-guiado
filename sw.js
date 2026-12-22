@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v33';
+var VERSAO = 'socorro-guiado-v34';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -172,6 +172,7 @@ var ARQUIVOS = [
   'ilustracoes/nao-segurar.svg',
   'ilustracoes/nariz.svg',
   'ilustracoes/objeto-cravado.svg',
+  'ilustracoes/objeto-firmado.svg',
   'ilustracoes/onda-de-calor.svg',
   'ilustracoes/parte-amputada.svg',
   'ilustracoes/pata.svg',

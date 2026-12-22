@@ -29,7 +29,7 @@ perguntas:
       - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
 
   - pergunta: O prego ainda está cravado no pé, fundo. O que fazer?
-    certa: Não puxar; firmar com panos dos lados e ir ao atendimento.
+    certa: Não puxar; firmar com panos dos lados, apertar só em volta se sangrar e ir ao atendimento.
     erradas:
       - Puxar de uma vez, para doer menos.
       - "Puxar e espremer o furo, para sair o sangue sujo e evitar o tétano."
@@ -39,7 +39,7 @@ perguntas:
       protocolo do SAMU manda firmar o objeto. Puxar pode rasgar mais o tecido e aumentar o sangramento.
     fontes:
       - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
-      - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+      - { ref: SAMU-MS, local: "BT9, item 5 (não remover, fixar, pressão ao redor)" }
 
   - pergunta: Como limpar um furo que já não tem o objeto?
     certa: Deixar a água corrente cair sobre o furo, sem enfiar nada dentro dele.

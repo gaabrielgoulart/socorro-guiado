@@ -58,7 +58,9 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
     });
     [p.desvio].concat(Object.keys(p.por_publico || {}).map(function (x) { return p.por_publico[x].desvio; })).forEach(function (d) {
       if (d && d.vai_para !== 'fim' && pids.indexOf(d.vai_para) < 0) erro(s.arquivo, 'desvio para passo inexistente: ' + d.vai_para);
+      if (d && d.final && !(o.final && o.final[d.final])) erro(s.arquivo, 'desvio com final inexistente: ' + d.final);
     });
+    if (p.depois && p.depois !== 'fim' && pids.indexOf(p.depois) < 0) erro(s.arquivo, 'depois com passo inexistente: ' + p.depois);
     if (p.atalho && !ids[p.atalho.situacao]) erro(s.arquivo, 'atalho para situação inexistente: ' + p.atalho.situacao);
   });
   if (o.gravidade) conferirIlustracao(s.arquivo, 'gravidade', o.gravidade.ilustracao);

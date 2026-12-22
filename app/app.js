@@ -546,11 +546,11 @@
   // continuar do mesmo ponto se a página recarregar ou se a pessoa sair e voltar.
   function chaveGuia(id) { return 'sg-guia-' + id; }
   function retrato() {
-    return { atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato, publico: guia.publico, corDesvio: guia.corDesvio, motivoDesvio: guia.motivoDesvio };
+    return { atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato, publico: guia.publico, corDesvio: guia.corDesvio, motivoDesvio: guia.motivoDesvio, finalDesvio: guia.finalDesvio };
   }
   function aplicarRetrato(r) {
     guia.atual = r.atual; guia.respostas = r.respostas.slice(); guia.vermelhoImediato = r.vermelhoImediato;
-    guia.publico = r.publico; guia.corDesvio = r.corDesvio; guia.motivoDesvio = r.motivoDesvio;
+    guia.publico = r.publico; guia.corDesvio = r.corDesvio; guia.motivoDesvio = r.motivoDesvio; guia.finalDesvio = r.finalDesvio || null;
   }
   function salvarGuia() {
     try {
@@ -578,7 +578,7 @@
   }
   function zerarRespostas() {
     var s = guia.s;
-    guia.respostas = []; guia.vermelhoImediato = !!s.ligar_primeiro; guia.publico = null; guia.corDesvio = null; guia.motivoDesvio = null; guia.hora = '';
+    guia.respostas = []; guia.vermelhoImediato = !!s.ligar_primeiro; guia.publico = null; guia.corDesvio = null; guia.motivoDesvio = null; guia.finalDesvio = null; guia.hora = '';
   }
   function primeiraTela() {
     var s = guia.s;
@@ -885,7 +885,8 @@
     pararCrono();
     var cor = corFinal();
     var c = dados.textos.cores[cor];
-    var f = s.final[cor] || {};
+    // "final" do desvio: tela final própria de quem seguiu por ele (ex.: prego que ainda está cravado).
+    var f = (guia.finalDesvio && guia.corDesvio === cor && s.final[guia.finalDesvio]) || s.final[cor] || {};
     // Explica a classificação só quando ela não é verde, citando apenas as respostas que levaram a ela.
     var motivos = [];
     if (cor !== 'verde') {
@@ -949,13 +950,14 @@
       case 'proximo':
         var atual = s.passos[t.i];
         if (atual.depois === 'fim') return irPara({ tipo: 'final' });
+        if (atual.depois) return irPara({ tipo: 'passo', i: indicePasso(atual.depois) });
         if (atual.so_por_desvio) return irPara(proximoDepoisDosPassos());
         var prox = proximoPasso(t.i + 1);
         if (prox >= 0) return irPara({ tipo: 'passo', i: prox });
         return irPara(proximoDepoisDosPassos());
       case 'desvio':
         var d = passoEfetivo(s.passos[t.i]).desvio;
-        if (d.cor) { guia.corDesvio = d.cor; guia.motivoDesvio = d.motivo || null; }
+        if (d.cor) { guia.corDesvio = d.cor; guia.motivoDesvio = d.motivo || null; guia.finalDesvio = d.final || null; }
         if (d.vai_para === 'fim') return irPara({ tipo: 'final' });
         return irPara({ tipo: 'passo', i: indicePasso(d.vai_para) });
       case 'atalho':

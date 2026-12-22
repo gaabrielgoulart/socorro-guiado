@@ -55,7 +55,7 @@ perguntas:
       deve ser firmado no lugar até o atendimento.
     fontes:
       - { ref: CBMDF, local: "p. 117 (não retirar o objeto encravado)" }
-      - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+      - { ref: SAMU-MS, local: "BT9, item 5 (não remover, fixar, pressão ao redor)" }
 
   - pergunta: Como guardar um dedo que foi arrancado?
     certa: Enrolado em pano limpo úmido, dentro de saco plástico fechado, e o saco sobre gelo.
