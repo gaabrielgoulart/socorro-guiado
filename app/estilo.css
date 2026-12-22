@@ -324,3 +324,8 @@ h2.grupo { margin: 20px 0 10px; font-size: 20px; }
 .quiz-explica .fonte-item { font-size: 15px; }
 .placar { text-align: center; padding: 20px; margin: 8px 0 16px; background: var(--fundo2); border-radius: 14px; }
 .placar b { display: block; font-size: 40px; color: var(--azul); }
+
+/* Busca de unidade no mapa: uma opção para UBS e outra para UPA */
+.achar-unidade p { margin: 0 0 6px; font-size: 16px; }
+.duas-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.duas-opcoes .btn { margin: 0; }

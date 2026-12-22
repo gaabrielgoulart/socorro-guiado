@@ -726,7 +726,9 @@
       (motivos.length ? '<div class="motivo-cor"><b>' + (motivos.length > 1 ? 'Motivos' : 'Motivo') + ':</b><ul>' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
       (guia.hora ? '<div class="motivo-cor"><b>Hora do início anotada: ' + esc(guia.hora) + '.</b> Conte ao atendente do 192 e à equipe que chegar.</div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
-      (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
+      (cor === 'amarelo' ? '<div class="achar-unidade"><p>Achar perto de você (precisa de internet):</p><div class="duas-opcoes">' +
+        '<a class="btn btn-sec" href="https://www.google.com/maps/search/Unidade+B%C3%A1sica+de+Sa%C3%BAde+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'UBS</a>' +
+        '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a></div></div>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
       '<div class="secao"><h2>Para onde ir no SUS</h2>' + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
