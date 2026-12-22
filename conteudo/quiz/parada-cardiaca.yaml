@@ -103,3 +103,19 @@ perguntas:
       e admite fazer mais força para atingir a profundidade certa.
     fontes:
       - { ref: AHA-SBV-2025, local: "S474, parada em pessoa obesa, recs. 1 a 3", classe: "1, 2a e 2b" }
+
+  - pergunta: Duas pessoas treinadas fazem RCP num bebê, uma comprimindo e a outra soprando. Qual a relação de compressões e sopros?
+    certa: 15 compressões e 2 sopros.
+    erradas:
+      - 30 compressões e 2 sopros, como no adulto.
+      - 5 compressões e 1 sopro.
+      - Só compressões, sem sopros.
+    explicacao: >-
+      Em bebê e criança, quem está sozinho faz 30 e 2. Com dois socorristas, a relação passa a 15 e 2, o que dá
+      mais sopros por minuto, importantes porque nessas idades a parada costuma vir da falta de ar. A
+      profundidade também é menor que no adulto: um terço da altura do peito, cerca de 4 cm no bebê e 5 cm na
+      criança.
+    fontes:
+      - { ref: AHA-SBV-PED-2025, local: "S438, recs. 6 e 9", classe: "2a" }
+      - { ref: SAMU-MS, local: "BPed 7" }
+      - { ref: CBMDF, local: "cap. 6, p. 73 e Tabela 17, p. 74" }

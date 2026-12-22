@@ -196,6 +196,14 @@
       comSopros: !!cfg.com_sopros, rodando: false, acumulado: 0, desde: 0,
       proximo: 0, k: 1, fase: 'comp', fila: [], laco: null, ultimoAviso: 0
     };
+    // Modos que o botão alterna: só compressões, ciclo com sopros e, se houver "dois_socorristas", o ciclo de 2 socorristas (ex.: 15 e 2).
+    metro.modos = [0, metro.ciclo].concat(cfg.dois_socorristas ? [cfg.dois_socorristas] : []);
+    metro.modo = metro.comSopros ? 1 : 0;
+  }
+  function textoModoMetro() {
+    if (!metro.comSopros) return 'Modo: só compressões (tocar para mudar)';
+    var dois = metro.modos.length > 2 && metro.modo === 2;
+    return 'Modo: ' + metro.ciclo + ' compressões e 2 sopros' + (dois ? ', com 2 socorristas' : (metro.modos.length > 2 ? ', sozinho' : '')) + ' (tocar para mudar)';
   }
   function metroAgendar() {
     var m = metro, intervalo = 60 / m.bpm;
@@ -262,7 +270,7 @@
       var bI = document.getElementById('metro-inicio'), bP = document.getElementById('metro-pausa');
       bI.textContent = metro.rodando ? 'Tocando...' : (ms > 0 ? 'Continuar' : 'Começar');
       bI.disabled = metro.rodando; bP.disabled = !metro.rodando;
-      document.getElementById('metro-modo').textContent = metro.comSopros ? 'Modo: ' + metro.ciclo + ' compressões e 2 sopros (tocar para mudar)' : 'Modo: só compressões (tocar para mudar)';
+      document.getElementById('metro-modo').textContent = textoModoMetro();
       if (!metro.rodando) {
         document.getElementById('metro-num').textContent = metro.bpm;
         document.getElementById('metro-rotulo').textContent = 'por minuto';
@@ -590,7 +598,7 @@
     }
     var metroHtml = '';
     if (p.metronomo) {
-      if (!metro) criarMetro({ passoId: p.id, bpm: p.metronomo.bpm, compressoes: p.metronomo.compressoes, pausa_s: p.metronomo.pausa_s, com_sopros: p.metronomo.com_sopros });
+      if (!metro) criarMetro({ passoId: p.id, bpm: p.metronomo.bpm, compressoes: p.metronomo.compressoes, pausa_s: p.metronomo.pausa_s, com_sopros: p.metronomo.com_sopros, dois_socorristas: p.metronomo.dois_socorristas });
       metroHtml = '<div class="metro" id="metro-caixa">' +
         '<div class="metro-bola" id="metro-bola" aria-hidden="true"><span id="metro-num">' + esc(metro.bpm) + '</span><small id="metro-rotulo">por minuto</small></div>' +
         '<p class="metro-tempo">Tempo de RCP: <output id="metro-tempo">00:00</output></p>' +
@@ -785,7 +793,12 @@
       case 'metro-inicio': return metroIniciar();
       case 'metro-pausa': return metroPausar();
       case 'metro-modo':
-        if (metro) { metro.comSopros = !metro.comSopros; metro.k = 1; metro.fase = 'comp'; }
+        if (metro) {
+          metro.modo = (metro.modo + 1) % metro.modos.length;
+          metro.comSopros = metro.modos[metro.modo] > 0;
+          if (metro.comSopros) metro.ciclo = metro.modos[metro.modo];
+          metro.k = 1; metro.fase = 'comp';
+        }
         return atualizarMetro();
       case 'opcao': return responder(Number(el.getAttribute('data-k')));
       case 'crono-inicio':
