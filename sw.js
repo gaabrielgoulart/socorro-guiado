@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v15';
+var VERSAO = 'socorro-guiado-v16';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -107,6 +107,11 @@ var ARQUIVOS = [
   'ilustracoes/dia-trocar-curativo.svg',
   'ilustracoes/dia-vacina-tetano.svg',
   'ilustracoes/enfaixar.svg',
+  'ilustracoes/engasgo-barriga.svg',
+  'ilustracoes/engasgo-bebe-costas.svg',
+  'ilustracoes/engasgo-bebe-peito.svg',
+  'ilustracoes/engasgo-costas.svg',
+  'ilustracoes/engasgo-sinal.svg',
   'ilustracoes/enxurrada.svg',
   'ilustracoes/escorpiao.svg',
   'ilustracoes/escovar-po.svg',
@@ -134,6 +139,17 @@ var ARQUIVOS = [
   'ilustracoes/parte-amputada.svg',
   'ilustracoes/pata.svg',
   'ilustracoes/pressionar.svg',
+  'ilustracoes/rcp-chamar.svg',
+  'ilustracoes/rcp-comprimir.svg',
+  'ilustracoes/rcp-dea.svg',
+  'ilustracoes/rcp-lateral.svg',
+  'ilustracoes/rcp-ligar.svg',
+  'ilustracoes/rcp-local-seguro.svg',
+  'ilustracoes/rcp-maos-bebe.svg',
+  'ilustracoes/rcp-maos.svg',
+  'ilustracoes/rcp-posicionar.svg',
+  'ilustracoes/rcp-respira.svg',
+  'ilustracoes/rcp-sopros.svg',
   'ilustracoes/repouso.svg',
   'ilustracoes/resfriar-corpo.svg',
   'ilustracoes/resfriar.svg',

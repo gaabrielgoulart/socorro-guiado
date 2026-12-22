@@ -32,6 +32,8 @@ checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela fina
 | `revisao` | `status` (rascunho ou revisado), `por` (nome do professor) e `data` | Sim |
 | `ligar_primeiro` | Para situações sempre graves (ex.: picada de cobra): abre direto na tela "Ligue 192", mostra os passos e termina no vermelho. Tem `motivo` (frase da tela final) e `porque` (texto e fontes) | Não |
 | `cor_minima` | A cor final nunca fica abaixo desta (`amarelo` ou `vermelho`). Tem `cor` e `motivo` (ex.: escorpião e aranha, que sempre precisam de avaliação) | Não |
+| `publico` | Tela inicial que pergunta a idade. Tem `pergunta`, `porque` e `opcoes`, cada uma com `id` (`adulto`, `crianca`, `bebe`), `texto` e `detalhe`. Os passos se adaptam com `por_publico` e `so_para` (ex.: RCP e engasgo) | Não |
+| `cor_padrao` e `motivo_padrao` | Cor com que a situação começa (ex.: parada cardíaca começa no vermelho) e a frase que explica essa cor na tela final | Não |
 | `gravidade` | `pergunta`, lista de `sinais` (cada um com `texto` e `fontes`), `se_sim: vermelho` e `porque` | Recomendado |
 | `passos` | Lista de passos, na ordem | Sim |
 | `perguntas` | Perguntas que definem a cor final | Não |
@@ -54,6 +56,34 @@ checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela fina
     fontes:
       - { ref: AHA-PS-2024, local: "e571, rec. 1", classe: "1" }
       - { ref: SBQ-2021, local: "cap. 9, p. 77" }
+```
+
+Campos extras de passo, usados em parada cardíaca e engasgo:
+
+```yaml
+  so_para: [crianca, bebe]           # o passo só aparece para estes públicos
+  por_publico:                       # troca texto, detalhe, ilustracao, metronomo ou desvio conforme a idade
+    bebe: { texto: "Ponha a base de uma mão no meio do peito do bebê.", ilustracao: rcp-maos-bebe.svg }
+  botao: "Não respira normalmente"   # troca o rótulo do botão principal
+  texto_pular: "Não tem DEA, pular"  # troca o rótulo do botão de pular (com opcional: true)
+  desvio:                            # segundo botão que muda o caminho
+    texto: "Respira normalmente"
+    vai_para: lateral                # id de outro passo, ou fim (tela final)
+    cor: amarelo                     # opcional: cor mínima a partir daqui
+    motivo: "A pessoa respirava normalmente."   # opcional: frase da tela final
+    perigo: true                     # opcional: botão vermelho
+  so_por_desvio: true                # o passo só é mostrado quando um desvio leva até ele
+  depois: fim                        # ao tocar no botão principal, vai para a tela final
+  atalho:                            # botão que abre outra situação num passo, mantendo a idade escolhida
+    texto: "Abrir a RCP com o som de compressões"
+    situacao: parada-cardiaca
+    passo: posicionar
+  metronomo:                         # som e vibração no ritmo das compressões
+    bpm: 110
+    compressoes: 30                  # pausa a cada 30 compressões quando com_sopros for true
+    pausa_s: 5
+    com_sopros: false                # a pessoa pode trocar na tela ("só compressões" ou "30 e 2 sopros")
+    aviso: "Troque de pessoa a cada 2 minutos, se houver alguém."
 ```
 
 ### Pergunta

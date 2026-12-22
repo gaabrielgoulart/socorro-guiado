@@ -67,7 +67,6 @@ passos:
     so_por_desvio: true
     texto: Deixe tossir e fique junto.
     detalhe: "Não bata nas costas nem aperte a barriga enquanto a tosse for forte. Incentive a tossir."
-    ilustracao: engasgo-tossir.svg
     botao: "A tosse resolveu"
     desvio:
       texto: "Piorou: tosse fraca, sem som ou ficando roxa"
