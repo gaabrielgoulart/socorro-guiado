@@ -334,6 +334,9 @@ h2.grupo, h3.grupo { margin: 20px 0 10px; font-size: 20px; }
 .btn-199.sos { background: var(--sos); }
 .btn-199 svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .btn-199 b { font-size: 22px; margin-right: 4px; }
+/* Ligação dentro de um passo (campo "ligar" do YAML). Azul, para não se confundir com o 192. */
+.btn-ligar-passo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; background: var(--azul-escuro); color: #fff; text-decoration: none; }
+.btn-ligar-passo svg { flex: 0 0 28px; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ligar-desastre { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ligar-desastre .btn-199 { margin: 4px 0; }
 .destaque { font-weight: 700; }
