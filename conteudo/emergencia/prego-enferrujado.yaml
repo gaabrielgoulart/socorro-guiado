@@ -4,6 +4,7 @@
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e563 (pressão direta) e e566 (limpeza, curativo, sinais de infecção)
 #   CBMDF, p. 117 (não retirar objeto encravado; apertar nas bordas)
+#   SAMU-MS, BT9, item 5 (objeto encravado: não remover, fixar, pressão ao redor) e BT7 (olho)
 #   CBMGO, p. 173 (só onde o CBMDF não cobre: ferida profunda não deve ser explorada)
 #   GVS v1, Tétano acidental, Quadro 4, p. 335 (ferida puntiforme e suja é de alto risco)
 #
@@ -43,27 +44,63 @@ gravidade:
       - { ref: AHA-PS-2024, local: "e565, rec. 1; e575, rec. 1", classe: "1" }
 
 passos:
+  # Quem ainda está com o objeto preso segue por "firmar" e "prender" e vai para o atendimento, sem
+  # apertar em cima, lavar nem cobrir. Os demais seguem a sequência normal.
   - id: objeto
-    texto: Se o objeto ainda está preso, não puxe.
-    detalhe: "Firme com panos dos lados e vá para o atendimento."
-    opcional: true
+    texto: O objeto ainda está preso na pele?
+    botao: "Não, já saiu"
+    desvio:
+      texto: "Sim, ainda está preso"
+      vai_para: firmar
+      cor: amarelo
+      motivo: "O objeto ainda está preso na pele."
+      final: objeto_preso
+    porque:
+      texto: >-
+        O cuidado muda. Com o objeto preso, não se puxa nem se aperta em cima, só em volta. Se ele já
+        saiu, o pano vai direto sobre o furo.
+      fontes:
+        - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
+        - { ref: SAMU-MS, local: "BT9, item 5 (pressão ao redor do objeto)" }
+
+  - id: firmar
+    texto: Não puxe. Aperte só em volta do objeto, nunca em cima.
+    detalhe: "Ponha um pano enrolado de cada lado. Se sangrar, aperte os panos contra a pele. Se for no olho, não aperte."
+    so_por_desvio: true
+    depois: prender
     ilustracao: prego-cravado.svg
     porque:
       texto: >-
-        O manual dos Bombeiros do DF orienta não retirar o objeto cravado e apertar só nas bordas da
-        ferida. O protocolo do SAMU manda firmar o objeto no lugar. Puxar pode rasgar mais o tecido e
-        aumentar o sangramento.
+        O objeto pode estar fechando um vaso de sangue, e puxar pode aumentar o sangramento. Apertar em
+        cima empurra o objeto mais para dentro. Por isso a pressão é feita nas bordas da ferida, com um
+        pano de cada lado e o objeto livre no meio.
       fontes:
-        - { ref: CBMDF, local: "p. 117 (objeto encravado)" }
-        - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
+        - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
+        - { ref: SAMU-MS, local: "BT9, item 5 (pressão ao redor do objeto)" }
+        - { ref: SAMU-MS, local: "BT7 (trauma ocular: não pressionar o olho)" }
+
+  - id: prender
+    texto: Prenda os panos dos lados para o objeto não mexer.
+    detalhe: "Use faixa ou fita por cima dos panos, sem cobrir nem empurrar o objeto. Se for no pé, não pise."
+    so_por_desvio: true
+    ilustracao: objeto-firmado.svg
+    porque:
+      texto: >-
+        O protocolo do SAMU manda fixar o objeto para ele não se mexer no caminho até o atendimento. O
+        movimento pode rasgar mais o tecido. Não lave o furo agora: a limpeza é feita depois que um
+        profissional tirar o objeto.
+      fontes:
+        - { ref: SAMU-MS, local: "BT9, item 5 (fixar e imobilizar o objeto)" }
 
   - id: pressionar
     texto: Se sangrar, aperte com um pano limpo até parar.
+    detalhe: "Como o objeto já saiu, o pano vai direto sobre o furo. Se for no olho, não aperte."
     ilustracao: pressionar.svg
     porque:
       texto: A pressão direta é a forma mais eficaz de parar o sangramento.
       fontes:
         - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BT7 (trauma ocular: não pressionar o olho)" }
 
   - id: lavar
     texto: Lave bem com água corrente.
@@ -148,11 +185,25 @@ final:
     fontes:
       - { ref: GVS-V1, local: "Tétano acidental, Quadro 4, p. 335" }
       - { ref: AHA-PS-2024, local: "e566, rec. 1", classe: "1" }
+  # Usado só por quem respondeu que o objeto ainda está preso (desvio do passo "objeto").
+  objeto_preso:
+    palavra: Vá agora à UPA ou ao hospital
+    significado: "Só um profissional deve tirar o objeto."
+    para_onde: "UPA 24h ou pronto-socorro de hospital, agora."
+    o_que_fazer:
+      - Não tire o objeto, nem no caminho.
+      - Mantenha os panos presos dos lados. Se sangrar, aperte só em volta.
+      - Peça para alguém levar você. Se o objeto está no pé, não pise.
+      - Leve a caderneta de vacinação, se estiver à mão.
+      - "Se o sangramento não parar ou a pessoa passar mal, ligue 192."
+    fontes:
+      - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
+      - { ref: SAMU-MS, local: "BT9, item 5 (não remover, fixar, pressão ao redor)" }
+      - { ref: AHA-PS-2024, local: "e563, texto de fundo" }
   vermelho:
     o_que_fazer:
       - Ligue 192 e siga as orientações do atendente.
-      - Não tire o objeto cravado. Firme com panos dos lados.
-      - Aperte em volta da ferida se sangrar.
+      - Se o objeto ainda está preso, não tire. Firme com panos dos lados e, se sangrar, aperte só em volta dele.
     fontes:
       - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
       - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }

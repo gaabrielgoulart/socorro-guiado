@@ -6,6 +6,7 @@
 #   CBMDF, p. 20 (luvas), p. 115 (hipotermia), p. 117 (pressão direta por 5 a 10 min; objeto encravado),
 #     p. 120 (torniquete) e p. 130 (parte amputada)
 #   CBMGO, p. 86 e 173 (só onde o CBMDF não cobre: não dar comida nem bebida; avaliar profundidade da ferida)
+#   SAMU-MS, BT9, item 5 (objeto encravado: não remover, fixar, pressão ao redor)
 #   SAMU-MS, BT14 (amputação traumática: cuidado com a parte amputada)
 #
 # Divergência registrada: o CBMDF (2022, p. 120, item 1) contraindica torniquete improvisado, porque o
@@ -52,9 +53,15 @@ gravidade:
 
 passos:
   - id: pressionar
-    texto: Aperte a ferida com força, usando um pano limpo.
-    detalhe: "Use as duas mãos e o peso do corpo. Pode ser gaze, toalha ou camiseta. Se tiver luva ou saco plástico à mão, use, mas não perca tempo."
+    texto: Aperte a ferida com força.
+    detalhe: "Use um pano limpo (serve toalha ou camiseta), as duas mãos e o peso do corpo. Se tiver luva à mão, use."
     ilustracao: pressionar.svg
+    desvio:
+      texto: "Tem objeto cravado"
+      vai_para: objeto
+      cor: vermelho
+      motivo: "Há um objeto cravado na ferida."
+      final: objeto_preso
     porque:
       texto: >-
         A pressão direta sobre a ferida é a forma mais eficaz de parar um sangramento. A AHA não encontrou
@@ -65,6 +72,21 @@ passos:
         - { ref: AHA-PS-2024, local: "e563, recs. 1 e 4", classe: "1 e 2b" }
         - { ref: CBMDF, local: "p. 117 (pressão direta com a mão enluvada, gaze ou pano limpo)" }
         - { ref: CBMDF, local: "p. 20 (precaução padrão: luvas)" }
+
+  # Só aparece para quem tocou em "Tem objeto cravado" no passo de apertar.
+  - id: objeto
+    texto: Não tire o objeto. Aperte só em volta dele, nunca em cima.
+    detalhe: "Ponha um pano de cada lado e aperte contra a pele. Depois prenda os panos para o objeto não mexer."
+    ilustracao: objeto-cravado.svg
+    so_por_desvio: true
+    depois: torniquete
+    porque:
+      texto: >-
+        O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito.
+        Apertar em cima empurra o objeto mais para dentro. Ele deve ser firmado no lugar até o atendimento.
+      fontes:
+        - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas)" }
+        - { ref: SAMU-MS, local: "BT9, item 5 (não remover, fixar, pressão ao redor)" }
 
   - id: manter
     texto: Não solte e não tire o pano.
@@ -95,19 +117,6 @@ passos:
       fontes:
         - { ref: AHA-PS-2024, local: "e564, recs. 1, 2 e 3", classe: "1, 2a e 2a" }
         - { ref: CBMDF, local: "p. 120, itens 1, 7 e 9 (apertar até parar, anotar a hora, não afrouxar)" }
-
-  - id: objeto
-    texto: Se houver objeto cravado, não tire.
-    detalhe: "Aperte em volta dele e prenda panos dos lados para ele não mexer."
-    ilustracao: objeto-cravado.svg
-    opcional: true
-    porque:
-      texto: >-
-        O objeto pode estar fechando um vaso de sangue. Ao ser tirado, o sangramento pode piorar muito.
-        Ele deve ser firmado no lugar até o atendimento.
-      fontes:
-        - { ref: CBMDF, local: "p. 117 (não retirar o objeto encravado)" }
-        - { ref: SAMU-MS, local: "BT7 (estabilizar objeto cravado)" }
 
   - id: parte-arrancada
     texto: Se uma parte do corpo foi arrancada, guarde-a.
@@ -190,6 +199,16 @@ final:
       - { ref: AHA-PS-2024, local: "e563 e e564", classe: "1" }
       - { ref: CBMDF, local: "p. 120, item 9 (anotar o horário)" }
       - { ref: SAMU-MS, local: "BT4" }
+  # Usado só por quem tocou em "Tem objeto cravado" (desvio do passo "pressionar").
+  objeto_preso:
+    o_que_fazer:
+      - Ligue 192 e siga as orientações do atendente.
+      - Não tire o objeto. Continue apertando só em volta dele.
+      - Se usou torniquete, mantenha apertado, anote a hora e conte à equipe.
+      - Mantenha a pessoa deitada e aquecida.
+    fontes:
+      - { ref: CBMDF, local: "p. 117 (objeto encravado: pressão nas bordas); p. 120, item 9 (anotar o horário)" }
+      - { ref: SAMU-MS, local: "BT9, item 5 (não remover, fixar, pressão ao redor); BT4" }
   sinais_de_alerta:
     itens:
       - O sangramento volta

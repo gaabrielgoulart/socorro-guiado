@@ -180,6 +180,7 @@ var ARQUIVOS = [
   'ilustracoes/nao-segurar.svg',
   'ilustracoes/nariz.svg',
   'ilustracoes/objeto-cravado.svg',
+  'ilustracoes/objeto-firmado.svg',
   'ilustracoes/onda-de-calor.svg',
   'ilustracoes/parte-amputada.svg',
   'ilustracoes/pata.svg',
