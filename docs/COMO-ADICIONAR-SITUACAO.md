@@ -90,6 +90,7 @@ Campos extras de passo, usados em parada cardíaca e engasgo:
     texto: "Abrir a RCP com o som de compressões"
     situacao: parada-cardiaca
     passo: posicionar
+  ligar: { numero: "0800 722 6001", texto: "Ligar 0800 722 6001" }   # botão que disca um número de orientação
   metronomo:                         # som e vibração no ritmo das compressões
     bpm: 110
     compressoes: 30                  # pausa a cada 30 compressões quando com_sopros for true

@@ -1,0 +1,231 @@
+# Situação: intoxicação por produto de limpeza, remédio, planta, veneno ou fumaça
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 22/12/2026:
+#   SAMU-MS, BTox1 (medidas gerais), BTox4 e BTox5 (fumaça e monóxido de carbono), BTox6 (chumbinho e agrotóxico),
+#   BTox10 (solventes), BTox11 (corrosivos), BTox12 (descontaminação) e BC32 (risco de suicídio)
+#   SAMU-SP, protocolo 046, p. 299 a 304
+#   CBMDF, cap. 14, p. 176 a 179
+#   CBMGO, p. 294 e 295 (só onde o CBMDF não cobre: sinais na boca e não fazer boca a boca)
+#   AHA-PS 2024, e528 (posição e segurança, recs. 1, 3, 4 e 8). A AHA não tem capítulo de veneno ingerido.
+#   CIATOX-DF e CCI-SP (orientação ao público: boca, leite, água, vômito, embalagem e telefone)
+#
+# O que o site não faz: não cita antídoto, carvão ativado nem dose. Quem decide é o CIATox ou o médico.
+
+id: intoxicacao
+titulo: Intoxicação
+secao: emergencia
+resumo: Engoliu ou respirou produto de limpeza, remédio, planta ou veneno.
+nao_e_este_caminho: "Produto só na pele ou no olho: veja Queimadura por produto químico. Picada ou mordida: veja o guia do animal."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: algum destes casos vale para a pessoa?"
+  sinais:
+    - texto: Não acorda, está confusa ou com muito sono, ou teve convulsão
+      fontes:
+        - { ref: SAMU-MS, local: "BTox1" }
+        - { ref: SAMU-SP, local: "protocolo 046, item 4.6, p. 300" }
+    - texto: Respira com dificuldade
+      fontes:
+        - { ref: SAMU-SP, local: "protocolo 046, item 4.6, p. 300" }
+        - { ref: SAMU-MS, local: "BTox1" }
+    - texto: Boca queimada, baba muito, não consegue engolir ou vomitou sangue
+      fontes:
+        - { ref: SAMU-MS, local: "BTox11" }
+        - { ref: CBMGO, local: "p. 294 (sinais da intoxicação por ingestão)" }
+    - texto: Engoliu soda cáustica, ácido, desentupidor, gasolina, querosene ou tíner
+      fontes:
+        - { ref: SAMU-MS, local: "BTox10 e BTox11" }
+    - texto: Engoliu ou respirou chumbinho, agrotóxico ou outro veneno
+      fontes:
+        - { ref: SAMU-MS, local: "BTox6" }
+    - texto: Respirou fumaça ou gás em lugar fechado e passa mal
+      fontes:
+        - { ref: SAMU-MS, local: "BTox4 e BTox5" }
+        - { ref: CBMDF, local: "cap. 14, item 14.4, p. 179" }
+    - texto: Tomou de propósito, para se machucar
+      fontes:
+        - { ref: SAMU-MS, local: "BTox1, BTox11 e BC32" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Alteração na respiração, na circulação ou na consciência é sinal de caso grave. Soda, ácido e solvente
+      queimam ou chegam ao pulmão. Chumbinho e agrotóxico podem parar a respiração em pouco tempo. Quando foi de
+      propósito, a quantidade costuma ser maior e a pessoa precisa de cuidado e companhia.
+    fontes:
+      - { ref: SAMU-SP, local: "protocolo 046, item 4.6, p. 300" }
+      - { ref: SAMU-MS, local: "BTox6, BTox10 e BTox11" }
+      - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+
+passos:
+  - id: afastar
+    texto: Afaste a pessoa do produto, sem se intoxicar.
+    detalhe: "Se há gás, fumaça ou cheiro forte, leve-a para o ar livre. Se não der para entrar com segurança, fique fora e ligue 193."
+    ilustracao: intoxicacao-ar-livre.svg
+    porque:
+      texto: >-
+        Enquanto há contato, o corpo continua absorvendo o produto. Quem entra em lugar com gás ou fumaça pode
+        virar a segunda vítima. O monóxido de carbono, que sai de motor, churrasqueira e aquecedor, não tem
+        cheiro nem cor.
+      fontes:
+        - { ref: SAMU-SP, local: "protocolo 046, item 4.3.1, p. 299" }
+        - { ref: CBMDF, local: "cap. 14, itens 14.3 e 14.4, p. 178 e 179" }
+        - { ref: AHA-PS-2024, local: "e528, posição, rec. 4", classe: "1" }
+
+  - id: limpar
+    texto: Tire o resto do produto da boca e da pele.
+    detalhe: "Peça para cuspir e enxaguar a boca sem engolir. Tire a roupa suja e lave a pele. Se ela não está bem acordada, não ponha água na boca."
+    ilustracao: intoxicacao-enxaguar.svg
+    opcional: true
+    texto_pular: "Não tem resto de produto, pular"
+    porque:
+      texto: >-
+        O que sobra na boca, na pele e na roupa continua sendo absorvido. Quem está sonolento pode engasgar com a
+        água. Se o produto é pó, tire o excesso com um pano seco antes de lavar a pele.
+      fontes:
+        - { ref: CIATOX-DF, local: "orientações do CIATox" }
+        - { ref: SAMU-MS, local: "BTox12 (pele)" }
+        - { ref: CBMDF, local: "cap. 14, item 14.3, p. 178" }
+
+  - id: nao-dar
+    texto: Não provoque vômito. Não dê leite, água nem comida.
+    detalhe: "Também não dê remédio nem receita caseira para cortar o efeito."
+    ilustracao: intoxicacao-nao-dar.svg
+    porque:
+      texto: >-
+        No vômito, o produto passa de novo pela garganta e pode ir para o pulmão. O leite não corta o efeito e
+        pode aumentar a absorção. A água pode piorar o dano de alguns produtos. Só mude isso se o CIATox ou o
+        SAMU mandar.
+      fontes:
+        - { ref: SAMU-MS, local: "BTox10, BTox11 e BTox12 (via digestiva)" }
+        - { ref: CBMDF, local: "cap. 14, item 14.3, p. 179" }
+        - { ref: CIATOX-DF, local: "orientações do CIATox" }
+        - { ref: CCI-SP, local: "o que não fazer" }
+
+  - id: embalagem
+    texto: Pegue a embalagem, a bula ou um pedaço da planta.
+    detalhe: "Veja quanto falta no frasco ou na cartela e a que horas aconteceu. Vão perguntar também a idade e o peso."
+    ilustracao: intoxicacao-embalagem.svg
+    porque:
+      texto: >-
+        O tratamento muda conforme o produto, a quantidade e o tempo. O rótulo responde mais rápido do que a
+        memória. Leve tudo junto se for para o hospital.
+      fontes:
+        - { ref: SAMU-MS, local: "BTox1, itens 4 e observações" }
+        - { ref: SAMU-SP, local: "protocolo 046, itens 4.5 e 4.9, p. 300" }
+        - { ref: CBMGO, local: "p. 293 (dados para informar ao centro)" }
+
+  - id: ligar-tox
+    texto: Ligue agora para o Disque-Intoxicação.
+    detalhe: "É de graça. Conte o que foi, quanto, a que horas e o que a pessoa sente. Não espere aparecer sintoma."
+    ligar: { numero: "0800 722 6001", texto: "Ligar 0800 722 6001" }
+    pular_no_vermelho: true
+    botao: "Já falei ou não atendeu"
+    porque:
+      texto: >-
+        Quem atende é um CIATox, centro com profissionais que conhecem cada produto e dizem o que fazer naquele
+        caso. A pessoa pode estar sem sintoma e piorar depois. No Distrito Federal, o CIATox também atende pelo
+        0800 644 6774.
+      fontes:
+        - { ref: DISQUE-INTOX, local: "Anvisa" }
+        - { ref: CIATOX-DF, local: "telefones" }
+        - { ref: SAMU-MS, local: "BTox1, observações" }
+        - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+
+  - id: de-lado
+    texto: Se ela não acorda, mas respira, vire-a de lado.
+    detalhe: "Se não respirar normalmente, avise o 192 e comece a RCP. Não encoste a boca na boca dela."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    ilustracao: posicao-lateral.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        De lado (posição de recuperação), a saliva e o vômito escorrem para fora em vez de irem para o pulmão. Na
+        RCP de uma pessoa intoxicada, o produto na boca ou no ar que ela solta pode atingir quem ajuda. Faça as
+        compressões e siga o atendente do 192.
+      fontes:
+        - { ref: SAMU-MS, local: "BTox1 (posição de recuperação)" }
+        - { ref: AHA-PS-2024, local: "e528, posição, recs. 1 e 8", classe: "1 e 2a" }
+        - { ref: CBMGO, local: "p. 295 (não fazer boca a boca)" }
+
+  - id: ficar
+    texto: Fique ao lado dela até a ajuda chegar.
+    detalhe: "Fale com calma e sem julgar. Se foi de propósito, tire de perto outros remédios e produtos."
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        O estado de quem se intoxicou pode mudar rápido. Quem tomou de propósito está sofrendo e não deve ficar
+        sozinho. Escutar com respeito ajuda mais do que dar bronca ou pedir explicação.
+      fontes:
+        - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+        - { ref: SAMU-MS, local: "BC32 (nunca deixar sozinho, sem julgamento)" }
+        - { ref: AHA-PS-2024, local: "e528, posição, rec. 3", classe: "1" }
+
+perguntas:
+  - id: orientacao
+    texto: O que o Disque-Intoxicação orientou?
+    opcoes:
+      - { texto: "Ligar 192", cor: vermelho }
+      - { texto: "Levar ao serviço de saúde", cor: amarelo }
+      - { texto: "Ficar em casa e observar", cor: verde }
+      - { texto: "Não consegui falar com eles", cor: amarelo }
+    porque:
+      texto: >-
+        O mesmo sintoma pode ser simples com um produto e grave com outro, por isso vale a orientação do CIATox.
+        Sem essa orientação, o mais seguro é ser examinado, mesmo sem sintoma.
+      fontes:
+        - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+        - { ref: CCI-SP, local: "o que fazer" }
+        - { ref: PRC-3-2017, local: "Anexo III, art. 12-A (CIATox)" }
+
+final:
+  verde:
+    significado: "O Disque-Intoxicação disse que dá para observar em casa."
+    para_onde: "Não agora, conforme a orientação que você recebeu por telefone."
+    o_que_fazer:
+      - Observe a pessoa pelo tempo que o atendente disse.
+      - Volte a dar água e comida só como ele orientou.
+      - Se aparecer qualquer sintoma novo, ligue de novo para o 0800 722 6001.
+      - Guarde o produto na embalagem original, trancado e no alto.
+    fontes:
+      - { ref: CIATOX-DF, local: "orientações do CIATox" }
+      - { ref: DISQUE-INTOX, local: "Anvisa" }
+  amarelo:
+    palavra: Vá agora à UPA ou ao hospital
+    significado: "A pessoa pode piorar mesmo que esteja bem agora."
+    para_onde: "UPA 24h ou pronto-socorro de hospital, agora."
+    o_que_fazer:
+      - Leve a embalagem, a bula ou um pedaço da planta.
+      - Vá acompanhado. Quem se intoxicou não deve dirigir.
+      - No caminho, continue sem dar leite, água nem comida.
+      - "Se ela ficar com muito sono, confusa ou com falta de ar, pare e ligue 192."
+    fontes:
+      - { ref: CCI-SP, local: "o que fazer" }
+      - { ref: CIATOX-DF, local: "orientações do CIATox" }
+      - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga qual foi o produto, quanto e a que horas.
+      - Não provoque vômito e não dê nada pela boca.
+      - Entregue a embalagem à equipe.
+      - "Se foi de propósito, não deixe a pessoa sozinha. Depois do atendimento, o CVV escuta de graça, 24 horas, pelo 188."
+    fontes:
+      - { ref: SAMU-MS, local: "BTox1, BTox12 e BC32" }
+      - { ref: SAMU-SP, local: "protocolo 046, itens 4.5 a 4.9, p. 300" }
+      - { ref: CVV-188, local: "telefone 188" }
+  sinais_de_alerta:
+    titulo: Quando ligar 192
+    intro: "Ligue 192 se aparecer:"
+    itens:
+      - Muito sono, confusão ou desmaio
+      - Convulsão
+      - Dificuldade para respirar
+      - Dor para engolir, muita baba ou vômito com sangue
+    fontes:
+      - { ref: SAMU-SP, local: "protocolo 046, item 4.6, p. 300" }
+      - { ref: SAMU-MS, local: "BTox1 e BTox11" }
+  ver_tambem: [queimadura-quimica, quando-procurar]

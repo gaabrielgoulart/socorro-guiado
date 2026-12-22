@@ -1,0 +1,229 @@
+# Situação: pancada na cabeça (traumatismo cranioencefálico, TCE)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 22/12/2026:
+#   AHA-PS 2024, e568 (concussão, recs. 1 e 2), e567 (coluna, rec. 1), e528 (posição, recs. 1, 3 e 5),
+#   e563 (pressão direta, rec. 1) e e569 (frio, rec. 2)
+#   SAMU-MS, BT5 (TCE), BP8 (sangramento no couro cabeludo), BP21 (capacete) e BT3 (altura da queda)
+#   SAMU-SP, protocolo 050 (TCE), p. 331 a 334
+#   CBMDF, cap. 10, p. 142 a 147 (TCE) e cap. 7, p. 97 (capacete)
+#   FHEMIG-TCE, p. 33 (classificação de risco) e p. 36 (folha de orientações para casa)
+#   SBP-TCE e EINSTEIN-TCE (idade, altura da queda, remédio que afina o sangue, sono da criança)
+#
+# Decisões para o professor revisar:
+#   * A AHA cita vômito como sinal para chamar a emergência; a SBP fala em três ou mais na criança. O site segue a AHA.
+#   * A AHA cita "inchaço ou deformidade do couro cabeludo". O galo comum, sem outro sinal, não vai para o 192:
+#     a FHEMIG (p. 33) classifica hematoma pequeno do couro cabeludo como risco baixo.
+#   * Sono: a FHEMIG orienta acordar 2 a 3 vezes na noite; a SBP diz que a criança pode dormir e não precisa ser
+#     acordada de hora em hora. As duas cabem na frase do site.
+#   * O tempo de gelo vem da recomendação da AHA para torção; não há recomendação própria para o galo.
+
+id: pancada-cabeca
+titulo: Pancada na cabeça
+secao: emergencia
+resumo: Bateu a cabeça numa queda, no esporte ou em um acidente.
+nao_e_este_caminho: "Se a pessoa não responde e não respira normalmente, ligue 192 e comece a massagem no peito (RCP)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Depois da pancada, a pessoa teve algum destes sinais?"
+  sinais:
+    - texto: Desmaiou, mesmo que por pouco tempo, ou teve convulsão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 050, item 4.8.2, p. 333" }
+    - texto: Está confusa, com muito sono ou não lembra o que aconteceu
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+        - { ref: CBMDF, local: "cap. 10, item 10.3, p. 146" }
+    - texto: Vomitou, ou a dor de cabeça só piora
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+    - texto: Enxerga mal, fala enrolado ou tem fraqueza em um lado do corpo
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2 e texto de apoio 2", classe: "1" }
+    - texto: Sai sangue ou líquido claro do ouvido ou do nariz, ou há roxo atrás da orelha ou em volta dos dois olhos
+      fontes:
+        - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 144 a 146" }
+        - { ref: SAMU-SP, local: "protocolo 050, item 4.8.3, p. 333" }
+    - texto: A cabeça está afundada ou deformada no lugar da batida
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+        - { ref: SAMU-MS, local: "BT5, observações" }
+    - texto: Foi batida de carro ou moto, atropelamento ou queda de lugar alto, ou o pescoço dói
+      fontes:
+        - { ref: AHA-PS-2024, local: "e567, coluna, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BT3" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Estes sinais aumentam a chance de sangramento dentro da cabeça, inchaço do cérebro ou fratura do crânio
+      (traumatismo cranioencefálico, TCE). Isso precisa de hospital. Queda alta e acidente de trânsito também
+      podem machucar a coluna. O galo sozinho, sem nenhum destes sinais, não entra na lista.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2 e texto de apoio 2; e567, coluna, rec. 1", classe: "1" }
+      - { ref: FHEMIG-TCE, local: "Apêndice I, p. 33" }
+
+passos:
+  # Caminho do vermelho: não mover, vigiar a respiração e esperar o SAMU.
+  - id: nao-mover
+    texto: Peça para a pessoa ficar parada. Não a levante.
+    detalhe: "Só tire do lugar se houver perigo, como fogo ou carros passando. Se estiver de capacete, deixe para a equipe do SAMU."
+    ilustracao: cabeca-parada.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        A pancada que machuca a cabeça também pode machucar o pescoço, e o movimento pode piorar a lesão da
+        coluna. A retirada do capacete é feita por dois profissionais treinados. A exceção é a pessoa que não
+        respira: nesse caso, siga o que o atendente do 192 disser.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, posição, rec. 5, e e567, coluna, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BP21 (retirada do capacete)" }
+        - { ref: CBMDF, local: "cap. 7, item 7.3.4, p. 97, e cap. 10, item 10.4, p. 147" }
+
+  - id: respira
+    texto: Veja o tempo todo se ela responde e respira.
+    detalhe: "Se não responder e não respirar normalmente, avise o 192 e comece a RCP. Se vomitar, vire o corpo todo de lado, com cabeça e pescoço alinhados."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        A pessoa pode estar bem no começo e piorar depois, quando o sangue se acumula dentro da cabeça. Por isso
+        ela não deve ficar sozinha até o socorro chegar. De lado, o vômito escorre para fora em vez de ir para o
+        pulmão. Virar o corpo inteiro de uma vez evita torcer o pescoço.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, posição, recs. 1 e 3", classe: "1" }
+        - { ref: SAMU-SP, local: "protocolo 050, item 4.17, p. 334" }
+        - { ref: CBMDF, local: "cap. 10, item 10.4, p. 147" }
+
+  # Caminho de quem não tem sinal de perigo.
+  - id: parar
+    texto: Pare o jogo ou o trabalho e sente a pessoa.
+    detalhe: "Ela não volta à atividade hoje, mesmo que diga que está bem."
+    ilustracao: cabeca-parar.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        A pancada pode causar concussão, uma lesão leve do cérebro que nem sempre aparece na hora. Outra batida
+        antes da recuperação é um risco. Se surgir algum sintoma, a volta ao esporte só acontece depois da
+        avaliação de um profissional. Quando não há sintoma, parar pelo resto do dia é um cuidado do site.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: sangue
+    texto: Se a cabeça sangra, aperte com um pano limpo.
+    detalhe: "Se o osso parece afundado, aperte de leve e só em volta. Se sai sangue do ouvido, não tampe."
+    ilustracao: cabeca-sangue.svg
+    opcional: true
+    texto_pular: "Não sangra, pular"
+    porque:
+      texto: >-
+        O couro cabeludo sangra muito, mesmo em corte pequeno, e a pressão direta costuma parar. Sobre osso
+        quebrado, a força pode empurrar o osso. O sangue que sai do ouvido pode ser sinal de fratura na base do
+        crânio, e a equipe precisa ver essa saída.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BP8, observações (couro cabeludo e afundamento)" }
+        - { ref: CBMDF, local: "cap. 10, itens 10.1 e 10.4, p. 142 e 146" }
+
+  - id: gelo
+    texto: Se tem galo, ponha gelo enrolado em um pano.
+    detalhe: "Até 20 minutos por vez. Não ponha o gelo direto na pele."
+    ilustracao: cabeca-gelo.svg
+    cronometro_min: 20
+    rotulo_cronometro: Gelo
+    opcional: true
+    texto_pular: "Não tem galo, pular"
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        O frio diminui a dor e o inchaço. O pano protege a pele da queimadura pelo gelo. O tempo é o que a AHA
+        indica para torções; não há uma recomendação própria para o galo. O gelo não trata a lesão de dentro da
+        cabeça, então continue de olho nos sinais.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, entorses, rec. 2", classe: "2a" }
+
+perguntas:
+  - id: sintomas
+    texto: Ela sente dor de cabeça, enjoo, tontura ou dificuldade para se concentrar?
+    ajuda: "Dor só no lugar da batida não conta. Em criança pequena, repare em choro que não passa ou jeito diferente."
+    opcoes:
+      - { texto: "Sim", cor: amarelo, vai_para: fim }
+      - { texto: "Não", vai_para: risco }
+    porque:
+      texto: >-
+        Estes são os sintomas da concussão. Não há teste seguro para leigos, então a AHA orienta que um
+        profissional avalie a pessoa antes de ela voltar à atividade.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, texto de fundo e rec. 1", classe: "1" }
+        - { ref: SBP-TCE, local: "sinais de alerta" }
+
+  - id: risco
+    texto: Algum destes casos vale para ela?
+    opcoes:
+      - { texto: "Toma remédio que afina o sangue ou tem doença que faz sangrar", cor: amarelo }
+      - { texto: "Tem 65 anos ou mais", cor: amarelo }
+      - { texto: "Tem menos de 2 anos e a batida não foi leve", cor: amarelo }
+      - { texto: "Nenhum destes", cor: verde }
+    porque:
+      texto: >-
+        Nestas pessoas, o sangramento dentro da cabeça é mais comum e pode demorar a dar sinal. Remédio que afina
+        o sangue é o anticoagulante ou o antiagregante, usado por quem tem trombose, arritmia ou já teve infarto
+        ou AVC. No bebê, os sinais são difíceis de perceber. No pronto-socorro, o médico decide se precisa de
+        tomografia.
+      fontes:
+        - { ref: EINSTEIN-TCE, local: "seção 5 (idade e coagulação)" }
+        - { ref: FHEMIG-TCE, local: "Apêndice I, p. 33 (menos de 2 anos e doença do sangue)" }
+        - { ref: SAMU-SP, local: "protocolo 050, item 4.12.3, p. 334" }
+
+final:
+  verde:
+    significado: "Não há sinal de perigo agora. Observe por 48 horas."
+    o_que_fazer:
+      - Alguém de confiança fica com a pessoa nas próximas 48 horas.
+      - Ela pode dormir. Na primeira noite, acorde-a 2 ou 3 vezes e veja se responde como sempre.
+      - Nada de bebida alcoólica nem remédio para dormir nessas 48 horas.
+      - Se aparecer dor de cabeça, enjoo ou tontura, procure a UPA no mesmo dia.
+    fontes:
+      - { ref: FHEMIG-TCE, local: "Apêndice IV, p. 36" }
+      - { ref: SBP-TCE, local: "observação em casa e sono" }
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
+  amarelo:
+    palavra: Procure a UPA hoje
+    significado: "Um profissional precisa examinar, mesmo que a pessoa pareça bem."
+    para_onde: "UPA 24h ou pronto-socorro de hospital, hoje."
+    o_que_fazer:
+      - Leve a pessoa acompanhada. Ela não deve dirigir.
+      - Conte como foi a batida, a que horas e o que ela sentiu depois.
+      - Leve a lista dos remédios que ela toma.
+      - "Se aparecer um dos sinais abaixo no caminho, ligue 192."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, recs. 1 e 2", classe: "1" }
+      - { ref: SAMU-SP, local: "protocolo 050, item 4.12.3, p. 334" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga que foi uma pancada na cabeça.
+      - Mantenha a pessoa parada e fique ao lado dela.
+      - Não dê comida, bebida nem remédio.
+      - "Conte à equipe se ela desmaiou, vomitou ou toma remédio que afina o sangue."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e567, coluna, rec. 1, e e568, concussão, rec. 2", classe: "1" }
+      - { ref: SAMU-SP, local: "protocolo 050, itens 4.8.2 e 4.12.3, p. 333 e 334" }
+  sinais_de_alerta:
+    titulo: Quando ligar 192
+    intro: "Os sinais podem aparecer horas depois. Ligue 192 se a pessoa tiver:"
+    itens:
+      - Desmaio ou convulsão
+      - Muito sono, dificuldade para acordar ou confusão
+      - Vômito
+      - Dor de cabeça que só piora
+      - Fraqueza, fala enrolada ou visão alterada
+      - Sangue ou líquido claro saindo do ouvido ou do nariz
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+      - { ref: FHEMIG-TCE, local: "Apêndice IV, p. 36" }
+      - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 146 e 147" }
+  ver_tambem: [corte, quando-procurar]

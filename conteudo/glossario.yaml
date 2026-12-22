@@ -27,6 +27,10 @@ termos:
     ilustracao: termo-ciatox.svg
     explicacao: "Centro de Informação e Assistência Toxicológica. Orienta em casos de intoxicação e de produtos químicos. Disque-Intoxicação: 0800 722 6001."
     fonte: { ref: PRC-3-2017, local: "Anexo III, art. 12-A" }
+  - termo: Concussão
+    ilustracao: termo-concussao.svg
+    explicacao: "Lesão leve do cérebro, causada por uma pancada ou um movimento brusco que o sacode dentro da cabeça. Sinais: dor de cabeça, enjoo, tontura, confusão e cansaço."
+    fonte: { ref: AHA-PS-2024, local: "e568, concussão, texto de fundo" }
   - termo: Córnea
     ilustracao: termo-cornea.svg
     explicacao: "Camada transparente na frente do olho. Esfregar o olho com cisco pode arranhá-la."
