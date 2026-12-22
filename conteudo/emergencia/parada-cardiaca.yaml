@@ -37,7 +37,6 @@ motivo_padrao: "Parada cardíaca, ou pessoa desmaiada que não acorda, sempre pr
 
 publico:
   pergunta: Quem precisa de ajuda?
-  ilustracao: idades.svg
   opcoes:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
@@ -59,7 +58,6 @@ passos:
   - id: seguro
     texto: Veja se o local é seguro para você.
     detalhe: "Olhe se há trânsito, fogo, fio elétrico ou risco de desabar. Se não for seguro, não se aproxime e ligue 193."
-    ilustracao: rcp-local-seguro.svg
     porque:
       texto: >-
         O primeiro passo de qualquer socorro é não virar a segunda vítima. Se o local for perigoso, chame os
@@ -73,6 +71,12 @@ passos:
     detalhe: "Pergunte: \"Você está bem?\". Se ela responder ou se mexer, não é parada cardíaca: fique com ela e ligue 192 se estiver mal."
     ilustracao: rcp-chamar.svg
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-chamar.svg
+      gravida:
+        ilustracao: rcp-gravida-chamar.svg
+      crianca:
+        ilustracao: rcp-crianca-chamar.svg
       bebe:
         texto: Chame alto e toque na sola do pé.
         ilustracao: rcp-bebe-chamar.svg
@@ -91,6 +95,12 @@ passos:
     detalhe: "Olhe por até 10 segundos. Respiração rara, ruidosa ou só em suspiros (gasping) não é normal."
     ilustracao: rcp-respira.svg
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-respira.svg
+      gravida:
+        ilustracao: rcp-gravida-respira.svg
+      crianca:
+        ilustracao: rcp-crianca-respira.svg
       bebe:
         ilustracao: rcp-bebe-respira.svg
     botao: "Não respira normalmente"
@@ -110,7 +120,6 @@ passos:
   - id: ligar
     texto: Ligue 192 no viva-voz e peça um DEA.
     detalhe: "Se houver outra pessoa, peça que ela ligue e vá buscar o DEA (desfibrilador, o aparelho de choque de farmácias, shoppings e academias). Você já começa a RCP."
-    ilustracao: rcp-ligar.svg
     porque:
       texto: >-
         Quem está sozinho deve chamar o SAMU primeiro e começar a RCP logo em seguida. Com o celular no viva-voz,
@@ -125,6 +134,8 @@ passos:
     detalhe: "Ajoelhe ao lado do peito. Afaste ou abra a roupa do peito, se for rápido."
     ilustracao: rcp-posicionar.svg
     por_publico:
+      crianca:
+        ilustracao: rcp-crianca-posicionar.svg
       bebe:
         texto: Deite o bebê de costas em superfície firme.
         ilustracao: rcp-bebe-posicionar.svg
@@ -141,6 +152,7 @@ passos:
             - { ref: SAMU-SP, local: "protocolo 029, p. 211, item 4.43" }
             - { ref: AHA-SBV-2025, local: "S460, recs. 3 e 4", classe: "1 e 2a" }
       obesa:
+        ilustracao: rcp-obesa-posicionar.svg
         detalhe: "Se ela estiver na cama ou no sofá e for difícil tirar, comece ali mesmo. Só leve ao chão se for rápido."
         porque:
           texto: >-
@@ -163,6 +175,10 @@ passos:
     detalhe: "Base de uma mão no meio do peito, sobre o osso do meio (esterno), e a outra mão por cima. Braços esticados, ombros sobre as mãos."
     ilustracao: rcp-maos.svg
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-comprimir.svg
+      gravida:
+        ilustracao: rcp-gravida.svg
       crianca:
         ilustracao: rcp-crianca.svg
         detalhe: "Base de uma mão no meio do peito, sobre o osso do meio (esterno). Se precisar de mais força, ponha a outra mão por cima, como no adulto."
@@ -198,6 +214,7 @@ passos:
         detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Se houver ajuda, a outra pessoa segue empurrando a barriga para a esquerda."
         ilustracao: rcp-gravida.svg
       obesa:
+        ilustracao: rcp-obesa-comprimir.svg
         detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Pode ser preciso fazer mais força que o normal."
         porque:
           texto: >-
@@ -224,6 +241,12 @@ passos:
     opcional: true
     texto_pular: "Não sei ou não posso, pular"
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-sopros.svg
+      gravida:
+        ilustracao: rcp-gravida-sopros.svg
+      crianca:
+        ilustracao: rcp-crianca-sopros.svg
       bebe:
         ilustracao: rcp-bebe-sopros.svg
         detalhe: "Incline a cabeça só um pouco e levante o queixo. Sopre de leve por 1 segundo, só até o peito subir. Volte logo às compressões."
@@ -244,6 +267,10 @@ passos:
     opcional: true
     texto_pular: "Não tem DEA, pular"
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-dea.svg
+      gravida:
+        ilustracao: rcp-gravida-dea.svg
       crianca:
         ilustracao: rcp-crianca-dea.svg
         detalhe: "Use as pás infantis, se houver. Se não houver, use as de adulto, sem deixar uma encostar na outra. Ninguém toca na criança durante o choque. Depois, volte logo às compressões."
@@ -265,6 +292,10 @@ passos:
     detalhe: "Se houver mais alguém, troquem quem comprime a cada 2 minutos. O som avisa. Se ela se mexer ou respirar normalmente, pare e deite de lado."
     ilustracao: rcp-comprimir.svg
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-comprimir.svg
+      gravida:
+        ilustracao: rcp-gravida.svg
       crianca:
         ilustracao: rcp-crianca.svg
       bebe:
@@ -288,6 +319,15 @@ passos:
     texto: Deite a pessoa de lado e ligue 192.
     detalhe: "Vire de lado, com a cabeça apoiada no braço e a boca para baixo. Não faça isso se ela caiu ou levou pancada forte. Fique olhando a respiração."
     ilustracao: rcp-lateral.svg
+    por_publico:
+      bebe:
+        ilustracao: rcp-bebe-lateral.svg
+      obesa:
+        ilustracao: rcp-obesa-lateral.svg
+      gravida:
+        ilustracao: rcp-gravida-lateral.svg
+      crianca:
+        ilustracao: rcp-crianca-lateral.svg
     desvio:
       texto: "Parou de respirar normalmente"
       vai_para: ligar

@@ -32,22 +32,20 @@ checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela fina
 | `revisao` | `status` (rascunho ou revisado), `por` (nome do professor) e `data` | Sim |
 | `ligar_primeiro` | Para situações sempre graves (ex.: picada de cobra): abre direto na tela "Ligue 192", mostra os passos e termina no vermelho. Tem `motivo` (frase da tela final) e `porque` (texto e fontes) | Não |
 | `cor_minima` | A cor final nunca fica abaixo desta (`amarelo` ou `vermelho`). Tem `cor` e `motivo` (ex.: escorpião e aranha, que sempre precisam de avaliação) | Não |
-| `publico` | Tela inicial que pergunta a idade. Tem `pergunta`, `ilustracao`, `porque` e `opcoes`, cada uma com `id` (`adulto`, `crianca`, `bebe`), `texto` e `detalhe`. Os passos se adaptam com `por_publico` e `so_para` (ex.: RCP e engasgo) | Não |
+| `publico` | Tela inicial que pergunta a idade. Tem `pergunta`, `porque` e `opcoes`, cada uma com `id` (`adulto`, `crianca`, `bebe`, `gravida`, `obesa`), `texto` e `detalhe`. Os passos se adaptam com `por_publico` e `so_para` (ex.: RCP e engasgo) | Não |
 | `cor_padrao` e `motivo_padrao` | Cor com que a situação começa (ex.: parada cardíaca começa no vermelho) e a frase que explica essa cor na tela final | Não |
-| `gravidade` | `pergunta`, `ilustracao`, lista de `sinais` (cada um com `texto` e `fontes`), `se_sim: vermelho` e `porque` | Recomendado |
+| `gravidade` | `pergunta`, lista de `sinais` (cada um com `texto` e `fontes`), `se_sim: vermelho` e `porque` | Recomendado |
 | `passos` | Lista de passos, na ordem | Sim |
-| `perguntas` | Perguntas que definem a cor final, cada uma com `ilustracao` | Não |
+| `perguntas` | Perguntas que definem a cor final, com `ilustracao` opcional | Não |
 | `final` | Textos para `verde`, `amarelo` e `vermelho`, `sinais_de_alerta`, `tetano` e `ver_tambem` | Sim |
 
-### Ilustração em todas as telas
+### Quando usar ilustração
 
-Todo item do dia a dia, desastre, termo do glossário e toda tela do modo guiado (sinais, passo, pergunta e escolha de idade) precisa de `ilustracao`. O `validar.js` acusa quando falta. A imagem deve mostrar o que o texto da tela diz; se nenhuma existente combina, faça uma nova.
+A imagem é opcional. Use só quando ela mostra como fazer o passo (posição das mãos, da pessoa, do material) ou quando ver ajuda a responder (tipo de corte, bolha, inchaço). Tela de sinais, de escolha da pessoa, de "Ligue 192" e tela final ficam só com texto. Na dúvida, deixe sem imagem.
 
-Quando a tela lista vários sinais ou respostas, `ilustracao` pode ser uma lista de 2 ou 3 arquivos, que aparecem lado a lado:
-
-```yaml
-ilustracao: [bateu-cabeca.svg, termo-fratura.svg, termo-hemorragia.svg]
-```
+* No máximo uma imagem por tela. O `validar.js` acusa quando há mais de uma.
+* A imagem deve mostrar o que o texto da tela diz, sem lesão ou cena de outra situação.
+* Em situação com `publico`, todo passo com `ilustracao` precisa de uma imagem própria em `por_publico` para cada pessoa que não seja `adulto`. O `validar.js` acusa quando falta, para a imagem de adulto nunca aparecer para bebê, criança, grávida ou pessoa obesa.
 
 ### Passo
 
@@ -55,7 +53,7 @@ ilustracao: [bateu-cabeca.svg, termo-fratura.svg, termo-hemorragia.svg]
 - id: resfriar                       # nome curto, sem espaço
   texto: Coloque a queimadura embaixo de água corrente.   # ordem direta, até 12 palavras
   detalhe: "Use água da torneira, em temperatura ambiente."  # opcional, até 20 palavras
-  ilustracao: resfriar.svg           # obrigatório, arquivo em ilustracoes/
+  ilustracao: resfriar.svg           # opcional, arquivo em ilustracoes/
   cronometro_min: 20                 # opcional: mostra o cronômetro
   rotulo_cronometro: Água            # opcional: nome do cronômetro quando a pessoa avança
   aviso_cronometro: "Em criança, pare se ela tremer."   # opcional

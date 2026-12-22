@@ -32,7 +32,6 @@ emergencia:
 
 ligar_192:
   titulo: Ligue 192 agora
-  ilustracao: ligar-192.svg
   o_que_dizer:
     - O endereço, com um ponto de referência.
     - O que aconteceu e há quanto tempo.
@@ -42,19 +41,16 @@ ligar_192:
 cores:
   verde:
     palavra: Cuide em casa
-    ilustracao: cuidar-em-casa.svg
     icone: casa
     significado: Os passos feitos bastam.
     para_onde: "Casa. Procure a UBS se aparecer um sinal de alerta ou para atualizar a vacina."
   amarelo:
     palavra: Procure a UBS ou a UPA
-    ilustracao: unidade.svg
     icone: unidade
     significado: Precisa de avaliação profissional, sem risco imediato.
     para_onde: "UBS no horário de funcionamento. UPA 24h fora desse horário ou se piorar."
   vermelho:
     palavra: Ligue 192 ou 193
-    ilustracao: ambulancia.svg
     icone: telefone
     significado: Risco à vida ou a uma parte do corpo.
     para_onde: "SAMU 192 para atendimento de saúde. Bombeiros 193 para resgate, fogo, produto perigoso ou vítima presa."

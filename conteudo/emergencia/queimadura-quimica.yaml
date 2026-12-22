@@ -23,7 +23,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [quimico-vapor.svg, mal-estar.svg]
   sinais:
     - texto: Falta de ar, tosse forte, chiado ou rouquidão
       fontes:
@@ -129,7 +128,6 @@ passos:
 perguntas:
   - id: olho
     texto: O produto atingiu o olho?
-    ilustracao: quimico-olho.svg
     opcoes:
       - { texto: "Sim", cor: vermelho, vai_para: fim }
       - { texto: "Não, só na pele", cor: amarelo }

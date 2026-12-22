@@ -75,7 +75,6 @@ passos:
   - id: hora
     texto: Anote a hora em que os sinais começaram.
     detalhe: "Não sabe? Anote a última hora em que a pessoa foi vista bem. Se acordou assim, vale a hora em que foi dormir."
-    ilustracao: relogio.svg
     marcar_hora: true
     so_no_vermelho: true
     porque:
@@ -137,7 +136,6 @@ passos:
     texto: Fique com a pessoa e observe a respiração até o SAMU chegar.
     detalhe: "Se ela parar de responder e não respirar normalmente, ligue de novo e comece a RCP."
     atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
-    ilustracao: avc-deitada.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -150,7 +148,6 @@ passos:
   - id: separar
     texto: Separe os documentos e os remédios que a pessoa usa.
     detalhe: "Conte à equipe a hora anotada e se ela toma remédio para afinar o sangue."
-    ilustracao: remedios-lista.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -164,7 +161,6 @@ passos:
 perguntas:
   - id: outros
     texto: O teste não mostrou sinal de AVC. A pessoa está sentindo outra coisa diferente do normal?
-    ilustracao: conversar.svg
     ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento que começou hoje e não passa."
     opcoes:
       - { texto: "Sim, está sentindo algo diferente", cor: amarelo }

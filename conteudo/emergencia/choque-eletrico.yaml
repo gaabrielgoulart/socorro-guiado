@@ -24,7 +24,6 @@ revisao:
 
 gravidade:
   pergunta: "Depois de afastar a energia: a pessoa tem algum destes sinais?"
-  ilustracao: [acordar.svg, dor-no-peito.svg, fio-rua.svg]
   sinais:
     - texto: Não responde ou não respira normalmente
       fontes:
@@ -134,7 +133,6 @@ passos:
 perguntas:
   - id: marca
     texto: Ficou alguma marca na pele, como mancha escura, bolha ou ferida?
-    ilustracao: termo-queimadura-2-grau.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: amarelo }

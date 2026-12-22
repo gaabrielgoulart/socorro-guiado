@@ -22,7 +22,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [termo-fratura.svg, termo-isquemia.svg]
   sinais:
     - texto: Osso aparecendo ou ferida aberta no local
       fontes:
@@ -49,7 +48,6 @@ passos:
   - id: parar
     texto: Pare a atividade e não force a articulação.
     detalhe: "Sente ou deite a pessoa. Não tente andar se doer."
-    ilustracao: repouso.svg
     porque:
       texto: >-
         Usar a articulação machucada pode piorar a lesão. Como nem sempre dá para saber se é torção ou
@@ -108,7 +106,6 @@ passos:
 perguntas:
   - id: apoio
     texto: Consegue apoiar o pé ou usar a mão, mesmo com dor?
-    ilustracao: entorse-apoiar.svg
     opcoes:
       - { texto: "Não consegue", cor: amarelo }
       - { texto: "Consegue, com dor", cor: verde }

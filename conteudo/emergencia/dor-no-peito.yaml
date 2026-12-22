@@ -24,7 +24,6 @@ revisao:
 
 gravidade:
   pergunta: "A pessoa sente algum destes agora?"
-  ilustracao: dor-no-peito.svg
   sinais:
     - texto: Dor, aperto, peso ou queimação no peito que não passa
       fontes:
@@ -70,7 +69,6 @@ passos:
 
   - id: esperar-samu
     texto: Espere o SAMU em vez de levar de carro.
-    ilustracao: ambulancia.svg
     detalhe: "Deixe a porta aberta e alguém pronto para receber a equipe."
     so_no_vermelho: true
     porque:
@@ -83,7 +81,6 @@ passos:
   - id: calma
     texto: Fique ao lado da pessoa e fale com calma.
     detalhe: "Peça que ela conte quando a dor começou e como ela é."
-    ilustracao: dor-no-peito.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -96,7 +93,6 @@ passos:
   - id: remedio
     texto: Não dê remédio por conta própria.
     detalhe: "Siga o que o atendente do 192 disser. Conte se a pessoa tem alergia a algum remédio."
-    ilustracao: nada-pela-boca.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -112,7 +108,6 @@ passos:
     texto: Observe se ela continua respondendo e respirando.
     detalhe: "Se desmaiar e não respirar normalmente, ligue de novo para o 192 e comece a RCP. Peça a alguém que busque um desfibrilador (DEA), se houver por perto."
     atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
-    ilustracao: dor-no-peito.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -126,7 +121,6 @@ passos:
 perguntas:
   - id: passou
     texto: Então a dor no peito já passou?
-    ilustracao: aliviado.svg
     ajuda: "Responda sim se a pessoa teve dor, aperto ou desconforto no peito hoje e agora está sem nada."
     opcoes:
       - { texto: "Sim, teve e já passou", cor: amarelo, vai_para: fim }
