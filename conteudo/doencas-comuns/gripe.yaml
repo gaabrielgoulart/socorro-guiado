@@ -1,0 +1,213 @@
+# Situação: gripe, resfriado ou covid, para onde ir
+# Seção: Doenças comuns (modo guiado)
+#
+# Fontes conferidas em 22/12/2026:
+#   GVS v1, Influenza: grupos de risco p. 169 a 171, SRAG p. 181, transmissão p. 191 e 192; síndrome gripal p. 87 e 89
+#   MS-INFLUENZA-2023: sinais de agravamento p. 11 e 12
+#   SES-DF-GRIPE: onde procurar atendimento no DF, febre por mais de 72 horas
+#   SAMU-MS, BC10 (adulto) e BPed13 (criança): sinais de gravidade da falta de ar
+#   MS-NMV-2022: covid em quem tem 65 anos ou mais ou imunidade baixa, até o 5º dia
+#   MS-NT5-2026: isolamento de 5 dias e máscara até o 10º dia
+#
+# Decisão: a SES-DF indica a UBS para sintomas leves. O site manda à UBS quem tem motivo (grupo de risco, remédio que
+# depende do começo rápido) e, no verde, lembra que a UBS atende quem quiser confirmar com teste ou precisar de atestado.
+
+id: gripe
+titulo: Gripe, resfriado ou covid
+secao: doencas-comuns
+resumo: Tosse, nariz escorrendo, dor de garganta ou febre.
+nao_e_este_caminho: "Febre com dor no corpo, sem tosse e sem nariz escorrendo, pode ser dengue. Nesse caso, veja Dengue."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: "Falta de ar forte: não consegue falar uma frase inteira"
+      fontes:
+        - { ref: SAMU-MS, local: "BC10 e BPed13" }
+    - texto: "Em criança: a pele afunda entre as costelas ou o nariz abre e fecha para respirar"
+      fontes:
+        - { ref: SAMU-MS, local: "BPed13" }
+    - texto: Lábios ou rosto azulados ou roxos
+      fontes:
+        - { ref: GVS-V1, local: "Influenza, definição de SRAG, p. 181" }
+    - texto: Confusão, desmaio ou não acorda direito
+      fontes:
+        - { ref: SAMU-MS, local: "BC10 e BPed13" }
+    - texto: Aperto ou dor no peito que não passa
+      fontes:
+        - { ref: GVS-V1, local: "Influenza, definição de SRAG, p. 181" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Estes sinais mostram que o ar não está chegando bem ao sangue. É a síndrome respiratória aguda grave (SRAG),
+      que precisa de oxigênio e de internação. O SAMU leva o oxigênio até a pessoa.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, SRAG, p. 171 e 181" }
+      - { ref: SAMU-MS, local: "BC10, item 3 (oxigênio)" }
+
+passos:
+  - id: sentar
+    texto: Sente a pessoa com o tronco levantado.
+    detalhe: "Deixe que ela escolha a posição em que respira melhor."
+    ilustracao: gripe-falta-de-ar.svg
+    so_no_vermelho: true
+    porque:
+      texto: Sentada, a pessoa com falta de ar costuma respirar melhor do que deitada.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, rec. 6", classe: "1" }
+        - { ref: SAMU-MS, local: "BC10, item 1 (tronco elevado)" }
+  - id: observar
+    texto: Fique ao lado e observe a respiração.
+    detalhe: "Se ela parar de responder e não respirar normalmente, avise o 192 e comece a RCP."
+    so_no_vermelho: true
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    porque:
+      texto: Quem está com falta de ar grave pode parar de respirar. O SAMU orienta ficar atento a isso até o atendimento.
+      fontes:
+        - { ref: SAMU-MS, local: "BC10, item 4" }
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 3", classe: "1" }
+
+perguntas:
+  - id: piora
+    texto: A pessoa tem algum destes sinais de piora?
+    sinais:
+      - Falta de ar ou respiração mais rápida que o normal
+      - Febre há mais de 3 dias, ou que voltou depois de 2 dias sem febre
+      - Febre acima de 39,5 °C que não baixa com o remédio
+      - Sensação de desmaio
+      - "Sinais de desidratação: boca seca, pouco xixi, criança que não quer mamar nem beber"
+      - Piora de uma doença que a pessoa já tinha
+    opcoes:
+      - { texto: "Sim, um ou mais", cor: amarelo, final: upa, vai_para: fim }
+      - { texto: "Não", vai_para: febre }
+    porque:
+      texto: >-
+        São sinais de que a doença está se agravando ou de que surgiu uma complicação, como a pneumonia. A Secretaria
+        de Saúde do DF orienta procurar a urgência nesses casos.
+      fontes:
+        - { ref: SES-DF-GRIPE, local: "quando procurar a urgência" }
+        - { ref: MS-INFLUENZA-2023, local: "sinais de agravamento, p. 11 e 12" }
+
+  - id: febre
+    texto: A pessoa teve febre, junto com tosse ou dor de garganta?
+    opcoes:
+      - { texto: "Sim", vai_para: risco }
+      - { texto: "Não", vai_para: risco-covid }
+    porque:
+      texto: >-
+        Febre que começa de repente, com tosse ou dor de garganta, é o quadro que faz pensar em gripe. No resfriado, a
+        febre é menos comum e costuma ser baixa. Na covid, ela pode não aparecer.
+      fontes:
+        - { ref: GVS-V1, local: "definições de síndrome gripal, p. 89 e 181" }
+        - { ref: MS-RESFRIADO, local: "resposta" }
+
+  - id: risco
+    texto: A pessoa está em algum destes grupos?
+    sinais:
+      - Gestante, ou teve bebê há até 2 semanas
+      - Menos de 5 anos, ou 60 anos ou mais
+      - Asma ou outra doença do pulmão
+      - Diabetes, ou doença do coração, dos rins, do fígado, do sangue ou neurológica
+      - Imunidade baixa, como em tratamento de câncer ou HIV
+      - Obesidade
+      - Indígena que vive em aldeia
+    opcoes:
+      - { texto: "Sim", cor: amarelo, vai_para: fim }
+      - { texto: "Não", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        A gripe complica mais nesses grupos. O Ministério da Saúde indica para eles um antiviral, receitado na
+        consulta, e o tratamento cedo traz mais benefício. Pressão alta sozinha não entra nesta lista.
+      fontes:
+        - { ref: GVS-V1, local: "Influenza, condições e fatores de risco, p. 169 a 171" }
+
+  - id: risco-covid
+    texto: A pessoa tem 65 anos ou mais, ou imunidade baixa?
+    ajuda: "Imunidade baixa: transplante, tratamento de câncer, HIV sem controle ou remédio que baixa as defesas."
+    opcoes:
+      - { texto: "Sim", cor: amarelo, final: teste, vai_para: fim }
+      - { texto: "Não", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        A covid pode vir sem febre e parecer resfriado. Para adultos com imunidade baixa e para quem tem 65 anos ou mais, o SUS
+        tem um antiviral contra a covid. Ele precisa de teste positivo e deve começar até o 5º dia de sintomas.
+      fontes:
+        - { ref: MS-NMV-2022, local: "p. 6 a 8 e 11" }
+        - { ref: GVS-V1, local: "síndrome gripal na covid-19, p. 89" }
+
+final:
+  verde:
+    significado: "Sintomas leves, sem sinal de piora."
+    para_onde: "Não agora. A UBS atende se você quiser confirmar com teste, precisar de atestado ou se os sintomas não melhorarem."
+    o_que_fazer:
+      - Descanse e beba bastante líquido.
+      - Fique em casa por 5 dias, contados do começo dos sintomas. Para sair, precisa estar há 24 horas sem febre, sem usar remédio para baixar a febre, e com os sintomas melhores.
+      - Use máscara perto de outras pessoas até o 10º dia.
+      - Pergunte ao farmacêutico ou à equipe da UBS antes de tomar remédio. Se puder ser dengue, não tome ácido acetilsalicílico nem anti-inflamatório.
+    fontes:
+      - { ref: SES-DF-GRIPE, local: "casos leves" }
+      - { ref: MS-NT5-2026, local: "item 2.4, p. 4" }
+      - { ref: MS-DENGUE-2024, local: "automedicação" }
+  amarelo:
+    palavra: Vá à UBS hoje
+    significado: "Pode ser gripe em alguém com mais risco de complicação."
+    para_onde: "UBS mais perto de casa. Se estiver fechada, UPA 24h."
+    o_que_fazer:
+      - Vá de máscara e conte em que dia os sintomas começaram.
+      - Diga qual é a condição de risco. O antiviral contra a gripe traz mais benefício quando começa cedo e só pode ser usado com receita.
+      - Leve a lista dos remédios que a pessoa usa.
+      - Descanse, beba bastante líquido e fique longe de outras pessoas da casa.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, tratamento, p. 169 a 171" }
+      - { ref: SES-DF-GRIPE, local: "quando procurar a UBS" }
+  teste:
+    palavra: Vá à UBS fazer o teste
+    significado: "Pode ser covid em alguém com mais risco de complicação."
+    para_onde: "UBS mais perto de casa. O antiviral só pode começar até o 5º dia de sintomas."
+    unidade: ubs
+    o_que_fazer:
+      - Vá de máscara e conte em que dia os sintomas começaram.
+      - Peça avaliação para o teste de covid. Se der positivo, a equipe vê se o antiviral é indicado.
+      - Leve a lista dos remédios que a pessoa usa.
+    fontes:
+      - { ref: MS-NMV-2022, local: "p. 6 a 8 e 11" }
+      - { ref: SES-DF-GRIPE, local: "quando procurar a UBS" }
+  upa:
+    palavra: Vá à UPA agora
+    significado: "Sinal de que a doença está se agravando."
+    para_onde: "UPA 24h ou pronto-socorro do hospital mais perto."
+    o_que_fazer:
+      - Vá agora, de máscara e acompanhado. Quem está tonto não deve dirigir.
+      - Conte quando os sintomas começaram e o que piorou.
+      - Leve a lista dos remédios que a pessoa usa.
+      - Se a falta de ar aumentar no caminho, ligue 192.
+    fontes:
+      - { ref: SES-DF-GRIPE, local: "quando procurar a urgência" }
+      - { ref: MS-INFLUENZA-2023, local: "sinais de agravamento, p. 11 e 12" }
+  vermelho:
+    significado: "Falta de ar grave ou outro sinal de risco à vida."
+    o_que_fazer:
+      - Ligue 192 e diga que a pessoa está com falta de ar.
+      - Deixe a pessoa sentada, com o tronco levantado.
+      - Abra as janelas. Se puder, use máscara para se proteger.
+    fontes:
+      - { ref: SAMU-MS, local: "BC10" }
+      - { ref: GVS-V1, local: "Influenza, uso de máscaras, p. 191; outras medidas, p. 192" }
+  sinais_de_alerta:
+    titulo: Se piorar
+    intro: "Vá à UPA na hora se aparecer:"
+    itens:
+      - Falta de ar ou respiração mais rápida que o normal
+      - Febre por mais de 3 dias, ou que volta depois de 2 dias sem febre
+      - Sensação de desmaio
+      - Criança que não quer mamar nem beber, ou faz pouco xixi
+      - "Ligue 192 se houver lábios azulados, confusão, aperto no peito ou falta de ar forte"
+    fontes:
+      - { ref: SES-DF-GRIPE, local: "quando procurar a urgência" }
+      - { ref: MS-INFLUENZA-2023, local: "sinais de agravamento, p. 11 e 12" }
+      - { ref: GVS-V1, local: "Influenza, definição de SRAG, p. 181" }
+  ver_tambem: [gripe-em-casa, dengue]

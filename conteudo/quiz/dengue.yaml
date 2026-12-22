@@ -1,0 +1,67 @@
+# Modo estudo: Dengue
+# Perguntas tiradas de conteudo/doencas-comuns/dengue.yaml, com as mesmas fontes e páginas.
+
+id: dengue
+perguntas:
+  - pergunta: Em que momento da dengue os sinais de alarme costumam aparecer?
+    certa: Quando a febre começa a baixar.
+    erradas:
+      - No primeiro dia, junto com a febre mais alta.
+      - Só depois de duas semanas, quando a pessoa já voltou às atividades.
+      - Antes da febre.
+    explicacao: >-
+      A fase crítica começa com a queda da febre, entre o 3º e o 7º dia. Por isso o retorno à unidade é marcado para o
+      dia em que a febre passa.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730" }
+      - { ref: MS-DENGUE-2026, local: "p. 41, item h" }
+
+  - pergunta: Qual destes é um sinal de alarme da dengue?
+    certa: Dor forte e contínua na barriga.
+    erradas:
+      - Dor atrás dos olhos.
+      - Manchas vermelhas na pele que coçam.
+      - Dor no corpo e falta de apetite durante a febre.
+    explicacao: >-
+      Dor abdominal intensa e contínua, vômitos persistentes, tontura ao levantar, sangramento de mucosa e sonolência ou
+      irritação são sinais de alarme. Os outros são sintomas comuns da fase de febre.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, fase febril, p. 730; sinais de alarme, p. 732" }
+
+  - pergunta: Por que evitar ácido acetilsalicílico e anti-inflamatórios na suspeita de dengue?
+    certa: Porque aumentam o risco de sangramento.
+    erradas:
+      - Porque escondem as manchas na pele e atrasam o diagnóstico.
+      - Porque aumentam a febre.
+      - Porque cortam o efeito do soro de reidratação oral.
+    explicacao: >-
+      A dengue já favorece hemorragias. O Ministério da Saúde orienta evitar ácido acetilsalicílico, ibuprofeno,
+      nimesulida, diclofenaco e corticoides sem indicação.
+    fontes:
+      - { ref: MS-DENGUE-2024, local: "automedicação" }
+      - { ref: GVS-V2, local: "Dengue, hemorragias graves, p. 733" }
+
+  - pergunta: No Distrito Federal, para onde vai quem tem febre, dor no corpo e manchas na pele, sem sinal de alarme?
+    certa: Para a UBS mais perto de casa.
+    erradas:
+      - Para o pronto-socorro do hospital.
+      - Para nenhum lugar, porque a dengue leve não precisa de avaliação.
+      - Deve ligar 192.
+    explicacao: >-
+      A UBS é a porta preferencial. A equipe avalia, classifica o risco e marca o retorno. A UPA fica para os sinais de
+      alarme, e o 192, para os sinais de gravidade.
+    fontes:
+      - { ref: SES-DF-DENGUE, local: "quando procurar a UBS e a UPA" }
+      - { ref: GVS-V2, local: "Dengue, Quadro 3, p. 742" }
+
+  - pergunta: Qual destes grupos precisa de acompanhamento mais de perto, mesmo sem sinal de alarme?
+    certa: Gestantes.
+    erradas:
+      - Adultos jovens que praticam esporte.
+      - Quem já tomou a vacina contra a febre amarela.
+      - Quem teve gripe no mês anterior.
+    explicacao: >-
+      Bebês, gestantes, pessoas com mais de 65 anos, com doença crônica ou em risco social ficam no grupo B do Ministério da
+      Saúde. Esse grupo fica em observação até sair o resultado dos exames.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, gestantes, p. 734; Quadro 3, p. 742" }

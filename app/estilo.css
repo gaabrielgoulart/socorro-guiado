@@ -109,6 +109,7 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 }
 .bloco.calmo { background: var(--azul); }
 .bloco.desastre { background: #2f5d50; }
+.bloco.doencas { background: #7a4a12; }
 .bloco svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bloco b { display: block; font-size: 24px; line-height: 1.15; }
 .bloco span { font-size: 16px; opacity: .95; }
@@ -182,6 +183,9 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 }
 
 .sinais { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+/* Lista de sinais dentro de uma pergunta (campo "sinais"): menor que a da checagem inicial, sem ícone de perigo. */
+.sinais-pergunta { margin: 0 0 14px; padding-left: 22px; font-size: 18px; line-height: 1.35; }
+.sinais-pergunta li { margin-bottom: 6px; }
 .sinais li {
   display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start;
   padding: 12px; border-radius: 10px; background: #fdecee; font-size: 19px; font-weight: 600;

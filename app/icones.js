@@ -57,6 +57,9 @@ window.ICONES = {
   familia: '<circle cx="16" cy="13" r="6"/><circle cx="33" cy="15" r="5"/><circle cx="25" cy="28" r="4"/><path d="M5 42V32c0-6 5-9 11-9M43 42V32c0-5-4-8-10-8M17 42c0-5 3-7 8-7s8 2 8 7"/>',
   arvore: '<path d="M24 44V28M24 36l7-6"/><path d="M24 5c8 0 11 5 10 9 5 1 7 5 5 9-2 5-8 6-15 5-7 1-13 0-15-5-2-4 0-8 5-9-1-4 2-9 10-9z"/>',
   estudo: '<path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22M44 18v12"/>',
+  mosquito: '<ellipse cx="24" cy="29" rx="3.500" ry="9"/><circle cx="24" cy="16" r="4"/><path d="M24 12V4"/><path d="M27 22c7-8 15-9 16-5s-7 8-15 8M21 22c-7-8-15-9-16-5s7 8 15 8"/><path d="M20.500 30l-8 3-4 9M27.500 30l8 3 4 9M21 35l-5 9M27 35l5 9"/><path d="M21 25.500h6M20.500 30h7M21.500 34.500h5"/>',
+  tosse: '<path d="M27 42v-6h5a4 4 0 0 0 4-4v-5l4-2-4-6C36 11 30 6 22 6S7 12 7 21c0 6 3 10 6 13v8"/><path d="M29 28h7"/><path d="M42 30h.01M45 27h.01M45 33h.01"/><circle cx="29" cy="18" r="1"/>',
+  termometro: '<path d="M19 28V10a5 5 0 0 1 10 0v18a9 9 0 1 1-10 0z"/><circle cx="24" cy="35" r="4"/><path d="M24 31V16M34 12h6M34 18h4M34 24h6"/>',
   certo: '<path d="M10 25l9 9 19-20"/>',
   errado: '<path d="M14 14l20 20M34 14L14 34"/>',
   sair: '<path d="M20 8H10v32h10"/><path d="M22 24h18M32 16l8 8-8 8"/>'

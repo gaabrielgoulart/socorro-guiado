@@ -10,7 +10,7 @@ var erros = [], avisos = 0;
 function erro(arq, msg) { erros.push(arq + ': ' + msg); }
 var fontes = ler('fontes.yaml'), indice = ler('indice.yaml');
 var ids = {};
-indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { ids[s.id] = s; });
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || [], indice.doencas_comuns || []).forEach(function (s) { ids[s.id] = s; });
 (indice.graves || []).forEach(function (id) {
   if (!indice.emergencia.some(function (s) { return s.id === id && s.arquivo; })) erro('indice.yaml', 'graves: id sem situação em emergencia: ' + id);
 });
@@ -33,7 +33,7 @@ function conferirIlustracao(arq, onde, nome) {
   if (!fs.existsSync(path.join(raiz, 'ilustracoes', nome))) erro(arq, 'ilustração não existe: ' + nome);
 }
 (ler('glossario.yaml').termos || []).forEach(function (t) { if (!t.ilustracao) erro('glossario.yaml', 'termo sem ilustracao: ' + t.termo); conferirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
-indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) {
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || [], indice.doencas_comuns || []).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
   var o;
   try { o = ler(s.arquivo); } catch (e) { return erro(s.arquivo, 'YAML inválido: ' + e.message); }
@@ -66,7 +66,7 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   if (o.gravidade) conferirIlustracao(s.arquivo, 'gravidade', o.gravidade.ilustracao);
   (o.perguntas || []).forEach(function (q) { conferirIlustracao(s.arquivo, 'pergunta ' + q.id, q.ilustracao); });
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
-  (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
+  (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); if (op.final && !(o.final && o.final[op.final])) erro(s.arquivo, 'opção com final inexistente: ' + op.final); }); });
   if (o.ligar_primeiro && (!o.ligar_primeiro.motivo || !o.ligar_primeiro.porque)) erro(s.arquivo, 'ligar_primeiro precisa de motivo e porque');
   if (o.cor_minima && (['amarelo', 'vermelho'].indexOf(o.cor_minima.cor) < 0 || !o.cor_minima.motivo)) erro(s.arquivo, 'cor_minima precisa de cor (amarelo ou vermelho) e motivo');
   if (o.secao === 'desastres') {
@@ -74,7 +74,7 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
     (o.ligar || []).forEach(function (n) { if (['199', '193', '192'].indexOf(n) < 0) erro(s.arquivo, 'ligar aceita "199", "193" ou "192", entre aspas: ' + n); });
     (o.secoes || []).forEach(function (sc, k) { if (!sc.fontes || !sc.fontes.length) erro(s.arquivo, 'seção ' + (k + 1) + ' sem fonte'); });
   }
-  if (o.secao === 'emergencia') (o.ligar_primeiro ? ['vermelho'] : ['amarelo', 'vermelho']).forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
+  if (o.secao === 'emergencia' || s.guiado) (o.ligar_primeiro ? ['vermelho'] : ['amarelo', 'vermelho']).forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });
 });
 // Modo estudo: conteudo/quiz/<id>.yaml, com o id de uma situação ou item do índice.
 var pastaQuiz = path.join(raiz, 'conteudo', 'quiz');
@@ -98,6 +98,6 @@ if (fs.existsSync(pastaQuiz)) fs.readdirSync(pastaQuiz).filter(function (f) { re
   if (fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8').indexOf('conteudo/' + arq) < 0) erro('sw.js', 'falta conteudo/' + arq + ' (rode sh ferramentas/atualizar-sw.sh)');
 });
 var sw = fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8');
-indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { if (s.arquivo && sw.indexOf('conteudo/' + s.arquivo) < 0) erro('sw.js', 'falta ' + s.arquivo + ' (rode sh ferramentas/atualizar-sw.sh)'); });
+indice.emergencia.concat(indice.dia_a_dia, indice.desastres || [], indice.doencas_comuns || []).forEach(function (s) { if (s.arquivo && sw.indexOf('conteudo/' + s.arquivo) < 0) erro('sw.js', 'falta ' + s.arquivo + ' (rode sh ferramentas/atualizar-sw.sh)'); });
 if (erros.length) { console.log(erros.join('\n')); console.log('\n' + erros.length + ' problema(s).'); process.exit(1); }
 console.log('Tudo certo: ' + Object.keys(ids).length + ' itens e ' + nQuiz + ' quizzes conferidos.');

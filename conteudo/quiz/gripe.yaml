@@ -1,0 +1,64 @@
+# Modo estudo: Gripe, resfriado ou covid
+# Perguntas tiradas de conteudo/doencas-comuns/gripe.yaml, com as mesmas fontes e páginas.
+
+id: gripe
+perguntas:
+  - pergunta: Dá para separar gripe de covid só pelos sintomas?
+    certa: Não, só o teste confirma.
+    erradas:
+      - Sim, porque só a covid tira o olfato.
+      - Sim, porque só a gripe dá febre.
+      - Sim, desde que os sintomas durem mais de três dias seguidos.
+    explicacao: >-
+      As duas podem ter tosse, coriza, febre, dor de cabeça e dor no corpo. A perda do olfato aumenta a suspeita de covid,
+      mas não é exclusiva dela.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, p. 169" }
+      - { ref: SES-DF-GRIPE, local: "diferença entre gripe e covid-19" }
+
+  - pergunta: O que é mais típico do resfriado?
+    certa: Sintomas leves, que duram de 2 a 4 dias.
+    erradas:
+      - Febre alta que começa de repente, com dor no corpo.
+      - Falta de ar e lábios azulados.
+      - Dor atrás dos olhos e manchas vermelhas na pele.
+    explicacao: >-
+      No resfriado, a febre é menos comum e costuma ser baixa. Febre alta de repente faz pensar em gripe, e febre com
+      manchas na pele faz pensar em dengue.
+    fontes:
+      - { ref: MS-RESFRIADO, local: "resposta" }
+
+  - pergunta: Quais sinais definem a síndrome respiratória aguda grave (SRAG) em quem tem síndrome gripal?
+    certa: Falta de ar, pressão no tórax que não passa, saturação baixa ou lábios azulados.
+    erradas:
+      - "Tosse com catarro, nariz entupido e perda do olfato por mais de dois dias seguidos."
+      - Febre, dor de garganta e dor no corpo, sem nenhuma alteração da respiração.
+      - Espirro e coceira na garganta.
+    explicacao: >-
+      Basta um desses sinais de desconforto respiratório somado à síndrome gripal. A SRAG indica internação.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, SRAG, p. 171 e 181" }
+
+  - pergunta: Por quantos dias a pessoa com síndrome gripal e defesas normais deve ficar isolada em casa?
+    certa: 5 dias, se já estiver há 24 horas sem febre e melhor.
+    erradas:
+      - 1 dia, se não houver tosse.
+      - 14 dias, mesmo sem sintomas e com teste negativo para covid e gripe.
+      - 20 dias.
+    explicacao: >-
+      A contagem começa no início dos sintomas. As 24 horas sem febre valem sem remédio para baixar a febre. Depois, a
+      pessoa usa máscara até o 10º dia.
+    fontes:
+      - { ref: MS-NT5-2026, local: "item 2.4, p. 4" }
+
+  - pergunta: Por que a gestante com gripe deve procurar a UBS logo no começo?
+    certa: Porque tem mais risco de complicação e indicação de antiviral.
+    erradas:
+      - Porque precisa tomar a vacina contra a gripe enquanto está com febre.
+      - Porque a gripe na gravidez sempre exige internação.
+      - Porque só ela transmite o vírus para outras pessoas.
+    explicacao: >-
+      Gestantes, crianças com menos de 5 anos, pessoas com 60 anos ou mais e pessoas com doença crônica têm indicação de
+      tratamento com antiviral na síndrome gripal, e o começo cedo traz mais benefício.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, p. 169 a 172" }

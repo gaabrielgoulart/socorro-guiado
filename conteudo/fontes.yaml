@@ -22,7 +22,7 @@ GVS-V1:
   titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 1 (Ministério da Saúde)"
   edicao: 2024
   link: https://prefeitura.sp.gov.br/documents/d/saude/guia-de-vigilancia-em-saude-vol-1-pdf
-  observacao: "Tétano acidental, Quadro 4 (p. 335): conduta com ferimentos e vacina."
+  observacao: "Tétano acidental, Quadro 4 (p. 335): conduta com ferimentos e vacina. Influenza e síndromes gripais (p. 87 a 193), usadas em Doenças comuns. Páginas impressas (PDF menos 1)."
 
 PRC-3-2017:
   sigla: PRC 3/2017
@@ -71,6 +71,13 @@ NT-35-2026:
   titulo: "Nota Técnica Conjunta nº 35/2026 (Ministério da Saúde): soro antirrábico"
   edicao: 2026
   link: https://www.gov.br/saude/pt-br/composicao/svsa/pni/notas-tecnicas/2026/nota-tecnica-conjunta-no-35-2026-cggi-cgici-dpni-cgzha-dedt-svsa-ms-e-cgzha-dedt-svsa-ms
+
+GVS-V2:
+  sigla: GVS v2
+  titulo: "Guia de Vigilância em Saúde, 6ª ed. rev., volume 2 (Ministério da Saúde)"
+  edicao: 2024
+  link: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigilancia/guia-de-vigilancia-em-saude-volume-2-6a-edicao/view
+  observacao: "Dengue, chikungunya e Zika (p. 727 a 781). Páginas impressas (PDF mais 453)."
 
 GVS-V3:
   sigla: GVS v3
@@ -251,6 +258,70 @@ CBMSC-2025:
   edicao: 2025
   link: https://static.ndmais.com.br/2025/04/Bombeiros-de-SC-lancam-cartilha-para-trilhas-seguras.pdf
   observacao: "O link abre a cópia publicada pelo portal ND Mais, que noticiou o lançamento."
+
+# Fontes da seção Doenças comuns, conferidas em 22/12/2026.
+MS-DENGUE-2026:
+  sigla: MS Dengue 2026
+  titulo: "Dengue: manual de enfermagem, 3ª edição (Ministério da Saúde)"
+  edicao: 2026
+  link: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2026/dengue-manual-de-enfermagem.pdf
+  observacao: "Retorno, hidratação oral e orientações ao paciente. O manual traz volumes e doses, que o site não repete."
+
+MS-DENGUE-2024:
+  sigla: MS Dengue 2024
+  titulo: "Relembre as orientações do Ministério da Saúde no combate à dengue (Ministério da Saúde)"
+  edicao: "24/04/2024"
+  link: https://www.gov.br/saude/pt-br/assuntos/noticias/2024/abril/relembre-as-orientacoes-do-ministerio-da-saude-no-combate-a-dengue
+  observacao: "Remédios que devem ser evitados na suspeita de dengue."
+
+SES-DF-DENGUE:
+  sigla: SES-DF Dengue
+  titulo: "Está com sintomas de dengue? Saiba quando procurar uma UBS ou uma UPA (Secretaria de Saúde do Distrito Federal)"
+  edicao: "11/11/2024"
+  link: https://www.saude.df.gov.br/w/est%C3%A1-com-sintomas-de-dengue-saiba-quando-procurar-uma-ubs-ou-uma-upa
+
+SES-DF-DENGUE-CRIANCA:
+  sigla: SES-DF Dengue em crianças
+  titulo: "Dengue em crianças: saiba os sintomas, sinais de alerta e tratamento (Secretaria de Saúde do Distrito Federal)"
+  edicao: "08/02/2024"
+  link: https://www.saude.df.gov.br/w/dengue-em-crian%C3%A7as-saiba-os-sintomas-sinais-de-alerta-e-tratamento
+
+SES-GO-DENGUE:
+  sigla: SES-GO Dengue
+  titulo: "Dengue (Secretaria de Estado da Saúde de Goiás)"
+  edicao: "Atualizado em 23/01/2024"
+  link: https://goias.gov.br/saude/dengue/
+  observacao: "Repouso, roupa, repelente e telas. A página é anterior à vacina contra a dengue no SUS e não foi usada nesse ponto."
+
+SES-DF-GRIPE:
+  sigla: SES-DF Gripe e covid-19
+  titulo: "Gripe ou covid-19? Saiba quando procurar atendimento ao identificar sintomas (Agência Brasília, com informações da Secretaria de Saúde do Distrito Federal)"
+  edicao: "09/06/2026"
+  link: https://agenciabrasilia.df.gov.br/w/gripe-ou-covid-19-saiba-quando-procurar-atendimento-ao-identificar-sintomas
+
+MS-RESFRIADO:
+  sigla: MS Resfriado
+  titulo: "Como se difere resfriado de gripe? (perguntas frequentes do Ministério da Saúde)"
+  edicao: "Atualizado em 30/01/2025"
+  link: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/covid-19/perguntas-frequentes/faq/campanha-de-vacinacao-contra-a-gripe/como-se-difere-resfriado-de
+
+MS-INFLUENZA-2023:
+  sigla: MS Influenza 2023
+  titulo: "Guia de manejo e tratamento de influenza 2023 (Ministério da Saúde)"
+  edicao: 2023
+  link: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/influenza/guia-de-manejo-e-tratamento-de-influenza-2023
+
+MS-NT5-2026:
+  sigla: NT 5/2026
+  titulo: "Nota Técnica nº 5/2026-CGCOVID/DEDT/SVSA/MS (Ministério da Saúde): isolamento na síndrome gripal e na síndrome respiratória aguda grave"
+  edicao: "20/03/2026"
+  link: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2026/nota-tecnica-no-5-2026-cgcovid-dedt-svsa-ms.pdf
+
+MS-NMV-2022:
+  sigla: MS Antiviral covid
+  titulo: "Guia para uso do antiviral nirmatrelvir/ritonavir em pacientes com covid-19, não hospitalizados e de alto risco (Ministério da Saúde)"
+  edicao: 2022
+  link: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/covid-19/publicacoes-tecnicas/guias-e-planos/guia-para-uso-do-antiviral-nirmatrelvir-ritonavir-em-pacientes-com-covid-19-nao-hospitalizados-e-de-alto-risco
 
 # Fontes de Pancada na cabeça e Intoxicação, conferidas em 22/12/2026.
 CIATOX-DF:
