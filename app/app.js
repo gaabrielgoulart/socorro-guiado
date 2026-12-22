@@ -739,8 +739,11 @@
         '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a></div></div>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
-      '<div class="secao"><h2>Para onde ir no SUS</h2>' + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
-      fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
+      // Na cor verde não há para onde ir: a tela só responde se precisa de atendimento, sem a explicação da rede.
+      (cor === 'verde'
+        ? '<div class="secao"><h2>Precisa ir ao serviço de saúde?</h2><p><b>' + esc(f.para_onde || c.para_onde) + '</b></p></div>'
+        : '<div class="secao"><h2>Para onde ir no SUS</h2>' + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
+          fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>') +
       (alerta ? '<div class="secao"><h2>' + esc(alerta.titulo || 'Sinais de alerta nos próximos dias') + '</h2><p>' + esc(alerta.intro || 'Procure a UBS ou a UPA se aparecer:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +
       htmlTetano(s.final.tetano) +

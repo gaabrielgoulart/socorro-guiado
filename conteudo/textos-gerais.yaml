@@ -43,7 +43,7 @@ cores:
     palavra: Cuide em casa
     icone: casa
     significado: Os passos feitos bastam.
-    para_onde: "Casa. Procure a UBS se aparecer um sinal de alerta ou para atualizar a vacina."
+    para_onde: "Não precisa ir ao serviço de saúde agora. Procure só se aparecer um sinal de alerta."
   amarelo:
     palavra: Procure a UBS ou a UPA
     icone: unidade

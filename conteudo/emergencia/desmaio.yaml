@@ -152,7 +152,7 @@ perguntas:
 final:
   verde:
     significado: "A pessoa melhorou e já se sente bem."
-    para_onde: "Casa. Ligue 192 se aparecer um dos sinais abaixo."
+    para_onde: "Não agora. Ligue 192 se aparecer um dos sinais abaixo."
     o_que_fazer:
       - Deixe a pessoa sentada até se sentir bem.
       - Se a tontura voltar, sente ou deite de novo e use as manobras.
