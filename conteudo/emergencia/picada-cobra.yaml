@@ -107,7 +107,7 @@ passos:
   - id: observar
     texto: Fique com a pessoa até o socorro chegar.
     detalhe: "Avise o atendente se ela tiver sangramento na gengiva, pálpebras caindo, visão embaçada, urina escura ou falta de ar."
-    ilustracao: observar.svg
+    ilustracao: cobra-observar.svg
     porque:
       texto: >-
         Esses são sinais de que o veneno está agindo no corpo todo. Sangramento aparece no veneno de jararaca.

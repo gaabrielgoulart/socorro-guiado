@@ -22,6 +22,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [acordar.svg, dor-no-peito.svg, bateu-cabeca.svg]
   sinais:
     - texto: Não acorda, ou não respira normalmente
       fontes:
@@ -61,6 +62,7 @@ passos:
 
   - id: manobra
     texto: Se ela está acordada, peça para cruzar as pernas e apertar os músculos.
+    ilustracao: desmaio-cruzar-pernas.svg
     detalhe: "Aperte coxas, barriga e bumbum. Também vale fechar as mãos com força ou ficar de cócoras."
     pular_no_vermelho: true
     opcional: true
@@ -117,6 +119,7 @@ passos:
 perguntas:
   - id: apagou
     texto: A pessoa chegou a desmaiar (apagar)?
+    ilustracao: [desmaio-pernas.svg, desmaio-sentar.svg]
     opcoes:
       - { texto: "Sim", cor: vermelho, vai_para: fim }
       - { texto: "Não, só ficou tonta", vai_para: melhorou }
@@ -129,6 +132,7 @@ perguntas:
 
   - id: melhorou
     texto: Os sintomas passaram em até 2 minutos e não voltaram?
+    ilustracao: aliviado.svg
     opcoes:
       - { texto: "Sim", vai_para: repete }
       - { texto: "Não", cor: vermelho, vai_para: fim }
@@ -139,6 +143,7 @@ perguntas:
 
   - id: repete
     texto: Isso já aconteceu outras vezes?
+    ilustracao: tontura-calendario.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

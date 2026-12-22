@@ -23,6 +23,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [termo-anafilaxia.svg, termo-choque.svg]
   sinais:
     - texto: Falta de ar, chiado, rouquidão ou dificuldade para engolir
       fontes:
@@ -120,6 +121,7 @@ passos:
 perguntas:
   - id: local
     texto: A picada foi no olho ou dentro da boca?
+    ilustracao: picada-olho-boca.svg
     opcoes:
       - { texto: "No olho (não na pálpebra)", cor: amarelo }
       - { texto: "Dentro da boca ou na garganta", cor: vermelho, vai_para: fim }
@@ -134,6 +136,7 @@ perguntas:
 
   - id: alergia
     texto: A pessoa já teve reação forte a picada antes?
+    ilustracao: termo-anafilaxia.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não ou não sabe", cor: verde }
@@ -146,6 +149,7 @@ perguntas:
 
   - id: inchaco
     texto: O inchaço está muito grande ou passou da articulação mais próxima?
+    ilustracao: picada-inchaco.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

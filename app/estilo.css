@@ -124,6 +124,9 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
   display: block; padding: 16px; border-radius: var(--raio); border: 2px solid var(--linha);
   text-decoration: none; color: var(--tinta); font-weight: 700; background: #fff;
 }
+.lista-perg a { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; }
+.lista-perg a img { flex: none; width: 84px; height: 63px; object-fit: contain; border-radius: 8px; background: var(--fundo2); }
+.lista-perg a b { flex: 1; min-width: 0; }
 .lista-perg span { color: var(--tinta2); background: var(--fundo2); font-weight: 400; }
 .lista-perg small { display: block; font-weight: 400; font-size: 14px; }
 
@@ -275,6 +278,11 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .borda-vermelho h2 { border-color: var(--vermelho); }
 .glossario dt { font-weight: 800; font-size: 20px; margin-top: 16px; }
 .glossario dd { margin: 4px 0 0; }
+.ilus-menor { max-height: 24vh; background: #fff; }
+/* Na checagem inicial a imagem é baixa, para a lista de sinais de perigo aparecer sem rolar. */
+.ilus-sinais { max-height: 14vh; background: #fff; }
+.ilus-fila { display: flex; gap: 6px; margin-bottom: 16px; }
+.ilus-fila .ilus { flex: 1 1 0; min-width: 0; width: auto; margin-bottom: 0; }
 .ilus-termo { max-width: 280px; margin: 6px 0 8px; }
 @media (min-width: 560px) { .atalhos { grid-template-columns: repeat(3, 1fr); } }
 @media print {

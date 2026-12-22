@@ -90,6 +90,15 @@
       (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '');
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
   }
+  // Ilustração da tela. Aceita um arquivo ou uma lista (sinais ou respostas lado a lado).
+  function htmlIlus(nome, classe) {
+    var nomes = [].concat(nome || []);
+    if (!nomes.length) return '';
+    var imgs = nomes.map(function (n) {
+      return '<img class="ilus' + (classe ? ' ' + classe : '') + '" src="ilustracoes/' + esc(n) + '" alt="" onerror="this.remove()">';
+    }).join('');
+    return nomes.length > 1 ? '<div class="ilus-fila">' + imgs + '</div>' : imgs;
+  }
   function fecharPorque() {
     if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
   }
@@ -276,7 +285,7 @@
     return '<div class="cartao breve" aria-disabled="true">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span><small>Em breve</small></div>';
   }
   function itemDiaADia(s) {
-    if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + esc(s.nome) + '</a></li>';
+    if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + (s.ilustracao ? '<img src="ilustracoes/' + esc(s.ilustracao) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(s.nome) + '</b></a></li>';
     return '<li><span>' + esc(s.nome) + '<small>Em breve</small></span></li>';
   }
   function semAcento(t) {
@@ -524,6 +533,7 @@
     }).join('');
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
+      htmlIlus(q.ilustracao, 'ilus-menor') +
       '<h1 class="frase">' + esc(q.pergunta) + '</h1>' +
       '<div class="opcoes">' + botoes + '</div>' +
       (q.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que esta pergunta?</button>' : '')
@@ -536,7 +546,7 @@
     guia.porqueAtual = { texto: g.porque && g.porque.texto, fontes: (g.porque && g.porque.fontes) || [].concat.apply([], g.sinais.map(function (x) { return x.fontes || []; })) };
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
-      (g.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(g.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
+      htmlIlus(g.ilustracao, 'ilus-sinais') +
       '<h1 class="frase">' + esc(g.pergunta) + '</h1>' +
       '<ul class="sinais">' + sinais + '</ul>' +
       (s.nao_e_este_caminho ? '<p class="detalhe">' + esc(s.nao_e_este_caminho) + '</p>' : '') +
@@ -559,7 +569,7 @@
       '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a>' +
       '<p class="detalhe" style="text-align:center">Se o celular não abrir a ligação, disque 192.</p>' +
       '<a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' +
-      '<div class="secao"><h2>O que dizer ao atendente</h2><ul>' + l.o_que_dizer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="secao"><h2>O que dizer ao atendente</h2>' + htmlIlus(l.ilustracao, 'ilus-menor') + '<ul>' + l.o_que_dizer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p>' + esc(l.continuar) + '</p></div>' +
       (guia.porqueAtual ? '<button type="button" class="btn-link" data-acao="porque">Por que ligar?</button>' : '') +
       rodape('<button type="button" class="btn btn-pri" data-acao="continuar-passos">Continuar os passos</button>')
@@ -599,7 +609,7 @@
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + (pos >= 0 ? ' · Passo ' + (pos + 1) + ' de ' + n : '') + '</p>' +
       '<div class="barra" aria-hidden="true"><i style="width:' + (pos >= 0 ? Math.round((pos + 1) / n * 100) : 100) + '%"></i></div>' +
-      (p.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(p.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
+      htmlIlus(p.ilustracao) +
       '<h1 class="frase">' + esc(p.texto) + '</h1>' +
       (p.detalhe ? '<p class="detalhe">' + esc(p.detalhe) + '</p>' : '') +
       cronoHtml + metroHtml +
@@ -637,6 +647,7 @@
     }).join('');
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + ' · Para saber onde procurar ajuda</p>' +
+      htmlIlus(q.ilustracao, 'ilus-menor') +
       '<h1 class="frase">' + esc(q.texto) + '</h1>' +
       (q.ajuda ? '<p class="detalhe">' + esc(q.ajuda) + '</p>' : '') +
       '<div class="opcoes">' + botoes + '</div>' +
@@ -723,7 +734,7 @@
       (cor === 'amarelo' ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h+ou+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'Achar UBS ou UPA perto (precisa de internet)</a>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
-      '<div class="secao"><h2>Para onde ir no SUS</h2><p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
+      '<div class="secao"><h2>Para onde ir no SUS</h2>' + htmlIlus(c.ilustracao, 'ilus-menor') + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
       fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
       (alerta ? '<div class="secao"><h2>' + esc(alerta.titulo || 'Sinais de alerta nos próximos dias') + '</h2><p>' + esc(alerta.intro || 'Procure a UBS ou a UPA se aparecer:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +

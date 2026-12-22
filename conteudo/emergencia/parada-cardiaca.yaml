@@ -37,6 +37,7 @@ motivo_padrao: "Parada cardíaca, ou pessoa desmaiada que não acorda, sempre pr
 
 publico:
   pergunta: Quem precisa de ajuda?
+  ilustracao: idades.svg
   opcoes:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
@@ -69,6 +70,7 @@ passos:
     por_publico:
       bebe:
         texto: Chame alto e toque na sola do pé.
+        ilustracao: rcp-bebe-chamar.svg
         detalhe: "Se o bebê chorar ou se mexer, não é parada cardíaca: fique com ele e ligue 192 se estiver mal."
     porque:
       texto: >-
@@ -83,6 +85,9 @@ passos:
     texto: Olhe o peito. A pessoa respira normalmente?
     detalhe: "Olhe por até 10 segundos. Respiração rara, ruidosa ou só em suspiros (gasping) não é normal."
     ilustracao: rcp-respira.svg
+    por_publico:
+      bebe:
+        ilustracao: rcp-bebe-respira.svg
     botao: "Não respira normalmente"
     desvio:
       texto: "Respira normalmente"
@@ -117,6 +122,7 @@ passos:
     por_publico:
       bebe:
         texto: Deite o bebê de costas em superfície firme.
+        ilustracao: rcp-bebe-posicionar.svg
         detalhe: "Pode ser o chão ou uma mesa. Fique de frente para o peito dele."
     porque:
       texto: >-
@@ -133,6 +139,7 @@ passos:
     ilustracao: rcp-maos.svg
     por_publico:
       crianca:
+        ilustracao: rcp-crianca.svg
         detalhe: "Base de uma mão no meio do peito, sobre o osso do meio (esterno). Se precisar de mais força, ponha a outra mão por cima, como no adulto."
       bebe:
         texto: Ponha a base de uma mão no meio do peito do bebê.
@@ -155,6 +162,7 @@ passos:
     metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: false, aviso: "Se souber dar sopros, use o modo de 30 compressões e 2 sopros. Se não souber, faça só compressões." }
     por_publico:
       crianca:
+        ilustracao: rcp-crianca.svg
         detalhe: "Afunde cerca de 5 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
         metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Criança precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
       bebe:
@@ -180,6 +188,7 @@ passos:
     texto_pular: "Não sei ou não posso, pular"
     por_publico:
       bebe:
+        ilustracao: rcp-bebe-sopros.svg
         detalhe: "Incline a cabeça só um pouco e levante o queixo. Sopre de leve por 1 segundo, só até o peito subir. Volte logo às compressões."
     porque:
       texto: >-
@@ -199,8 +208,10 @@ passos:
     texto_pular: "Não tem DEA, pular"
     por_publico:
       crianca:
+        ilustracao: rcp-crianca-dea.svg
         detalhe: "Use as pás infantis, se houver. Se não houver, use as de adulto, sem deixar uma encostar na outra. Ninguém toca na criança durante o choque. Depois, volte logo às compressões."
       bebe:
+        ilustracao: rcp-bebe-dea.svg
         detalhe: "Use as pás infantis, se houver. Se não houver, use as de adulto, sem deixar uma encostar na outra (uma pode ir nas costas). Ninguém toca no bebê durante o choque. Depois, volte logo às compressões."
     porque:
       texto: >-
@@ -216,6 +227,11 @@ passos:
     texto: Não pare até a equipe chegar ou a pessoa acordar.
     detalhe: "Se houver mais alguém, troquem quem comprime a cada 2 minutos. O som avisa. Se ela se mexer ou respirar normalmente, pare e deite de lado."
     ilustracao: rcp-comprimir.svg
+    por_publico:
+      crianca:
+        ilustracao: rcp-crianca.svg
+      bebe:
+        ilustracao: rcp-maos-bebe.svg
     desvio:
       texto: "Ela voltou a respirar normalmente"
       vai_para: lateral
