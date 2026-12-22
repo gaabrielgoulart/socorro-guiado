@@ -163,11 +163,11 @@ passos:
 
 perguntas:
   - id: outros
-    texto: Nenhum sinal do teste. A pessoa tem outra queixa nova que não melhora?
-    ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento."
+    texto: O teste não mostrou sinal de AVC. A pessoa está sentindo outra coisa diferente do normal?
+    ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento que começou hoje e não passa."
     opcoes:
-      - { texto: "Sim", cor: amarelo }
-      - { texto: "Não", cor: verde }
+      - { texto: "Sim, está sentindo algo diferente", cor: amarelo }
+      - { texto: "Não, está se sentindo bem", cor: verde }
     porque:
       texto: >-
         O teste tem alta capacidade de achar o AVC, mas não descarta tudo. Se houver outra queixa nova, a
