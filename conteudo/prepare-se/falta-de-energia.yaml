@@ -1,0 +1,81 @@
+# Prepare-se: falta de energia prolongada.
+# Fontes conferidas em 22/12/2026:
+#   SVS-ENCHENTES, seção 6, e MS-ALIMENTOS-2017 (geladeira 4 horas, freezer 24 horas, acima de 5 °C por mais de 2 horas)
+#   SAMU-MS BTox 5, CBMDF p. 179, CONASS-CO-2024 e POA-2026 (monóxido de carbono)
+#   SES-RS-2026 (insulina e outros remédios de geladeira), ARSESP (aparelhos vitais), DC-COMO-AGIR (vela, fio caído)
+# Sem dose de medicamento: só conservação.
+
+id: falta-de-energia
+titulo: Falta de energia por muito tempo
+secao: desastres
+ilustracao: falta-de-energia.svg
+ilustracao_alt: Família no escuro em volta de uma mesa, usando uma lanterna
+ligar: ["193", "192"]
+recomendacoes_gerais: false
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    Temporal e vendaval podem deixar a casa sem luz por horas ou dias. Os maiores riscos são fumaça de gerador ou
+    churrasqueira dentro de casa, incêndio por vela, comida estragada e aparelho de saúde sem bateria.
+  fontes:
+    - { ref: DC-COMO-AGIR, local: "Vendavais, p. 4" }
+    - { ref: POA-2026, local: "p. 4" }
+
+secoes:
+  - momento: durante
+    titulo: Faça agora
+    itens:
+      - Use lanterna. Não use vela nem lamparina, pelo risco de incêndio.
+      - Nunca ligue gerador nem acenda churrasqueira ou braseiro dentro de casa, na garagem ou em lugar fechado.
+      - Não chegue perto de fio caído. Avise os Bombeiros (193) ou a Defesa Civil (199).
+      - Se alguém depende de aparelho elétrico para viver, como respirador ou concentrador de oxigênio, confira quanto tempo dura a bateria. Se ela estiver acabando ou a pessoa piorar, ligue 192.
+    fontes:
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 2; Vendavais, p. 3" }
+      - { ref: POA-2026, local: "p. 4" }
+      - { ref: ARSESP, local: "dicas para falta de energia" }
+  - momento: durante
+    titulo: Gás que não se vê nem se cheira
+    itens:
+      - Gerador, motor ligado, churrasqueira e aquecedor soltam monóxido de carbono, um gás sem cor e sem cheiro que pode matar em minutos.
+      - "Suspeite se alguém tiver dor de cabeça, tontura, enjoo, vômito, fraqueza, confusão ou desmaio perto de uma dessas fontes."
+      - Saia com todos para um lugar aberto. Se não der para sair, abra portas e janelas e desligue a fonte.
+      - Ligue 192. Se alguém ficou lá dentro, não volte. Ligue 193.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox 5" }
+      - { ref: CBMDF, local: "seção 14.4, p. 179" }
+      - { ref: CONASS-CO-2024, local: "sintomas e conduta" }
+      - { ref: POA-2026, local: "p. 4" }
+  - momento: recomendacoes
+    titulo: Comida da geladeira
+    itens:
+      - Deixe a geladeira e o freezer fechados. Fechada, a geladeira segura o frio por até 4 horas. O freezer, por cerca de 24 horas.
+      - Jogue fora carne, frango, peixe, leite, ovos e sobras que ficaram mais de 2 horas acima de 5 °C. Cozinhar bem não resolve.
+      - Não congele de novo o que já descongelou.
+      - Na dúvida, jogue fora. Não prove para testar.
+    fontes:
+      - { ref: SVS-ENCHENTES, local: "seção 6" }
+      - { ref: MS-ALIMENTOS-2017, local: "Como proteger os alimentos na falta de energia elétrica" }
+  - momento: recomendacoes
+    titulo: Insulina e outros remédios de geladeira
+    itens:
+      - Coloque em bolsa ou caixa térmica com gelo, sem encostar o remédio no gelo.
+      - Sem caixa térmica, deixe na geladeira fechada.
+      - A insulina humana (NPH ou Regular) já aberta pode ficar fora da geladeira por até 30 dias, longe do sol e do calor. Para outros remédios, veja a bula.
+      - Insulina que congelou não serve mais.
+      - Se a luz demorar a voltar, procure a UBS. Ela pode orientar e ajudar a guardar o remédio.
+    fontes:
+      - { ref: SES-RS-2026, local: "notícia de 23/07/2026" }
+  - momento: antes
+    itens:
+      - Tenha lanterna com pilhas extras e carregador portátil. Se houver aviso de temporal, carregue os celulares.
+      - Se alguém da casa usa aparelho vital, peça à companhia de energia o cadastro de cliente que depende do aparelho. É preciso relatório médico.
+      - O cadastro dá direito a aviso antes de desligamento programado e prioridade na volta da luz, mas não impede que ela falte. Tenha bateria reserva.
+    fontes:
+      - { ref: POA-2026, local: "p. 4" }
+      - { ref: ARSESP, local: "cadastro e dicas para falta de energia" }
+
+ver_tambem: [choque-eletrico, queimadura-termica, hipoglicemia, desmaio]

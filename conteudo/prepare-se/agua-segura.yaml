@@ -1,0 +1,71 @@
+# Prepare-se: água segura quando falta abastecimento.
+# Fontes conferidas em 22/12/2026:
+#   GVS-V1, Cólera, p. 384 e 385 (coar, decantar, duas gotas por litro, 30 minutos, recipiente com tampa)
+#   MS-ENCHENTES (ferver 5 minutos, água sanitária de 2,0% a 2,5% sem outros produtos, cheiro ou cor diferente)
+#   SVS-ENCHENTES, seção 1 (ferver é a primeira opção; hipoclorito quando não dá para ferver)
+#   DC-COMO-AGIR, Inundações, p. 4 (não usar poço ou mina depois da inundação)
+# As duas gotas por litro são tratamento de água, não dose de medicamento.
+
+id: agua-segura
+titulo: Água segura para beber
+secao: desastres
+ilustracao: agua-segura.svg
+ilustracao_alt: Pessoa coando a água com um pano limpo em uma panela, ao lado de outra panela no fogo e de uma garrafa com tampa
+recomendacoes_gerais: false
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    Quando falta água tratada, a água de outra origem pode ter micróbios que causam diarreia e outras doenças.
+    Trate a água antes de beber ou de usar na comida.
+  fontes:
+    - { ref: GVS-V1, local: "Cólera, prevenção e controle, p. 384 e 385" }
+
+secoes:
+  - momento: recomendacoes
+    titulo: "1. Coe a água"
+    itens:
+      - Passe a água por filtro doméstico, coador de papel ou pano limpo.
+      - Se não puder coar, deixe a água parada em uma vasilha limpa até a sujeira descer. Depois use só a água de cima.
+    fontes:
+      - { ref: GVS-V1, local: "Tratamento da água no domicílio, p. 385" }
+  - momento: recomendacoes
+    titulo: "2. Ferva por 5 minutos"
+    itens:
+      - Conte 5 minutos depois que a água começar a ferver.
+      - Espere esfriar e agite a água antes de beber.
+    fontes:
+      - { ref: MS-ENCHENTES, local: "opção Filtrar e ferver" }
+      - { ref: SVS-ENCHENTES, local: "seção 1" }
+  - momento: recomendacoes
+    titulo: Se não puder ferver, use hipoclorito
+    itens:
+      - Pingue 2 gotas de hipoclorito de sódio a 2,5% para cada litro de água já coada.
+      - Misture e espere 30 minutos antes de beber.
+      - Pode ser água sanitária com 2,0% a 2,5% de cloro ativo, desde que não tenha alvejante, perfume nem outro produto. Leia o rótulo.
+      - O Ministério da Saúde distribui hipoclorito a quem não recebe água tratada. Pergunte na UBS.
+    fontes:
+      - { ref: GVS-V1, local: "Tratamento da água no domicílio, p. 385" }
+      - { ref: MS-ENCHENTES, local: "opção Filtrar e desinfetar" }
+  - momento: recomendacoes
+    titulo: Guarde bem a água tratada
+    itens:
+      - Use recipiente limpo, com tampa e, de preferência, de boca estreita.
+      - Não mergulhe caneca nem concha para tirar a água. Vire o recipiente.
+    fontes:
+      - { ref: GVS-V1, local: "Tratamento da água no domicílio, p. 385" }
+  - momento: recomendacoes
+    titulo: Água que não serve
+    itens:
+      - Não beba nem tome banho com água de rio, riacho ou poço contaminado.
+      - Depois de uma inundação, não use água de poço nem de mina.
+      - Se a água da torneira estiver com cheiro ou cor diferente, avise a Secretaria de Saúde da sua cidade.
+    fontes:
+      - { ref: GVS-V1, local: "Cólera, prevenção e controle, p. 384" }
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 4" }
+      - { ref: MS-ENCHENTES, local: "cuidados com a água" }
+
+ver_tambem: [quando-procurar]

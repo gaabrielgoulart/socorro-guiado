@@ -1,0 +1,84 @@
+# Prepare-se: kit de emergência da casa.
+# Fontes conferidas em 22/12/2026 nas páginas oficiais:
+#   DC-PR-KIT (lista de itens e 2 litros de água por pessoa por dia), DC-PR-2024 (mochila pronta, lugar de fácil acesso),
+#   DC-MACEIO-2026 (72 horas, 6 litros por pessoa, contatos em embalagem impermeável), DC-COMO-AGIR (lanterna, sem vela),
+#   AHA-PS-2024, e524, Tabela 2 (primeiros socorros). Pomada e aspirina da tabela ficaram de fora: o site não indica remédio.
+# Divergência registrada: a Defesa Civil do Paraná inclui fósforos e velas no kit. A cartilha federal diz para não usar
+# vela nem lamparina, pelo risco de incêndio. O site segue a cartilha federal e indica só lanterna.
+
+id: kit-emergencia
+titulo: Kit de emergência da casa
+secao: desastres
+ilustracao: kit-emergencia.svg
+ilustracao_alt: Mochila aberta ao lado de garrafas de água, latas, lanterna, rádio a pilha, apito, cobertor, bolsa de primeiros socorros e documentos em plástico
+recomendacoes_gerais: false
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    É uma mochila com o básico para a família passar até 3 dias (72 horas) sem ajuda ou fora de casa. Montar o kit é
+    prevenção. Não quer dizer que um desastre está para acontecer.
+  fontes:
+    - { ref: DC-MACEIO-2026, local: "O que deve ter no kit de emergência" }
+    - { ref: MIDR-KIT-2026, local: "nota oficial de 07/11/2026" }
+
+secoes:
+  - momento: recomendacoes
+    titulo: Água e comida
+    itens:
+      - "Água potável: 2 litros por pessoa por dia. Para 3 dias, são 6 litros por pessoa."
+      - Comida que não estraga e não precisa cozinhar, como enlatados, biscoitos, barras de cereal e frutas secas.
+      - Abridor de latas manual, copos, pratos e talheres de plástico.
+    fontes:
+      - { ref: DC-PR-KIT, local: "lista de itens" }
+      - { ref: DC-MACEIO-2026, local: "O que deve ter no kit de emergência" }
+  - momento: recomendacoes
+    titulo: Saúde e higiene
+    itens:
+      - Remédios que a família já usa, com a cópia das receitas.
+      - "Primeiros socorros: luvas descartáveis, gaze, atadura, esparadrapo, curativo adesivo, soro fisiológico, tesoura e pinça."
+      - Sabonete, escova e pasta de dentes e papel toalha.
+      - Óculos de grau reserva, para quem usa.
+    fontes:
+      - { ref: DC-PR-KIT, local: "lista de itens" }
+      - { ref: AHA-PS-2024, local: "e524, Tabela 2" }
+  - momento: recomendacoes
+    titulo: Luz, informação e pedido de ajuda
+    itens:
+      - Lanterna e pilhas extras. Não use vela nem lamparina, pelo risco de incêndio.
+      - Rádio a pilha, com as pilhas guardadas fora do aparelho.
+      - Carregador portátil para o celular.
+      - Apito, para chamar ajuda.
+    fontes:
+      - { ref: DC-PR-2024, local: "itens sugeridos para o kit" }
+      - { ref: DC-COMO-AGIR, local: "Inundações, p. 2" }
+  - momento: recomendacoes
+    titulo: Documentos, roupas e dinheiro
+    itens:
+      - Cópias dos documentos e a lista de contatos de emergência, em embalagem que não molha. Deixe os originais fáceis de pegar.
+      - Algum dinheiro em espécie.
+      - Uma troca de roupa, capa de chuva e um cobertor leve por pessoa.
+      - Chaves reservas da casa e do carro.
+    fontes:
+      - { ref: DC-PR-2024, local: "itens fundamentais e itens sugeridos para o kit" }
+      - { ref: DC-MACEIO-2026, local: "O que deve ter no kit de emergência" }
+  - momento: recomendacoes
+    titulo: Para quem precisa de mais cuidado
+    itens:
+      - "Bebês: fraldas e o que eles usam todo dia."
+      - "Idosos e pessoas com deficiência: os itens de que cada um precisa, como pilhas para o aparelho auditivo."
+      - "Animais de estimação: ração."
+    fontes:
+      - { ref: DC-PR-2024, local: "itens fundamentais para o kit" }
+      - { ref: PLANO-FAMILIA-2013, local: "p. 46" }
+  - momento: recomendacoes
+    titulo: Onde guardar
+    itens:
+      - Use uma mochila e deixe em um lugar fácil de pegar, que todos da casa conheçam.
+    fontes:
+      - { ref: DC-PR-2024, local: "kit de emergência pessoal pronto" }
+
+ver_tambem: [quando-procurar]

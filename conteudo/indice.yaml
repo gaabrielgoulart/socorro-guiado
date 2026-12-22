@@ -47,7 +47,7 @@ dia_a_dia:
   - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, ilustracao: dia-quando-procurar.svg, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
   - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, ilustracao: dia-depois-da-mordida.svg, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
 
-# Seção Desastres e clima (cartilhas "Como agir?" da Defesa Civil). "grupo" usa as chaves de textos-gerais.yaml > desastres > grupos.
+# Seção Desastres e clima (cartilhas "Como agir?" da Defesa Civil e, no grupo "preparo", as páginas Prepare-se). "grupo" usa as chaves de textos-gerais.yaml > desastres > grupos.
 desastres:
   - { id: alagamento, grupo: agua, nome: Alagamento, icone: alagamento, arquivo: desastres/alagamento.yaml, busca: "rua alagada água chuva carro boiando bueiro" }
   - { id: chuvas-intensas, grupo: agua, nome: Chuva forte, icone: chuva, arquivo: desastres/chuvas-intensas.yaml, busca: "temporal tempestade chuvarada chuvas intensas raio" }
@@ -61,3 +61,9 @@ desastres:
   - { id: incendio-florestal, grupo: seco, nome: Incêndio no mato ou floresta, icone: incendio, arquivo: desastres/incendio-florestal.yaml, busca: "queimada fogo cerrado mato fumaça incêndio florestal" }
   - { id: deslizamento, grupo: terreno, nome: Deslizamento de terra, icone: deslizamento, arquivo: desastres/deslizamento.yaml, busca: "barranco morro encosta desabamento terra rachadura" }
   - { id: barragem, grupo: terreno, nome: Rompimento de barragem, icone: barragem, arquivo: desastres/barragem.yaml, busca: "barragem rompeu represa lama sirene" }
+  # Grupo Prepare-se: o que deixar pronto antes de precisar. Os arquivos ficam em conteudo/prepare-se/.
+  - { id: kit-emergencia, grupo: preparo, nome: Kit de emergência da casa, icone: mochila, arquivo: prepare-se/kit-emergencia.yaml, busca: "mochila de emergência 72 horas sobrevivência preparação lanterna rádio pilhas documentos o que ter em casa" }
+  - { id: agua-segura, grupo: preparo, nome: Água segura para beber, icone: copo, arquivo: prepare-se/agua-segura.yaml, busca: "falta de água potável ferver filtrar cloro hipoclorito água sanitária tratar água suja caixa d'água poço" }
+  - { id: falta-de-energia, grupo: preparo, nome: Falta de energia, icone: lampada, arquivo: prepare-se/falta-de-energia.yaml, busca: "apagão sem luz acabou a luz gerador geladeira insulina monóxido de carbono vela comida estragada oxigênio em casa" }
+  - { id: plano-familia, grupo: preparo, nome: Plano da família, icone: familia, arquivo: prepare-se/plano-familia.yaml, busca: "ponto de encontro contatos telefones de emergência documentos combinar rota de fuga alerta sms 40199" }
+  - { id: perdido-na-mata, grupo: preparo, nome: Perdido na mata, icone: arvore, arquivo: prepare-se/perdido-na-mata.yaml, busca: "me perdi na trilha perdida floresta cerrado cachoeira resgate caminhada acampamento mato desaparecido frio hipotermia" }

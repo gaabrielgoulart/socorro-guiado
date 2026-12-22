@@ -167,7 +167,7 @@ Quando a checagem inicial dá vermelho, o modo guiado mostra a tela "Ligue 192",
 
 ## Seção Desastres e clima
 
-Usa as cartilhas "Como agir?" da Defesa Civil (sigla `DC-COMO-AGIR` em `fontes.yaml`). Cada arquivo fica em `conteudo/desastres/<id>.yaml` e aparece em `indice.yaml`, na lista `desastres`, com um `grupo` (`agua`, `vento`, `seco` ou `terreno`, nomes em `textos-gerais.yaml`).
+Usa as cartilhas "Como agir?" da Defesa Civil (sigla `DC-COMO-AGIR` em `fontes.yaml`). Cada arquivo fica em `conteudo/desastres/<id>.yaml` e aparece em `indice.yaml`, na lista `desastres`, com um `grupo` (`agua`, `vento`, `seco`, `terreno` ou `preparo`, nomes em `textos-gerais.yaml`). As páginas do grupo `preparo` (Prepare-se) ficam em `conteudo/prepare-se/<id>.yaml` e usam outras fontes oficiais, porque as cartilhas não detalham esses temas.
 
 | Campo | O que é |
 | --- | --- |
@@ -176,6 +176,8 @@ Usa as cartilhas "Como agir?" da Defesa Civil (sigla `DC-COMO-AGIR` em `fontes.y
 | `secoes` | Lista com `momento` (`durante`, `depois`, `antes`, `prevencao` ou `recomendacoes`), `itens` e `fontes`. `titulo` é opcional e troca o título padrão do momento. `texto_final` mostra uma frase em destaque depois da lista |
 | `termos` | Opcional, igual ao dos Cuidados do dia a dia |
 | `limpeza` e `leptospirose` | `true` mostra os blocos de limpeza da casa e de leptospirose de `textos-gerais.yaml` (GVS v3) |
+| `ligar` | Opcional. Números dos botões do topo, na ordem (`["193", "192"]`). Sem o campo, aparecem 199 e 193 |
+| `recomendacoes_gerais` | `false` esconde o bloco "Em qualquer desastre", que só vale para as cartilhas |
 | `ver_tambem` | Ids de outras situações do site, mostrados em "Se alguém se ferir" |
 
 A tela mostra primeiro o que fazer durante, depois o que fazer quando passar, e só então como se preparar e prevenir.
