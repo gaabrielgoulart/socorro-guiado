@@ -174,8 +174,10 @@ perguntas:
 
 final:
   verde:
+    palavra: Sem sinal de AVC agora
+    significado: "Não precisa ir ao serviço de saúde por causa disso agora."
+    para_onde: "Nenhum lugar agora. Se aparecer um sinal do teste, ligue 192 na hora."
     o_que_fazer:
-      - Nenhum sinal de AVC agora.
       - "Se aparecer de repente rosto torto, braço fraco, fala estranha, perda de equilíbrio ou de visão, ligue 192 na hora."
       - Guarde este teste no celular para repetir se precisar.
     fontes:
@@ -197,6 +199,7 @@ final:
       - { ref: AHA-PS-2024, local: "e534, rec. 1 e texto de apoio 1", classe: "1" }
       - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
   sinais_de_alerta:
+    titulo: Quando ligar 192
     intro: "Ligue 192 na hora se aparecer, de repente:"
     itens:
       - Rosto torto, braço ou perna fraca ou dormente de um lado

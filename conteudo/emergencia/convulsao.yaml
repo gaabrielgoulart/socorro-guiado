@@ -148,6 +148,8 @@ perguntas:
 
 final:
   verde:
+    significado: "A pessoa voltou ao normal."
+    para_onde: "Casa. Conte a crise ao médico que acompanha a pessoa."
     o_que_fazer:
       - Deixe a pessoa descansar num lugar seguro.
       - Conte ao médico que acompanha a pessoa quanto tempo durou a crise.
@@ -171,6 +173,7 @@ final:
     fontes:
       - { ref: AHA-PS-2024, local: "e539, recs. 1 e 2, e e540, rec. 6", classe: "1" }
   sinais_de_alerta:
+    titulo: Quando ligar 192
     intro: "Ligue 192 se aparecer:"
     itens:
       - Nova crise

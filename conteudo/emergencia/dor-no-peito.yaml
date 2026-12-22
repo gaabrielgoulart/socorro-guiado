@@ -135,6 +135,9 @@ perguntas:
 
 final:
   verde:
+    palavra: Sem sinal de emergência agora
+    significado: "Não precisa ir ao serviço de saúde por causa disso agora."
+    para_onde: "Nenhum lugar agora. Se aparecer dor ou aperto no peito, ligue 192."
     o_que_fazer:
       - "Se aparecer dor, aperto ou peso no peito, ou falta de ar, suor frio e enjoo juntos, ligue 192."
       - Não espere a dor ficar forte para pedir ajuda.
@@ -158,6 +161,7 @@ final:
       - { ref: AHA-PS-2024, local: "e537, recs. 1 a 3", classe: "1 e 2b" }
       - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
   sinais_de_alerta:
+    titulo: Quando ligar 192
     intro: "Ligue 192 se aparecer:"
     itens:
       - Dor, aperto ou peso no peito que volta ou não passa
