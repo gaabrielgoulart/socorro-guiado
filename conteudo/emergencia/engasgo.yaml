@@ -134,9 +134,11 @@ passos:
       gravida:
         texto: Dê 5 compressões no peito.
         detalhe: "Fique atrás, passe os braços por baixo das axilas e ponha a mão fechada no meio do peito, sobre o osso do meio (esterno). A outra mão por cima. Puxe para trás, com força."
+        ilustracao: engasgo-peito.svg
       obesa:
         texto: Dê 5 compressões no peito.
         detalhe: "Fique atrás, passe os braços por baixo das axilas e ponha a mão fechada no meio do peito, sobre o osso do meio (esterno). A outra mão por cima. Puxe para trás, com força."
+        ilustracao: engasgo-obeso.svg
     porque:
       texto: >-
         A compressão empurra o ar dos pulmões para cima e ajuda a expulsar o objeto. Em grávida no fim da

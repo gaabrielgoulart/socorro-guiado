@@ -131,6 +131,7 @@ passos:
         detalhe: "Pode ser o chão ou uma mesa. Fique de frente para o peito dele."
       gravida:
         detalhe: "Ajoelhe ao lado do peito. Se houver outra pessoa, peça que empurre a barriga com as duas mãos para o lado esquerdo da grávida durante toda a RCP."
+        ilustracao: rcp-gravida.svg
         porque:
           texto: >-
             Deitada de costas, o útero grande aperta as veias da barriga e diminui o sangue que volta ao coração.
@@ -195,6 +196,7 @@ passos:
         metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Bebê precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
       gravida:
         detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Se houver ajuda, a outra pessoa segue empurrando a barriga para a esquerda."
+        ilustracao: rcp-gravida.svg
       obesa:
         detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Pode ser preciso fazer mais força que o normal."
         porque:
