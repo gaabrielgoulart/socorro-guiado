@@ -149,7 +149,7 @@ perguntas:
 final:
   verde:
     significado: "A pessoa voltou ao normal."
-    para_onde: "Casa. Conte a crise ao médico que acompanha a pessoa."
+    para_onde: "Não agora. Conte a crise ao médico que acompanha a pessoa."
     o_que_fazer:
       - Deixe a pessoa descansar num lugar seguro.
       - Conte ao médico que acompanha a pessoa quanto tempo durou a crise.

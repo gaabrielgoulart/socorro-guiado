@@ -133,6 +133,7 @@ perguntas:
 
 final:
   verde:
+    para_onde: "Só se a vacina contra tétano estiver atrasada (veja abaixo) ou se aparecer um sinal de alerta."
     o_que_fazer:
       - Mantenha o curativo limpo.
       - Troque se molhar ou sujar.

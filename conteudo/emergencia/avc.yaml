@@ -176,7 +176,7 @@ final:
   verde:
     palavra: Sem sinal de AVC agora
     significado: "Não precisa ir ao serviço de saúde por causa disso agora."
-    para_onde: "Nenhum lugar agora. Se aparecer um sinal do teste, ligue 192 na hora."
+    para_onde: "Não agora. Se aparecer um sinal do teste, ligue 192 na hora."
     o_que_fazer:
       - "Se aparecer de repente rosto torto, braço fraco, fala estranha, perda de equilíbrio ou de visão, ligue 192 na hora."
       - Guarde este teste no celular para repetir se precisar.

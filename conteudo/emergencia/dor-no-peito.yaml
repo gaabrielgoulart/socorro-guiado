@@ -137,7 +137,7 @@ final:
   verde:
     palavra: Sem sinal de emergência agora
     significado: "Não precisa ir ao serviço de saúde por causa disso agora."
-    para_onde: "Nenhum lugar agora. Se aparecer dor ou aperto no peito, ligue 192."
+    para_onde: "Não agora. Se aparecer dor ou aperto no peito, ligue 192."
     o_que_fazer:
       - "Se aparecer dor, aperto ou peso no peito, ou falta de ar, suor frio e enjoo juntos, ligue 192."
       - Não espere a dor ficar forte para pedir ajuda.

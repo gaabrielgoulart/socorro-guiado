@@ -122,6 +122,9 @@ perguntas:
 
 final:
   verde:
+    palavra: Cuide da ferida e vá à UBS hoje
+    significado: "A ferida é simples, mas a vacina contra raiva precisa ser avaliada."
+    para_onde: "Sim, à UBS hoje, para avaliar a vacina contra raiva e tétano."
     o_que_fazer:
       - Procure a UBS hoje para avaliar vacina contra raiva e tétano.
     fontes:

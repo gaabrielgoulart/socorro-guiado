@@ -165,6 +165,7 @@ perguntas:
 
 final:
   verde:
+    para_onde: "Só se a vacina contra tétano estiver atrasada (veja abaixo) ou se aparecer um sinal de alerta."
     o_que_fazer:
       - Lave a ferida com água corrente quando o sangramento parar.
       - Cubra com curativo limpo.

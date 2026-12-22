@@ -189,6 +189,7 @@ perguntas:
 
 final:
   verde:
+    para_onde: "Só se a vacina contra tétano estiver atrasada (veja abaixo) ou se aparecer um sinal de alerta."
     o_que_fazer:
       - Mantenha a queimadura limpa e coberta, sem apertar.
       - Não estoure as bolhas e não passe produtos caseiros.
