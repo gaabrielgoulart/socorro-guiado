@@ -47,6 +47,7 @@
   }
   function mostrar(html) {
     tela.innerHTML = html;
+    atualizarAvisoVersao();
     botaoMais.hidden = true;
     window.scrollTo(0, 0);
     tela.focus({ preventScroll: true });
@@ -87,6 +88,12 @@
   window.addEventListener('scroll', atualizarMais, { passive: true });
   window.addEventListener('resize', encaixar);
   botaoMais.addEventListener('click', function () { window.scrollBy({ top: window.innerHeight * 0.55, behavior: 'smooth' }); });
+  /* Aviso de versão nova: nunca aparece no meio de um atendimento nem de um quiz, só quando a pessoa sai deles. */
+  var versaoNova = false;
+  var avisoVersao = document.getElementById('aviso-versao');
+  function atualizarAvisoVersao() { avisoVersao.hidden = !versaoNova || !!guia || !!quiz; }
+  document.getElementById('versao-atualizar').addEventListener('click', function () { location.reload(); });
+  document.getElementById('versao-depois').addEventListener('click', function () { versaoNova = false; atualizarAvisoVersao(); });
   function itemDoIndice(id) {
     var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []], ['desastres', dados.indice.desastres || []]];
     for (var i = 0; i < listas.length; i++) {
@@ -325,6 +332,16 @@
     if (s.arquivo) return '<a class="cartao ativo" href="#' + esc(s.id) + '">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span></a>';
     return '<div class="cartao breve" aria-disabled="true">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span><small>Em breve</small></div>';
   }
+  // Bloco de casos graves (campo "graves" do indice.yaml) acima da lista completa em ordem alfabética.
+  function listaEmergencia(nivel) {
+    var todas = dados.indice.emergencia || [];
+    var graves = (dados.indice.graves || []).map(function (id) {
+      return todas.filter(function (s) { return s.id === id; })[0];
+    }).filter(Boolean);
+    var h = function (texto) { return '<h' + nivel + ' class="grupo">' + texto + '</h' + nivel + '>'; };
+    return (graves.length ? h('Casos mais graves') + '<div class="grade graves">' + graves.map(cartaoEmergencia).join('') + '</div>' + h('Todas as situações, de A a Z') : '') +
+      '<div class="grade">' + todas.map(cartaoEmergencia).join('') + '</div>';
+  }
   function itemDiaADia(s) {
     if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + (s.ilustracao ? '<img src="ilustracoes/' + esc(s.ilustracao) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(s.nome) + '</b></a></li>';
     return '<li><span>' + esc(s.nome) + '<small>Em breve</small></span></li>';
@@ -402,7 +419,7 @@
       '<h2 class="titulo-secao">' + icone('sirene') + 'Emergência agora</h2>' +
       '<p class="aviso aviso-forte">Se a pessoa não responde ou não respira, <a href="tel:192">ligue 192</a> agora.</p>' +
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
-      '<div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>' +
+      listaEmergencia(3) +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
       '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, tempo seco, queimada e deslizamento.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
@@ -427,7 +444,7 @@
     mostrar(
       '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
       '<h1>Emergência agora</h1><p>O que aconteceu?</p>' +
-      '<div class="grade">' + (dados.indice.emergencia || []).map(cartaoEmergencia).join('') + '</div>' +
+      listaEmergencia(2) +
       '<p class="aviso" style="margin-top:16px">Se a pessoa não responde ou não respira, ligue 192 agora.</p>'
     );
   }
@@ -1220,6 +1237,7 @@
     if (h !== (guia && guia.s.id)) { guia = null; manterTelaAcesa(false); pararCrono(); pararMetro(); }
     itemAtual = null;
     quiz = null;
+    avisoVersao.hidden = true;
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();
@@ -1278,6 +1296,17 @@
   window.addEventListener('offline', mostrarStatusOffline);
 
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|claudeusercontent/.test(location.hostname)) {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    // Página que já abriu com a cópia guardada e trocou de sw.js no meio: o conteúdo na tela é o antigo.
+    var tinhaCopia = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (tinhaCopia) { versaoNova = true; atualizarAvisoVersao(); }
+      tinhaCopia = true;
+    });
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      // Aplicativo instalado pode ficar dias aberto: ao voltar para ele, procura versão nova.
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && !guia && !versaoNova) reg.update().catch(function () {});
+      });
+    }).catch(function () {});
   }
 })();

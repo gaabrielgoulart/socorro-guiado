@@ -293,7 +293,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .ilus-termo { max-width: 280px; margin: 6px 0 8px; }
 @media (min-width: 560px) { .atalhos { grid-template-columns: repeat(3, 1fr); } }
 @media print {
-  .sos, .rodape-acao, .ver-mais, .cronochip, .busca, .atalhos, #instalar-caixa { display: none !important; }
+  .sos, .rodape-acao, .ver-mais, .aviso-versao, .cronochip, .busca, .atalhos, #instalar-caixa { display: none !important; }
   main { padding-bottom: 0; }
 }
 .topo .sair { margin-left: auto; }
@@ -306,8 +306,27 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .secao-det { margin-top: 16px; }
 .aviso-forte { font-weight: 700; }
 
+/* Casos mais graves: acima da lista de A a Z. O primeiro ocupa a linha inteira. */
+.graves .cartao { flex-direction: row; align-items: center; min-height: 72px; padding: 10px 12px; background: #fdecee; border-color: var(--vermelho); }
+.graves .cartao:first-child { grid-column: 1 / -1; background: var(--vermelho); color: #fff; font-size: 22px; }
+.graves .cartao svg { width: 34px; height: 34px; flex: none; stroke: var(--vermelho); }
+.graves .cartao:first-child svg { width: 40px; height: 40px; stroke: #fff; }
+@media (max-width: 400px) { .graves .cartao:not(:first-child) { padding: 10px 8px; gap: 6px; font-size: 17px; } .graves .cartao:not(:first-child) svg { width: 28px; height: 28px; } }
+@media (max-width: 374px) { .graves .cartao:not(:first-child) { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 560px) { .graves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Aviso de versão nova */
+.aviso-versao {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 17; background: #fff; border-top: 2px solid var(--azul);
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom)); box-shadow: 0 -2px 10px rgba(0,0,0,.15);
+}
+.aviso-versao[hidden] { display: none; }
+.aviso-versao > div { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aviso-versao p { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.aviso-versao .btn { min-height: 52px; font-size: 18px; }
+
 /* Desastres e clima */
-h2.grupo { margin: 20px 0 10px; font-size: 20px; }
+h2.grupo, h3.grupo { margin: 20px 0 10px; font-size: 20px; }
 .btn-199 {
   display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 16px;
   border-radius: var(--raio); background: #2f5d50; color: #fff; text-decoration: none; font-size: 18px; margin: 12px 0;

@@ -100,6 +100,8 @@ como_usar:
     texto: "Orientações da Defesa Civil para chuva forte, vento, calor, tempo seco, incêndio no mato, deslizamento e barragem. Cada tela mostra primeiro o que fazer durante, depois o que fazer quando passar e como se preparar."
   - titulo: Sem internet
     texto: "Depois da primeira visita, o site funciona sem internet. Para ter acesso mais rápido, instale no celular."
+  - titulo: Versão nova
+    texto: "Quando o conteúdo muda, aparece o aviso O site tem uma versão nova. Toque em Atualizar. O aviso não aparece no meio de um atendimento."
 
 instalar:
   android: "No Chrome, toque nos três pontinhos e em Instalar app ou Adicionar à tela inicial."
