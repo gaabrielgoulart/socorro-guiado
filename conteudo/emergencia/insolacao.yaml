@@ -23,6 +23,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [calor-confusao.svg, acordar.svg]
   sinais:
     - texto: Está confusa, agitada, falando coisas sem sentido ou muito sonolenta
       fontes:
@@ -90,6 +91,7 @@ passos:
 
   - id: observar
     texto: Fique com a pessoa e observe se ela melhora.
+    ilustracao: observar-sombra.svg
     detalhe: "Se ela ficar confusa, sonolenta ou desmaiar, ligue 192 e resfrie o corpo todo."
     porque:
       texto: >-
@@ -101,6 +103,7 @@ passos:
 perguntas:
   - id: melhorou
     texto: Depois de descansar no fresco e beber líquido, como a pessoa está?
+    ilustracao: melhorou-sombra.svg
     opcoes:
       - { texto: "Melhorou bem", cor: verde }
       - { texto: "Ainda está mal, mas acordada e falando normal", cor: amarelo }
@@ -115,6 +118,7 @@ perguntas:
 
   - id: vomito
     texto: A pessoa vomita ou não consegue beber?
+    ilustracao: nao-bebe.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }
@@ -127,6 +131,7 @@ perguntas:
 
   - id: risco
     texto: "É criança, idoso ou pessoa com doença crônica que toma remédio todo dia?"
+    ilustracao: crianca-idoso.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

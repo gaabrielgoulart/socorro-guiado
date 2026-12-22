@@ -22,6 +22,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [termo-fratura.svg, termo-isquemia.svg]
   sinais:
     - texto: Osso aparecendo ou ferida aberta no local
       fontes:
@@ -107,6 +108,7 @@ passos:
 perguntas:
   - id: apoio
     texto: Consegue apoiar o pé ou usar a mão, mesmo com dor?
+    ilustracao: entorse-apoiar.svg
     opcoes:
       - { texto: "Não consegue", cor: amarelo }
       - { texto: "Consegue, com dor", cor: verde }
@@ -118,6 +120,7 @@ perguntas:
 
   - id: dor
     texto: A dor é muito forte, ou um ponto do osso dói muito ao apertar?
+    ilustracao: entorse-apertar.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }
@@ -131,6 +134,7 @@ perguntas:
 
   - id: inchaco
     texto: Inchou muito ou apareceu mancha roxa no local (hematoma) logo depois?
+    ilustracao: entorse-inchaco.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

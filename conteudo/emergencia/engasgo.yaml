@@ -25,6 +25,7 @@ revisao:
 
 publico:
   pergunta: Quem está engasgado?
+  ilustracao: idades.svg
   opcoes:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
@@ -52,6 +53,7 @@ passos:
     por_publico:
       bebe:
         texto: O bebê consegue tossir com força ou chorar?
+        ilustracao: engasgo-bebe-sinal.svg
         detalhe: "Engasgo grave: tosse fraca ou sem som, não chora, faz esforço para respirar, fica roxo."
         botao: "Não, quase sem som ou ficando roxo"
         desvio:
@@ -70,6 +72,10 @@ passos:
   - id: tossir
     so_por_desvio: true
     texto: Deixe tossir e fique junto.
+    ilustracao: engasgo-tossir.svg
+    por_publico:
+      bebe:
+        ilustracao: engasgo-bebe-tossir.svg
     detalhe: "Não bata nas costas nem aperte a barriga enquanto a tosse for forte. Incentive a tossir."
     botao: "A tosse resolveu"
     desvio:
@@ -174,6 +180,11 @@ passos:
     texto: Deite no chão e comece a RCP.
     detalhe: "Comece pelas compressões, sem procurar pulso. Antes dos sopros, olhe a boca e tire o objeto só se ele aparecer."
     ilustracao: rcp-comprimir.svg
+    por_publico:
+      crianca:
+        ilustracao: rcp-crianca.svg
+      bebe:
+        ilustracao: rcp-maos-bebe.svg
     atalho:
       texto: Abrir a RCP com o som de compressões
       situacao: parada-cardiaca
@@ -190,6 +201,7 @@ passos:
 perguntas:
   - id: como-passou
     texto: Como o engasgo passou?
+    ilustracao: [engasgo-tossir.svg, engasgo-costas.svg]
     opcoes:
       - { texto: "Só com a tosse", cor: verde }
       - { texto: "Precisei dar tapas ou compressões", cor: amarelo }
@@ -205,6 +217,7 @@ perguntas:
 
   - id: respira-bem
     texto: Agora a pessoa respira bem e está acordada?
+    ilustracao: respirando-bem.svg
     opcoes:
       - { texto: "Sim", cor: verde }
       - { texto: "Não: falta de ar, chiado, roxa ou sonolenta", cor: vermelho }

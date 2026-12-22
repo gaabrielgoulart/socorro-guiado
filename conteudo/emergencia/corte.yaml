@@ -22,6 +22,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [termo-hemorragia.svg, termo-choque.svg]
   sinais:
     - texto: Sangue jorrando ou que não para depois de 10 minutos de pressão
       fontes:
@@ -85,6 +86,7 @@ passos:
 perguntas:
   - id: aspecto
     texto: Como está o corte?
+    ilustracao: corte-aspecto.svg
     opcoes:
       - { texto: "Bordas abertas, fundo, ou dá para ver gordura", cor: amarelo }
       - { texto: "O sangue volta quando solta a pressão", cor: amarelo }
@@ -98,6 +100,7 @@ perguntas:
 
   - id: local
     texto: O corte é na mão, no rosto, numa articulação ou a pessoa não consegue mexer o dedo?
+    ilustracao: corte-dedo.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }
@@ -110,6 +113,7 @@ perguntas:
 
   - id: sujeira
     texto: Ficou sujeira, vidro ou terra que não saiu na lavagem?
+    ilustracao: ferida-suja.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

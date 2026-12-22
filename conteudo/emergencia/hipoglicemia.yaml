@@ -22,6 +22,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [acordar.svg, nao-bebe.svg]
   sinais:
     - texto: Não acorda direito ou não responde
       fontes:
@@ -129,6 +130,7 @@ passos:
 perguntas:
   - id: melhorou
     texto: A pessoa melhorou em até 10 minutos?
+    ilustracao: aliviado.svg
     opcoes:
       - { texto: "Sim", vai_para: diabetes }
       - { texto: "Não", cor: vermelho, vai_para: fim }
@@ -139,6 +141,7 @@ perguntas:
 
   - id: diabetes
     texto: A pessoa tem diabetes e já sabe que tem crises assim?
+    ilustracao: glicosimetro.svg
     opcoes:
       - { texto: "Sim", cor: verde }
       - { texto: "Não ou não sabe", cor: amarelo }

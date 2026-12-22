@@ -29,18 +29,18 @@ emergencia:
   - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "nariz sangrando epistaxe hemorragia nasal sangue no nariz" }
 
 dia_a_dia:
-  - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, busca: "cicatrizar cicatrização corte casca" }
-  - { id: arranhei-ralei, nome: "Me arranhei ou me ralei. O que faço em casa?", arquivo: dia-a-dia/arranhei-ralei.yaml, busca: "arranhão ralado escoriação" }
-  - { id: ponta-do-dedo, nome: "Arranquei a ponta do dedo e está ardendo. E agora?", arquivo: dia-a-dia/ponta-do-dedo.yaml, busca: "dedo ponta pele arrancada ardendo ralador avulsão" }
-  - { id: curativo-aberto-ou-fechado, nome: "Curativo aberto ou fechado?", arquivo: dia-a-dia/curativo-aberto-ou-fechado.yaml, busca: "curativo deixar respirar ar aberto fechado oclusivo" }
-  - { id: trocar-curativo, nome: "Como trocar o curativo", arquivo: dia-a-dia/trocar-curativo.yaml, busca: "troca curativo gaze limpar ferida" }
-  - { id: ferida-infeccionou, nome: "Como saber se a ferida infeccionou", arquivo: dia-a-dia/ferida-infeccionou.yaml, busca: "infecção infeccionou pus inflamação vermelho febre" }
-  - { id: queimadura-em-casa, nome: "Queimei a pele em casa. Como cuidar nos próximos dias?", arquivo: dia-a-dia/queimadura-em-casa.yaml, busca: "queimadura bolha cuidar casa pomada" }
-  - { id: o-que-nao-colocar, nome: "O que não colocar na ferida ou na queimadura", arquivo: dia-a-dia/o-que-nao-colocar.yaml, busca: "pasta de dente manteiga pó de café álcool água oxigenada iodo mertiolate gelo" }
-  - { id: vacina-tetano, nome: "Preciso tomar vacina contra tétano?", arquivo: dia-a-dia/vacina-tetano.yaml, busca: "tétano vacina antitetânica reforço caderneta dT" }
-  - { id: torci-o-pe, nome: "Torci o pé ontem. O que fazer nos próximos dias?", arquivo: dia-a-dia/torci-o-pe.yaml, busca: "torção entorse tornozelo gelo inchado" }
-  - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
-  - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
+  - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, ilustracao: dia-cortei-ha-dias.svg, busca: "cicatrizar cicatrização corte casca" }
+  - { id: arranhei-ralei, nome: "Me arranhei ou me ralei. O que faço em casa?", arquivo: dia-a-dia/arranhei-ralei.yaml, ilustracao: dia-arranhei-ralei.svg, busca: "arranhão ralado escoriação" }
+  - { id: ponta-do-dedo, nome: "Arranquei a ponta do dedo e está ardendo. E agora?", arquivo: dia-a-dia/ponta-do-dedo.yaml, ilustracao: dia-ponta-do-dedo.svg, busca: "dedo ponta pele arrancada ardendo ralador avulsão" }
+  - { id: curativo-aberto-ou-fechado, nome: "Curativo aberto ou fechado?", arquivo: dia-a-dia/curativo-aberto-ou-fechado.yaml, ilustracao: dia-curativo-aberto-ou-fechado.svg, busca: "curativo deixar respirar ar aberto fechado oclusivo" }
+  - { id: trocar-curativo, nome: "Como trocar o curativo", arquivo: dia-a-dia/trocar-curativo.yaml, ilustracao: dia-trocar-curativo.svg, busca: "troca curativo gaze limpar ferida" }
+  - { id: ferida-infeccionou, nome: "Como saber se a ferida infeccionou", arquivo: dia-a-dia/ferida-infeccionou.yaml, ilustracao: dia-ferida-infeccionou.svg, busca: "infecção infeccionou pus inflamação vermelho febre" }
+  - { id: queimadura-em-casa, nome: "Queimei a pele em casa. Como cuidar nos próximos dias?", arquivo: dia-a-dia/queimadura-em-casa.yaml, ilustracao: dia-queimadura-em-casa.svg, busca: "queimadura bolha cuidar casa pomada" }
+  - { id: o-que-nao-colocar, nome: "O que não colocar na ferida ou na queimadura", arquivo: dia-a-dia/o-que-nao-colocar.yaml, ilustracao: dia-o-que-nao-colocar.svg, busca: "pasta de dente manteiga pó de café álcool água oxigenada iodo mertiolate gelo" }
+  - { id: vacina-tetano, nome: "Preciso tomar vacina contra tétano?", arquivo: dia-a-dia/vacina-tetano.yaml, ilustracao: dia-vacina-tetano.svg, busca: "tétano vacina antitetânica reforço caderneta dT" }
+  - { id: torci-o-pe, nome: "Torci o pé ontem. O que fazer nos próximos dias?", arquivo: dia-a-dia/torci-o-pe.yaml, ilustracao: dia-torci-o-pe.svg, busca: "torção entorse tornozelo gelo inchado" }
+  - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, ilustracao: dia-quando-procurar.svg, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
+  - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, ilustracao: dia-depois-da-mordida.svg, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
 
 # Seção Desastres e clima (cartilhas "Como agir?" da Defesa Civil). "grupo" usa as chaves de textos-gerais.yaml > desastres > grupos.
 desastres:
