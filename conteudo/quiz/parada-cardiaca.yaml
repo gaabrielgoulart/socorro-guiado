@@ -78,3 +78,28 @@ perguntas:
       volte à RCP.
     fontes:
       - { ref: AHA-PS-2024, local: "e528, rec. 8", classe: "2a" }
+
+  - pergunta: Durante a RCP numa grávida com a barriga já aparente, o que a segunda pessoa pode fazer para ajudar?
+    certa: Empurrar a barriga com as duas mãos para o lado esquerdo da grávida enquanto você comprime.
+    erradas:
+      - Virar a grávida de lado e fazer as compressões nessa posição.
+      - Apertar a barriga junto com o peito a cada compressão.
+      - Esperar o SAMU sem comprimir, para não machucar o bebê.
+    explicacao: >-
+      Deitada de costas, o útero grande aperta as veias da barriga e diminui o sangue que volta ao coração.
+      Empurrar o útero para a esquerda com as mãos alivia esse aperto e mantém a grávida de costas para as
+      compressões, que são iguais às do adulto.
+    fontes:
+      - { ref: SAMU-SP, local: "protocolo 029, p. 211, item 4.43" }
+
+  - pergunta: Uma pessoa obesa está em parada cardíaca na cama, e tirá-la de lá vai demorar. O que fazer?
+    certa: Começar as compressões logo, fazendo mais força se preciso, e só levar ao chão se for rápido.
+    erradas:
+      - Esperar ajuda para levá-la ao chão antes de qualquer compressão.
+      - Usar uma técnica diferente, com as mãos mais baixas, na barriga.
+      - Fazer só sopros, porque a compressão não funciona em pessoas obesas.
+    explicacao: >-
+      Na pessoa obesa a técnica é a mesma. A AHA 2025 pede para pesar a demora de mover a pessoa antes de começar
+      e admite fazer mais força para atingir a profundidade certa.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S474, parada em pessoa obesa, recs. 1 a 3", classe: "1, 2a e 2b" }

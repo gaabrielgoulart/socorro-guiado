@@ -30,12 +30,16 @@ publico:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
     - { id: bebe, texto: Bebê, detalhe: "Menos de 1 ano" }
+    - { id: gravida, texto: Grávida no fim da gravidez, detalhe: "Barriga grande, que impede de apertar acima do umbigo" }
+    - { id: obesa, texto: Pessoa obesa, detalhe: "Quando não dá para abraçar a barriga" }
   porque:
     texto: >-
-      A manobra muda com a idade. No bebê (menos de 1 ano) nunca se aperta a barriga, porque pode machucar os
-      órgãos dele. Da criança de 1 ano em diante, a sequência é a mesma do adulto, com menos força.
+      A manobra muda com a idade e com o corpo. No bebê (menos de 1 ano) nunca se aperta a barriga, porque pode
+      machucar os órgãos dele. Da criança de 1 ano em diante, a sequência é a mesma do adulto, com menos força.
+      Na grávida no fim da gravidez e em quem não dá para abraçar a barriga, as compressões são no peito.
     fontes:
       - { ref: AHA-SBV-PED-2025, local: "S425, faixas de idade; S431, recs. 2 e 3", classe: "1" }
+      - { ref: AHA-SBV-2025, local: "S473, situações especiais, recs. 1 e 2", classe: "1" }
 
 passos:
   - id: avaliar
@@ -127,6 +131,14 @@ passos:
         texto: Vire o bebê de barriga para cima e dê 5 compressões no peito.
         detalhe: "Apoie no outro braço, com a cabeça mais baixa. Aperte o meio do peito com a base de uma mão. Nunca aperte a barriga do bebê."
         ilustracao: engasgo-bebe-peito.svg
+      gravida:
+        texto: Dê 5 compressões no peito.
+        detalhe: "Fique atrás, passe os braços por baixo das axilas e ponha a mão fechada no meio do peito, sobre o osso do meio (esterno). A outra mão por cima. Puxe para trás, com força."
+        ilustracao: engasgo-peito.svg
+      obesa:
+        texto: Dê 5 compressões no peito.
+        detalhe: "Fique atrás, passe os braços por baixo das axilas e ponha a mão fechada no meio do peito, sobre o osso do meio (esterno). A outra mão por cima. Puxe para trás, com força."
+        ilustracao: engasgo-obeso.svg
     porque:
       texto: >-
         A compressão empurra o ar dos pulmões para cima e ajuda a expulsar o objeto. Em grávida no fim da
@@ -152,6 +164,10 @@ passos:
       bebe:
         texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
         ilustracao: engasgo-bebe-costas.svg
+      gravida:
+        texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
+      obesa:
+        texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
     porque:
       texto: >-
         As manobras se repetem até o objeto sair ou a pessoa desmaiar. Procurar o objeto com o dedo às cegas
