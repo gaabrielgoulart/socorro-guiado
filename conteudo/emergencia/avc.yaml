@@ -132,6 +132,7 @@ passos:
   - id: ficar
     texto: Fique com a pessoa e observe a respiração até o SAMU chegar.
     detalhe: "Se ela parar de responder e não respirar normalmente, ligue de novo e comece a RCP."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
     ilustracao: observar.svg
     so_no_vermelho: true
     porque:

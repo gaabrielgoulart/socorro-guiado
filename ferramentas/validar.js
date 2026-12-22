@@ -35,6 +35,19 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   (o.nao_vale_para || []).forEach(function (n) { if (n.link && !ids[n.link]) erro(s.arquivo, 'link inexistente: ' + n.link); });
   conferirIlustracao(s.arquivo, o.ilustracao);
   (o.passos || []).forEach(function (p) { conferirIlustracao(s.arquivo, p.ilustracao); });
+  var pids = (o.passos || []).map(function (p) { return p.id; });
+  var publicos = ((o.publico && o.publico.opcoes) || []).map(function (op) { return op.id; });
+  (o.passos || []).forEach(function (p) {
+    (p.so_para || []).forEach(function (x) { if (publicos.indexOf(x) < 0) erro(s.arquivo, 'so_para com público inexistente: ' + x); });
+    Object.keys(p.por_publico || {}).forEach(function (x) {
+      if (publicos.indexOf(x) < 0) erro(s.arquivo, 'por_publico com público inexistente: ' + x);
+      conferirIlustracao(s.arquivo, p.por_publico[x].ilustracao);
+    });
+    [p.desvio].concat(Object.keys(p.por_publico || {}).map(function (x) { return p.por_publico[x].desvio; })).forEach(function (d) {
+      if (d && d.vai_para !== 'fim' && pids.indexOf(d.vai_para) < 0) erro(s.arquivo, 'desvio para passo inexistente: ' + d.vai_para);
+    });
+    if (p.atalho && !ids[p.atalho.situacao]) erro(s.arquivo, 'atalho para situação inexistente: ' + p.atalho.situacao);
+  });
   if (o.gravidade) conferirIlustracao(s.arquivo, o.gravidade.ilustracao);
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });

@@ -111,6 +111,7 @@ passos:
   - id: observar
     texto: Observe se ela continua respondendo e respirando.
     detalhe: "Se desmaiar e não respirar normalmente, ligue de novo para o 192 e comece a RCP. Peça a alguém que busque um desfibrilador (DEA), se houver por perto."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
     ilustracao: observar.svg
     so_no_vermelho: true
     porque:

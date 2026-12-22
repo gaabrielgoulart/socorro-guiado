@@ -4,6 +4,8 @@
 # A ordem de Emergência agora segue a gravidade (planejamento, tela 2).
 
 emergencia:
+  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }
+  - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace" }
   - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
   - { id: avc, nome: AVC (derrame), icone: cerebro, arquivo: emergencia/avc.yaml, busca: "derrame boca torta rosto torto braço fraco fala enrolada formigamento paralisia AVE isquemia" }
   - { id: dor-no-peito, nome: Dor no peito, icone: coracao, arquivo: emergencia/dor-no-peito.yaml, busca: "infarto ataque cardíaco coração aperto no peito angina dor no braço falta de ar" }

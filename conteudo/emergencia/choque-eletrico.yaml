@@ -73,6 +73,7 @@ passos:
   - id: respira
     texto: Se a pessoa não responde e não respira normalmente, comece a RCP.
     detalhe: "Ligue 192 no viva-voz: o atendente ensina. Se houver desfibrilador (DEA) por perto, peça que tragam."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
     ilustracao: ver-respiracao.svg
     opcional: true
     porque:
