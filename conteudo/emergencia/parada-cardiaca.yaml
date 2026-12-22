@@ -41,13 +41,18 @@ publico:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
     - { id: bebe, texto: Bebê, detalhe: "Menos de 1 ano" }
+    - { id: gravida, texto: Grávida, detalhe: "Com a barriga já aparente" }
+    - { id: obesa, texto: Pessoa obesa, detalhe: "Muito acima do peso" }
   porque:
     texto: >-
-      A técnica muda com a idade. O guia de bebê vale para menos de 1 ano, o de criança vai de 1 ano até a
+      A técnica muda com a idade. Na grávida e na pessoa obesa, as compressões são iguais às do adulto, com
+      cuidados a mais que aparecem nos passos. O guia de bebê vale para menos de 1 ano, o de criança vai de 1 ano até a
       puberdade (desenvolvimento dos seios ou pelos nas axilas) e, a partir daí, vale o do adulto. Na dúvida,
       escolha o que parecer mais perto: começar logo importa mais que acertar a faixa.
     fontes:
       - { ref: AHA-SBV-PED-2025, local: "S425, faixas de idade" }
+      - { ref: AHA-SBV-2025, local: "S474, parada em pessoa obesa, rec. 1", classe: "1" }
+      - { ref: SAMU-SP, local: "protocolo 029, p. 211, item 4.43" }
 
 passos:
   - id: seguro
@@ -118,6 +123,25 @@ passos:
       bebe:
         texto: Deite o bebê de costas em superfície firme.
         detalhe: "Pode ser o chão ou uma mesa. Fique de frente para o peito dele."
+      gravida:
+        detalhe: "Ajoelhe ao lado do peito. Se houver outra pessoa, peça que empurre a barriga com as duas mãos para o lado esquerdo da grávida durante toda a RCP."
+        porque:
+          texto: >-
+            Deitada de costas, o útero grande aperta as veias da barriga e diminui o sangue que volta ao coração.
+            Empurrar a barriga para a esquerda com as mãos alivia esse aperto sem tirar a grávida da posição das
+            compressões. Se você estiver sozinho, não deixe de comprimir: a compressão vem primeiro.
+          fontes:
+            - { ref: SAMU-SP, local: "protocolo 029, p. 211, item 4.43" }
+            - { ref: AHA-SBV-2025, local: "S460, recs. 3 e 4", classe: "1 e 2a" }
+      obesa:
+        detalhe: "Se ela estiver na cama ou no sofá e for difícil tirar, comece ali mesmo. Só leve ao chão se for rápido."
+        porque:
+          texto: >-
+            Na pessoa obesa, a técnica da RCP é a mesma. Tirar alguém pesado da cama pode atrasar muito o começo
+            das compressões, e cada minuto sem elas diminui a chance de sobreviver. Por isso, pese a demora antes
+            de mover a pessoa.
+          fontes:
+            - { ref: AHA-SBV-2025, local: "S474, parada em pessoa obesa, recs. 1 e 2", classe: "1 e 2a" }
     porque:
       texto: >-
         Comprimir sobre colchão ou sofá perde força, porque a superfície afunda junto. De costas e em superfície
@@ -161,6 +185,17 @@ passos:
         detalhe: "Afunde cerca de 4 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
         ilustracao: rcp-maos-bebe.svg
         metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Bebê precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
+      gravida:
+        detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Se houver ajuda, a outra pessoa segue empurrando a barriga para a esquerda."
+      obesa:
+        detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Pode ser preciso fazer mais força que o normal."
+        porque:
+          texto: >-
+            A compressão faz o papel do coração. Na pessoa obesa, a técnica e o ritmo são os mesmos do adulto
+            (o som toca 110 por minuto), mas o peito pode precisar de mais força para afundar 5 cm, ainda mais
+            sobre colchão. Deixe o peito voltar todo e não pare.
+          fontes:
+            - { ref: AHA-SBV-2025, local: "S474, parada em pessoa obesa, recs. 1 e 3; S463, recs. 1, 3 e 4", classe: "1 e 2b" }
     porque:
       texto: >-
         A compressão faz o papel do coração e leva sangue ao cérebro. A frequência certa é de 100 a 120 por minuto

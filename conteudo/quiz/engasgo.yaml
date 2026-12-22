@@ -63,3 +63,17 @@ perguntas:
     fontes:
       - { ref: AHA-SBV-2025, local: "S473, recs. 1 a 3", classe: "1 e 3 (dano)" }
       - { ref: AHA-SBV-PED-2025, local: "S431, rec. 4; S432, rec. 7", classe: "1 e 3 (dano)" }
+
+  - pergunta: Uma grávida no fim da gravidez está engasgada e não consegue tossir nem falar. Como ficam as compressões?
+    certa: Depois dos 5 tapas nas costas, 5 compressões no meio do peito, com os braços passando por baixo das axilas.
+    erradas:
+      - Depois dos 5 tapas, 5 compressões na barriga, acima do umbigo, como em qualquer adulto.
+      - Só tapas nas costas, sem nenhuma compressão, para proteger o bebê.
+      - Deitar a grávida de lado e esperar o SAMU.
+    explicacao: >-
+      Na grávida no fim da gravidez e em quem não dá para abraçar a barriga (como algumas pessoas obesas), a AHA
+      2025 indica ciclos de 5 tapas nas costas e 5 compressões no peito, sobre o esterno, até o objeto sair ou a
+      pessoa desmaiar.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S473, situações especiais, recs. 1 e 2", classe: "1" }
+      - { ref: SAMU-SP, local: "protocolo 028, p. 203, item 4.6" }
