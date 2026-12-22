@@ -1,6 +1,6 @@
 # Prepare-se: kit de emergência da casa.
 # Fontes conferidas em 22/12/2026 nas páginas oficiais:
-#   DC-DF-2026 e DC-GO-2026 (72 horas, caráter preventivo, itens básicos), DC-SP-PLANO (água para três dias, itens, animais),
+#   DC-DF-2026 e DC-GO-2026 (72 horas, caráter preventivo, itens básicos), DC-SP-PLANO (água para três dias, itens, animais, validade a cada seis meses),
 #   DC-PR-KIT (2 litros de água por pessoa por dia e itens que DF, GO e SP não detalham), DC-PR-2024 (mochila pronta),
 #   DC-COMO-AGIR (lanterna, sem vela),
 # Ordem de busca pedida pelo Gabriel: DF, Goiás, São Paulo e Minas Gerais. As fontes do Paraná ficaram só no detalhe
@@ -87,10 +87,12 @@ secoes:
       - { ref: DC-PR-2024, local: "itens fundamentais para o kit" }
       - { ref: PLANO-FAMILIA-2013, local: "p. 46" }
   - momento: recomendacoes
-    titulo: Onde guardar
+    titulo: Onde guardar e quando conferir
     itens:
       - Use uma mochila e deixe em um lugar fácil de pegar, que todos da casa conheçam.
+      - A cada seis meses, confira a validade dos itens e troque o que venceu.
     fontes:
+      - { ref: DC-SP-PLANO, local: "kit de emergência, validade dos itens" }
       - { ref: DC-PR-2024, local: "kit de emergência pessoal pronto" }
 
 ver_tambem: [quando-procurar]
