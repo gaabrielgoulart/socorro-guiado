@@ -1,0 +1,81 @@
+# Prepare-se: perdido na mata ou na trilha.
+# Fontes conferidas em 22/12/2026:
+#   CBMPR-2024 e CBMPR-2025 (não andar sem direção, água, apito, bateria, 193, tempo de resgate, preparo)
+#   CBMSC-2025 (ficar perto da trilha, mandar a localização, sinais, abrigo e roupa seca, racionar)
+#   AHA-PS-2024, e552 (frio: isolar do chão, cobrir cabeça e pescoço, proteger do vento)
+#   GVS-V1, p. 384 e 385 (água)
+# O pano colorido é exemplo do site para "sinais físicos" (CBMSC-2025).
+# Fora de propósito: caça, armadilha, planta comestível e fogueira. A CBMPR-2024 diz para não fazer fogueira.
+
+id: perdido-na-mata
+titulo: Perdido na mata ou na trilha
+secao: desastres
+ilustracao: perdido-na-mata.svg
+ilustracao_alt: Pessoa sentada ao lado da trilha soprando um apito, com um pano laranja amarrado em um galho
+ligar: ["193", "192"]
+recomendacoes_gerais: false
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+o_que_e:
+  texto: >-
+    Pare e fique onde está. Andar sem direção aumenta o risco de acidente e dificulta o trabalho de quem procura você.
+  fontes:
+    - { ref: CBMPR-2024, local: "o que fazer ao se perder" }
+    - { ref: CBMPR-2025, local: "Preparo para imprevistos" }
+
+secoes:
+  - momento: durante
+    titulo: Faça agora
+    itens:
+      - Mantenha a calma e pare de andar. Fique perto da trilha.
+      - Ligue 193. Diga por onde entrou e o que vê em volta. Se puder, mande sua localização por aplicativo.
+      - Se estiver em grupo, fiquem todos juntos.
+      - Poupe a bateria do celular.
+      - Use o apito para mostrar onde está.
+      - Deixe sinais que a equipe de resgate possa ver, como um pano colorido em um galho.
+      - Se der, fique em um lugar com água por perto, mas não na beira do rio. Com chuva, ele pode subir de repente.
+    fontes:
+      - { ref: CBMPR-2024, local: "o que fazer ao se perder" }
+      - { ref: CBMPR-2025, local: "Planejamento e Preparo para imprevistos" }
+      - { ref: CBMSC-2025, local: "em caso de acidente ou desorientação" }
+  - momento: durante
+    titulo: Enquanto espera
+    itens:
+      - O resgate pode levar horas. Divida a água e a comida para durarem.
+      - Proteja-se do frio, do vento e da chuva. Vista roupa seca e cubra a cabeça e o pescoço.
+      - Não sente nem deite direto no chão. Use a mochila ou uma camada seca por baixo.
+      - Evite beber água de rio sem tratar. Coe e ferva ou use hipoclorito, se tiver.
+      - Não faça fogueira. O fogo pode se espalhar pela mata.
+    fontes:
+      - { ref: CBMPR-2025, local: "Preparo para imprevistos" }
+      - { ref: CBMSC-2025, local: "em caso de acidente ou desorientação" }
+      - { ref: AHA-PS-2024, local: "e552, hipotermia, rec. 1 e 2", classe: "1" }
+      - { ref: GVS-V1, local: "p. 384 e 385" }
+      - { ref: CBMPR-2024, local: "alerta sobre fogueiras" }
+  - momento: durante
+    titulo: Ligue 192 ou 193 e avise que é urgente se
+    itens:
+      - Alguém está confuso, falando enrolado, muito sonolento ou não responde. No frio, isso pode ser hipotermia, que é a queda perigosa da temperatura do corpo.
+      - Alguém se feriu e não consegue andar.
+      - Alguém foi picado por cobra.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e552, hipotermia, rec. 4", classe: "1" }
+      - { ref: CBMPR-2024, local: "acidentes e imprevistos" }
+      - { ref: AHA-PS-2024, local: "e524, sinais de emergência" }
+  - momento: antes
+    titulo: Antes de entrar na trilha
+    itens:
+      - Avise pelo menos três pessoas sobre a rota e a hora de voltar.
+      - Vá acompanhado. Na primeira vez, vá com guia ou com quem já conhece o caminho.
+      - Não vá com previsão de chuva forte e planeje terminar antes de anoitecer.
+      - Baixe o mapa da região para usar sem internet.
+      - Leve água, comida, apito, lanterna com pilhas extras, carregador portátil, agasalho, repelente, protetor solar e kit de primeiros socorros.
+      - Siga a trilha marcada. Não pegue atalho nem saia dela para tirar foto.
+    fontes:
+      - { ref: CBMPR-2024, local: "planejamento e material" }
+      - { ref: CBMPR-2025, local: "Planejamento e Preparo para imprevistos" }
+
+ver_tambem: [picada-cobra, picada-aranha, picada-escorpiao, entorse, insolacao, sangramento-intenso]

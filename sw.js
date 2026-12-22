@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v34';
+var VERSAO = 'socorro-guiado-v35';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -60,6 +60,11 @@ var ARQUIVOS = [
   'conteudo/fontes.yaml',
   'conteudo/glossario.yaml',
   'conteudo/indice.yaml',
+  'conteudo/prepare-se/agua-segura.yaml',
+  'conteudo/prepare-se/falta-de-energia.yaml',
+  'conteudo/prepare-se/kit-emergencia.yaml',
+  'conteudo/prepare-se/perdido-na-mata.yaml',
+  'conteudo/prepare-se/plano-familia.yaml',
   'conteudo/quiz/arranhao-ralado.yaml',
   'conteudo/quiz/avc.yaml',
   'conteudo/quiz/choque-eletrico.yaml',
@@ -91,6 +96,7 @@ var ARQUIVOS = [
   'ilustracoes/acucar.svg',
   'ilustracoes/adornos.svg',
   'ilustracoes/afastar.svg',
+  'ilustracoes/agua-segura.svg',
   'ilustracoes/alagamento.svg',
   'ilustracoes/aranha.svg',
   'ilustracoes/avc-deitada.svg',
@@ -151,12 +157,14 @@ var ARQUIVOS = [
   'ilustracoes/enxurrada.svg',
   'ilustracoes/escorpiao.svg',
   'ilustracoes/escovar-po.svg',
+  'ilustracoes/falta-de-energia.svg',
   'ilustracoes/ferrao.svg',
   'ilustracoes/gelo.svg',
   'ilustracoes/glicosimetro.svg',
   'ilustracoes/granizo.svg',
   'ilustracoes/incendio-florestal.svg',
   'ilustracoes/inundacao.svg',
+  'ilustracoes/kit-emergencia.svg',
   'ilustracoes/lavar-olho.svg',
   'ilustracoes/lavar-sabao.svg',
   'ilustracoes/lente.svg',
@@ -176,7 +184,9 @@ var ARQUIVOS = [
   'ilustracoes/onda-de-calor.svg',
   'ilustracoes/parte-amputada.svg',
   'ilustracoes/pata.svg',
+  'ilustracoes/perdido-na-mata.svg',
   'ilustracoes/picada-inchaco.svg',
+  'ilustracoes/plano-familia.svg',
   'ilustracoes/posicao-lateral.svg',
   'ilustracoes/prego-cravado.svg',
   'ilustracoes/pressionar.svg',

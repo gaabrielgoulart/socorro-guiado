@@ -421,7 +421,7 @@
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
       listaEmergencia(3) +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
-      '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, tempo seco, queimada e deslizamento.</span></div></a>' +
+      '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, queimada e deslizamento. Prepare-se: kit, água, falta de luz e plano da família.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
       '<a href="#como-usar">' + icone('ajuda') + 'Como usar</a>' +
       '<a href="#glossario">' + icone('livro') + 'Glossário</a>' +
@@ -461,9 +461,10 @@
     var d = dados.textos.desastres;
     document.title = 'Desastres e clima · ' + dados.textos.site.nome;
     var lista = dados.indice.desastres || [];
+    var intros = d.grupos_intro || {};
     var grupos = Object.keys(d.grupos).map(function (g) {
       var itens = lista.filter(function (s) { return s.grupo === g; });
-      return itens.length ? '<h2 class="grupo">' + esc(d.grupos[g]) + '</h2><div class="grade">' + itens.map(cartaoEmergencia).join('') + '</div>' : '';
+      return itens.length ? '<h2 class="grupo">' + esc(d.grupos[g]) + '</h2>' + (intros[g] ? '<p class="detalhe">' + esc(intros[g]) + '</p>' : '') + '<div class="grade">' + itens.map(cartaoEmergencia).join('') + '</div>' : '';
     }).join('');
     mostrar(
       '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
@@ -1056,6 +1057,11 @@
   function lista(itens) {
     return '<ul>' + itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
+  // Botões de ligação do topo. O campo "ligar" do arquivo troca os números e a ordem.
+  var SERVICOS = { '199': 'Defesa Civil', '193': 'Bombeiros', '192': 'SAMU' };
+  function botaoLigar(n) {
+    return '<a class="btn-199' + (n === '199' ? '' : ' sos') + '" href="tel:' + esc(n) + '">' + icone('telefone') + '<span><b>' + esc(n) + '</b> ' + esc(SERVICOS[n] || '') + '</span></a>';
+  }
   function desenharDesastre(it) {
     document.title = it.titulo + ' · ' + dados.textos.site.nome;
     var t = dados.textos.desastres;
@@ -1071,14 +1077,14 @@
     var limpeza = it.limpeza ? t.limpeza : null;
     var lepto = it.leptospirose ? t.leptospirose : null;
     var extra = { limpeza: limpeza, lepto: lepto };
+    var semGerais = it.recomendacoes_gerais === false;
     mostrar(
       '<div class="topo"><a class="voltar" href="#desastres">' + icone('voltar') + 'Desastres e clima</a></div>' +
       '<h1>' + esc(it.titulo) + '</h1>' +
       (it.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(it.ilustracao) + '" alt="' + esc(it.ilustracao_alt || '') + '" onerror="this.remove()">' : '') +
       '<p class="detalhe">' + esc(it.o_que_e.texto) + ' <span class="fontes-lista">(' + esc(it.o_que_e.fontes.map(textoFonte).join('; ')) + ')</span></p>' +
       termos +
-      '<div class="ligar-desastre"><a class="btn-199" href="tel:199">' + icone('telefone') + '<span><b>199</b> Defesa Civil</span></a>' +
-      '<a class="btn-199 sos" href="tel:193">' + icone('telefone') + '<span><b>193</b> Bombeiros</span></a></div>' +
+      '<div class="ligar-desastre">' + (it.ligar || ['199', '193']).map(botaoLigar).join('') + '</div>' +
       secoes +
       (limpeza ? '<div class="secao"><h2>' + esc(limpeza.titulo) + '</h2>' + lista(limpeza.itens) +
         '<p class="fontes-lista">Fonte: ' + esc(limpeza.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
@@ -1086,9 +1092,9 @@
         '<p>' + esc(lepto.ubs.intro) + '</p>' + lista(lepto.ubs.itens) +
         '<p><b>' + esc(lepto.urgente.intro) + '</b></p>' + lista(lepto.urgente.itens) +
         '<p class="fontes-lista">Fontes: ' + esc(lepto.fontes.map(textoFonte).join('; ')) + '</p></div>' : '') +
-      htmlRecomendacoesGerais() +
+      (semGerais ? '' : htmlRecomendacoesGerais()) +
       (it.ver_tambem ? '<div class="secao"><h2>Se alguém se ferir ou passar mal</h2><ul>' + htmlVerTambem(it.ver_tambem) + '</ul></div>' : '') +
-      '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes([it, extra, t.recomendacoes_gerais])) + '</div>' +
+      '<div class="secao"><h2>Fontes</h2>' + htmlListaFontes(todasAsFontes([it, extra, semGerais ? {} : t.recomendacoes_gerais])) + '</div>' +
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>'
     );
   }

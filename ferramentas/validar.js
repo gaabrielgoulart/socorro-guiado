@@ -71,6 +71,7 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   if (o.cor_minima && (['amarelo', 'vermelho'].indexOf(o.cor_minima.cor) < 0 || !o.cor_minima.motivo)) erro(s.arquivo, 'cor_minima precisa de cor (amarelo ou vermelho) e motivo');
   if (o.secao === 'desastres') {
     if (!o.o_que_e || !o.o_que_e.fontes) erro(s.arquivo, 'falta o_que_e com fontes');
+    (o.ligar || []).forEach(function (n) { if (['199', '193', '192'].indexOf(n) < 0) erro(s.arquivo, 'ligar aceita "199", "193" ou "192", entre aspas: ' + n); });
     (o.secoes || []).forEach(function (sc, k) { if (!sc.fontes || !sc.fontes.length) erro(s.arquivo, 'seção ' + (k + 1) + ' sem fonte'); });
   }
   if (o.secao === 'emergencia') (o.ligar_primeiro ? ['vermelho'] : ['amarelo', 'vermelho']).forEach(function (c) { if (!o.final || !o.final[c]) erro(s.arquivo, 'falta final.' + c); });

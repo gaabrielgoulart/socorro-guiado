@@ -97,7 +97,7 @@ como_usar:
   - titulo: Cuidados do dia a dia
     texto: "Dúvidas de quem já passou pelo primeiro atendimento: como cicatrizar, trocar o curativo, saber se infeccionou e quando procurar a UBS."
   - titulo: Desastres e clima
-    texto: "Orientações da Defesa Civil para chuva forte, vento, calor, tempo seco, incêndio no mato, deslizamento e barragem. Cada tela mostra primeiro o que fazer durante, depois o que fazer quando passar e como se preparar."
+    texto: "Orientações da Defesa Civil para chuva forte, vento, calor, tempo seco, incêndio no mato, deslizamento e barragem. Cada tela mostra primeiro o que fazer durante, depois o que fazer quando passar e como se preparar. A parte Prepare-se ajuda a montar o kit de emergência e o plano da família, tratar a água, lidar com a falta de energia e agir se você se perder na mata."
   - titulo: Sem internet
     texto: "Depois da primeira visita, o site funciona sem internet. Para ter acesso mais rápido, instale no celular."
   - titulo: Versão nova
@@ -115,6 +115,10 @@ desastres:
     vento: Vento e granizo
     seco: Calor e tempo seco
     terreno: Terreno e barragens
+    preparo: Prepare-se
+  # Frase opcional abaixo do nome do grupo.
+  grupos_intro:
+    preparo: "O que deixar pronto antes de precisar e o que fazer quando falta água, luz ou caminho de volta."
   recomendacoes_gerais:
     itens:
       - Mantenha a calma e siga as orientações da Defesa Civil e das autoridades da sua cidade.

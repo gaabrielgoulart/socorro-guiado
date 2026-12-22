@@ -108,3 +108,103 @@ AHA-SBV-PED-2025:
   edicao: 2025
   link: https://doi.org/10.1161/CIR.0000000000001370
   observacao: "Fonte principal de RCP e engasgo em bebês (menos de 1 ano) e crianças (de 1 ano até a puberdade). As páginas seguem a numeração da revista (S4xx)."
+
+# Fontes do grupo Prepare-se (seção Desastres e clima), conferidas em 22/12/2026.
+MIDR-KIT-2026:
+  sigla: Defesa Civil Nacional 2026
+  titulo: "MIDR esclarece que kit de emergência é medida preventiva e não tem relação com alerta nacional (Ministério da Integração e do Desenvolvimento Regional)"
+  edicao: "07/11/2026"
+  link: https://www.gov.br/mdr/pt-br/noticias/midr-esclarece-que-kit-de-emergencia-e-medida-preventiva-e-nao-tem-relacao-com-alerta-nacional
+  observacao: "Caráter preventivo do kit e canais de alerta (SMS 40199). A nota não traz a lista de itens."
+
+DC-MACEIO-2026:
+  sigla: Defesa Civil de Maceió
+  titulo: "Orientação sobre kit de emergência, com a recomendação da Defesa Civil Nacional para até 72 horas (Defesa Civil de Maceió)"
+  edicao: "07/11/2026"
+  link: https://maceio.al.gov.br/noticias/defesa-civil/defesa-civil-de-maceio-reforca-que-orientacao-sobre-kit-de-emergencia-nao-indica-previsao-de-desastre-e-enfatiza-carater-preventivo
+  observacao: "Página oficial que descreve os itens da recomendação nacional de 2026."
+
+DC-PR-KIT:
+  sigla: Defesa Civil do Paraná (kit)
+  titulo: "Kit de Emergência pessoal (Coordenadoria Estadual da Defesa Civil do Paraná)"
+  edicao: "s.d."
+  link: https://www.defesacivil.pr.gov.br/Pagina/Kit-de-Emergencia-pessoal
+
+DC-PR-2024:
+  sigla: Defesa Civil do Paraná 2024
+  titulo: "O que fazer em desastres? Defesa Civil orienta população sobre antes, durante e depois (Coordenadoria Estadual da Defesa Civil do Paraná)"
+  edicao: "23/07/2024"
+  link: https://www.defesacivil.pr.gov.br/Noticia/O-que-fazer-em-desastres-Defesa-Civil-orienta-populacao-sobre-antes-durante-e-depois
+
+PLANO-FAMILIA-2013:
+  sigla: Plano da Família
+  titulo: "Plano de Contingência da Família (Paulo Renato Martins Vaz, Corpo de Bombeiros Militar do Rio de Janeiro e Escola de Defesa Civil do Rio de Janeiro)"
+  publicacao: "Revista Emergência, agosto de 2013, p. 42 a 46"
+  edicao: 2013
+  link: https://defesacivil.uff.br/wp-content/uploads/sites/325/2020/10/2014-Plano-de-Contingencia-da-Familia.pdf
+  observacao: "Artigo de revista técnica, não é norma oficial. Usado só no que as cartilhas da Defesa Civil não detalham: dois pontos de encontro, contato de fora da cidade, registros da casa e treino. O link abre a cópia da Universidade Federal Fluminense."
+
+MS-ENCHENTES:
+  sigla: MS Enchentes
+  titulo: "Orientações à população em situação de enchentes (Ministério da Saúde)"
+  edicao: "s.d."
+  link: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/e/enchentes/publicacoes/orientacoes-a-populacao-em-situacao-de-enchentes.pdf
+  observacao: "Tratamento da água para beber."
+
+SVS-ENCHENTES:
+  sigla: SVS Enchentes
+  titulo: "Saiba como agir em caso de enchentes (Secretaria de Vigilância em Saúde, Ministério da Saúde)"
+  edicao: "s.d."
+  link: https://www.saude.ms.gov.br/wp-content/uploads/2024/06/saiba-como-agir-em-caso-de-enchentes.pdf
+  observacao: "Água (seção 1) e alimentos na falta de energia (seção 6). O link abre a cópia da Secretaria de Saúde de Mato Grosso do Sul."
+
+MS-ALIMENTOS-2017:
+  sigla: MS Alimentos
+  titulo: "Cuidados com os alimentos para consumo humano em situação de enchentes (Ministério da Saúde)"
+  edicao: 2017
+  link: https://bvsms.saude.gov.br/bvs/folder/cuidados_alimentos_consumo_humano_situacao_enchentes.pdf
+
+SES-RS-2026:
+  sigla: SES-RS
+  titulo: "Como conservar medicamentos durante a falta de energia elétrica (Secretaria da Saúde do Rio Grande do Sul)"
+  edicao: "23/07/2026"
+  link: https://estado.rs.gov.br/como-conservar-medicamentos-durante-a-falta-de-energia-eletrica
+
+POA-2026:
+  sigla: Vigilância em Saúde de Porto Alegre
+  titulo: "Informe Conjunto de Risco à Saúde nº 01/2026 (Secretaria Municipal de Saúde de Porto Alegre)"
+  edicao: "06/08/2026"
+  link: https://prefeitura.poa.br/sites/default/files/usu_doc/hotsites/sms/vigilancia-em-saude/Informe_Ciclone_POA_06-08-2026.docx.pdf
+  observacao: "Riscos à saúde na falta de energia: gerador e churrasqueira em lugar fechado e aparelhos elétricos de saúde."
+
+CONASS-CO-2024:
+  sigla: Conass e SAMU de Santa Catarina
+  titulo: "Ameaça invisível: SAMU orienta sobre cuidados emergenciais envolvendo a inalação de monóxido de carbono (Conselho Nacional de Secretários de Saúde)"
+  edicao: "03/01/2024"
+  link: https://www.conass.org.br/ameaca-invisivel-samu-orienta-sobre-cuidados-emergenciais-envolvendo-a-inalacao-de-monoxido-de-carbono/
+
+ARSESP:
+  sigla: Arsesp
+  titulo: "Cartilha Cadastro de Consumidores Eletrodependentes, com base na Resolução Normativa Aneel nº 1.000/2021 (Agência Reguladora de Serviços Públicos do Estado de São Paulo)"
+  edicao: "s.d."
+  link: https://www.arsesp.sp.gov.br/Documentosgerais/Cartilha%20-%20Clientes%20Eletrodependentes.pdf
+  observacao: "A cartilha é de São Paulo, mas o cadastro segue a regra nacional da Aneel."
+
+CBMPR-2024:
+  sigla: Bombeiros do Paraná 2024
+  titulo: "Diversão segura: saiba o que fazer para a trilha ou escalada não virar dor de cabeça (Corpo de Bombeiros Militar do Paraná)"
+  edicao: "05/11/2024"
+  link: https://www.bombeiros.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
+
+CBMPR-2025:
+  sigla: Bombeiros do Paraná 2025
+  titulo: "Temporada de montanhas exige planejamento e cuidados, orienta Corpo de Bombeiros (Governo do Paraná)"
+  edicao: "26/06/2025"
+  link: https://www.parana.pr.gov.br/aen/Noticia/Temporada-de-montanhas-exige-planejamento-e-cuidados-orienta-Corpo-de-Bombeiros
+
+CBMSC-2025:
+  sigla: Bombeiros de Santa Catarina
+  titulo: "Cartilha de segurança em trilhas (Corpo de Bombeiros Militar de Santa Catarina)"
+  edicao: 2025
+  link: https://static.ndmais.com.br/2025/04/Bombeiros-de-SC-lancam-cartilha-para-trilhas-seguras.pdf
+  observacao: "O link abre a cópia publicada pelo portal ND Mais, que noticiou o lançamento."
