@@ -4,9 +4,14 @@
 # A ordem de Emergência agora segue a gravidade (planejamento, tela 2).
 
 emergencia:
-  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: coracao, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }
+  - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado" }
   - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace" }
   - { id: sangramento-intenso, nome: Sangramento forte, icone: gota, arquivo: emergencia/sangramento-intenso.yaml, busca: "hemorragia sangue jorrando muito sangue torniquete amputação dedo arrancado facada" }
+  - { id: avc, nome: AVC (derrame), icone: cerebro, arquivo: emergencia/avc.yaml, busca: "derrame boca torta rosto torto braço fraco fala enrolada formigamento paralisia AVE isquemia" }
+  - { id: dor-no-peito, nome: Dor no peito, icone: coracao, arquivo: emergencia/dor-no-peito.yaml, busca: "infarto ataque cardíaco coração aperto no peito angina dor no braço falta de ar" }
+  - { id: convulsao, nome: Convulsão, icone: crise, arquivo: emergencia/convulsao.yaml, busca: "ataque epilepsia crise epiléptica se debatendo espumando ataque convulsivo febre criança" }
+  - { id: hipoglicemia, nome: Açúcar baixo no sangue, icone: acucar, arquivo: emergencia/hipoglicemia.yaml, busca: "hipoglicemia diabetes diabético glicose baixa insulina tremedeira suor frio fraqueza" }
+  - { id: desmaio, nome: Desmaio ou tontura forte, icone: tontura, arquivo: emergencia/desmaio.yaml, busca: "desmaiei apagou síncope tontura vista escura pressão baixa mal súbito queda" }
   - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura" }
   - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho" }
   - { id: choque-eletrico, nome: Choque elétrico, icone: raio, arquivo: emergencia/choque-eletrico.yaml, busca: "choque eletrocussão eletricidade tomada fio desencapado poste fio da rua raio descarga elétrica levou choque" }

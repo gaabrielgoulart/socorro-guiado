@@ -1,0 +1,183 @@
+# Situação: açúcar baixo no sangue (hipoglicemia)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e540 e e541 (hipoglicemia, recs. 1 a 6, Tabela 8 e texto de apoio)
+#   AHA-PS 2024, e528 (posição de recuperação, rec. 8)
+#   SAMU-MS, BC19 (hipoglicemia)
+#   SAMU-SP, POP 038 (hipoglicemia no adulto), p. 252 e 253
+#   CBMDF, cap. 18, p. 210 e 211 (hipoglicemia, sinais e conduta)
+#
+# As quantidades de açúcar são de alimento, não de remédio (AHA Tabela 8; CBMDF p. 211).
+
+id: hipoglicemia
+titulo: Açúcar baixo no sangue
+secao: emergencia
+resumo: Tremor, suor frio, fraqueza ou confusão, em geral em quem tem diabetes.
+nao_e_este_caminho: "Se houver rosto torto, braço fraco ou fala enrolada, abra AVC (derrame): o açúcar baixo pode parecer AVC, e o AVC precisa do 192."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Não acorda direito ou não responde
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, recs. 2 e 6", classe: "1 e 3: dano" }
+    - texto: Não consegue engolir
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, recs. 2 e 6", classe: "1 e 3: dano" }
+    - texto: Está tendo ou teve convulsão
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, rec. 2", classe: "1" }
+        - { ref: CBMDF, local: "cap. 18, item 18.1.1, p. 210" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Açúcar muito baixo pode causar convulsão, lesão no cérebro e morte. Quem não está bem acordado ou não engole
+      pode se engasgar com qualquer coisa dada pela boca. Nesses casos, a glicose precisa ser dada na veia pela
+      equipe do SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, recs. 2 e 6 e texto de apoio 2 e 6", classe: "1" }
+
+passos:
+  - id: medir
+    texto: Se houver aparelho de glicose, meça agora.
+    detalhe: "Abaixo de 70 no aparelho é açúcar baixo. Sem aparelho, siga os passos assim mesmo."
+    ilustracao: glicosimetro.svg
+    opcional: true
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        O SAMU de São Paulo e a Sociedade Brasileira de Diabetes, citada pelo CBMDF, usam 70 no aparelho como limite. Se
+        não houver aparelho e os sinais combinarem com hipoglicemia (tremor, suor, fraqueza, confusão em quem
+        usa remédio para diabetes), o CBMDF orienta tratar mesmo sem medir, desde que a pessoa esteja acordada.
+      fontes:
+        - { ref: SAMU-SP, local: "POP 038, item 1.1, p. 252" }
+        - { ref: CBMDF, local: "cap. 18, itens 18.1 e 18.1.2, p. 210 e 211" }
+
+  - id: acucar
+    texto: Dê açúcar para a pessoa engolir.
+    detalhe: "Uma colher de sopa de açúcar ou de mel, ou um copo pequeno de suco ou de refrigerante comum (não diet). Tablete de glicose é ainda melhor."
+    ilustracao: acucar.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        Açúcar engolido sobe a glicose em poucos minutos. A AHA prefere tabletes de glicose, quando há, e aceita
+        alimentos com açúcar simples como alternativa. Criança acordada que não aceita engolir pode receber uma
+        pasta de açúcar com um pouco de água embaixo da língua.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, recs. 1, 3, 4 e 5 e Tabela 8", classe: "1, 2a e 2b" }
+        - { ref: CBMDF, local: "cap. 18, item 18.1.2, p. 211" }
+
+  - id: esperar
+    texto: Espere 10 minutos com a pessoa sentada.
+    detalhe: "Ela deve começar a melhorar. Não deixe dirigir nem ficar sozinha."
+    ilustracao: observar.svg
+    cronometro_min: 10
+    rotulo_cronometro: Açúcar
+    aviso_cronometro: "Não melhorou em 10 minutos? Ligue 192."
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        A melhora costuma aparecer em 10 a 15 minutos. Se em 10 minutos a pessoa não melhorar, a AHA orienta
+        chamar o serviço de emergência.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, rec. 2", classe: "1" }
+        - { ref: CBMDF, local: "cap. 18, item 18.1.2, p. 211" }
+
+  - id: nada-boca
+    texto: Não dê nada pela boca.
+    detalhe: "Nem açúcar, nem água. Espere o SAMU."
+    ilustracao: nada-pela-boca.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Dar açúcar pela boca a quem não está bem acordado ou não engole pode causar engasgo e levar o alimento para
+        o pulmão.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, rec. 6 e texto de apoio 6", classe: "3: dano" }
+
+  - id: de-lado
+    texto: Se ela não responder, mas respirar, vire-a de lado.
+    detalhe: "Se não respirar normalmente, ligue de novo para o 192 e comece a RCP."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    ilustracao: posicao-lateral.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        De lado, a saliva e o vômito escorrem para fora e não vão para o pulmão. Quem não respira normalmente
+        precisa de RCP, de barriga para cima.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 8", classe: "1 e 2a" }
+        - { ref: SAMU-SP, local: "POP 038, item 4.2.1, p. 252" }
+
+  - id: causa
+    texto: Depois que melhorar, descubra o que causou a queda.
+    detalhe: "Pulou refeição, tomou remédio ou insulina a mais, bebeu álcool ou fez muito exercício?"
+    ilustracao: remedios-lista.svg
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        Em quem tem diabetes, a queda do açúcar costuma vir de dose de remédio maior que a necessária, pouca comida,
+        álcool ou exercício intenso, quase sempre por uma quebra da rotina. Saber a causa ajuda a evitar outra crise.
+      fontes:
+        - { ref: CBMDF, local: "cap. 18, itens 18.1 e 18.1.2, p. 210 e 211" }
+
+perguntas:
+  - id: melhorou
+    texto: A pessoa melhorou em até 10 minutos?
+    opcoes:
+      - { texto: "Sim", vai_para: diabetes }
+      - { texto: "Não", cor: vermelho, vai_para: fim }
+    porque:
+      texto: Sem melhora em 10 minutos depois do açúcar, a AHA orienta chamar o serviço de emergência.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e541, rec. 2", classe: "1" }
+
+  - id: diabetes
+    texto: A pessoa tem diabetes e já sabe que tem crises assim?
+    opcoes:
+      - { texto: "Sim", cor: verde }
+      - { texto: "Não ou não sabe", cor: amarelo }
+    porque:
+      texto: >-
+        Em quem não tem diabetes, açúcar baixo com sintomas pode ter outras causas, como problema no fígado, álcool
+        ou tumor que produz insulina, e precisa ser investigado.
+      fontes:
+        - { ref: CBMDF, local: "cap. 18, item 18.1, p. 210" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Deixe a pessoa descansar e fique por perto por um tempo.
+      - Se os sinais voltarem, dê açúcar de novo e conte 10 minutos.
+      - Conte a crise à equipe da UBS que acompanha o diabetes.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, recs. 1 e 2", classe: "1" }
+      - { ref: CBMDF, local: "cap. 18, item 18.1.2, p. 211" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UBS ou a UPA hoje para investigar a causa.
+      - Leve a lista de remédios que a pessoa usa.
+      - "Se os sinais voltarem e não melhorarem com açúcar, ligue 192."
+    fontes:
+      - { ref: CBMDF, local: "cap. 18, itens 18.1 e 18.1.2, p. 210 e 211" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga que pode ser açúcar baixo.
+      - Não dê nada pela boca se ela não estiver bem acordada.
+      - Mantenha de lado se não responder e respirar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, recs. 2 e 6", classe: "1" }
+  sinais_de_alerta:
+    itens:
+      - Crises de açúcar baixo que se repetem
+      - Confusão ou sonolência que não passa
+      - Convulsão
+    fontes:
+      - { ref: AHA-PS-2024, local: "e541, rec. 2", classe: "1" }
+      - { ref: CBMDF, local: "cap. 18, item 18.1.1, p. 210" }
+  ver_tambem: [quando-procurar]

@@ -1,0 +1,173 @@
+# Situação: dor no peito (possível infarto) em adulto, sem pancada
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e537 (dor no peito em adultos, recs. 1 a 3 e texto de apoio)
+#   AHA-PS 2024, e528 (posição da pessoa, recs. 1, 3 e 6)
+#   SAMU-MS, BC12 (dor torácica não traumática)
+#   SAMU-SP, POP 033 (dor torácica de origem cardíaca), p. 239 a 241
+#   CBMDF, cap. 16, p. 193 e 194 (dor torácica e conduta)
+#
+# Remédio: a AHA admite incentivar o AAS mastigado (classe 2b), mas diz que, havendo dúvida, é
+# razoável esperar o SAMU (classe 2b). Pela regra do projeto, o site não indica remédio nem dose:
+# orienta seguir o atendente do 192, que decide junto com o médico regulador.
+
+id: dor-no-peito
+titulo: Dor no peito
+secao: emergencia
+resumo: Dor, aperto ou peso no peito sem pancada, em adulto.
+nao_e_este_caminho: "Se a pessoa não responde e não respira normalmente, ligue 192 e comece a massagem no peito (RCP)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "A pessoa sente algum destes agora?"
+  ilustracao: dor-no-peito.svg
+  sinais:
+    - texto: Dor, aperto, peso ou queimação no peito que não passa
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, rec. 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BC12" }
+    - texto: Dor que vai para o braço, o pescoço, a mandíbula, as costas ou o estômago
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, introdução e texto de apoio 1" }
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+    - texto: Falta de ar, suor frio, enjoo ou vômito
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, introdução e texto de apoio 1" }
+        - { ref: SAMU-SP, local: "POP 033, item 1.1, p. 239" }
+    - texto: Tontura, fraqueza forte ou desmaio
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Dor no peito pode ser infarto (parte do músculo do coração sem sangue). Em mulheres, pessoas com diabetes
+      e idosos, o infarto pode vir sem dor forte, só com falta de ar, enjoo, suor ou tontura. A AHA recomenda
+      chamar o serviço de emergência para todo adulto com dor no peito que começou agora: quanto mais cedo o
+      tratamento, menos músculo do coração se perde.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, p. 193 e 194" }
+
+passos:
+  - id: parar
+    texto: Faça a pessoa parar tudo e ficar sentada.
+    detalhe: "Deixe que escolha a posição em que respira melhor. Ela não deve andar nem subir escada."
+    ilustracao: dor-no-peito.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        O esforço aumenta o trabalho do coração. Os protocolos do SAMU mantêm a pessoa em repouso, com o tronco
+        elevado, e a AHA orienta deixar quem tem falta de ar na posição mais confortável, quase sempre sentada.
+        O CBMDF resume: a maca vai até a pessoa, e não o contrário.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, rec. 6", classe: "1" }
+        - { ref: SAMU-SP, local: "POP 033, itens 4.2.1 e 4.2.2, p. 239" }
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
+
+  - id: esperar-samu
+    texto: Espere o SAMU em vez de levar de carro.
+    detalhe: "Deixe a porta aberta e alguém pronto para receber a equipe."
+    ilustracao: unidade.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Ir de ambulância encurta o tempo até o tratamento. Num estudo citado pela AHA, cerca de 1 em cada 300
+        pessoas com dor no peito levadas de carro particular teve parada cardíaca no caminho.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: calma
+    texto: Fique ao lado da pessoa e fale com calma.
+    detalhe: "Peça que ela conte quando a dor começou e como ela é."
+    ilustracao: observar.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Manter a pessoa calma ajuda a controlar os batimentos e a dor. O início da dor, o local, o tipo (aperto,
+        peso, queimação) e o que piora ou alivia são as primeiras perguntas da equipe de resgate.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
+        - { ref: SAMU-SP, local: "POP 033, itens 4.3.4 a 4.3.11, p. 240" }
+
+  - id: remedio
+    texto: Não dê remédio por conta própria.
+    detalhe: "Siga o que o atendente do 192 disser. Conte se a pessoa tem alergia a algum remédio."
+    ilustracao: nada-pela-boca.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Alguns remédios, como o AAS (aspirina), ajudam no infarto, mas podem fazer mal a quem tem alergia, risco
+        de sangramento ou orientação médica contrária. A AHA diz que, havendo dúvida, é razoável esperar a
+        equipe. No SAMU, o AAS só é dado com autorização do médico regulador. Por isso este site não indica
+        remédio: quem orienta é o atendente.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, recs. 2 e 3 e texto de apoio 3", classe: "2b" }
+        - { ref: SAMU-SP, local: "POP 033, itens 4.7 e 4.8 e observação 5.1, p. 241 e 242" }
+
+  - id: observar
+    texto: Observe se ela continua respondendo e respirando.
+    detalhe: "Se desmaiar e não respirar normalmente, ligue de novo para o 192 e comece a RCP. Peça a alguém que busque um desfibrilador (DEA), se houver por perto."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    ilustracao: observar.svg
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        A parada cardíaca é um risco real no infarto. Quem ajuda deve ficar com a pessoa e estar pronto para a
+        RCP e para usar o desfibrilador, o aparelho que dá o choque e fica em locais públicos.
+      fontes:
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
+        - { ref: SAMU-MS, local: "BC12, observações" }
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 3", classe: "1" }
+
+perguntas:
+  - id: passou
+    texto: Teve dor ou desconforto no peito hoje que já passou?
+    opcoes:
+      - { texto: "Sim, mas já passou", cor: amarelo, vai_para: fim }
+      - { texto: "Não", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        Dor no peito que passa sozinha ainda pode ser do coração (angina, quando falta sangue por pouco tempo).
+        Quem demora a procurar atendimento tem pior resultado, por isso a pessoa deve ser avaliada no mesmo dia.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e537, introdução" }
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.1 e Tabela 24, p. 193" }
+
+final:
+  verde:
+    o_que_fazer:
+      - "Se aparecer dor, aperto ou peso no peito, ou falta de ar, suor frio e enjoo juntos, ligue 192."
+      - Não espere a dor ficar forte para pedir ajuda.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, rec. 1 e texto de apoio 1", classe: "1" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UPA hoje, mesmo sem dor agora.
+      - Evite esforço até ser avaliada.
+      - "Se a dor voltar, ligue 192. Não vá dirigindo."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, introdução e rec. 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga que é dor no peito.
+      - Mantenha a pessoa sentada e em repouso até a equipe chegar.
+      - Não dê remédio por conta própria; siga o atendente.
+      - Se ela parar de responder e não respirar normalmente, comece a RCP.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, recs. 1 a 3", classe: "1 e 2b" }
+      - { ref: CBMDF, local: "cap. 16, item 16.2.1.2, p. 194" }
+  sinais_de_alerta:
+    intro: "Ligue 192 se aparecer:"
+    itens:
+      - Dor, aperto ou peso no peito que volta ou não passa
+      - Falta de ar, suor frio, enjoo ou tontura
+      - Desmaio ou fraqueza muito forte
+    fontes:
+      - { ref: AHA-PS-2024, local: "e537, rec. 1 e texto de apoio 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BC12" }
+  ver_tambem: [quando-procurar]

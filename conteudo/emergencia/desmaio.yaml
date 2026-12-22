@@ -1,0 +1,182 @@
+# Situação: desmaio e quase desmaio (síncope e pré-síncope)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e542 e e543 (pré-síncope, recs. 1 a 5, Tabela 9 com as manobras de contrapressão)
+#   AHA-PS 2024, e528 a e530 (posição da pessoa, recs. 1, 3 e 8; posição para choque, rec. 3)
+#   SAMU-MS, BC15 (inconsciência)
+#   CBMDF, cap. 16, item 16.2.1.1, p. 193 (desmaio como sinal de infarto)
+#
+# Decisão: a AHA (e543, rec. 4, classe 2b) orienta chamar o serviço de emergência se a pessoa chegar a
+# desmaiar, se não melhorar em 1 a 2 minutos ou se os sintomas piorarem ou voltarem. O site segue a AHA.
+
+id: desmaio
+titulo: Desmaio ou tontura forte
+secao: emergencia
+resumo: A pessoa apagou ou sente que vai apagar.
+nao_e_este_caminho: "Se a pessoa não responde e não respira normalmente, ligue 192 e comece a massagem no peito (RCP)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Não acorda, ou não respira normalmente
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 2", classe: "1" }
+        - { ref: SAMU-MS, local: "BC15" }
+    - texto: Dor no peito, falta de ar ou coração muito acelerado
+      fontes:
+        - { ref: AHA-PS-2024, local: "e543, rec. 5 e texto de apoio 5", classe: "3: sem benefício" }
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+    - texto: Rosto torto, braço fraco ou fala enrolada
+      fontes:
+        - { ref: AHA-PS-2024, local: "e543, rec. 5", classe: "3: sem benefício" }
+    - texto: Bateu a cabeça com força ao cair ou se machucou
+      fontes:
+        - { ref: AHA-PS-2024, local: "e542, introdução, e e568, rec. 2", classe: "1" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      A maior parte dos desmaios vem de uma queda passageira do sangue que chega ao cérebro, por emoção, dor, calor
+      ou por levantar rápido. Mas o desmaio também pode ser sinal de problema no coração ou de AVC. A queda pode
+      ainda causar fratura ou sangramento na cabeça. Nesses casos, chame o SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e542, introdução, e e543, rec. 5", classe: "3: sem benefício" }
+      - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+
+passos:
+  - id: sentar
+    texto: Ajude a pessoa a sentar ou deitar no chão.
+    detalhe: "Tontura, visão escurecendo, suor e palidez avisam o desmaio. Não deixe que ela fique em pé."
+    ilustracao: desmaio-sentar.svg
+    porque:
+      texto: >-
+        Cerca de 3 em cada 10 pessoas atendidas depois de um desmaio têm algum ferimento da queda. Sentar ou deitar
+        antes de apagar é a primeira medida para evitar o tombo.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e543, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: manobra
+    texto: Se ela está acordada, peça para cruzar as pernas e apertar os músculos.
+    detalhe: "Aperte coxas, barriga e bumbum. Também vale fechar as mãos com força ou ficar de cócoras."
+    pular_no_vermelho: true
+    opcional: true
+    porque:
+      texto: >-
+        Contrair os músculos (manobras de contrapressão) empurra o sangue de volta ao coração e sobe a pressão.
+        Nos estudos, isso reduziu o desmaio pela metade. As manobras das pernas parecem funcionar melhor que as
+        dos braços. Não use se houver sinais de infarto ou de AVC.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e542, Tabela 9, e e543, recs. 2, 3 e 5", classe: "2a e 2b" }
+
+  - id: pernas
+    texto: Se ela desmaiou e não se machucou, levante as pernas dela.
+    detalhe: "Deitada de costas, com os pés apoiados um palmo acima do chão."
+    ilustracao: desmaio-pernas.svg
+    pular_no_vermelho: true
+    opcional: true
+    porque:
+      texto: >-
+        No desmaio simples, sem queda forte, a AHA admite elevar os pés cerca de 30 a 45 graus para ajudar o sangue
+        a voltar. Não eleve se houver dor no quadril, nas costas ou no pescoço.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e530, rec. 3", classe: "2b" }
+        - { ref: AHA-PS-2024, local: "e528, rec. 5", classe: "1" }
+
+  - id: de-lado
+    texto: Se não acordar, mas respirar normalmente, vire-a de lado.
+    detalhe: "Se não respirar normalmente, ligue de novo para o 192 e comece a RCP."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    ilustracao: posicao-lateral.svg
+    porque:
+      texto: >-
+        De lado (posição de recuperação), a via aérea fica livre e a saliva ou o vômito escorre para fora. Quem não
+        respira normalmente precisa de RCP, de barriga para cima.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 8", classe: "1 e 2a" }
+        - { ref: SAMU-MS, local: "BC15" }
+
+  - id: ficar
+    texto: Fique com a pessoa e conte de 1 a 2 minutos.
+    detalhe: "Ela deve melhorar nesse tempo. Não dê comida nem bebida enquanto estiver tonta."
+    ilustracao: observar.svg
+    cronometro_min: 2
+    rotulo_cronometro: Melhora
+    aviso_cronometro: "Não melhorou, piorou ou voltou? Ligue 192."
+    porque:
+      texto: >-
+        Se não houver melhora em 1 a 2 minutos, se a pessoa chegar a desmaiar ou se os sintomas piorarem ou
+        voltarem, a AHA orienta chamar o serviço de emergência. Quem está tonto ou sonolento pode engasgar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e543, rec. 4", classe: "2b" }
+        - { ref: AHA-PS-2024, local: "e528, rec. 3", classe: "1" }
+
+perguntas:
+  - id: apagou
+    texto: A pessoa chegou a desmaiar (apagar)?
+    opcoes:
+      - { texto: "Sim", cor: vermelho, vai_para: fim }
+      - { texto: "Não, só ficou tonta", vai_para: melhorou }
+    porque:
+      texto: >-
+        A AHA orienta chamar o serviço de emergência quando o desmaio acontece, porque ele pode vir de arritmia
+        (batimento irregular do coração) ou de outra causa grave que só a equipe consegue avaliar.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e542, introdução, e e543, rec. 4", classe: "2b" }
+
+  - id: melhorou
+    texto: Os sintomas passaram em até 2 minutos e não voltaram?
+    opcoes:
+      - { texto: "Sim", vai_para: repete }
+      - { texto: "Não", cor: vermelho, vai_para: fim }
+    porque:
+      texto: Sem melhora em 1 a 2 minutos, ou com piora, a AHA orienta chamar o serviço de emergência.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e543, rec. 4", classe: "2b" }
+
+  - id: repete
+    texto: Isso já aconteceu outras vezes?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        A maioria dos quase desmaios é benigna, mas alguns vêm de arritmia. Episódios que se repetem devem ser
+        investigados.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e542, introdução" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Deixe a pessoa sentada até se sentir bem.
+      - Se a tontura voltar, sente ou deite de novo e use as manobras.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e543, recs. 1 e 2", classe: "1 e 2a" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UBS para investigar por que isso se repete.
+      - Até lá, ao sentir os avisos, sente ou deite logo e use as manobras.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e542, introdução, e e543, recs. 1 e 2", classe: "1 e 2a" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga que a pessoa desmaiou.
+      - Mantenha a pessoa deitada. Se não acordar e respirar, deixe de lado.
+      - Não dê comida nem bebida.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e528, rec. 8, e e543, rec. 4", classe: "2a e 2b" }
+  sinais_de_alerta:
+    intro: "Ligue 192 se aparecer:"
+    itens:
+      - Novo desmaio
+      - Dor no peito, falta de ar ou coração disparado
+      - Rosto torto, fraqueza de um lado ou fala enrolada
+      - Dor de cabeça forte ou vômito depois de bater a cabeça
+    fontes:
+      - { ref: AHA-PS-2024, local: "e543, recs. 4 e 5", classe: "2b" }
+      - { ref: AHA-PS-2024, local: "e568, rec. 2 (pancada na cabeça)", classe: "1" }
+  ver_tambem: [quando-procurar]

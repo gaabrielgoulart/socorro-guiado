@@ -1,0 +1,185 @@
+# Situação: convulsão (crise epiléptica)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas nos PDFs do projeto em 21/12/2026:
+#   AHA-PS 2024, e539 e e540 (convulsões, recs. 1 a 6, Tabela 7 e texto de apoio)
+#   SAMU-MS, BC16 (crise convulsiva no adulto) e BPed15 (crise convulsiva na criança)
+#   CBMDF, cap. 19, p. 214 a 219 (crise epiléptica, crise febril, estado de mal epiléptico, conduta)
+
+id: convulsao
+titulo: Convulsão
+secao: emergencia
+resumo: Corpo duro ou se debatendo, sem responder.
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: algum destes vale para esta crise?"
+  sinais:
+    - texto: É a primeira convulsão da vida, ou ninguém sabe
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+    - texto: Aconteceu dentro da água
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+    - texto: Machucou-se, engasgou ou está com dificuldade para respirar
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+    - texto: É um bebê com menos de 6 meses ou uma grávida
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+    - texto: Teve uma crise atrás da outra sem acordar entre elas
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1", classe: "1" }
+        - { ref: CBMDF, local: "cap. 19, item 19.2.2, p. 215" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      A maioria das crises para sozinha em 1 a 2 minutos. A AHA lista os casos em que é preciso chamar o SAMU:
+      primeira crise, crise na água, com ferimento, engasgo ou falta de ar, em bebê com menos de 6 meses, em
+      grávida e crises seguidas. Crise que passa de 5 minutos também é emergência; o cronômetro do próximo
+      passo ajuda a contar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, texto de apoio 1 e Tabela 7", classe: "1" }
+
+passos:
+  - id: proteger
+    texto: Afaste os objetos e ponha algo macio sob a cabeça.
+    detalhe: "Se a pessoa estiver de pé ou sentada, ajude-a a descer até o chão."
+    ilustracao: convulsao-proteger.svg
+    porque:
+      texto: >-
+        Os movimentos da crise podem bater a cabeça e o corpo no chão e nos móveis. Ajudar a pessoa a ir ao chão
+        e liberar o espaço em volta evita ferimentos. Um travesseiro, uma almofada ou um casaco dobrado amortece
+        a cabeça.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 2, e e540, texto de apoio 2 e 3", classe: "1" }
+        - { ref: CBMDF, local: "cap. 19, item 19.4.1, p. 218" }
+
+  - id: tempo
+    texto: Marque o tempo da crise.
+    detalhe: "Comece agora. Se já começou antes, conte esse tempo também."
+    ilustracao: relogio.svg
+    cronometro_min: 5
+    rotulo_cronometro: Crise
+    aviso_cronometro: "Passou de 5 minutos e não parou? Ligue 192."
+    porque:
+      texto: >-
+        Crise que dura mais de 5 minutos pode não parar sozinha e precisar de remédio na veia (estado de mal
+        epiléptico). A duração e o jeito da crise também são informações que a equipe vai pedir.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, texto de apoio 1", classe: "1" }
+        - { ref: SAMU-MS, local: "BC16, observações" }
+        - { ref: CBMDF, local: "cap. 19, itens 19.2.2 e 19.4.1, p. 215 e 219" }
+
+  - id: nao-segurar
+    texto: Não segure a pessoa e não coloque nada na boca dela.
+    detalhe: "Ninguém engole a língua. Também não jogue água."
+    ilustracao: nao-segurar.svg
+    porque:
+      texto: >-
+        Segurar não faz a crise parar e pode machucar a pessoa e quem ajuda. Colocar dedo ou objeto na boca pode
+        quebrar dentes, ferir o dedo de quem socorre e não funciona: a língua não é engolida.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e540, recs. 5 e 6 e texto de apoio 5 e 6", classe: "3: dano" }
+        - { ref: CBMDF, local: "cap. 19, item 19.4, p. 218" }
+
+  - id: de-lado
+    texto: Vire a pessoa de lado assim que der.
+    detalhe: "Afrouxe roupa apertada no pescoço."
+    ilustracao: posicao-lateral.svg
+    porque:
+      texto: >-
+        De lado (posição de recuperação), a saliva e um possível vômito escorrem pela boca em vez de irem para o
+        pulmão. Depois da crise, a pessoa fica sonolenta e não engole bem.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 2, e e540, texto de apoio 2 e 3", classe: "1" }
+        - { ref: CBMDF, local: "cap. 19, item 19.4.1, p. 218" }
+
+  - id: ficar
+    texto: Fique com ela até que volte ao normal.
+    detalhe: "Ficar confusa e com sono por alguns minutos é comum. Fale com calma e não dê comida, água nem remédio."
+    ilustracao: observar.svg
+    porque:
+      texto: >-
+        Depois da crise vem o período pós-ictal: a pessoa fica cansada, confusa e não lembra do que houve. Ela
+        pode engasgar com o que for colocado na boca. Explicar o que aconteceu com calma e proteger a privacidade
+        diminui o constrangimento.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 3, e e540, rec. 6", classe: "1 e 3: dano" }
+        - { ref: CBMDF, local: "cap. 19, item 19.4.2, p. 219" }
+
+perguntas:
+  - id: duracao
+    texto: A crise passou de 5 minutos?
+    opcoes:
+      - { texto: "Sim", cor: vermelho, vai_para: fim }
+      - { texto: "Não", vai_para: voltou }
+    porque:
+      texto: Crise de mais de 5 minutos é emergência e precisa do SAMU.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1", classe: "1" }
+        - { ref: CBMDF, local: "cap. 19, item 19.2.2, p. 215" }
+
+  - id: voltou
+    texto: Até 10 minutos depois da crise, a pessoa voltou ao normal?
+    ajuda: "Ela responde, sabe onde está e reconhece quem está perto."
+    opcoes:
+      - { texto: "Sim", vai_para: febre }
+      - { texto: "Não", cor: vermelho, vai_para: fim }
+    porque:
+      texto: Quem não volta ao estado normal em 5 a 10 minutos depois que a crise para deve ser avaliado pelo SAMU.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e539, rec. 1, e e540, Tabela 7", classe: "1" }
+
+  - id: febre
+    texto: É uma criança com febre?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Crise com febre (crise febril) é comum dos 6 meses aos 5 anos e quase sempre benigna, mas a criança precisa
+        ser examinada para descobrir a causa da febre. Remédio para febre deixa a criança mais confortável, mas não
+        impede nova crise.
+      fontes:
+        - { ref: CBMDF, local: "cap. 19, item 19.2.1, p. 215" }
+        - { ref: AHA-PS-2024, local: "e540, rec. 4 e texto de apoio 4", classe: "3: sem benefício" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Deixe a pessoa descansar num lugar seguro.
+      - Conte ao médico que acompanha a pessoa quanto tempo durou a crise.
+      - Se vier outra crise, faça os mesmos passos e marque o tempo.
+    fontes:
+      - { ref: CBMDF, local: "cap. 19, item 19.4.1, p. 219" }
+      - { ref: SAMU-MS, local: "BC16, observações" }
+  amarelo:
+    o_que_fazer:
+      - Leve a criança à UPA hoje para examinar a causa da febre.
+      - Conte quanto tempo durou a crise e como ela foi.
+      - "Se vier outra crise, ou a criança ficar muito sonolenta, ligue 192."
+    fontes:
+      - { ref: CBMDF, local: "cap. 19, item 19.2.1, p. 215" }
+      - { ref: AHA-PS-2024, local: "e539, rec. 1", classe: "1" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga quanto tempo a crise já durou.
+      - Mantenha a pessoa de lado e longe de objetos.
+      - Não coloque nada na boca e não dê nada para beber.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, recs. 1 e 2, e e540, rec. 6", classe: "1" }
+  sinais_de_alerta:
+    intro: "Ligue 192 se aparecer:"
+    itens:
+      - Nova crise
+      - Sonolência que não passa ou confusão que não melhora
+      - Dificuldade para respirar
+      - Febre com dor de cabeça forte e comportamento diferente
+    fontes:
+      - { ref: AHA-PS-2024, local: "e539, rec. 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 19, item 19.1, p. 214" }
+  ver_tambem: [quando-procurar]
