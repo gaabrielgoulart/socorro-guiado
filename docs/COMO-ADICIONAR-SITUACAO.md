@@ -43,6 +43,7 @@ checagem de gravidade  →  passos (um por tela)  →  perguntas  →  tela fina
 
 A imagem é opcional. Use só quando ela mostra como fazer o passo (posição das mãos, da pessoa, do material) ou quando ver ajuda a responder (tipo de corte, bolha, inchaço). Tela de sinais, de escolha da pessoa, de "Ligue 192" e tela final ficam só com texto. Na dúvida, deixe sem imagem.
 
+* No glossário, todo termo tem uma imagem que explica a palavra. O `validar.js` acusa quando falta.
 * No máximo uma imagem por tela. O `validar.js` acusa quando há mais de uma.
 * A imagem deve mostrar o que o texto da tela diz, sem lesão ou cena de outra situação.
 * Em situação com `publico`, todo passo com `ilustracao` precisa de uma imagem própria em `por_publico` para cada pessoa que não seja `adulto`. O `validar.js` acusa quando falta, para a imagem de adulto nunca aparecer para bebê, criança, grávida ou pessoa obesa.
