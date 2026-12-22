@@ -164,7 +164,110 @@
   function pararCrono() {
     crono = null;
     clearInterval(tique); tique = null;
-    chip.hidden = true;
+    chip.hidden = !metro;
+  }
+
+  /* ---------- metrônomo de compressões (RCP) ----------
+     Toca um bipe por compressão no ritmo do passo (campo "metronomo" do YAML).
+     No modo com sopros, depois de "compressoes" batidas faz uma pausa de "pausa_s" segundos para os sopros.
+     Continua tocando enquanto a pessoa avança os passos, até sair da situação. */
+  var metro = null;
+  var audio = null;
+  function relogio() { return audio ? audio.currentTime : performance.now() / 1000; }
+  function tom(t, freq, dur, vol) {
+    if (!audio) return;
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(audio.destination);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function metroTempo() {
+    if (!metro) return 0;
+    return metro.acumulado + (metro.rodando ? Date.now() - metro.desde : 0);
+  }
+  function criarMetro(cfg) {
+    metro = {
+      passoId: cfg.passoId, bpm: cfg.bpm || 110, ciclo: cfg.compressoes || 30, pausa: cfg.pausa_s || 5,
+      comSopros: !!cfg.com_sopros, rodando: false, acumulado: 0, desde: 0,
+      proximo: 0, k: 1, fase: 'comp', fila: [], laco: null, ultimoAviso: 0
+    };
+  }
+  function metroAgendar() {
+    var m = metro, intervalo = 60 / m.bpm;
+    while (m.proximo < relogio() + 0.12) {
+      var t = m.proximo;
+      if (m.fase === 'comp') {
+        tom(t, m.k === 1 ? 1320 : 990, 0.06, 0.35);
+        m.fila.push({ t: t, tipo: 'batida', k: m.k });
+        m.k++;
+        if (m.comSopros && m.k > m.ciclo) m.fase = 'sopro';
+        m.proximo = t + intervalo;
+      } else {
+        tom(t, 520, 0.25, 0.3); tom(t + 0.35, 520, 0.25, 0.3);
+        m.fila.push({ t: t, tipo: 'sopro' });
+        m.fase = 'comp'; m.k = 1;
+        m.proximo = t + m.pausa;
+      }
+    }
+    var agora = relogio();
+    while (m.fila.length && m.fila[0].t <= agora) metroMostrar(m.fila.shift());
+    atualizarMetro();
+  }
+  function metroMostrar(ev) {
+    var bola = document.getElementById('metro-bola');
+    if (navigator.vibrate) navigator.vibrate(ev.tipo === 'sopro' ? [150, 200, 150] : 35);
+    if (!bola) return;
+    bola.classList.remove('bate'); void bola.offsetWidth; bola.classList.add('bate');
+    bola.classList.toggle('sopro', ev.tipo === 'sopro');
+    document.getElementById('metro-num').textContent = ev.tipo === 'sopro' ? '2' : String(metro.comSopros ? ev.k : '');
+    document.getElementById('metro-rotulo').textContent = ev.tipo === 'sopro' ? 'sopros agora' : (metro.comSopros ? 'de ' + metro.ciclo : 'empurre');
+  }
+  function metroIniciar() {
+    if (!metro || metro.rodando) return;
+    try {
+      if (!audio) { var Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audio = new Ctx(); }
+      if (audio && audio.state === 'suspended') audio.resume();
+    } catch (e) { audio = null; }
+    metro.rodando = true; metro.desde = Date.now();
+    metro.proximo = relogio() + 0.05; metro.k = 1; metro.fase = 'comp'; metro.fila = [];
+    metro.laco = setInterval(metroAgendar, 25);
+    atualizarMetro();
+  }
+  function metroPausar() {
+    if (!metro || !metro.rodando) return;
+    metro.acumulado = metroTempo(); metro.rodando = false;
+    clearInterval(metro.laco); metro.laco = null; metro.fila = [];
+    atualizarMetro();
+  }
+  function pararMetro() {
+    if (metro) { clearInterval(metro.laco); metro = null; }
+    chip.hidden = !crono;
+  }
+  function atualizarMetro() {
+    if (!metro) return;
+    var ms = metroTempo();
+    var caixa = document.getElementById('metro-caixa');
+    // A cada 2 minutos, lembra de trocar quem comprime.
+    var blocos = Math.floor(ms / 120000);
+    if (blocos > metro.ultimoAviso) { metro.ultimoAviso = blocos; metro.avisoAte = Date.now() + 15000; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+    if (caixa) {
+      document.getElementById('metro-tempo').textContent = mmss(ms);
+      var aviso = document.getElementById('metro-aviso');
+      aviso.hidden = !(metro.avisoAte && Date.now() < metro.avisoAte);
+      var bI = document.getElementById('metro-inicio'), bP = document.getElementById('metro-pausa');
+      bI.textContent = metro.rodando ? 'Tocando...' : (ms > 0 ? 'Continuar' : 'Começar');
+      bI.disabled = metro.rodando; bP.disabled = !metro.rodando;
+      document.getElementById('metro-modo').textContent = metro.comSopros ? 'Modo: ' + metro.ciclo + ' compressões e 2 sopros (tocar para mudar)' : 'Modo: só compressões (tocar para mudar)';
+      if (!metro.rodando) {
+        document.getElementById('metro-num').textContent = metro.bpm;
+        document.getElementById('metro-rotulo').textContent = 'por minuto';
+        document.getElementById('metro-bola').classList.remove('sopro');
+      }
+      chip.hidden = true;
+    } else {
+      chip.hidden = !metro.rodando;
+      chip.textContent = 'RCP ' + mmss(ms) + (metro.avisoAte && Date.now() < metro.avisoAte ? ' · troque quem comprime' : '');
+    }
   }
 
   /* ---------- telas gerais ---------- */
@@ -337,16 +440,27 @@
   /* ---------- modo guiado (Emergência agora) ---------- */
   var guia = null; // { s, historico: [], tela: {...}, respostas: [], vermelhoImediato }
 
+  // Atalho de outra situação (campo "atalho" de um passo): abre já com o público e o passo escolhidos.
+  var inicioPendente = null;
   function iniciarSituacao(s) {
     pararCrono();
+    pararMetro();
     // "ligar_primeiro": a situação é sempre vermelha (ex.: picada de cobra) e abre direto na tela Ligue 192.
-    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro, hora: '' };
+    guia = { s: s, historico: [], atual: null, respostas: [], vermelhoImediato: !!s.ligar_primeiro, publico: null, corDesvio: null, motivoDesvio: null, hora: '' };
     document.title = s.titulo + ' · ' + dados.textos.site.nome;
     manterTelaAcesa(true);
-    irPara({ tipo: s.ligar_primeiro ? 'vermelho' : (s.gravidade ? 'gravidade' : 'passo'), i: 0 }, true);
+    var pend = inicioPendente; inicioPendente = null;
+    if (pend && pend.id === s.id) {
+      guia.publico = pend.publico || null;
+      var k = indicePasso(pend.passo);
+      if (k >= 0) return irPara({ tipo: 'passo', i: k }, true);
+    }
+    if (s.ligar_primeiro) return irPara({ tipo: 'vermelho', i: 0 }, true);
+    if (s.publico) return irPara({ tipo: 'publico' }, true);
+    irPara({ tipo: s.gravidade ? 'gravidade' : 'passo', i: Math.max(0, proximoPasso(0)) }, true);
   }
   function irPara(t, semHistorico) {
-    if (guia.atual && !semHistorico) guia.historico.push({ atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato });
+    if (guia.atual && !semHistorico) guia.historico.push({ atual: guia.atual, respostas: guia.respostas.slice(), vermelhoImediato: guia.vermelhoImediato, publico: guia.publico, corDesvio: guia.corDesvio, motivoDesvio: guia.motivoDesvio });
     guia.atual = t;
     desenharGuia();
   }
@@ -354,15 +468,34 @@
     var ant = guia.historico.pop();
     if (!ant) { location.hash = 'inicio'; return; }
     guia.atual = ant.atual; guia.respostas = ant.respostas; guia.vermelhoImediato = ant.vermelhoImediato;
+    guia.publico = ant.publico; guia.corDesvio = ant.corDesvio; guia.motivoDesvio = ant.motivoDesvio;
     desenharGuia();
+  }
+  function indicePasso(id) {
+    var ps = guia.s.passos || [];
+    for (var j = 0; j < ps.length; j++) if (ps[j].id === id) return j;
+    return -1;
+  }
+  // Passo com os textos do público escolhido (campo "por_publico").
+  function passoEfetivo(p) {
+    var extra = guia.publico && p.por_publico && p.por_publico[guia.publico];
+    if (!extra) return p;
+    var r = {};
+    Object.keys(p).forEach(function (k) { r[k] = p[k]; });
+    Object.keys(extra).forEach(function (k) { r[k] = extra[k]; });
+    return r;
+  }
+  // Passos que entram na sequência normal: respeita "so_para", "so_por_desvio" e "pular_no_vermelho".
+  function passoNaSequencia(p) {
+    if (p.so_por_desvio) return false;
+    if (p.so_para && guia.publico && p.so_para.indexOf(guia.publico) < 0) return false;
+    if (guia.vermelhoImediato && p.pular_no_vermelho) return false;
+    if (!guia.vermelhoImediato && p.so_no_vermelho) return false;
+    return true;
   }
   function proximoPasso(i) {
     var ps = guia.s.passos;
-    for (var j = i; j < ps.length; j++) {
-      if (guia.vermelhoImediato && ps[j].pular_no_vermelho) continue;
-      if (!guia.vermelhoImediato && ps[j].so_no_vermelho) continue;
-      return j;
-    }
+    for (var j = i; j < ps.length; j++) if (passoNaSequencia(ps[j])) return j;
     return -1;
   }
   function proximoDepoisDosPassos() {
@@ -374,11 +507,27 @@
   function desenharGuia() {
     var s = guia.s, t = guia.atual;
     var topo = '<div class="topo">' + botaoVoltar() + '<a class="voltar sair" href="#inicio">Sair</a></div>';
+    if (t.tipo === 'publico') return desenharPublico(s, topo);
     if (t.tipo === 'gravidade') return desenharGravidade(s, topo);
     if (t.tipo === 'vermelho') return desenharVermelho(s, topo);
     if (t.tipo === 'passo') return desenharPasso(s, t.i, topo);
     if (t.tipo === 'pergunta') return desenharPergunta(s, t.id, topo);
     if (t.tipo === 'final') return desenharFinal(s, topo);
+  }
+
+  function desenharPublico(s, topo) {
+    var q = s.publico;
+    guia.porqueAtual = q.porque;
+    var botoes = q.opcoes.map(function (o, k) {
+      return '<button type="button" class="btn btn-sec btn-publico" data-acao="publico" data-k="' + k + '"><b>' + esc(o.texto) + '</b>' +
+        (o.detalhe ? '<small>' + esc(o.detalhe) + '</small>' : '') + '</button>';
+    }).join('');
+    mostrar(topo +
+      '<p class="progresso">' + esc(s.titulo) + '</p>' +
+      '<h1 class="frase">' + esc(q.pergunta) + '</h1>' +
+      '<div class="opcoes">' + botoes + '</div>' +
+      (q.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que esta pergunta?</button>' : '')
+    );
   }
 
   function desenharGravidade(s, topo) {
@@ -418,8 +567,10 @@
   }
 
   function desenharPasso(s, i, topo) {
-    var p = s.passos[i];
-    var n = s.passos.length;
+    var p = passoEfetivo(s.passos[i]);
+    var seq = s.passos.filter(passoNaSequencia);
+    var pos = seq.indexOf(s.passos[i]);
+    var n = seq.length;
     guia.porqueAtual = p.porque;
     var cronoHtml = '';
     if (p.cronometro_min) {
@@ -432,22 +583,38 @@
         '<button type="button" class="btn btn-sec" id="crono-pausa" data-acao="crono-pausa">Pausar</button></div>' +
         (p.aviso_cronometro ? '<p class="alerta-crianca" style="margin:10px 0 0">' + esc(p.aviso_cronometro) + '</p>' : '') + '</div>';
     }
+    var metroHtml = '';
+    if (p.metronomo) {
+      if (!metro) criarMetro({ passoId: p.id, bpm: p.metronomo.bpm, compressoes: p.metronomo.compressoes, pausa_s: p.metronomo.pausa_s, com_sopros: p.metronomo.com_sopros });
+      metroHtml = '<div class="metro" id="metro-caixa">' +
+        '<div class="metro-bola" id="metro-bola" aria-hidden="true"><span id="metro-num">' + esc(metro.bpm) + '</span><small id="metro-rotulo">por minuto</small></div>' +
+        '<p class="metro-tempo">Tempo de RCP: <output id="metro-tempo">00:00</output></p>' +
+        '<p class="alerta-crianca" id="metro-aviso" hidden>Já se passaram 2 minutos. Se houver outra pessoa, troquem quem comprime agora, sem parar por muito tempo.</p>' +
+        '<div class="crono-botoes"><button type="button" class="btn btn-pri" id="metro-inicio" data-acao="metro-inicio">Começar</button>' +
+        '<button type="button" class="btn btn-sec" id="metro-pausa" data-acao="metro-pausa">Pausar</button></div>' +
+        '<button type="button" class="btn btn-sec metro-modo" id="metro-modo" data-acao="metro-modo"></button>' +
+        (p.metronomo.aviso ? '<p class="detalhe" style="margin:8px 0 0">' + esc(p.metronomo.aviso) + '</p>' : '') + '</div>';
+    }
+    var botaoPrincipal = p.botao || (p.metronomo ? 'Próximo (o som continua)' : 'Feito, próximo');
     mostrar(topo +
-      '<p class="progresso">' + esc(s.titulo) + ' · Passo ' + (i + 1) + ' de ' + n + '</p>' +
-      '<div class="barra" aria-hidden="true"><i style="width:' + Math.round((i + 1) / n * 100) + '%"></i></div>' +
+      '<p class="progresso">' + esc(s.titulo) + (pos >= 0 ? ' · Passo ' + (pos + 1) + ' de ' + n : '') + '</p>' +
+      '<div class="barra" aria-hidden="true"><i style="width:' + (pos >= 0 ? Math.round((pos + 1) / n * 100) : 100) + '%"></i></div>' +
       (p.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(p.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
       '<h1 class="frase">' + esc(p.texto) + '</h1>' +
       (p.detalhe ? '<p class="detalhe">' + esc(p.detalhe) + '</p>' : '') +
-      cronoHtml +
+      cronoHtml + metroHtml +
       (p.marcar_hora ? '<div class="hora-caixa"><label for="hora-inicio">Hora do início</label>' +
         '<div class="hora-linha"><input type="time" id="hora-inicio" value="' + esc(guia.hora) + '">' +
         '<button type="button" class="btn btn-sec" data-acao="hora-agora">Agora</button></div>' +
         '<p id="hora-ok" class="detalhe">' + (guia.hora ? 'Anotado: ' + esc(guia.hora) + '. Conte ao atendente.' : '') + '</p></div>' : '') +
       (p.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que fazer isso?</button>' : '') +
-      rodape('<button type="button" class="btn btn-pri" id="btn-proximo" data-acao="proximo">Feito, próximo</button>' +
-        (p.opcional ? '<button type="button" class="btn btn-sec" data-acao="proximo">Não se aplica, pular</button>' : ''))
+      rodape('<button type="button" class="btn btn-pri" id="btn-proximo" data-acao="proximo">' + esc(botaoPrincipal) + '</button>' +
+        (p.desvio ? '<button type="button" class="btn ' + (p.desvio.perigo ? 'btn-perigo' : 'btn-sec') + '" data-acao="desvio">' + esc(p.desvio.texto) + '</button>' : '') +
+        (p.atalho ? '<button type="button" class="btn btn-perigo" data-acao="atalho">' + esc(p.atalho.texto) + '</button>' : '') +
+        (p.opcional ? '<button type="button" class="btn btn-sec" data-acao="proximo">' + esc(p.texto_pular || 'Não se aplica, pular') + '</button>' : ''))
     );
     atualizarCrono();
+    atualizarMetro();
     var campoHora = document.getElementById('hora-inicio');
     if (campoHora) campoHora.addEventListener('change', function () { anotarHora(campoHora.value); });
   }
@@ -487,8 +654,11 @@
   }
 
   function corFinal() {
-    var cor = (guia.s.cor_minima && guia.s.cor_minima.cor) || 'verde';
+    var s = guia.s;
+    var cor = s.cor_padrao || 'verde';
+    if (s.cor_minima && GRAVIDADE_COR[s.cor_minima.cor] > GRAVIDADE_COR[cor]) cor = s.cor_minima.cor;
     if (guia.vermelhoImediato) cor = 'vermelho';
+    if (guia.corDesvio && GRAVIDADE_COR[guia.corDesvio] > GRAVIDADE_COR[cor]) cor = guia.corDesvio;
     guia.respostas.forEach(function (r) {
       if (r.opcao.cor && GRAVIDADE_COR[r.opcao.cor] > GRAVIDADE_COR[cor]) cor = r.opcao.cor;
     });
@@ -536,6 +706,8 @@
     if (cor !== 'verde') {
       if (s.ligar_primeiro) motivos.push(s.ligar_primeiro.motivo);
       else if (guia.vermelhoImediato) motivos.push('Havia um sinal de perigo na checagem inicial.');
+      if (guia.motivoDesvio && guia.corDesvio === cor) motivos.push(guia.motivoDesvio);
+      else if (s.cor_padrao === cor && s.motivo_padrao) motivos.push(s.motivo_padrao);
       // "cor_minima": a situação nunca fica abaixo desta cor (ex.: escorpião sempre precisa de avaliação).
       if (s.cor_minima && s.cor_minima.cor === cor && !guia.vermelhoImediato) motivos.push(s.cor_minima.motivo);
       guia.respostas.forEach(function (r) {
@@ -582,10 +754,31 @@
         var primeiro = proximoPasso(0);
         return irPara(primeiro >= 0 ? { tipo: 'passo', i: primeiro } : proximoDepoisDosPassos());
       case 'continuar-passos': return irPara({ tipo: 'passo', i: Math.max(0, proximoPasso(0)) });
+      case 'publico':
+        guia.publico = s.publico.opcoes[Number(el.getAttribute('data-k'))].id;
+        return irPara({ tipo: s.gravidade ? 'gravidade' : 'passo', i: Math.max(0, proximoPasso(0)) });
       case 'proximo':
+        var atual = s.passos[t.i];
+        if (atual.depois === 'fim') return irPara({ tipo: 'final' });
+        if (atual.so_por_desvio) return irPara(proximoDepoisDosPassos());
         var prox = proximoPasso(t.i + 1);
         if (prox >= 0) return irPara({ tipo: 'passo', i: prox });
         return irPara(proximoDepoisDosPassos());
+      case 'desvio':
+        var d = passoEfetivo(s.passos[t.i]).desvio;
+        if (d.cor) { guia.corDesvio = d.cor; guia.motivoDesvio = d.motivo || null; }
+        if (d.vai_para === 'fim') return irPara({ tipo: 'final' });
+        return irPara({ tipo: 'passo', i: indicePasso(d.vai_para) });
+      case 'atalho':
+        var a = passoEfetivo(s.passos[t.i]).atalho;
+        inicioPendente = { id: a.situacao, passo: a.passo, publico: guia.publico };
+        location.hash = a.situacao;
+        return;
+      case 'metro-inicio': return metroIniciar();
+      case 'metro-pausa': return metroPausar();
+      case 'metro-modo':
+        if (metro) { metro.comSopros = !metro.comSopros; metro.k = 1; metro.fase = 'comp'; }
+        return atualizarMetro();
       case 'opcao': return responder(Number(el.getAttribute('data-k')));
       case 'crono-inicio':
         if (crono && !crono.rodando && cronoRestante() > 0) { crono.rodando = true; crono.inicio = Date.now(); }
@@ -845,7 +1038,7 @@
   function rota() {
     fecharPorque();
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (h !== (guia && guia.s.id)) { guia = null; manterTelaAcesa(false); pararCrono(); }
+    if (h !== (guia && guia.s.id)) { guia = null; manterTelaAcesa(false); pararCrono(); pararMetro(); }
     itemAtual = null;
     quiz = null;
     if (!h || h === 'inicio') return telaInicio();

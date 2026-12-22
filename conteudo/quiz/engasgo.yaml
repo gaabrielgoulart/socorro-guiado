@@ -1,0 +1,65 @@
+# Modo estudo: Engasgo
+# Perguntas tiradas de conteudo/emergencia/engasgo.yaml, com as mesmas fontes e páginas.
+
+id: engasgo
+perguntas:
+  - pergunta: Um adulto engasgado tosse com força e consegue falar. O que fazer?
+    certa: Incentivar a tosse e observar, sem bater nas costas nem apertar a barriga.
+    erradas:
+      - Começar logo as compressões abdominais.
+      - Dar água para ajudar o alimento a descer.
+      - Colocar o dedo na garganta para puxar o alimento.
+    explicacao: >-
+      No engasgo leve o ar ainda passa e a tosse é a forma mais eficaz de expulsar o objeto. As manobras ficam
+      para o engasgo grave: tosse fraca ou sem som, sem conseguir falar, pele roxa.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S472, rec. 3", classe: "1" }
+
+  - pergunta: Pela AHA 2025, por onde começa a manobra no adulto com engasgo grave?
+    certa: Por 5 tapas nas costas, seguidos de 5 compressões abdominais, repetindo até o objeto sair.
+    erradas:
+      - Só por compressões abdominais, sem tapas nas costas.
+      - Por 30 compressões no peito com a pessoa em pé.
+      - Por tapas nas costas até cansar, sem compressões.
+    explicacao: >-
+      A AHA 2025 passou a começar pelos tapas nas costas, que em um estudo com mais de 700 casos desengasgaram
+      com mais frequência e causaram menos lesões que as compressões abdominais.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S472, rec. 1 e texto de apoio", classe: "1" }
+
+  - pergunta: Qual a manobra para um bebê de 8 meses com engasgo grave?
+    certa: 5 tapas nas costas com ele de bruços e cabeça mais baixa, depois 5 compressões no peito com a base de uma mão.
+    erradas:
+      - 5 tapas nas costas e 5 compressões na barriga, como na criança maior.
+      - Segurar o bebê de cabeça para baixo pelos pés e sacudir.
+      - Procurar o objeto com o dedo no fundo da garganta.
+    explicacao: >-
+      No bebê nunca se aperta a barriga, pelo risco de lesar órgãos. A AHA 2025 indica compressões no peito com a
+      base de uma mão, alternadas com os tapas nas costas.
+    fontes:
+      - { ref: AHA-SBV-PED-2025, local: "S431, rec. 2", classe: "1" }
+
+  - pergunta: Uma grávida no fim da gestação está engasgada e não consegue tossir. O que muda?
+    certa: Os 5 tapas nas costas continuam, mas as 5 compressões são no meio do peito, não na barriga.
+    erradas:
+      - Nada muda: compressões abdominais normais.
+      - Não se faz nenhuma manobra, só se espera o SAMU.
+      - Só se fazem compressões abdominais, mais leves.
+    explicacao: >-
+      Em gestantes no fim da gravidez, e em quem não dá para abraçar, as compressões vão para o peito.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S473, situações especiais, recs. 1 e 2", classe: "1" }
+      - { ref: SAMU-SP, local: "protocolo 028, p. 203, item 4.6" }
+
+  - pergunta: Durante as manobras, a pessoa engasgada desmaia. Qual o próximo passo?
+    certa: Deitá-la no chão, garantir que o 192 foi chamado e começar a RCP pelas compressões.
+    erradas:
+      - Continuar os tapas nas costas com ela deitada de lado.
+      - Procurar o pulso por 1 minuto antes de fazer qualquer coisa.
+      - Procurar o objeto com o dedo às cegas antes de começar.
+    explicacao: >-
+      Desmaiou, vira RCP, começando pelas compressões e sem checar pulso. Antes dos sopros, olhe a boca e tire o
+      objeto só se ele estiver visível. Procurar com o dedo às cegas é contraindicado.
+    fontes:
+      - { ref: AHA-SBV-2025, local: "S473, recs. 1 a 3", classe: "1 e 3 (dano)" }
+      - { ref: AHA-SBV-PED-2025, local: "S431, rec. 4; S432, rec. 7", classe: "1 e 3 (dano)" }

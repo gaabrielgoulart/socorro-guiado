@@ -89,6 +89,7 @@ passos:
   - id: de-lado
     texto: Se não acordar, mas respirar normalmente, vire-a de lado.
     detalhe: "Se não respirar normalmente, ligue de novo para o 192 e comece a RCP."
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
     ilustracao: posicao-lateral.svg
     porque:
       texto: >-

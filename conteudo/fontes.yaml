@@ -38,6 +38,7 @@ SAMU-SP:
   sigla: SAMU-SP
   titulo: "Manual de protocolos operacionais do SAMU 192 São Paulo (SBV e SBV-E)"
   edicao: 2026
+  observacao: "Citado pelo número do protocolo e pela página impressa no rodapé (página do PDF menos 1). Protocolos 028 e 029 (adulto) e 057 e 058 (pediatria), versão de 02/02/2026."
 
 CBMDF:
   sigla: CBMDF
@@ -79,3 +80,19 @@ DC-COMO-AGIR:
   titulo: "Como agir? Recomendações federais de autoproteção (Ministério do Desenvolvimento Regional, Defesa Civil Nacional), 12 cartilhas divulgadas pela Defesa Civil do DF"
   edicao: 2021
   observacao: "Fonte da seção Desastres e clima. As cartilhas não têm número de página impresso: a página citada é a do PDF de cada uma. Onde a cartilha diz prefeitura, o site lembra que no DF esse papel é da Administração Regional."
+
+AHA-SBV-2025:
+  sigla: AHA-SBV 2025
+  titulo: "Part 7: Adult Basic Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care (Kleinman et al.)"
+  publicacao: "Circulation. 2025;152(suppl 2):S448-S478"
+  edicao: 2025
+  link: https://doi.org/10.1161/CIR.0000000000001369
+  observacao: "Fonte principal de RCP e engasgo no adulto. As páginas seguem a numeração da revista (S4xx)."
+
+AHA-SBV-PED-2025:
+  sigla: AHA-SBV-PED 2025
+  titulo: "Part 6: Pediatric Basic Life Support: 2025 American Heart Association and American Academy of Pediatrics Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care (Joyner et al.)"
+  publicacao: "Circulation. 2025;152(suppl 2):S424-S447"
+  edicao: 2025
+  link: https://doi.org/10.1161/CIR.0000000000001370
+  observacao: "Fonte principal de RCP e engasgo em bebês (menos de 1 ano) e crianças (de 1 ano até a puberdade). As páginas seguem a numeração da revista (S4xx)."
