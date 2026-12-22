@@ -377,3 +377,12 @@ h2.grupo, h3.grupo { margin: 20px 0 10px; font-size: 20px; }
 /* Telas estreitas e letra ampliada: os números de emergência precisam caber inteiros. */
 @media (max-width: 380px) { .sos-btn { font-size: 16px; gap: 5px; } .sos-btn svg { width: 18px; height: 18px; } }
 @media (max-width: 300px) { .sos-btn { font-size: 14px; line-height: 1.15; } .sos-btn b { display: block; } }
+
+/* Contato no fim da tela inicial e da tela Fontes e aviso legal */
+.contato { margin-top: 28px; padding: 16px; border: 1px solid var(--linha); border-radius: var(--raio); }
+.contato h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 21px; }
+.contato h2 svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--azul); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.contato p { margin: 0 0 8px; }
+.contato .contato-assinatura { font-weight: 700; }
+.contato-email { display: flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--azul); overflow-wrap: anywhere; }
+.contato .contato-aviso { margin: 4px 0 0; font-size: 15px; color: var(--tinta2); }

@@ -457,6 +457,15 @@
     }
     saida.innerHTML = html;
   }
+  function htmlContato() {
+    var c = dados.textos.contato;
+    if (!c || !c.email) return '';
+    return '<section class="contato" aria-labelledby="contato-titulo"><h2 id="contato-titulo">' + icone('carta') + esc(c.titulo) + '</h2>' +
+      '<p>' + esc(c.texto) + '</p>' +
+      '<p class="contato-assinatura">' + esc(c.assinatura) + '</p>' +
+      '<a class="contato-email" href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent(c.assunto) + '">' + esc(c.email) + '</a>' +
+      '<p class="contato-aviso">' + esc(c.aviso) + '</p></section>';
+  }
   function telaInicio() {
     var t = dados.textos;
     document.title = t.site.nome;
@@ -481,6 +490,7 @@
       '</nav>' +
       '<div id="instalar-caixa"></div>' +
       '<p class="aviso-legal">' + esc(t.aviso_legal.curto) + '</p>' +
+      htmlContato() +
       '<p class="creditos">' + esc(t.site.autoria) + ' ' + esc(t.site.versao) + '.</p>' +
       '<p class="creditos" id="offline-status"></p>' +
       '</div>'
@@ -597,7 +607,8 @@
       '<div class="secao"><h2>Como as fontes foram usadas</h2><p>Toda orientação cita a fonte e a página. Quando as fontes divergem, valem a diretriz da AHA e da Cruz Vermelha de 2024 para a técnica de primeiros socorros, as diretrizes da AHA de 2025 para RCP e engasgo, e o Ministério da Saúde para o fluxo no SUS, vacinas e notificação. Cada divergência está explicada no "Por que fazer isso?" do passo.</p>' +
       '<p class="fontes-lista">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável; 3 = não fazer, porque não traz benefício ou faz mal.</p></div>' +
       '<div class="secao"><h2>Fontes</h2><ul class="fontes-lista">' + fontes + '</ul></div>' +
-      '<div class="secao"><h2>Autoria</h2><p>' + esc(t.site.autoria) + '</p><p>' + esc(t.site.versao) + '. O conteúdo está em revisão pelos professores.</p></div>'
+      '<div class="secao"><h2>Autoria</h2><p>' + esc(t.site.autoria) + '</p><p>' + esc(t.site.versao) + '. O conteúdo está em revisão pelos professores.</p></div>' +
+      htmlContato()
     );
   }
   function telaErro(msg) {
