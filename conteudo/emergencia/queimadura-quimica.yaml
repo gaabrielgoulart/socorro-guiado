@@ -23,6 +23,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [quimico-vapor.svg, mal-estar.svg]
   sinais:
     - texto: Falta de ar, tosse forte, chiado ou rouquidão
       fontes:
@@ -61,7 +62,7 @@ passos:
   - id: tirar-roupa
     texto: Tire a roupa, os anéis e o relógio sujos de produto.
     detalhe: "Corte a roupa se precisar. Não puxe roupa suja pela cabeça, para não atingir o rosto."
-    ilustracao: adornos.svg
+    ilustracao: tirar-roupa.svg
     porque:
       texto: >-
         Roupa e acessórios molhados de produto mantêm o químico encostado na pele e a queimadura continua.
@@ -128,6 +129,7 @@ passos:
 perguntas:
   - id: olho
     texto: O produto atingiu o olho?
+    ilustracao: quimico-olho.svg
     opcoes:
       - { texto: "Sim", cor: vermelho, vai_para: fim }
       - { texto: "Não, só na pele", cor: amarelo }

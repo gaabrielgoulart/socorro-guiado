@@ -164,6 +164,7 @@ passos:
 perguntas:
   - id: outros
     texto: O teste não mostrou sinal de AVC. A pessoa está sentindo outra coisa diferente do normal?
+    ilustracao: conversar.svg
     ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento que começou hoje e não passa."
     opcoes:
       - { texto: "Sim, está sentindo algo diferente", cor: amarelo }

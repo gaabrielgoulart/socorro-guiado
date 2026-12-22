@@ -18,6 +18,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [bateu-cabeca.svg, termo-fratura.svg, termo-hemorragia.svg]
   sinais:
     - texto: Bateu a cabeça e vomitou, está confusa ou sonolenta
       fontes:
@@ -73,6 +74,7 @@ passos:
 perguntas:
   - id: sujeira
     texto: Ficou areia, asfalto ou pedrinha presa na pele?
+    ilustracao: ralado-sujeira.svg
     opcoes:
       - { texto: "Sim, não consegui tirar", cor: amarelo }
       - { texto: "Não, está limpo", cor: verde }
@@ -86,6 +88,7 @@ perguntas:
 
   - id: tamanho
     texto: O ralado é muito grande ou no rosto?
+    ilustracao: ralado-grande.svg
     ajuda: "Muito grande: maior que a palma de duas mãos."
     opcoes:
       - { texto: "Sim", cor: amarelo }

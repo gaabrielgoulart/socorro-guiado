@@ -20,6 +20,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [bateu-cabeca.svg, termo-choque.svg]
   sinais:
     - texto: Bateu a cabeça e está confusa, vomitou ou desmaiou
       fontes:
@@ -96,6 +97,7 @@ passos:
 perguntas:
   - id: parou
     texto: O sangramento parou depois de 15 minutos apertando?
+    ilustracao: nariz-parou.svg
     opcoes:
       - { texto: "Parou", vai_para: remedio }
       - { texto: "Não parou", cor: amarelo, vai_para: fim }
@@ -108,6 +110,7 @@ perguntas:
 
   - id: remedio
     texto: A pessoa usa remédio para afinar o sangue ou tem problema de coagulação?
+    ilustracao: remedios-lista.svg
     ajuda: "Por exemplo: anticoagulante, AAS (aspirina) todos os dias, hemofilia."
     opcoes:
       - { texto: "Sim", cor: verde }

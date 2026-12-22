@@ -35,6 +35,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: [mal-estar.svg, falta-ar.svg]
   sinais:
     - texto: Vômito, enjoo forte ou muita saliva na boca
       fontes:
@@ -117,6 +118,7 @@ passos:
 perguntas:
   - id: idade
     texto: A pessoa picada é uma criança com menos de 10 anos?
+    ilustracao: picada-crianca.svg
     opcoes:
       - { texto: "Sim", cor: vermelho }
       - { texto: "Não" }

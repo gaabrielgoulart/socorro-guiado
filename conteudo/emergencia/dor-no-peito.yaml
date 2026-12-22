@@ -70,8 +70,8 @@ passos:
 
   - id: esperar-samu
     texto: Espere o SAMU em vez de levar de carro.
+    ilustracao: ambulancia.svg
     detalhe: "Deixe a porta aberta e alguém pronto para receber a equipe."
-    ilustracao: unidade.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -126,6 +126,7 @@ passos:
 perguntas:
   - id: passou
     texto: Então a dor no peito já passou?
+    ilustracao: aliviado.svg
     ajuda: "Responda sim se a pessoa teve dor, aperto ou desconforto no peito hoje e agora está sem nada."
     opcoes:
       - { texto: "Sim, teve e já passou", cor: amarelo, vai_para: fim }

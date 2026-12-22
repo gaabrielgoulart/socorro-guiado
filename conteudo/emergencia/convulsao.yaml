@@ -17,6 +17,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: algum destes vale para esta crise?"
+  ilustracao: [convulsao-proteger.svg, gravida-bebe.svg]
   sinais:
     - texto: É a primeira convulsão da vida, ou ninguém sabe
       fontes:
@@ -60,8 +61,8 @@ passos:
 
   - id: tempo
     texto: Marque o tempo da crise.
+    ilustracao: crise-tempo.svg
     detalhe: "Comece agora. Se já começou antes, conte esse tempo também."
-    ilustracao: relogio.svg
     cronometro_min: 5
     rotulo_cronometro: Crise
     aviso_cronometro: "Passou de 5 minutos e não parou? Ligue 192."
@@ -114,6 +115,7 @@ passos:
 perguntas:
   - id: duracao
     texto: A crise passou de 5 minutos?
+    ilustracao: crise-tempo.svg
     opcoes:
       - { texto: "Sim", cor: vermelho, vai_para: fim }
       - { texto: "Não", vai_para: voltou }
@@ -125,6 +127,7 @@ perguntas:
 
   - id: voltou
     texto: Até 10 minutos depois da crise, a pessoa voltou ao normal?
+    ilustracao: ficar-junto-deitada.svg
     ajuda: "Ela responde, sabe onde está e reconhece quem está perto."
     opcoes:
       - { texto: "Sim", vai_para: febre }
@@ -136,6 +139,7 @@ perguntas:
 
   - id: febre
     texto: É uma criança com febre?
+    ilustracao: crianca-febre.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

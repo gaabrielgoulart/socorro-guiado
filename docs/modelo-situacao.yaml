@@ -12,6 +12,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: "[arquivo.svg]"   # ou lista: [sinal-1.svg, sinal-2.svg]
   sinais:
     - texto: "[Sinal de perigo 1]"
       fontes:
@@ -40,6 +41,7 @@ passos:
 perguntas:
   - id: "[pergunta-1]"
     texto: "[Pergunta curta]"
+    ilustracao: "[arquivo.svg]"
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

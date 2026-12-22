@@ -21,6 +21,7 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  ilustracao: termo-hemorragia.svg
   sinais:
     - texto: Sangramento forte que não para
       fontes:
@@ -103,6 +104,7 @@ passos:
 perguntas:
   - id: animal
     texto: Qual animal mordeu ou arranhou?
+    ilustracao: animais.svg
     opcoes:
       - { texto: "Morcego, macaco, sagui, raposa ou outro animal silvestre", cor: amarelo, vai_para: fim }
       - { texto: "Cão ou gato", cor: amarelo }
