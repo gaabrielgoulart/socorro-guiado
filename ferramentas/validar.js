@@ -11,6 +11,9 @@ function erro(arq, msg) { erros.push(arq + ': ' + msg); }
 var fontes = ler('fontes.yaml'), indice = ler('indice.yaml');
 var ids = {};
 indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) { ids[s.id] = s; });
+(indice.graves || []).forEach(function (id) {
+  if (!indice.emergencia.some(function (s) { return s.id === id && s.arquivo; })) erro('indice.yaml', 'graves: id sem situação em emergencia: ' + id);
+});
 function varrer(obj, arq) {
   if (Array.isArray(obj)) return obj.forEach(function (x) { varrer(x, arq); });
   if (obj && typeof obj === 'object') {

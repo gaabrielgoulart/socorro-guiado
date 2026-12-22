@@ -258,7 +258,7 @@ self.addEventListener('activate', function (e) {
 });
 
 /* Cópia guardada primeiro, para o guia abrir na hora mesmo com sinal fraco. A rede atualiza a cópia por
-   trás, e o conteúdo novo aparece na abertura seguinte. O que não está guardado vem da rede. */
+   trás. Quando a VERSAO muda, o app.js avisa e a pessoa toca em Atualizar; sem isso, o novo aparece na abertura seguinte. O que não está guardado vem da rede. */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   var daRede = fetch(e.request).then(function (r) {

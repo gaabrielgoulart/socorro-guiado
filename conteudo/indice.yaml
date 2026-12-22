@@ -4,6 +4,10 @@
 # A busca aceita frases e outras formas da palavra ("engasgando" acha "engasgou"), então não precisa repetir cada forma.
 # Emergência agora aparece em ordem alfabética: o app.js ordena pelo nome, então a ordem abaixo não importa.
 
+# Casos mais graves: aparecem em destaque acima da lista de A a Z, nesta ordem, e continuam também na lista.
+# O primeiro ocupa a linha inteira. Use só ids de "emergencia" em que cada minuto conta.
+graves: [parada-cardiaca, engasgo, sangramento-intenso, dor-no-peito, avc]
+
 emergencia:
   - { id: parada-cardiaca, nome: Parada cardíaca (RCP), icone: rcp, arquivo: emergencia/parada-cardiaca.yaml, busca: "rcp massagem cardíaca desmaiou não respira infarto parou de respirar dea desfibrilador reanimação morte súbita afogado bebê criança adulto inconsciente desacordado não acorda não reage não responde coração parou afogamento afogou" }
   - { id: engasgo, nome: Engasgo, icone: engasgo, arquivo: emergencia/engasgo.yaml, busca: "engasgou engasgado sufocado comida presa garganta heimlich desengasgar bebê engasgado ovace criança neném não respira não consegue respirar sufocando sufocou falta de ar tossindo roxo" }
