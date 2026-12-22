@@ -25,7 +25,6 @@ revisao:
 
 publico:
   pergunta: Quem está engasgado?
-  ilustracao: idades.svg
   opcoes:
     - { id: adulto, texto: Adulto ou adolescente, detalhe: "A partir da puberdade (seios ou pelos nas axilas)" }
     - { id: crianca, texto: Criança, detalhe: "De 1 ano até a puberdade" }
@@ -51,6 +50,12 @@ passos:
       texto: "Sim, tosse com força ou fala"
       vai_para: tossir
     por_publico:
+      obesa:
+        ilustracao: engasgo-obesa-sinal.svg
+      gravida:
+        ilustracao: engasgo-gravida-sinal.svg
+      crianca:
+        ilustracao: engasgo-crianca-sinal.svg
       bebe:
         texto: O bebê consegue tossir com força ou chorar?
         ilustracao: engasgo-bebe-sinal.svg
@@ -74,6 +79,12 @@ passos:
     texto: Deixe tossir e fique junto.
     ilustracao: engasgo-tossir.svg
     por_publico:
+      obesa:
+        ilustracao: engasgo-obesa-tossir.svg
+      gravida:
+        ilustracao: engasgo-gravida-tossir.svg
+      crianca:
+        ilustracao: engasgo-crianca-tossir.svg
       bebe:
         ilustracao: engasgo-bebe-tossir.svg
     detalhe: "Não bata nas costas nem aperte a barriga enquanto a tosse for forte. Incentive a tossir."
@@ -94,7 +105,6 @@ passos:
   - id: ligar
     texto: Grite por ajuda e peça para ligarem 192.
     detalhe: "Se estiver sozinho, ligue 192 no viva-voz e comece logo as manobras."
-    ilustracao: rcp-ligar.svg
     porque:
       texto: >-
         Engasgo grave pode virar parada cardíaca em poucos minutos, por isso o SAMU precisa ser chamado logo.
@@ -108,6 +118,12 @@ passos:
     detalhe: "Fique atrás e um pouco de lado. Apoie o peito com uma mão e incline a pessoa para a frente. Bata com a base da outra mão entre as escápulas."
     ilustracao: engasgo-costas.svg
     por_publico:
+      obesa:
+        ilustracao: engasgo-obesa-costas.svg
+      gravida:
+        ilustracao: engasgo-gravida-costas.svg
+      crianca:
+        ilustracao: engasgo-crianca-costas.svg
       bebe:
         texto: Deite o bebê de bruços no braço e dê 5 tapas nas costas.
         detalhe: "Segure o queixo com a mão, sem apertar o pescoço. Apoie o braço na coxa, com a cabeça mais baixa que o corpo. Bata com a base da outra mão entre as escápulas."
@@ -127,6 +143,8 @@ passos:
     detalhe: "Abrace por trás. Mão fechada acima do umbigo e abaixo das costelas, a outra por cima. Puxe para dentro e para cima, com força."
     ilustracao: engasgo-barriga.svg
     por_publico:
+      crianca:
+        ilustracao: engasgo-crianca-barriga.svg
       bebe:
         texto: Vire o bebê de barriga para cima e dê 5 compressões no peito.
         detalhe: "Apoie no outro braço, com a cabeça mais baixa. Aperte o meio do peito com a base de uma mão. Nunca aperte a barriga do bebê."
@@ -161,12 +179,16 @@ passos:
       motivo: "A pessoa desmaiou durante o engasgo."
       perigo: true
     por_publico:
+      crianca:
+        ilustracao: engasgo-crianca-costas.svg
       bebe:
         texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
         ilustracao: engasgo-bebe-costas.svg
       gravida:
+        ilustracao: engasgo-gravida-costas.svg
         texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
       obesa:
+        ilustracao: engasgo-obesa-costas.svg
         texto: Repita 5 tapas e 5 compressões no peito até o objeto sair.
     porque:
       texto: >-
@@ -183,6 +205,10 @@ passos:
     detalhe: "Comece pelas compressões, sem procurar pulso. Antes dos sopros, olhe a boca e tire o objeto só se ele aparecer."
     ilustracao: rcp-comprimir.svg
     por_publico:
+      obesa:
+        ilustracao: rcp-obesa-comprimir.svg
+      gravida:
+        ilustracao: rcp-gravida.svg
       crianca:
         ilustracao: rcp-crianca.svg
       bebe:
@@ -203,7 +229,6 @@ passos:
 perguntas:
   - id: como-passou
     texto: Como o engasgo passou?
-    ilustracao: [engasgo-tossir.svg, engasgo-costas.svg]
     opcoes:
       - { texto: "Só com a tosse", cor: verde }
       - { texto: "Precisei dar tapas ou compressões", cor: amarelo }
@@ -219,7 +244,6 @@ perguntas:
 
   - id: respira-bem
     texto: Agora a pessoa respira bem e está acordada?
-    ilustracao: respirando-bem.svg
     opcoes:
       - { texto: "Sim", cor: verde }
       - { texto: "Não: falta de ar, chiado, roxa ou sonolenta", cor: vermelho }

@@ -23,13 +23,13 @@ function varrer(obj, arq) {
   }
 }
 ['fontes.yaml', 'textos-gerais.yaml', 'glossario.yaml'].forEach(function (a) { varrer(ler(a), a); });
-function conferirIlustracao(arq, nome) { [].concat(nome || []).forEach(function (n) { if (!fs.existsSync(path.join(raiz, 'ilustracoes', n))) erro(arq, 'ilustração não existe: ' + n); }); }
-// Todo tópico e toda tela do modo guiado precisa de imagem.
-function exigirIlustracao(arq, onde, nome) { if (![].concat(nome || []).length) erro(arq, 'falta ilustracao em ' + onde); conferirIlustracao(arq, nome); }
-var gerais = ler('textos-gerais.yaml');
-exigirIlustracao('textos-gerais.yaml', 'ligar_192', gerais.ligar_192.ilustracao);
-Object.keys(gerais.cores).forEach(function (c) { exigirIlustracao('textos-gerais.yaml', 'cores.' + c, gerais.cores[c].ilustracao); });
-(ler('glossario.yaml').termos || []).forEach(function (t) { exigirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
+// Imagem é opcional: no máximo uma por tela, e só quando ajuda a fazer o passo ou a responder.
+function conferirIlustracao(arq, onde, nome) {
+  if (!nome) return;
+  if (typeof nome !== 'string') return erro(arq, 'só uma ilustracao por tela, em ' + onde);
+  if (!fs.existsSync(path.join(raiz, 'ilustracoes', nome))) erro(arq, 'ilustração não existe: ' + nome);
+}
+(ler('glossario.yaml').termos || []).forEach(function (t) { conferirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
 indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
   var o;
@@ -38,25 +38,28 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(funct
   varrer(o, s.arquivo);
   (o.ver_tambem || (o.final && o.final.ver_tambem) || []).forEach(function (v) { if (!ids[v]) erro(s.arquivo, 'ver_tambem inexistente: ' + v); });
   (o.nao_vale_para || []).forEach(function (n) { if (n.link && !ids[n.link]) erro(s.arquivo, 'link inexistente: ' + n.link); });
-  if (o.secao !== 'emergencia') exigirIlustracao(s.arquivo, 'topo', o.ilustracao);
-  if (o.secao === 'dia-a-dia') exigirIlustracao('indice.yaml', s.id, s.ilustracao);
-  (o.passos || []).forEach(function (p) { if (o.secao === 'emergencia') exigirIlustracao(s.arquivo, 'passo ' + p.id, p.ilustracao); });
+  conferirIlustracao(s.arquivo, 'topo', o.ilustracao);
+  conferirIlustracao('indice.yaml', s.id, s.ilustracao);
   var pids = (o.passos || []).map(function (p) { return p.id; });
   var publicos = ((o.publico && o.publico.opcoes) || []).map(function (op) { return op.id; });
   (o.passos || []).forEach(function (p) {
+    conferirIlustracao(s.arquivo, 'passo ' + p.id, p.ilustracao);
+    // A imagem do passo muda inteira conforme a pessoa: quem não é adulto precisa da própria imagem.
+    if (p.ilustracao) (p.so_para || publicos).forEach(function (x) {
+      if (x !== 'adulto' && !((p.por_publico || {})[x] || {}).ilustracao) erro(s.arquivo, 'passo ' + p.id + ' mostra a imagem de adulto para: ' + x);
+    });
     (p.so_para || []).forEach(function (x) { if (publicos.indexOf(x) < 0) erro(s.arquivo, 'so_para com público inexistente: ' + x); });
     Object.keys(p.por_publico || {}).forEach(function (x) {
       if (publicos.indexOf(x) < 0) erro(s.arquivo, 'por_publico com público inexistente: ' + x);
-      conferirIlustracao(s.arquivo, p.por_publico[x].ilustracao);
+      conferirIlustracao(s.arquivo, 'passo ' + p.id + ' (' + x + ')', p.por_publico[x].ilustracao);
     });
     [p.desvio].concat(Object.keys(p.por_publico || {}).map(function (x) { return p.por_publico[x].desvio; })).forEach(function (d) {
       if (d && d.vai_para !== 'fim' && pids.indexOf(d.vai_para) < 0) erro(s.arquivo, 'desvio para passo inexistente: ' + d.vai_para);
     });
     if (p.atalho && !ids[p.atalho.situacao]) erro(s.arquivo, 'atalho para situação inexistente: ' + p.atalho.situacao);
   });
-  if (o.gravidade) exigirIlustracao(s.arquivo, 'gravidade', o.gravidade.ilustracao);
-  if (o.publico) exigirIlustracao(s.arquivo, 'publico', o.publico.ilustracao);
-  (o.perguntas || []).forEach(function (q) { exigirIlustracao(s.arquivo, 'pergunta ' + q.id, q.ilustracao); });
+  if (o.gravidade) conferirIlustracao(s.arquivo, 'gravidade', o.gravidade.ilustracao);
+  (o.perguntas || []).forEach(function (q) { conferirIlustracao(s.arquivo, 'pergunta ' + q.id, q.ilustracao); });
   var qids = (o.perguntas || []).map(function (q) { return q.id; });
   (o.perguntas || []).forEach(function (q) { q.opcoes.forEach(function (op) { if (op.vai_para && op.vai_para !== 'fim' && qids.indexOf(op.vai_para) < 0) erro(s.arquivo, 'vai_para inexistente: ' + op.vai_para); }); });
   if (o.ligar_primeiro && (!o.ligar_primeiro.motivo || !o.ligar_primeiro.porque)) erro(s.arquivo, 'ligar_primeiro precisa de motivo e porque');

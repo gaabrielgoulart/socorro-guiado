@@ -21,7 +21,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: termo-hemorragia.svg
   sinais:
     - texto: Sangramento forte que não para
       fontes:
@@ -89,7 +88,6 @@ passos:
   - id: servico
     texto: Leve a pessoa a um serviço de saúde hoje.
     detalhe: "UBS ou UPA. Lá avaliam a vacina contra raiva e contra tétano."
-    ilustracao: unidade.svg
     pular_no_vermelho: true
     porque:
       texto: >-
@@ -104,7 +102,6 @@ passos:
 perguntas:
   - id: animal
     texto: Qual animal mordeu ou arranhou?
-    ilustracao: animais.svg
     opcoes:
       - { texto: "Morcego, macaco, sagui, raposa ou outro animal silvestre", cor: amarelo, vai_para: fim }
       - { texto: "Cão ou gato", cor: amarelo }

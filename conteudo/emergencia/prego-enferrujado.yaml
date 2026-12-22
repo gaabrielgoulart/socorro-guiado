@@ -22,7 +22,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [objeto-cravado.svg, termo-hemorragia.svg]
   sinais:
     - texto: O objeto ainda está cravado e é grande ou está fundo
       fontes:
@@ -94,7 +93,6 @@ passos:
   - id: vacina
     texto: Confira a vacina contra tétano.
     detalhe: "Procure a caderneta. Furo por prego ou objeto é ferida de alto risco para tétano."
-    ilustracao: vacina.svg
     porque:
       texto: >-
         O tétano é causado por uma bactéria que vive na terra e na poeira, não pela ferrugem. Ferida fina e
@@ -108,7 +106,6 @@ passos:
 perguntas:
   - id: vacina
     texto: Como está a vacina contra tétano?
-    ilustracao: vacina.svg
     opcoes:
       - { texto: "3 doses ou mais, a última há menos de 5 anos", cor: verde }
       - { texto: "Última dose há mais de 5 anos", cor: amarelo }
@@ -123,7 +120,6 @@ perguntas:
 
   - id: ferida
     texto: Como é a ferida?
-    ilustracao: termo-tetano.svg
     opcoes:
       - { texto: "Funda, na sola do pé atravessando o tênis, ou com sujeira que não saiu", cor: amarelo }
       - { texto: "Pequena, rasa e limpa depois de lavar", cor: verde }

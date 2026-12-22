@@ -90,14 +90,10 @@
       (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável.</p>' : '');
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
   }
-  // Ilustração da tela. Aceita um arquivo ou uma lista (sinais ou respostas lado a lado).
+  // Ilustração da tela: no máximo uma, e só quando ajuda a fazer o passo ou a responder.
   function htmlIlus(nome, classe) {
-    var nomes = [].concat(nome || []);
-    if (!nomes.length) return '';
-    var imgs = nomes.map(function (n) {
-      return '<img class="ilus' + (classe ? ' ' + classe : '') + '" src="ilustracoes/' + esc(n) + '" alt="" onerror="this.remove()">';
-    }).join('');
-    return nomes.length > 1 ? '<div class="ilus-fila">' + imgs + '</div>' : imgs;
+    if (!nome) return '';
+    return '<img class="ilus' + (classe ? ' ' + classe : '') + '" src="ilustracoes/' + esc(nome) + '" alt="" onerror="this.remove()">';
   }
   function fecharPorque() {
     if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
@@ -533,7 +529,6 @@
     }).join('');
     mostrar(topo +
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
-      htmlIlus(q.ilustracao, 'ilus-menor') +
       '<h1 class="frase">' + esc(q.pergunta) + '</h1>' +
       '<div class="opcoes">' + botoes + '</div>' +
       (q.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que esta pergunta?</button>' : '')
@@ -569,7 +564,7 @@
       '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a>' +
       '<p class="detalhe" style="text-align:center">Se o celular não abrir a ligação, disque 192.</p>' +
       '<a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' +
-      '<div class="secao"><h2>O que dizer ao atendente</h2>' + htmlIlus(l.ilustracao, 'ilus-menor') + '<ul>' + l.o_que_dizer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="secao"><h2>O que dizer ao atendente</h2>' + '<ul>' + l.o_que_dizer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<p>' + esc(l.continuar) + '</p></div>' +
       (guia.porqueAtual ? '<button type="button" class="btn-link" data-acao="porque">Por que ligar?</button>' : '') +
       rodape('<button type="button" class="btn btn-pri" data-acao="continuar-passos">Continuar os passos</button>')
@@ -736,7 +731,7 @@
         '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a></div></div>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
-      '<div class="secao"><h2>Para onde ir no SUS</h2>' + htmlIlus(c.ilustracao, 'ilus-menor') + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
+      '<div class="secao"><h2>Para onde ir no SUS</h2>' + '<p><b>' + esc(f.para_onde || c.para_onde) + '</b></p><p>' + esc(dados.textos.destinos_sus.texto) + '</p>' +
       fontesRecolhidas(dados.textos.destinos_sus.fontes) + '</div>' +
       (alerta ? '<div class="secao"><h2>' + esc(alerta.titulo || 'Sinais de alerta nos próximos dias') + '</h2><p>' + esc(alerta.intro || 'Procure a UBS ou a UPA se aparecer:') + '</p><ul>' + alerta.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         fontesRecolhidas(alerta.fontes) + '</div>' : '') +

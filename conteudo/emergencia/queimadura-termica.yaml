@@ -21,7 +21,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [fumaca.svg, acordar.svg]
   sinais:
     - texto: Falta de ar, rouquidão ou tosse com catarro preto
       fontes:
@@ -119,7 +118,7 @@ passos:
 perguntas:
   - id: bolhas
     texto: Apareceram bolhas ou a pele abriu?
-    ilustracao: [termo-queimadura-2-grau.svg, termo-queimadura-1-grau.svg]
+    ilustracao: termo-queimadura-2-grau.svg
     opcoes:
       - { texto: "Sim", vai_para: tamanho }
       - { texto: "Não, só ficou vermelha", vai_para: profundidade }
@@ -180,7 +179,6 @@ perguntas:
 
   - id: idade
     texto: A pessoa tem menos de 5 anos ou mais de 70?
-    ilustracao: crianca-idoso.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

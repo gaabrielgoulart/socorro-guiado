@@ -281,8 +281,6 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 .ilus-menor { max-height: 24vh; background: #fff; }
 /* Na checagem inicial a imagem é baixa, para a lista de sinais de perigo aparecer sem rolar. */
 .ilus-sinais { max-height: 14vh; background: #fff; }
-.ilus-fila { display: flex; gap: 6px; margin-bottom: 16px; }
-.ilus-fila .ilus { flex: 1 1 0; min-width: 0; width: auto; margin-bottom: 0; }
 .ilus-termo { max-width: 280px; margin: 6px 0 8px; }
 @media (min-width: 560px) { .atalhos { grid-template-columns: repeat(3, 1fr); } }
 @media print {

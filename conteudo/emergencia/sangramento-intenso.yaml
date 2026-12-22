@@ -26,7 +26,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [termo-hemorragia.svg, termo-choque.svg, objeto-cravado.svg]
   sinais:
     - texto: Sangue jorrando ou formando poça no chão
       fontes:
@@ -140,7 +139,6 @@ passos:
 perguntas:
   - id: parou
     texto: O sangramento parou com a pressão?
-    ilustracao: sangue-parou.svg
     opcoes:
       - { texto: "Sim, parou", vai_para: tamanho }
       - { texto: "Não parou ou precisei de torniquete", cor: vermelho, vai_para: fim }

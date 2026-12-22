@@ -22,7 +22,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [acordar.svg, nao-bebe.svg]
   sinais:
     - texto: Não acorda direito ou não responde
       fontes:
@@ -76,7 +75,6 @@ passos:
   - id: esperar
     texto: Espere 10 minutos com a pessoa sentada.
     detalhe: "Ela deve começar a melhorar. Não deixe dirigir nem ficar sozinha."
-    ilustracao: relogio.svg
     cronometro_min: 10
     rotulo_cronometro: Açúcar
     aviso_cronometro: "Não melhorou em 10 minutos? Ligue 192."
@@ -118,7 +116,6 @@ passos:
   - id: causa
     texto: Depois que melhorar, descubra o que causou a queda.
     detalhe: "Pulou refeição, tomou remédio ou insulina a mais, bebeu álcool ou fez muito exercício?"
-    ilustracao: remedios-lista.svg
     pular_no_vermelho: true
     porque:
       texto: >-
@@ -130,7 +127,6 @@ passos:
 perguntas:
   - id: melhorou
     texto: A pessoa melhorou em até 10 minutos?
-    ilustracao: aliviado.svg
     opcoes:
       - { texto: "Sim", vai_para: diabetes }
       - { texto: "Não", cor: vermelho, vai_para: fim }
@@ -141,7 +137,6 @@ perguntas:
 
   - id: diabetes
     texto: A pessoa tem diabetes e já sabe que tem crises assim?
-    ilustracao: glicosimetro.svg
     opcoes:
       - { texto: "Sim", cor: verde }
       - { texto: "Não ou não sabe", cor: amarelo }

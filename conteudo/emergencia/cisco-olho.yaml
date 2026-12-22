@@ -19,7 +19,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: aconteceu algum destes?"
-  ilustracao: olho-pancada.svg
   sinais:
     - texto: Algo bateu no olho com força ou velocidade (esmeril, martelo, máquina, prego)
       fontes:
@@ -65,7 +64,6 @@ passos:
 
   - id: piscar
     texto: Pisque várias vezes para a lágrima levar o cisco.
-    ilustracao: olho.svg
     porque:
       texto: >-
         Para cisco leve (poeira, areia, cílio), deixar a própria lágrima lavar o olho é razoável e muitas
@@ -102,7 +100,6 @@ passos:
 perguntas:
   - id: melhorou
     texto: A sensação de cisco passou depois de lavar?
-    ilustracao: olho.svg
     opcoes:
       - { texto: "Passou", cor: verde }
       - { texto: "Continua", cor: amarelo }
@@ -115,7 +112,6 @@ perguntas:
 
   - id: lente2
     texto: A pessoa usa lente de contato?
-    ilustracao: lente.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }
@@ -128,7 +124,6 @@ perguntas:
 
   - id: visao
     texto: A visão está embaçada ou a luz incomoda muito?
-    ilustracao: visao-luz.svg
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

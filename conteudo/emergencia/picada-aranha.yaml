@@ -35,7 +35,6 @@ revisao:
 
 gravidade:
   pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
-  ilustracao: [falta-ar.svg, mal-estar.svg]
   sinais:
     - texto: Falta de ar
       fontes:
