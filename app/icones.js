@@ -60,6 +60,7 @@ window.ICONES = {
   mosquito: '<ellipse cx="24" cy="29" rx="3.500" ry="9"/><circle cx="24" cy="16" r="4"/><path d="M24 12V4"/><path d="M27 22c7-8 15-9 16-5s-7 8-15 8M21 22c-7-8-15-9-16-5s7 8 15 8"/><path d="M20.500 30l-8 3-4 9M27.500 30l8 3 4 9M21 35l-5 9M27 35l5 9"/><path d="M21 25.500h6M20.500 30h7M21.500 34.500h5"/>',
   tosse: '<path d="M27 42v-6h5a4 4 0 0 0 4-4v-5l4-2-4-6C36 11 30 6 22 6S7 12 7 21c0 6 3 10 6 13v8"/><path d="M29 28h7"/><path d="M42 30h.01M45 27h.01M45 33h.01"/><circle cx="29" cy="18" r="1"/>',
   termometro: '<path d="M19 28V10a5 5 0 0 1 10 0v18a9 9 0 1 1-10 0z"/><circle cx="24" cy="35" r="4"/><path d="M24 31V16M34 12h6M34 18h4M34 24h6"/>',
+  carta: '<rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 14l17 13 17-13"/>',
   certo: '<path d="M10 25l9 9 19-20"/>',
   errado: '<path d="M14 14l20 20M34 14L14 34"/>',
   sair: '<path d="M20 8H10v32h10"/><path d="M22 24h18M32 16l8 8-8 8"/>'

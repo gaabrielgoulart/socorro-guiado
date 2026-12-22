@@ -7,6 +7,15 @@ site:
   autoria: "Feito por Gabriel Goulart da Silva Barros, estudante de Enfermagem da Universidade de Brasília (UnB), campus Ceilândia, como projeto voltado à comunidade."
   versao: "Versão 1.0 (dezembro de 2026)"
 
+# Contato no fim da tela inicial e na tela "Fontes e aviso legal".
+contato:
+  titulo: Fale comigo
+  texto: "Ficou com alguma dúvida, encontrou um erro ou tem uma sugestão? Elogios e reclamações também são bem-vindos e ajudam a melhorar o site. Se quiser só conversar sobre o projeto, pode escrever também. Vou gostar de ler a sua mensagem."
+  assinatura: Gabriel
+  email: gabrielgoulart12238@gmail.com
+  assunto: Contato pelo Socorro Guiado
+  aviso: "Este e-mail não atende emergências. Em caso de risco à vida, ligue 192."
+
 # Aviso legal da versão 1.0. Revisar com os professores na etapa 4.
 aviso_legal:
   curto: "Este site orienta os primeiros cuidados e não substitui o atendimento de um profissional de saúde. Em caso de risco à vida, ligue 192."
