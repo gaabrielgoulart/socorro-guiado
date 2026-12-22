@@ -35,7 +35,7 @@ passos:
 
   - id: isolar
     texto: Fique em casa por 5 dias, contados do começo dos sintomas.
-    detalhe: "Só saia do isolamento se estiver há 24 horas sem febre, sem remédio para baixar a febre, e com tosse e coriza melhores. Quem tem imunidade baixa fica 10 dias."
+    detalhe: "Só saia do isolamento se estiver há 24 horas sem febre, sem remédio para baixar a febre, e com tosse e coriza melhores. Quem tem imunidade baixa fica 10 dias e só sai se estiver há 48 horas sem febre."
     porque:
       texto: >-
         É a regra do Ministério da Saúde de 2026 para qualquer síndrome gripal, com ou sem teste. Não precisa repetir o
@@ -45,13 +45,13 @@ passos:
 
   - id: mascara
     texto: Use máscara perto de outras pessoas até o 10º dia.
-    detalhe: "Não ponha máscara em criança com menos de 2 anos nem em quem tem dificuldade para respirar."
+    detalhe: "Quem tem imunidade baixa usa até o 20º dia. Não ponha máscara em criança com menos de 2 anos nem em quem tem dificuldade para respirar."
     porque:
       texto: >-
         A máscara segura as gotinhas que saem ao falar, tossir e espirrar. A PFF2 (N95) protege mais, seguida da máscara
         cirúrgica.
       fontes:
-        - { ref: MS-NT5-2026, local: "item 2.4, p. 4" }
+        - { ref: MS-NT5-2026, local: "item 2.4, p. 4 e 5" }
         - { ref: GVS-V1, local: "Influenza, uso de máscaras, p. 191" }
 
   - id: tossir

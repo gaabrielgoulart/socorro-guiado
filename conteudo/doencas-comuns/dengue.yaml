@@ -3,7 +3,7 @@
 #
 # Fontes conferidas em 22/12/2026:
 #   GVS v2, Dengue: manifestações clínicas p. 730 a 734, Quadro 3 p. 742, caso suspeito p. 745, caso grave p. 746
-#   MS-DENGUE-2026: retorno no dia da melhora da febre (p. 41), hidratação (p. 40 a 42), salicilatos (p. 40)
+#   MS-DENGUE-2026: retorno no dia da melhora da febre (p. 41), retorno diário no grupo B (p. 44), hidratação (p. 40 a 42), salicilatos (p. 40)
 #   SES-DF-DENGUE: sintomas leves na UBS, sinais de alarme na UPA
 #   SES-DF-DENGUE-CRIANCA: sinais em bebês e crianças
 #
@@ -119,7 +119,12 @@ perguntas:
 
   - id: retorno
     texto: Hoje é dia de voltar à unidade?
-    ajuda: "É dia de voltar se for a data marcada no cartão, se a febre passou hoje ou se chegou o 5º dia da doença e a febre continua."
+    ajuda: "É dia de voltar se vale uma destas situações:"
+    sinais:
+      - É a data marcada no cartão
+      - A febre passou hoje
+      - É o 5º dia da doença e a febre continua
+      - "A pessoa é criança com menos de 2 anos, gestante, tem mais de 65 anos, tem doença crônica ou mora só: volta todo dia, até 48 horas depois que a febre passar"
     opcoes:
       - { texto: "Sim", cor: amarelo, final: retorno, vai_para: fim }
       - { texto: "Não", cor: verde, vai_para: fim }
@@ -127,9 +132,9 @@ perguntas:
       texto: >-
         O dia em que a febre passa é o começo da fase mais perigosa da dengue, a fase crítica. A pessoa pode se
         sentir melhor e piorar logo depois. Por isso o retorno é marcado para esse dia. Se a febre não passar, o
-        retorno é no 5º dia da doença.
+        retorno é no 5º dia da doença. Quem tem mais risco de piorar é reavaliado todo dia.
       fontes:
-        - { ref: MS-DENGUE-2026, local: "p. 41, item h" }
+        - { ref: MS-DENGUE-2026, local: "p. 41, item h; p. 44, item e" }
         - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730" }
 
 final:
@@ -178,7 +183,7 @@ final:
       - Conte quando a febre passou, ou que ela continua.
       - Continue bebendo líquido até lá.
     fontes:
-      - { ref: MS-DENGUE-2026, local: "p. 41, item h; p. 67 (cartão de acompanhamento)" }
+      - { ref: MS-DENGUE-2026, local: "p. 41, itens h e j; p. 44, itens e e g; p. 93 (cartão de acompanhamento)" }
   vermelho:
     significado: "Sinal de dengue grave, com risco à vida."
     o_que_fazer:

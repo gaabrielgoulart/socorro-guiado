@@ -262,10 +262,10 @@ CBMSC-2025:
 # Fontes da seção Doenças comuns, conferidas em 22/12/2026.
 MS-DENGUE-2026:
   sigla: MS Dengue 2026
-  titulo: "Dengue: manual de enfermagem, 3ª edição (Ministério da Saúde)"
+  titulo: "Dengue: manual de enfermagem, 3ª edição revisada (Ministério da Saúde)"
   edicao: 2026
-  link: https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2026/dengue-manual-de-enfermagem.pdf
-  observacao: "Retorno, hidratação oral e orientações ao paciente. O manual traz volumes e doses, que o site não repete."
+  link: https://bvsms.saude.gov.br/bvs/publicacoes/dengue_manual_enfermagem_3ed_rev.pdf
+  observacao: "Retorno, hidratação oral e orientações ao paciente. O manual traz volumes e doses, que o site não repete. Páginas impressas (PDF menos 1)."
 
 MS-DENGUE-2024:
   sigla: MS Dengue 2024
