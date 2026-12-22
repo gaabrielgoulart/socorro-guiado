@@ -47,6 +47,7 @@
   }
   function mostrar(html) {
     tela.innerHTML = html;
+    atualizarFaixaTempo(); // já entra com a tela, para nada mudar de lugar depois
     atualizarAvisoVersao();
     botaoMais.hidden = true;
     window.scrollTo(0, 0);
@@ -183,7 +184,7 @@
     if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
   }
   function atualizarCrono() {
-    if (!crono) { chip.hidden = true; return; }
+    if (!crono) { atualizarFaixaTempo(); return; }
     var r = cronoRestante();
     if (r <= 0 && crono.rodando) {
       crono.rodando = false; crono.restante = 0;
@@ -201,11 +202,62 @@
       bPausa.disabled = !crono.rodando;
       var prox = document.getElementById('btn-proximo');
       if (prox) prox.textContent = r > 0 && r < crono.total ? 'Feito, próximo (faltam ' + mmss(r) + ')' : 'Feito, próximo';
-      chip.hidden = true;
-    } else {
-      chip.hidden = !(crono.rodando || (r > 0 && crono.restante < crono.total));
-      chip.textContent = crono.rotulo + ': ' + mmss(r);
     }
+    atualizarFaixaTempo();
+  }
+  /* Faixa do tempo: fica logo abaixo da barra do 192 enquanto o cronômetro ou o som da RCP continua em outro passo.
+     Ocupa espaço próprio na tela, para nunca cobrir os botões "Voltar" e "Sair".
+     Contando, mostra só "Pausar"; pausada, mostra "Continuar" e "Fechar". */
+  var chipTexto = document.getElementById('chip-texto');
+  var chipPausa = document.getElementById('chip-pausa');
+  var chipFechar = document.getElementById('chip-fechar');
+  var chipEstado = '';
+  function trocarTexto(el, t) { if (el.textContent !== t) el.textContent = t; }
+  function donoDaFaixa() {
+    if (metro && !metro.fechado && metroTempo() > 0) return metro;
+    if (crono && !crono.fechado && (crono.rodando || crono.restante < crono.total)) return crono;
+    return null;
+  }
+  function atualizarFaixaTempo() {
+    var dono = donoDaFaixa();
+    var noPasso = document.getElementById(dono === metro ? 'metro-caixa' : 'crono-caixa');
+    var visivel = !!dono && !noPasso, troca = false, acabou = false;
+    if (visivel) {
+      if (dono === metro) {
+        troca = !!metro.avisoAte && Date.now() < metro.avisoAte;
+        trocarTexto(chipTexto, 'RCP ' + mmss(metroTempo()) + (troca ? ': troque quem comprime' : ''));
+      } else {
+        acabou = cronoRestante() <= 0;
+        trocarTexto(chipTexto, crono.rotulo + ': ' + (acabou ? 'tempo completo' : mmss(cronoRestante())));
+      }
+      trocarTexto(chipPausa, dono.rodando ? 'Pausar' : 'Continuar');
+      chipPausa.hidden = acabou;
+      chipFechar.hidden = dono.rodando;
+    }
+    chip.hidden = !visivel;
+    // A faixa mudou de altura: encaixa de novo a tela do passo.
+    var estado = [visivel, visivel && dono.rodando, troca, acabou].join();
+    if (estado !== chipEstado) { chipEstado = estado; encaixar(); }
+  }
+  chipPausa.addEventListener('click', function () {
+    var dono = donoDaFaixa();
+    if (!dono) return;
+    if (dono === metro) return metro.rodando ? metroPausar() : metroIniciar();
+    return crono.rodando ? cronoPausar() : cronoIniciar();
+  });
+  chipFechar.addEventListener('click', function () {
+    var dono = donoDaFaixa();
+    if (dono) dono.fechado = true;
+    atualizarFaixaTempo();
+    tela.focus({ preventScroll: true });
+  });
+  function cronoIniciar() {
+    if (crono && !crono.rodando && cronoRestante() > 0) { crono.rodando = true; crono.fechado = false; crono.inicio = Date.now(); }
+    atualizarCrono();
+  }
+  function cronoPausar() {
+    if (crono && crono.rodando) { crono.restante = cronoRestante(); crono.rodando = false; }
+    atualizarCrono();
   }
   function iniciarTique() {
     if (!tique) tique = setInterval(atualizarCrono, 250);
@@ -213,7 +265,7 @@
   function pararCrono() {
     crono = null;
     clearInterval(tique); tique = null;
-    chip.hidden = !metro;
+    atualizarFaixaTempo();
   }
 
   /* ---------- metrônomo de compressões (RCP) ----------
@@ -285,7 +337,7 @@
       if (!audio) { var Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audio = new Ctx(); }
       if (audio && audio.state === 'suspended') audio.resume();
     } catch (e) { audio = null; }
-    metro.rodando = true; metro.desde = Date.now();
+    metro.rodando = true; metro.fechado = false; metro.desde = Date.now();
     metro.proximo = relogio() + 0.05; metro.k = 1; metro.fase = 'comp'; metro.fila = [];
     metro.laco = setInterval(metroAgendar, 25);
     atualizarMetro();
@@ -298,7 +350,7 @@
   }
   function pararMetro() {
     if (metro) { clearInterval(metro.laco); metro = null; }
-    chip.hidden = !crono;
+    atualizarFaixaTempo();
   }
   function atualizarMetro() {
     if (!metro) return;
@@ -320,11 +372,8 @@
         document.getElementById('metro-rotulo').textContent = 'por minuto';
         document.getElementById('metro-bola').classList.remove('sopro');
       }
-      chip.hidden = true;
-    } else {
-      chip.hidden = !metro.rodando;
-      chip.textContent = 'RCP ' + mmss(ms) + (metro.avisoAte && Date.now() < metro.avisoAte ? ' · troque quem comprime' : '');
     }
+    atualizarFaixaTempo();
   }
 
   /* ---------- telas gerais ---------- */
@@ -1006,12 +1055,8 @@
         }
         return atualizarMetro();
       case 'opcao': return responder(Number(el.getAttribute('data-k')));
-      case 'crono-inicio':
-        if (crono && !crono.rodando && cronoRestante() > 0) { crono.rodando = true; crono.inicio = Date.now(); }
-        return atualizarCrono();
-      case 'crono-pausa':
-        if (crono && crono.rodando) { crono.restante = cronoRestante(); crono.rodando = false; }
-        return atualizarCrono();
+      case 'crono-inicio': return cronoIniciar();
+      case 'crono-pausa': return cronoPausar();
       case 'hora-agora':
         var d = new Date(), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
         var campo = document.getElementById('hora-inicio');

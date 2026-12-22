@@ -176,11 +176,20 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 .metro .metro-modo { margin-top: 8px; width: 100%; font-size: 16px; min-height: 48px; }
 .btn-publico { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; }
 .btn-publico small { font-weight: 400; font-size: 16px; color: var(--tinta2); }
+/* Faixa do tempo: no fluxo da página, para não cobrir "Voltar" e "Sair". */
 .cronochip {
-  position: fixed; right: 12px; top: calc(var(--barra-sos) + 10px); z-index: 18;
-  background: var(--azul); color: #fff; padding: 8px 12px; border-radius: 999px;
-  font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  position: sticky; top: calc(var(--barra-sos) - 8px + max(8px, env(safe-area-inset-top))); z-index: 18;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px max(12px, calc((100% - 608px) / 2)); background: var(--azul); color: #fff;
+  font-weight: 700; font-variant-numeric: tabular-nums; font-size: 17px; line-height: 1.2;
 }
+.cronochip[hidden] { display: none; }
+.cronochip span { flex: 1; }
+.cronochip button {
+  flex: none; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px;
+  background: #fff; color: var(--azul); font: inherit; cursor: pointer;
+}
+.cronochip button[hidden] { display: none; }
 
 .sinais { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
 /* Lista de sinais dentro de uma pergunta (campo "sinais"): menor que a da checagem inicial, sem ícone de perigo. */
