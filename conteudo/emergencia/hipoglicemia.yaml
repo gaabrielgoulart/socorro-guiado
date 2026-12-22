@@ -75,7 +75,7 @@ passos:
   - id: esperar
     texto: Espere 10 minutos com a pessoa sentada.
     detalhe: "Ela deve começar a melhorar. Não deixe dirigir nem ficar sozinha."
-    ilustracao: observar.svg
+    ilustracao: relogio.svg
     cronometro_min: 10
     rotulo_cronometro: Açúcar
     aviso_cronometro: "Não melhorou em 10 minutos? Ligue 192."

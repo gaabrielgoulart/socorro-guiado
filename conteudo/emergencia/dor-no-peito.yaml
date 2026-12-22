@@ -83,7 +83,7 @@ passos:
   - id: calma
     texto: Fique ao lado da pessoa e fale com calma.
     detalhe: "Peça que ela conte quando a dor começou e como ela é."
-    ilustracao: observar.svg
+    ilustracao: dor-no-peito.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -112,7 +112,7 @@ passos:
     texto: Observe se ela continua respondendo e respirando.
     detalhe: "Se desmaiar e não respirar normalmente, ligue de novo para o 192 e comece a RCP. Peça a alguém que busque um desfibrilador (DEA), se houver por perto."
     atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
-    ilustracao: observar.svg
+    ilustracao: dor-no-peito.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -125,10 +125,11 @@ passos:
 
 perguntas:
   - id: passou
-    texto: Teve dor ou desconforto no peito hoje que já passou?
+    texto: Então a dor no peito já passou?
+    ajuda: "Responda sim se a pessoa teve dor, aperto ou desconforto no peito hoje e agora está sem nada."
     opcoes:
-      - { texto: "Sim, mas já passou", cor: amarelo, vai_para: fim }
-      - { texto: "Não", cor: verde, vai_para: fim }
+      - { texto: "Sim, teve e já passou", cor: amarelo, vai_para: fim }
+      - { texto: "Não teve dor no peito", cor: verde, vai_para: fim }
     porque:
       texto: >-
         Dor no peito que passa sozinha ainda pode ser do coração (angina, quando falta sangue por pouco tempo).

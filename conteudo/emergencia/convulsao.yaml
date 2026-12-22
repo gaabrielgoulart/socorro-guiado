@@ -101,7 +101,7 @@ passos:
   - id: ficar
     texto: Fique com ela até que volte ao normal.
     detalhe: "Ficar confusa e com sono por alguns minutos é comum. Fale com calma e não dê comida, água nem remédio."
-    ilustracao: observar.svg
+    ilustracao: ficar-junto-deitada.svg
     porque:
       texto: >-
         Depois da crise vem o período pós-ictal: a pessoa fica cansada, confusa e não lembra do que houve. Ela

@@ -91,7 +91,6 @@ passos:
   - id: observar
     texto: Fique com a pessoa e observe se ela melhora.
     detalhe: "Se ela ficar confusa, sonolenta ou desmaiar, ligue 192 e resfrie o corpo todo."
-    ilustracao: observar.svg
     porque:
       texto: >-
         A perda de água e sais pelo calor pode piorar e virar insolação grave, que é uma emergência. A mudança no
