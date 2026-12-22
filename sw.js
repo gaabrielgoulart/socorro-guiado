@@ -177,6 +177,7 @@ var ARQUIVOS = [
   'ilustracoes/pata.svg',
   'ilustracoes/picada-inchaco.svg',
   'ilustracoes/posicao-lateral.svg',
+  'ilustracoes/prego-cravado.svg',
   'ilustracoes/pressionar.svg',
   'ilustracoes/queimadura-funda.svg',
   'ilustracoes/queimadura-locais.svg',

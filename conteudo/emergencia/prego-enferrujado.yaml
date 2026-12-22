@@ -47,7 +47,7 @@ passos:
     texto: Se o objeto ainda está preso, não puxe.
     detalhe: "Firme com panos dos lados e vá para o atendimento."
     opcional: true
-    ilustracao: objeto-cravado.svg
+    ilustracao: prego-cravado.svg
     porque:
       texto: >-
         O manual dos Bombeiros do DF orienta não retirar o objeto cravado e apertar só nas bordas da
