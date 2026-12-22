@@ -81,8 +81,9 @@ Campos extras de passo, usados em parada cardíaca e engasgo:
     cor: amarelo                     # opcional: cor mínima a partir daqui
     motivo: "A pessoa respirava normalmente."   # opcional: frase da tela final
     perigo: true                     # opcional: botão vermelho
+    final: objeto_preso              # opcional (com cor): bloco de "final" usado no lugar do bloco da cor
   so_por_desvio: true                # o passo só é mostrado quando um desvio leva até ele
-  depois: fim                        # ao tocar no botão principal, vai para a tela final
+  depois: fim                        # ao tocar no botão principal, vai para a tela final (ou para o id de outro passo)
   atalho:                            # botão que abre outra situação num passo, mantendo a idade escolhida
     texto: "Abrir a RCP com o som de compressões"
     situacao: parada-cardiaca
