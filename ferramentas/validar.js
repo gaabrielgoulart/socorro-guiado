@@ -29,7 +29,7 @@ function conferirIlustracao(arq, onde, nome) {
   if (typeof nome !== 'string') return erro(arq, 'só uma ilustracao por tela, em ' + onde);
   if (!fs.existsSync(path.join(raiz, 'ilustracoes', nome))) erro(arq, 'ilustração não existe: ' + nome);
 }
-(ler('glossario.yaml').termos || []).forEach(function (t) { conferirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
+(ler('glossario.yaml').termos || []).forEach(function (t) { if (!t.ilustracao) erro('glossario.yaml', 'termo sem ilustracao: ' + t.termo); conferirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
 indice.emergencia.concat(indice.dia_a_dia, indice.desastres || []).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
   var o;
