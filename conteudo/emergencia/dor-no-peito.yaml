@@ -83,7 +83,7 @@ passos:
   - id: calma
     texto: Fique ao lado da pessoa e fale com calma.
     detalhe: "Peça que ela conte quando a dor começou e como ela é."
-    ilustracao: observar.svg
+    ilustracao: dor-no-peito.svg
     so_no_vermelho: true
     porque:
       texto: >-
