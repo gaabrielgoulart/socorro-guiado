@@ -12,9 +12,11 @@
 #   SAMU-SP 2026: protocolo 029 (RCP no adulto, p. 207 e 208) e 058 (RCP em pediatria, p. 389 e 390)
 #
 # Divergências registradas:
-#   1. O SAMU-SP 058 (p. 389, item 4.16) traz 30:2 com 2 socorristas e 15:2 com 1. A AHA 2025 (S438, rec. 9)
-#      diz o contrário: 30:2 para um socorrista e 15:2 para dois. O site segue a AHA (regra do projeto) e,
-#      como se dirige ao leigo sozinho, usa sempre 30:2.
+#   1. Relação em criança e bebê. AHA 2025 (S438, rec. 9) e SAMU-MS (BPed 7): 30:2 com um socorrista e 15:2
+#      com dois. CBMDF (p. 73 e Tabela 17, p. 74, protocolo do profissional): 15:2 com um ou mais socorristas.
+#      SAMU-SP 058 (p. 389, item 4.16) traz o inverso da AHA (30:2 com dois, 15:2 com um), provável troca.
+#      O site segue a AHA (regra do projeto): 30:2 sozinho e 15:2 quando há duas pessoas treinadas, uma
+#      comprimindo e outra soprando. O metrônomo tem os dois modos.
 #   2. Os protocolos do SAMU mandam o profissional checar pulso. Para o leigo, a AHA (S455 rec. 1; S437 rec. 1)
 #      manda não checar pulso: basta não responder e não respirar normalmente. O site segue a AHA.
 #   3. O SAMU-SP 058 (p. 390, item 4.24) indica pás infantis de 1 a 8 anos e pede apoio do SAV no bebê. Para o leigo,
@@ -205,11 +207,11 @@ passos:
       crianca:
         ilustracao: rcp-crianca.svg
         detalhe: "Afunde cerca de 5 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
-        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Criança precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
+        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, dois_socorristas: 15, aviso: "Criança precisa de compressões e sopros. Sozinho, 30 compressões e 2 sopros. Com outra pessoa treinada, uma comprime e a outra sopra: 15 e 2. Se não conseguir dar os sopros, mude para só compressões." }
       bebe:
         detalhe: "Afunde cerca de 4 cm, um terço da altura do peito, e deixe ele voltar todo. Não pare."
         ilustracao: rcp-maos-bebe.svg
-        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, aviso: "Bebê precisa de compressões e sopros. Se não conseguir dar os sopros, mude para só compressões." }
+        metronomo: { bpm: 110, compressoes: 30, pausa_s: 5, com_sopros: true, dois_socorristas: 15, aviso: "Bebê precisa de compressões e sopros. Sozinho, 30 compressões e 2 sopros. Com outra pessoa treinada, uma comprime e a outra sopra: 15 e 2. Se não conseguir dar os sopros, mude para só compressões." }
       gravida:
         detalhe: "Afunde o peito de 5 a 6 cm e deixe ele voltar todo. Se houver ajuda, a outra pessoa segue empurrando a barriga para a esquerda."
         ilustracao: rcp-gravida.svg
@@ -232,6 +234,7 @@ passos:
       fontes:
         - { ref: AHA-SBV-2025, local: "S463, recs. 1, 3 e 4", classe: "1, 2a e 2a" }
         - { ref: AHA-SBV-PED-2025, local: "S438, recs. 3, 5 e 6", classe: "1, 2a e 2a" }
+        - { ref: CBMDF, local: "cap. 6, Tabela 17, p. 74" }
         - { ref: SAMU-SP, local: "protocolo 029, p. 208, itens 4.4.2 a 4.4.5" }
 
   - id: sopros
@@ -247,18 +250,25 @@ passos:
         ilustracao: rcp-gravida-sopros.svg
       crianca:
         ilustracao: rcp-crianca-sopros.svg
+        texto: "Dê 2 sopros a cada 30 compressões, ou a cada 15 com 2 socorristas."
+        detalhe: "Sozinho: 30 e 2. Se houver outra pessoa treinada, uma comprime e a outra sopra: 15 e 2. Incline a cabeça, levante o queixo e sopre por 1 segundo, até o peito subir."
       bebe:
         ilustracao: rcp-bebe-sopros.svg
-        detalhe: "Incline a cabeça só um pouco e levante o queixo. Sopre de leve por 1 segundo, só até o peito subir. Volte logo às compressões."
+        texto: "Dê 2 sopros a cada 30 compressões, ou a cada 15 com 2 socorristas."
+        detalhe: "Sozinho: 30 e 2. Com outra pessoa treinada, 15 e 2. Incline a cabeça só um pouco, levante o queixo e sopre de leve por 1 segundo, só até o peito subir."
     porque:
       texto: >-
         No adulto, quem não sabe ou não quer dar sopros deve fazer só compressões, que já salvam vidas. Quem é
         treinado pode somar 2 sopros a cada 30 compressões. Em bebês e crianças a parada costuma vir da falta de
-        ar, e a RCP com sopros dá melhor resultado; ainda assim, só compressões é melhor do que nada. Cada sopro
-        dura 1 segundo e basta para o peito subir. Pausa curta, de menos de 10 segundos.
+        ar, e a RCP com sopros dá melhor resultado; ainda assim, só compressões é melhor do que nada. Na criança
+        e no bebê, quem está sozinho faz 30 compressões e 2 sopros; com duas pessoas treinadas, a relação passa a
+        15 e 2, com mais sopros por minuto. Cada sopro dura 1 segundo e basta para o peito subir. Pausa curta, de
+        menos de 10 segundos.
       fontes:
         - { ref: AHA-SBV-2025, local: "S456, recs. 1 e 4; S458, rec. 1; S466, recs. 1, 2 e 4; S469, rec. 1", classe: "1, 2a e 2b" }
         - { ref: AHA-SBV-PED-2025, local: "S430, rec. 1; S437, recs. 1 e 2; S438, recs. 4 e 9", classe: "1 e 2a" }
+        - { ref: SAMU-MS, local: "BPed 7, relação compressão e insuflação" }
+        - { ref: CBMDF, local: "cap. 6, p. 73 e Tabela 17, p. 74" }
 
   - id: dea
     texto: Quando o DEA chegar, ligue e siga a voz dele.

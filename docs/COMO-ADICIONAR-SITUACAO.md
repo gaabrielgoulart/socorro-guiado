@@ -91,6 +91,7 @@ Campos extras de passo, usados em parada cardíaca e engasgo:
     compressoes: 30                  # pausa a cada 30 compressões quando com_sopros for true
     pausa_s: 5
     com_sopros: false                # a pessoa pode trocar na tela ("só compressões" ou "30 e 2 sopros")
+    dois_socorristas: 15             # opcional: acrescenta o modo de 2 socorristas (15 e 2), usado em criança e bebê
     aviso: "Troque de pessoa a cada 2 minutos, se houver alguém."
 ```
 
