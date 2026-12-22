@@ -774,6 +774,7 @@
       '<p class="progresso">' + esc(s.titulo) + '</p>' +
       htmlIlus(g.ilustracao, 'ilus-sinais') +
       '<h1 class="frase">' + esc(g.pergunta) + '</h1>' +
+      (g.intro ? '<p class="detalhe">' + esc(g.intro) + '</p>' : '') +
       '<ul class="sinais">' + sinais + '</ul>' +
       (s.nao_e_este_caminho ? '<p class="detalhe">' + esc(s.nao_e_este_caminho) + '</p>' : '') +
       '<button type="button" class="btn-link" data-acao="porque">Por que fazer isso?</button>' +

@@ -120,6 +120,8 @@ A cor final é a mais grave entre as respostas (vermelho > amarelo > verde). Cad
 
 Quando a cor final é amarela ou vermelha, a tela final mostra logo abaixo da faixa o motivo: as respostas que levaram a essa cor. No verde não aparece motivo, porque não há nada a explicar.
 
+Em `gravidade`, o campo opcional `intro` mostra uma frase curta antes da lista de sinais (na dengue, avisa que ela também pode ser leve).
+
 Duas opções extras da pergunta, usadas em Doenças comuns:
 
 * `sinais` (na pergunta): lista de sinais mostrada antes dos botões.

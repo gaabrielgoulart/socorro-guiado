@@ -9,20 +9,23 @@
 #
 # Decisão: toda suspeita ainda não avaliada termina no amarelo, porque o Ministério da Saúde e a SES-DF mandam
 # procurar a UBS já nos primeiros sintomas. O verde só aparece para quem já foi atendido e não tem sinal de alarme.
+# A primeira pergunta mostra os sintomas leves, a pedido do Gabriel (22/12/2026): sem ela, o guia só falava de sinais graves.
+# Quem não tem nem teve febre passa pela mesma lista de sinais de alarme antes de terminar no verde.
 # Os sinais que só o exame mostra (fígado aumentado, líquido na barriga, hematócrito) ficaram de fora das perguntas.
 
 id: dengue
 titulo: Dengue
 secao: doencas-comuns
 resumo: Febre com dor no corpo, dor de cabeça ou manchas na pele.
-nao_e_este_caminho: "Este caminho é para febre com dor no corpo, dor de cabeça, dor atrás dos olhos, enjoo ou manchas na pele. Se tem tosse ou nariz escorrendo, veja Gripe, resfriado ou covid."
+nao_e_este_caminho: "Se tem tosse ou nariz escorrendo, veja Gripe, resfriado ou covid."
 revisao:
   status: rascunho
   por: ""
   data: ""
 
 gravidade:
-  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  pergunta: "Primeiro, os sinais graves: a pessoa tem algum destes?"
+  intro: "Os sintomas leves vêm na próxima tela."
   sinais:
     - texto: Pele fria, pálida e suada
       fontes:
@@ -81,6 +84,45 @@ passos:
         - { ref: GVS-V2, local: "Dengue, choque, p. 732" }
 
 perguntas:
+  - id: febre
+    texto: A pessoa está com febre ou teve febre nestes dias?
+    ajuda: "A dengue leve costuma ser febre com um ou mais destes sintomas:"
+    sinais:
+      - Dor no corpo ou nas juntas
+      - Dor de cabeça ou atrás dos olhos
+      - Manchas vermelhas na pele, com ou sem coceira
+      - Enjoo, vômito ou diarreia
+      - Cansaço, fraqueza ou falta de apetite
+    opcoes:
+      - { texto: "Sim", vai_para: alarme }
+      - { texto: "Não", vai_para: alarme-sem-febre }
+    porque:
+      texto: >-
+        A febre costuma ser o primeiro sintoma da dengue. Ela começa de repente e dura de 2 a 7 dias. A maioria das
+        pessoas tem a forma leve e melhora, mas a avaliação na UBS é indicada já nos primeiros sintomas. Criança
+        pequena pode ter só febre, moleza ou falta de apetite.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, fase febril, p. 730; caso suspeito, p. 745; comunicação à população, p. 764" }
+        - { ref: MS-DENGUE-2026, local: "p. 15 (criança); p. 23 (caso suspeito)" }
+
+  - id: alarme-sem-febre
+    texto: A pessoa tem algum destes sinais?
+    sinais:
+      - Dor forte na barriga, que não passa
+      - Vômitos que não param
+      - Tontura ao levantar ou sensação de desmaio
+      - Sangramento no nariz, na gengiva ou nas fezes
+      - Muito cansaço, sonolência ou irritação
+      - "Criança pequena: choro que não para, não quer mamar nem beber, ou faz pouco xixi"
+    opcoes:
+      - { texto: "Sim, um ou mais", cor: amarelo, final: upa, vai_para: fim }
+      - { texto: "Não", cor: verde, final: sem_febre, vai_para: fim }
+    porque:
+      texto: Estes sinais pedem avaliação rápida, mesmo sem febre. Na dengue, eles aparecem quando a febre já baixou.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730; sinais de alarme, p. 732" }
+        - { ref: SES-DF-DENGUE, local: "quando procurar a UPA" }
+
   - id: alarme
     texto: A pessoa tem algum destes sinais de alarme?
     ajuda: "Eles costumam aparecer quando a febre começa a baixar, entre o 3º e o 7º dia."
@@ -149,9 +191,20 @@ final:
     fontes:
       - { ref: MS-DENGUE-2026, local: "p. 40 a 42" }
       - { ref: MS-DENGUE-2024, local: "automedicação e tratamento" }
+  sem_febre:
+    palavra: Por agora, não parece dengue
+    significado: "A dengue costuma começar com febre."
+    para_onde: "Não por suspeita de dengue. Se a febre aparecer, vá à UBS no mesmo dia. Vá também se os sintomas não melhorarem."
+    o_que_fazer:
+      - Meça a temperatura se a pessoa se sentir quente, com calafrio ou com dor no corpo.
+      - Descanse e beba bastante líquido.
+      - Enquanto houver dúvida, não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, fase febril, p. 730; caso suspeito, p. 745; comunicação à população, p. 764" }
+      - { ref: MS-DENGUE-2024, local: "automedicação" }
   amarelo:
     palavra: Vá à UBS hoje
-    significado: "Pode ser dengue e precisa de avaliação, sem sinal de alarme agora."
+    significado: "Pode ser dengue, mesmo com sintomas leves. Não há sinal de alarme agora."
     para_onde: "UBS mais perto de casa. Se estiver fechada, UPA 24h."
     o_que_fazer:
       - Vá hoje e conte em que dia a febre começou.
@@ -164,11 +217,11 @@ final:
       - { ref: MS-DENGUE-2024, local: "automedicação e tratamento" }
   upa:
     palavra: Vá à UPA agora
-    significado: "Sinal de alarme da dengue. Pode piorar em poucas horas."
+    significado: "Sinal de alarme. Pode piorar em poucas horas."
     para_onde: "UPA 24h ou pronto-socorro do hospital mais perto."
     o_que_fazer:
       - Vá agora e acompanhado. Quem tem tontura não deve dirigir.
-      - Diga na entrada que é suspeita de dengue com sinal de alarme e conte qual é o sinal.
+      - Conte na entrada qual é o sinal e diga se teve febre nestes dias, porque pode ser dengue.
       - Se não consegue ir sem risco de cair ou desmaiar, ligue 192.
       - Não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório.
     fontes:
