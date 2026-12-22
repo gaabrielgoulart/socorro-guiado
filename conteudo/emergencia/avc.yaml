@@ -24,7 +24,7 @@ revisao:
   data: ""
 
 gravidade:
-  pergunta: "Faça o teste agora. Algum destes sinais começou de repente?"
+  pergunta: "Faça o teste agora. Algum destes sinais começou de repente, mesmo que já tenha passado?"
   ilustracao: avc-sinais.svg
   sinais:
     - texto: "Rosto torto: peça para sorrir. Um lado da boca não sobe."
@@ -62,10 +62,14 @@ gravidade:
       acrescenta equilíbrio e visão (escala BE FAST). No AVC, uma parte do cérebro fica sem sangue, e o
       tratamento que desentope o vaso só pode ser feito nas primeiras horas: tempo é cérebro. Em criança,
       a escala de adulto não basta; dor de cabeça ou vômito junto com outro sinal neurológico já pede o 192.
+      Se o sinal apareceu e sumiu sozinho em poucos minutos, também ligue: pode ser um ataque isquêmico
+      transitório (AIT), um entupimento passageiro que costuma avisar que um AVC pode vir nas horas ou dias
+      seguintes.
     fontes:
       - { ref: AHA-PS-2024, local: "e534, recs. 1 e 2, e e536, recs. 1 a 3", classe: "1" }
       - { ref: CBMDF, local: "cap. 16, p. 200 e 201" }
-      - { ref: SAMU-SP, local: "POP 040, itens 1.2 e 4.2.4, p. 263 e 264" }
+      - { ref: SAMU-SP, local: "POP 040, itens 1.1.3, 1.2 e 4.2.4, p. 263 e 264" }
+      - { ref: CBMDF, local: "cap. 16, p. 199 (AIT)" }
 
 passos:
   - id: hora
@@ -132,7 +136,7 @@ passos:
   - id: ficar
     texto: Fique com a pessoa e observe a respiração até o SAMU chegar.
     detalhe: "Se ela parar de responder e não respirar normalmente, ligue de novo e comece a RCP."
-    ilustracao: observar.svg
+    ilustracao: avc-deitada.svg
     so_no_vermelho: true
     porque:
       texto: >-
@@ -157,24 +161,8 @@ passos:
         - { ref: CBMDF, local: "cap. 16, item 16.3.1, p. 201" }
 
 perguntas:
-  - id: passou
-    texto: Algum desses sinais apareceu hoje e já passou?
-    ajuda: "Por exemplo: o rosto ficou torto ou a fala enrolou por alguns minutos e depois voltou ao normal."
-    opcoes:
-      - { texto: "Sim, apareceu e passou", cor: vermelho, vai_para: fim }
-      - { texto: "Não", vai_para: outros }
-    porque:
-      texto: >-
-        Sinais de AVC que somem sozinhos podem ser um ataque isquêmico transitório (AIT), um entupimento
-        passageiro. O AIT é um forte aviso: parte das pessoas tem um AVC nas horas, dias ou semanas seguintes.
-        Por isso, também é caso de ligar 192.
-      fontes:
-        - { ref: CBMDF, local: "cap. 16, p. 199" }
-        - { ref: SAMU-SP, local: "POP 040, item 1.1.3, p. 263" }
-        - { ref: AHA-PS-2024, local: "e534, rec. 1", classe: "1" }
-
   - id: outros
-    texto: A pessoa tem outra queixa nova que não melhora?
+    texto: Nenhum sinal do teste. A pessoa tem outra queixa nova que não melhora?
     ajuda: "Por exemplo: dor de cabeça diferente da de costume, tontura ou formigamento."
     opcoes:
       - { texto: "Sim", cor: amarelo }

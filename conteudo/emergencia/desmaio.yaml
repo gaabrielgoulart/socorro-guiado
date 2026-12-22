@@ -101,7 +101,7 @@ passos:
   - id: ficar
     texto: Fique com a pessoa e conte de 1 a 2 minutos.
     detalhe: "Ela deve melhorar nesse tempo. Não dê comida nem bebida enquanto estiver tonta."
-    ilustracao: observar.svg
+    ilustracao: ficar-junto-deitada.svg
     cronometro_min: 2
     rotulo_cronometro: Melhora
     aviso_cronometro: "Não melhorou, piorou ou voltou? Ligue 192."
