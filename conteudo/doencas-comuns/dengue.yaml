@@ -119,7 +119,12 @@ perguntas:
 
   - id: retorno
     texto: Hoje é dia de voltar à unidade?
-    ajuda: "É dia de voltar se for a data marcada no cartão, se a febre passou hoje ou se chegou o 5º dia da doença e a febre continua. Criança com menos de 2 anos, gestante, pessoa com mais de 65 anos, com doença crônica ou que mora só volta todo dia, até 48 horas depois que a febre passar."
+    ajuda: "É dia de voltar se vale uma destas situações:"
+    sinais:
+      - É a data marcada no cartão
+      - A febre passou hoje
+      - É o 5º dia da doença e a febre continua
+      - "A pessoa é criança com menos de 2 anos, gestante, tem mais de 65 anos, tem doença crônica ou mora só: volta todo dia, até 48 horas depois que a febre passar"
     opcoes:
       - { texto: "Sim", cor: amarelo, final: retorno, vai_para: fim }
       - { texto: "Não", cor: verde, vai_para: fim }
