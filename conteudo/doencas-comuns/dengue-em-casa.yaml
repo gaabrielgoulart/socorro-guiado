@@ -1,0 +1,131 @@
+# Item de Doenças comuns: dengue, cuidados em casa e prevenção
+#
+# Fontes conferidas em 22/12/2026:
+#   MS-DENGUE-2026, p. 40 a 42 (orientações ao paciente e hidratação oral) e p. 71 (proteção contra o mosquito)
+#   MS-DENGUE-2024 (automedicação), SES-GO-DENGUE (sintomas, repouso, prevenção), SES-DF-DENGUE-CRIANCA
+#   GVS v2, Dengue, p. 730 a 734 e p. 742
+#
+# O manual do Ministério traz o volume de líquido por quilo de peso. O site não repete o cálculo: quem define é a equipe.
+
+id: dengue-em-casa
+titulo: "Dengue: como cuidar em casa e evitar o mosquito"
+secao: doencas-comuns
+ilustracao: dengue-repouso.svg
+vale_para: "Para quem já foi atendido, foi liberado para casa e não tem sinal de alarme."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    O tratamento da dengue é beber bastante líquido, descansar e vigiar os sinais de alarme. Não existe remédio que
+    mate o vírus. A maioria das pessoas melhora em cerca de 10 dias.
+  fontes:
+    - { ref: MS-DENGUE-2024, local: "tratamento" }
+    - { ref: MS-DENGUE-2026, local: "p. 40 a 42" }
+
+termos:
+  - termo: Sinal de alarme
+    explicacao: "Aviso de que a dengue pode ficar grave: dor forte na barriga, vômitos que não param, tontura ao levantar, sangramentos e muita sonolência ou irritação."
+    fonte: { ref: GVS-V2, local: "Dengue, sinais de alarme, p. 732" }
+  - termo: Fase crítica
+    explicacao: "Período que começa quando a febre baixa, entre o 3º e o 7º dia. É quando os sinais de alarme aparecem."
+    fonte: { ref: GVS-V2, local: "Dengue, fase crítica, p. 730" }
+
+passos:
+  - id: beber
+    texto: Beba líquido várias vezes ao dia, mesmo sem sede.
+    detalhe: "Soro de reidratação oral, água, suco de fruta, chá e água de coco. A equipe calcula a quantidade pelo peso. Bebê continua mamando no peito."
+    porque:
+      texto: >-
+        Na dengue, o líquido do sangue sai dos vasos. Beber bastante repõe essa perda e ajuda a evitar a queda da
+        pressão. O Ministério da Saúde orienta manter a hidratação durante toda a febre e por mais 24 a 48 horas
+        depois que ela passar.
+      fontes:
+        - { ref: MS-DENGUE-2026, local: "p. 40 a 42 e Quadro 4" }
+
+  - id: descansar
+    texto: Descanse enquanto tiver febre e continue comendo.
+    porque:
+      texto: O repouso poupa o corpo durante a febre. A alimentação não deve ser interrompida, segundo o manual do Ministério da Saúde.
+      fontes:
+        - { ref: MS-DENGUE-2026, local: "p. 41 e 42" }
+        - { ref: SES-GO-DENGUE, local: "tratamento" }
+
+  - id: remedio
+    texto: Não tome ácido acetilsalicílico nem anti-inflamatório.
+    detalhe: "Isso inclui ibuprofeno, nimesulida e diclofenaco. Confira na bula dos remédios para gripe e dor. Use só o que a equipe indicou."
+    porque:
+      texto: >-
+        Esses remédios aumentam o risco de sangramento, que já é maior na dengue. Se a pessoa usa ácido
+        acetilsalicílico ou anticoagulante todo dia por causa do coração, não deve parar sozinha: deve avisar a
+        equipe na consulta.
+      fontes:
+        - { ref: MS-DENGUE-2024, local: "automedicação" }
+        - { ref: GVS-V2, local: "Dengue, hemorragias graves, p. 733" }
+        - { ref: MS-DENGUE-2026, local: "p. 40, item d (salicilatos só em casos indicados)" }
+
+  - id: vigiar
+    texto: Confira os sinais de alarme todos os dias.
+    detalhe: "Tenha mais atenção quando a febre passar."
+    porque:
+      texto: >-
+        A piora costuma vir quando a febre baixa, entre o 3º e o 7º dia.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730" }
+
+  - id: voltar
+    texto: Volte à unidade no dia em que a febre passar.
+    detalhe: "Se ela não passar, volte no 5º dia da doença. Se marcaram outra data, siga a data marcada."
+    porque:
+      texto: É no fim da febre que começa a fase crítica. A nova avaliação mostra se a pessoa está mesmo melhorando.
+      fontes:
+        - { ref: MS-DENGUE-2026, local: "p. 41, item h" }
+
+secoes:
+  - titulo: Como desconfiar de dengue
+    texto: "Febre alta que começa de repente e dura de 2 a 7 dias, com dois ou mais destes sintomas:"
+    itens:
+      - Dor no corpo ou nas juntas
+      - Dor de cabeça ou atrás dos olhos
+      - Enjoo ou vômito
+      - Manchas vermelhas na pele
+      - Pontinhos vermelhos ou roxos na pele, de sangramento pequeno
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, fase febril, p. 730; caso suspeito, p. 745" }
+  - titulo: Quem corre mais risco de piorar
+    itens:
+      - Bebês e crianças pequenas
+      - Gestantes
+      - Pessoas com mais de 65 anos
+      - Pessoas com pressão alta, diabetes ou doença do coração, do pulmão, dos rins, do fígado ou do sangue
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, p. 733 e 734; Quadro 3, p. 742" }
+      - { ref: SES-DF-DENGUE-CRIANCA, local: "menores de 2 anos" }
+  - titulo: Como evitar o mosquito
+    itens:
+      - Esvazie pratos de planta, baldes, garrafas e pneus. O mosquito põe ovos em água parada.
+      - Tampe a caixa-d'água, o vaso sanitário e os ralos.
+      - Veja a água que fica atrás da geladeira e no ar-condicionado.
+      - Use calça e manga comprida, tela nas janelas e mosquiteiro. O mosquito pica principalmente de dia.
+      - Passe repelente na pele descoberta, como manda o rótulo. Em criança com menos de 2 anos, só com orientação médica.
+    fontes:
+      - { ref: SES-DF-DENGUE-CRIANCA, local: "como prevenir" }
+      - { ref: SES-GO-DENGUE, local: "prevenção" }
+      - { ref: MS-DENGUE-2026, local: "p. 71" }
+
+sinais_de_alerta:
+  intro: "Vá à UPA na hora se aparecer um destes sinais. Ligue 192 se houver falta de ar, confusão, desmaio ou pele fria e suada."
+  itens:
+    - Dor forte na barriga, que não passa
+    - Vômitos que não param
+    - Tontura ao levantar ou sensação de desmaio
+    - Sangramento no nariz, na gengiva ou nas fezes
+    - Muito cansaço, sonolência ou irritação
+    - "Criança pequena: choro que não para, não quer mamar nem beber, ou faz pouco xixi"
+  fontes:
+    - { ref: GVS-V2, local: "Dengue, sinais de alarme e de choque, p. 732 a 734" }
+    - { ref: SES-DF-DENGUE, local: "quando procurar a UPA" }
+
+ver_tambem: [dengue, gripe-em-casa]

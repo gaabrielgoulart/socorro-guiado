@@ -47,6 +47,14 @@ dia_a_dia:
   - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, ilustracao: dia-quando-procurar.svg, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
   - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, ilustracao: dia-depois-da-mordida.svg, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
 
+# Seção Doenças comuns. Os arquivos ficam em conteudo/doencas-comuns/.
+# "guiado: true" abre o modo guiado, com perguntas e cor final. Sem esse campo, o item é uma página de leitura, como as do dia a dia.
+doencas_comuns:
+  - { id: dengue, guiado: true, nome: Dengue, icone: mosquito, arquivo: doencas-comuns/dengue.yaml, busca: "febre alta dor no corpo dor atrás dos olhos manchas vermelhas pele mosquito aedes plaquetas dor de cabeça enjoo vômito fraqueza" }
+  - { id: gripe, guiado: true, nome: "Gripe, resfriado ou covid", icone: tosse, arquivo: doencas-comuns/gripe.yaml, busca: "febre tosse coriza nariz escorrendo entupido espirro dor de garganta dor de cabeça dor no corpo influenza coronavírus covid-19 falta de ar catarro resfriada gripada" }
+  - { id: dengue-em-casa, nome: "Dengue: como cuidar em casa e evitar o mosquito", arquivo: doencas-comuns/dengue-em-casa.yaml, ilustracao: dengue-repouso.svg, busca: "hidratação soro repouso água parada repelente remédio ibuprofeno aas aspirina prevenir aedes" }
+  - { id: gripe-em-casa, nome: "Gripe, resfriado ou covid: como diferenciar e cuidar em casa", arquivo: doencas-comuns/gripe-em-casa.yaml, ilustracao: gripe-tossir.svg, busca: "diferença isolamento máscara quantos dias teste vacina transmitir contagioso rinite alergia espirro coriza coronavírus influenza" }
+
 # Seção Desastres e clima (cartilhas "Como agir?" da Defesa Civil e, no grupo "preparo", as páginas Prepare-se). "grupo" usa as chaves de textos-gerais.yaml > desastres > grupos.
 desastres:
   - { id: alagamento, grupo: agua, nome: Alagamento, icone: alagamento, arquivo: desastres/alagamento.yaml, busca: "rua alagada água chuva carro boiando bueiro" }

@@ -119,6 +119,11 @@ A cor final é a mais grave entre as respostas (vermelho > amarelo > verde). Cad
 
 Quando a cor final é amarela ou vermelha, a tela final mostra logo abaixo da faixa o motivo: as respostas que levaram a essa cor. No verde não aparece motivo, porque não há nada a explicar.
 
+Duas opções extras da pergunta, usadas em Doenças comuns:
+
+* `sinais` (na pergunta): lista de sinais mostrada antes dos botões.
+* `final` (na opção, junto com `cor`): bloco de `final` usado no lugar do bloco da cor. Exemplo: na dengue, o sinal de alarme é amarelo, mas manda para a UPA (`final: upa`).
+
 ### Tela final
 
 ```yaml
@@ -165,6 +170,10 @@ Quando a checagem inicial dá vermelho, o modo guiado mostra a tela "Ligue 192",
 * [ ] O caminho completo foi testado no celular, incluindo "Sim" na checagem e cada cor final.
 * [ ] `indice.yaml` atualizado (com palavras de `busca`) e `sh ferramentas/atualizar-sw.sh` rodado.
 * [ ] `node ferramentas/validar.js` sem problemas.
+
+## Seção Doenças comuns
+
+Os arquivos ficam em `conteudo/doencas-comuns/<id>.yaml` e aparecem em `indice.yaml`, na lista `doencas_comuns`. Item com `guiado: true` (e `icone`) usa a estrutura de Emergência agora: checagem de gravidade, perguntas e cor final. Os `passos` têm `so_no_vermelho: true`, porque só servem para quem espera o 192. Item sem `guiado` usa a estrutura do dia a dia. No bloco de `final`, `unidade: upa` deixa só o botão da UPA no mapa, e `unidade: ubs`, só o da UBS.
 
 ## Seção Desastres e clima
 

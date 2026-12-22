@@ -1,0 +1,202 @@
+# Situação: suspeita de dengue, para onde ir
+# Seção: Doenças comuns (modo guiado)
+#
+# Fontes conferidas em 22/12/2026:
+#   GVS v2, Dengue: manifestações clínicas p. 730 a 734, Quadro 3 p. 742, caso suspeito p. 745, caso grave p. 746
+#   MS-DENGUE-2026: retorno no dia da melhora da febre (p. 41), hidratação (p. 40 a 42), salicilatos (p. 40)
+#   SES-DF-DENGUE: sintomas leves na UBS, sinais de alarme na UPA
+#   SES-DF-DENGUE-CRIANCA: sinais em bebês e crianças
+#
+# Decisão: toda suspeita ainda não avaliada termina no amarelo, porque o Ministério da Saúde e a SES-DF mandam
+# procurar a UBS já nos primeiros sintomas. O verde só aparece para quem já foi atendido e não tem sinal de alarme.
+# Os sinais que só o exame mostra (fígado aumentado, líquido na barriga, hematócrito) ficaram de fora das perguntas.
+
+id: dengue
+titulo: Dengue
+secao: doencas-comuns
+resumo: Febre com dor no corpo, dor de cabeça ou manchas na pele.
+nao_e_este_caminho: "Este caminho é para febre com dor no corpo, dor de cabeça, dor atrás dos olhos, enjoo ou manchas na pele. Se tem tosse ou nariz escorrendo, veja Gripe, resfriado ou covid."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Pele fria, pálida e suada
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, sinais de choque, p. 733" }
+    - texto: Confusão, convulsão, desmaio ou não acorda direito
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, sinais de choque, p. 733; caso grave, p. 746" }
+    - texto: Falta de ar
+      fontes:
+        - { ref: GVS-V2, local: "Dengue grave, p. 732 e 746" }
+    - texto: Vômito com sangue, fezes pretas ou sangramento forte
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, caso grave, p. 746" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      São sinais de dengue grave. O líquido do sangue sai dos vasos, a pressão cai e o sangue não chega bem aos
+      órgãos. Isso se chama choque, se instala rápido e pode matar em 12 a 24 horas. A pessoa precisa de soro na
+      veia o quanto antes.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, choque, p. 732 e 733; Quadro 3, p. 742" }
+
+passos:
+  - id: deitar
+    texto: Deite a pessoa de barriga para cima.
+    detalhe: "Vire de lado se ela estiver vomitando ou muito sonolenta. Se tiver falta de ar, deixe sentada."
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Com a pressão baixa, ficar deitado ajuda o sangue a chegar ao cérebro e evita queda. De lado, quem vomita ou
+        está muito sonolento não engasga. Quem tem falta de ar respira melhor sentado.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e530, posição para choque, recs. 1 e 2", classe: "2a" }
+        - { ref: AHA-PS-2024, local: "e528, rec. 6", classe: "1" }
+  - id: sem-remedio
+    texto: Não dê remédio, comida nem bebida.
+    detalhe: "Separe os remédios que ela tomou e os exames, para mostrar à equipe."
+    so_no_vermelho: true
+    porque:
+      texto: >-
+        Quem está confuso ou vomitando pode engasgar. Alguns remédios comuns, como o ácido acetilsalicílico e os
+        anti-inflamatórios, aumentam o risco de sangramento na dengue.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, hemorragias graves, p. 733" }
+        - { ref: MS-DENGUE-2024, local: "automedicação" }
+
+  - id: observar
+    texto: Fique ao lado e observe a respiração.
+    detalhe: "Se ela parar de responder e não respirar normalmente, avise o 192 e comece a RCP."
+    so_no_vermelho: true
+    atalho: { texto: "Abrir o guia de RCP", situacao: parada-cardiaca }
+    porque:
+      texto: O quadro grave da dengue piora rápido. Ficar ao lado permite perceber a piora e agir na hora.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e528, recs. 1 e 3", classe: "1" }
+        - { ref: GVS-V2, local: "Dengue, choque, p. 732" }
+
+perguntas:
+  - id: alarme
+    texto: A pessoa tem algum destes sinais de alarme?
+    ajuda: "Eles costumam aparecer quando a febre começa a baixar, entre o 3º e o 7º dia."
+    sinais:
+      - Dor forte na barriga, que não passa
+      - Vômitos que não param
+      - Tontura ao levantar ou sensação de desmaio
+      - Sangramento no nariz, na gengiva ou nas fezes
+      - Muito cansaço, sonolência ou irritação
+      - "Criança pequena: choro que não para, não quer mamar nem beber, ou faz pouco xixi"
+    opcoes:
+      - { texto: "Sim, um ou mais", cor: amarelo, final: upa, vai_para: fim }
+      - { texto: "Não", vai_para: atendida }
+    porque:
+      texto: >-
+        Os sinais de alarme mostram que o líquido do sangue começou a sair dos vasos. Eles aparecem antes do quadro
+        grave, por isso o Ministério da Saúde manda procurar o serviço de saúde imediatamente. No Distrito Federal,
+        a Secretaria de Saúde orienta ir à UPA. Febre que baixou não quer dizer que o perigo passou.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730; sinais de alarme, p. 732; crianças, p. 734" }
+        - { ref: SES-DF-DENGUE, local: "quando procurar a UPA" }
+        - { ref: SES-DF-DENGUE-CRIANCA, local: "sinais em bebês e crianças" }
+
+  - id: atendida
+    texto: A pessoa já foi atendida por causa destes sintomas?
+    opcoes:
+      - { texto: "Ainda não", cor: amarelo, vai_para: fim }
+      - { texto: "Sim, e foi liberada para casa", vai_para: retorno }
+    porque:
+      texto: >-
+        Toda suspeita de dengue precisa de avaliação, mesmo leve. O profissional mede a pressão, procura sinais de
+        sangramento, vê se é preciso exame de sangue e calcula quanto líquido a pessoa deve beber.
+      fontes:
+        - { ref: GVS-V2, local: "Dengue, comunicação à população, p. 764; Quadro 3, p. 742" }
+        - { ref: SES-DF-DENGUE, local: "quando procurar a UBS" }
+
+  - id: retorno
+    texto: Hoje é dia de voltar à unidade?
+    ajuda: "É dia de voltar se for a data marcada no cartão, se a febre passou hoje ou se chegou o 5º dia da doença e a febre continua."
+    opcoes:
+      - { texto: "Sim", cor: amarelo, final: retorno, vai_para: fim }
+      - { texto: "Não", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        O dia em que a febre passa é o começo da fase mais perigosa da dengue, a fase crítica. A pessoa pode se
+        sentir melhor e piorar logo depois. Por isso o retorno é marcado para esse dia. Se a febre não passar, o
+        retorno é no 5º dia da doença.
+      fontes:
+        - { ref: MS-DENGUE-2026, local: "p. 41, item h" }
+        - { ref: GVS-V2, local: "Dengue, fase crítica, p. 730" }
+
+final:
+  verde:
+    significado: "Já foi atendida e não tem sinal de alarme."
+    para_onde: "Não agora. Volte à unidade na data marcada, no dia em que a febre passar ou no 5º dia da doença, se a febre continuar."
+    o_que_fazer:
+      - Beba líquido várias vezes ao dia, na quantidade que a equipe indicou.
+      - Fique em repouso enquanto tiver febre.
+      - Use só o remédio que a equipe indicou. Não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório.
+      - Confira os sinais de alarme todos os dias, também depois que a febre passar.
+    fontes:
+      - { ref: MS-DENGUE-2026, local: "p. 40 a 42" }
+      - { ref: MS-DENGUE-2024, local: "automedicação e tratamento" }
+  amarelo:
+    palavra: Vá à UBS hoje
+    significado: "Pode ser dengue e precisa de avaliação, sem sinal de alarme agora."
+    para_onde: "UBS mais perto de casa. Se estiver fechada, UPA 24h."
+    o_que_fazer:
+      - Vá hoje e conte em que dia a febre começou.
+      - Avise se é gestante, bebê, tem mais de 65 anos, tem doença crônica ou mora só. Essas pessoas precisam de acompanhamento mais de perto.
+      - Vá bebendo água e outros líquidos desde já.
+      - Não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório. Pergunte à equipe o que usar para febre e dor.
+    fontes:
+      - { ref: SES-DF-DENGUE, local: "quando procurar a UBS" }
+      - { ref: GVS-V2, local: "Dengue, Quadro 3, p. 742" }
+      - { ref: MS-DENGUE-2024, local: "automedicação e tratamento" }
+  upa:
+    palavra: Vá à UPA agora
+    significado: "Sinal de alarme da dengue. Pode piorar em poucas horas."
+    para_onde: "UPA 24h ou pronto-socorro do hospital mais perto."
+    unidade: upa
+    o_que_fazer:
+      - Vá agora e acompanhado. Quem tem tontura não deve dirigir.
+      - Diga na entrada que é suspeita de dengue com sinal de alarme e conte qual é o sinal.
+      - Se não consegue ir sem risco de cair ou desmaiar, ligue 192.
+      - Não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório.
+    fontes:
+      - { ref: SES-DF-DENGUE, local: "quando procurar a UPA" }
+      - { ref: GVS-V2, local: "Dengue, sinais de alarme, p. 732; Quadro 3, grupo C, p. 742" }
+  retorno:
+    palavra: Volte à unidade hoje
+    significado: "Hoje é dia de reavaliar, mesmo que a pessoa se sinta melhor."
+    para_onde: "A mesma unidade que atendeu a pessoa. Se estiver fechada, UPA 24h."
+    o_que_fazer:
+      - Leve o cartão de acompanhamento da dengue e os exames.
+      - Conte quando a febre passou, ou que ela continua.
+      - Continue bebendo líquido até lá.
+    fontes:
+      - { ref: MS-DENGUE-2026, local: "p. 41, item h; p. 67 (cartão de acompanhamento)" }
+  vermelho:
+    significado: "Sinal de dengue grave, com risco à vida."
+    o_que_fazer:
+      - Ligue 192 e diga que é suspeita de dengue com sinal de gravidade.
+      - Fique ao lado da pessoa e veja se ela respira.
+      - Não dê remédio, comida nem bebida.
+    fontes:
+      - { ref: GVS-V2, local: "Dengue grave, p. 732 e 733; Quadro 3, grupo D, p. 742" }
+  sinais_de_alerta:
+    titulo: Se piorar
+    intro: "Vá à UPA na hora se aparecer:"
+    itens:
+      - Dor forte na barriga ou vômitos que não param
+      - Tontura ao levantar ou sensação de desmaio
+      - Sangramento no nariz, na gengiva ou nas fezes
+      - Muito cansaço, sonolência ou irritação
+      - "Ligue 192 se houver falta de ar, confusão, desmaio ou pele fria e suada"
+    fontes:
+      - { ref: GVS-V2, local: "Dengue, sinais de alarme e de choque, p. 732 e 733" }
+  ver_tambem: [dengue-em-casa, gripe]

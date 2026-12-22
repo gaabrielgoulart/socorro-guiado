@@ -1,0 +1,132 @@
+# Item de Doenças comuns: gripe, resfriado e covid, como diferenciar, cuidar em casa e não transmitir
+#
+# Fontes conferidas em 22/12/2026:
+#   MS-RESFRIADO (diferença entre resfriado, gripe e rinite), GVS v1 p. 87, 89, 169, 181, 191 e 192
+#   SES-DF-GRIPE (casos leves), MS-NT5-2026 p. 4 a 6 (isolamento e máscara)
+
+id: gripe-em-casa
+titulo: "Gripe, resfriado ou covid: como diferenciar e cuidar em casa"
+secao: doencas-comuns
+ilustracao: gripe-tossir.svg
+vale_para: "Para sintomas leves, sem falta de ar."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Só pelos sintomas não dá para ter certeza: gripe e covid são muito parecidas, e só o teste separa uma da outra. O
+    resfriado costuma ser mais leve e mais curto. Nos três, o cuidado em casa é parecido: descansar, beber líquido e
+    evitar passar para outras pessoas.
+  fontes:
+    - { ref: GVS-V1, local: "Influenza, covid-19 e outros vírus, p. 169" }
+    - { ref: MS-RESFRIADO, local: "resposta" }
+    - { ref: SES-DF-GRIPE, local: "diferença entre gripe e covid-19" }
+
+passos:
+  - id: descansar
+    texto: Descanse, beba bastante líquido e coma bem.
+    porque:
+      texto: >-
+        São doenças causadas por vírus. O próprio corpo elimina o vírus, e o tratamento alivia os sintomas enquanto isso.
+      fontes:
+        - { ref: SES-DF-GRIPE, local: "casos leves" }
+
+  - id: isolar
+    texto: Fique em casa por 5 dias, contados do começo dos sintomas.
+    detalhe: "Só saia do isolamento se estiver há 24 horas sem febre, sem remédio para baixar a febre, e com tosse e coriza melhores. Quem tem imunidade baixa fica 10 dias."
+    porque:
+      texto: >-
+        É a regra do Ministério da Saúde de 2026 para qualquer síndrome gripal, com ou sem teste. Não precisa repetir o
+        teste para sair do isolamento. Para quem tem imunidade baixa, o prazo é maior.
+      fontes:
+        - { ref: MS-NT5-2026, local: "item 2.4, p. 4 e 5" }
+
+  - id: mascara
+    texto: Use máscara perto de outras pessoas até o 10º dia.
+    detalhe: "Não ponha máscara em criança com menos de 2 anos nem em quem tem dificuldade para respirar."
+    porque:
+      texto: >-
+        A máscara segura as gotinhas que saem ao falar, tossir e espirrar. A PFF2 (N95) protege mais, seguida da máscara
+        cirúrgica.
+      fontes:
+        - { ref: MS-NT5-2026, local: "item 2.4, p. 4" }
+        - { ref: GVS-V1, local: "Influenza, uso de máscaras, p. 191" }
+
+  - id: tossir
+    texto: Tussa e espirre no braço dobrado ou em lenço de papel.
+    detalhe: "Jogue o lenço fora e lave as mãos com água e sabão."
+    porque:
+      texto: >-
+        Cobrir o nariz e a boca evita espalhar as gotinhas. No braço dobrado, a mão continua limpa e não leva o vírus para
+        maçanetas e objetos.
+      fontes:
+        - { ref: GVS-V1, local: "Influenza, outras medidas, p. 192" }
+
+  - id: casa
+    texto: Deixe a casa ventilada e separe os objetos de uso pessoal.
+    detalhe: "Abra as janelas. Não divida copo, talher, prato nem garrafa."
+    porque:
+      texto: O ar que circula diminui a quantidade de vírus no ambiente. O vírus também pode passar por objetos que tocaram a boca de quem está doente.
+      fontes:
+        - { ref: GVS-V1, local: "Influenza, outras medidas, p. 192" }
+
+secoes:
+  - titulo: Resfriado
+    itens:
+      - "Nariz entupido ou escorrendo, tosse, dor no corpo e dor de garganta leve."
+      - Febre é menos comum e costuma ser baixa.
+      - Dura de 2 a 4 dias.
+    fontes:
+      - { ref: MS-RESFRIADO, local: "resposta" }
+  - titulo: Gripe
+    itens:
+      - Febre que começa de repente, com tosse ou dor de garganta.
+      - Dor de cabeça, dor no corpo ou nas juntas.
+      - É mais forte que o resfriado e pode complicar em crianças, idosos, gestantes e pessoas com doença crônica.
+    fontes:
+      - { ref: GVS-V1, local: "Influenza, síndrome gripal, p. 182; fatores de risco, p. 169 a 171" }
+  - titulo: Covid
+    itens:
+      - Tem os mesmos sintomas da gripe. A febre pode não aparecer e pode haver diarreia.
+      - Perder o olfato ou o paladar aumenta a suspeita, mas também acontece em outras doenças.
+      - Só o teste confirma.
+    fontes:
+      - { ref: GVS-V1, local: "síndrome gripal na covid-19, p. 89; Influenza, p. 169" }
+      - { ref: SES-DF-GRIPE, local: "diferença entre gripe e covid-19" }
+  - titulo: Pode ser alergia
+    texto: "Espirro, nariz escorrendo e coceira na garganta que aparecem perto de poeira, mofo ou pelo de animal podem ser rinite alérgica. Ela não passa de uma pessoa para outra."
+    fontes:
+      - { ref: MS-RESFRIADO, local: "resposta (rinite alérgica)" }
+  - titulo: Cuidado com remédio
+    texto: "Febre com dor no corpo também pode ser dengue. Enquanto houver essa dúvida, não tome ácido acetilsalicílico, ibuprofeno nem outro anti-inflamatório. Muitos antigripais misturam vários remédios: leia o rótulo e peça orientação ao farmacêutico ou à UBS."
+    fontes:
+      - { ref: MS-DENGUE-2024, local: "automedicação" }
+      - { ref: SES-DF-GRIPE, local: "remédios só com orientação profissional" }
+  - titulo: Vacinas
+    texto: "As vacinas contra a gripe e contra a covid diminuem os casos graves, as internações e as mortes. A da gripe é refeita todo ano, porque o vírus muda. Pergunte na UBS quais estão indicadas para você."
+    fontes:
+      - { ref: SES-DF-GRIPE, local: "vacinação" }
+
+quando_procurar_ubs:
+  - "Está em grupo de risco: gestante, menos de 5 anos, 60 anos ou mais, doença crônica ou imunidade baixa. Vá logo nos primeiros dias."
+  - Quer confirmar com teste ou precisa de atestado.
+  - Os sintomas não melhoram com os dias.
+fontes_ubs:
+  - { ref: GVS-V1, local: "Influenza, condições e fatores de risco, p. 169 a 171" }
+  - { ref: SES-DF-GRIPE, local: "quando procurar a UBS" }
+
+sinais_de_alerta:
+  intro: "Vá à UPA na hora se aparecer um destes sinais. Ligue 192 se houver lábios azulados, confusão, aperto no peito ou falta de ar forte."
+  itens:
+    - Falta de ar ou respiração mais rápida que o normal
+    - Febre por mais de 3 dias, ou que volta depois de 2 dias sem febre
+    - Febre acima de 39,5 °C que não baixa com o remédio
+    - Sensação de desmaio
+    - Criança que não quer mamar nem beber, ou faz pouco xixi
+  fontes:
+    - { ref: SES-DF-GRIPE, local: "quando procurar a urgência" }
+    - { ref: MS-INFLUENZA-2023, local: "sinais de agravamento, p. 11 e 12" }
+
+ver_tambem: [gripe, dengue-em-casa]

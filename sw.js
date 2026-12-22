@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v37';
+var VERSAO = 'socorro-guiado-v38';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -34,6 +34,10 @@ var ARQUIVOS = [
   'conteudo/dia-a-dia/torci-o-pe.yaml',
   'conteudo/dia-a-dia/trocar-curativo.yaml',
   'conteudo/dia-a-dia/vacina-tetano.yaml',
+  'conteudo/doencas-comuns/dengue-em-casa.yaml',
+  'conteudo/doencas-comuns/dengue.yaml',
+  'conteudo/doencas-comuns/gripe-em-casa.yaml',
+  'conteudo/doencas-comuns/gripe.yaml',
   'conteudo/emergencia/arranhao-ralado.yaml',
   'conteudo/emergencia/avc.yaml',
   'conteudo/emergencia/choque-eletrico.yaml',
@@ -71,10 +75,12 @@ var ARQUIVOS = [
   'conteudo/quiz/cisco-olho.yaml',
   'conteudo/quiz/convulsao.yaml',
   'conteudo/quiz/corte.yaml',
+  'conteudo/quiz/dengue.yaml',
   'conteudo/quiz/desmaio.yaml',
   'conteudo/quiz/dor-no-peito.yaml',
   'conteudo/quiz/engasgo.yaml',
   'conteudo/quiz/entorse.yaml',
+  'conteudo/quiz/gripe.yaml',
   'conteudo/quiz/hipoglicemia.yaml',
   'conteudo/quiz/insolacao.yaml',
   'conteudo/quiz/mordida-animal.yaml',
@@ -113,6 +119,7 @@ var ARQUIVOS = [
   'ilustracoes/copo-olho.svg',
   'ilustracoes/corte-aspecto.svg',
   'ilustracoes/curativo.svg',
+  'ilustracoes/dengue-repouso.svg',
   'ilustracoes/desligar-energia.svg',
   'ilustracoes/deslizamento.svg',
   'ilustracoes/desmaio-cruzar-pernas.svg',
@@ -162,6 +169,8 @@ var ARQUIVOS = [
   'ilustracoes/gelo.svg',
   'ilustracoes/glicosimetro.svg',
   'ilustracoes/granizo.svg',
+  'ilustracoes/gripe-falta-de-ar.svg',
+  'ilustracoes/gripe-tossir.svg',
   'ilustracoes/incendio-florestal.svg',
   'ilustracoes/inundacao.svg',
   'ilustracoes/kit-emergencia.svg',

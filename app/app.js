@@ -95,7 +95,7 @@
   document.getElementById('versao-atualizar').addEventListener('click', function () { location.reload(); });
   document.getElementById('versao-depois').addEventListener('click', function () { versaoNova = false; atualizarAvisoVersao(); });
   function itemDoIndice(id) {
-    var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []], ['desastres', dados.indice.desastres || []]];
+    var listas = [['emergencia', dados.indice.emergencia || []], ['dia-a-dia', dados.indice.dia_a_dia || []], ['desastres', dados.indice.desastres || []], ['doencas-comuns', dados.indice.doencas_comuns || []]];
     for (var i = 0; i < listas.length; i++) {
       for (var j = 0; j < listas[i][1].length; j++) {
         if (listas[i][1][j].id === id) return { secao: listas[i][0], item: listas[i][1][j] };
@@ -364,7 +364,7 @@
     var todas = separar(termo).filter(function (p) { return p.length > 1; });
     if (!todas.length) return null;
     var palavras = todas.filter(function (p) { return VAZIAS.indexOf(' ' + p + ' ') < 0; });
-    if (!palavras.length) return todas.length > 1 ? { emergencia: [], dia: [], desastres: [] } : null;
+    if (!palavras.length) return todas.length > 1 ? { emergencia: [], dia: [], desastres: [], doencas: [] } : null;
     var melhor = 0;
     function pontuar(lista) {
       return (lista || []).map(function (s) {
@@ -379,12 +379,12 @@
         return { s: s, pontos: pontos, achadas: achadas };
       });
     }
-    var r = [dados.indice.emergencia, dados.indice.dia_a_dia, dados.indice.desastres].map(pontuar);
+    var r = [dados.indice.emergencia, dados.indice.dia_a_dia, dados.indice.desastres, dados.indice.doencas_comuns].map(pontuar);
     function escolher(l) {
       return l.filter(function (x) { return x.achadas && x.achadas === melhor; })
         .sort(function (a, b) { return b.pontos - a.pontos; }).map(function (x) { return x.s; });
     }
-    return { emergencia: escolher(r[0]), dia: escolher(r[1]), desastres: escolher(r[2]) };
+    return { emergencia: escolher(r[0]), dia: escolher(r[1]), desastres: escolher(r[2]), doencas: escolher(r[3]) };
   }
   function desenharBusca(termo) {
     var saida = document.getElementById('busca-resultado');
@@ -395,6 +395,7 @@
     saida.hidden = false; inicioResto.hidden = true;
     var html = '';
     if (r.emergencia.length) html += '<h2>Emergência agora</h2><div class="grade">' + r.emergencia.map(cartaoEmergencia).join('') + '</div>';
+    if (r.doencas.length) html += '<h2>Doenças comuns</h2>' + htmlDoencas(r.doencas);
     if (r.dia.length) html += '<h2>Cuidados do dia a dia</h2><ul class="lista-perg">' + r.dia.map(itemDiaADia).join('') + '</ul>';
     if (r.desastres.length) html += '<h2>Desastres e clima</h2><div class="grade">' + r.desastres.map(cartaoEmergencia).join('') + '</div>';
     if (html) html += '<p class="aviso">Não é nenhuma destas? Se houver risco à vida, <a href="tel:192">ligue 192</a>.</p>';
@@ -421,6 +422,7 @@
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
       listaEmergencia(3) +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
+      '<a class="bloco doencas" href="#doencas-comuns">' + icone('termometro') + '<div><b>Doenças comuns</b><span>Dengue, gripe, resfriado e covid: para onde ir e como cuidar em casa.</span></div></a>' +
       '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, queimada e deslizamento. Prepare-se: kit, água, falta de luz e plano da família.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
       '<a href="#como-usar">' + icone('ajuda') + 'Como usar</a>' +
@@ -455,6 +457,23 @@
       '<h1>Cuidados do dia a dia</h1><p>Escolha a sua dúvida. Aqui não tem pressa: leia com calma.</p>' +
       '<ul class="lista-perg">' + (dados.indice.dia_a_dia || []).map(itemDiaADia).join('') + '</ul>' +
       '<p class="aviso">Aconteceu agora? Volte ao início e escolha a situação em Emergência agora.</p>'
+    );
+  }
+  // Doenças comuns: item com "guiado: true" abre o modo guiado (cartão); os outros são páginas de leitura (lista).
+  function htmlDoencas(itens, titulos) {
+    var guiados = itens.filter(function (s) { return s.guiado; });
+    var paginas = itens.filter(function (s) { return !s.guiado; });
+    return (guiados.length ? (titulos ? '<h2 class="grupo">' + esc(titulos.guiados) + '</h2>' : '') + '<div class="grade">' + guiados.map(cartaoEmergencia).join('') + '</div>' : '') +
+      (paginas.length ? (titulos ? '<h2 class="grupo">' + esc(titulos.paginas) + '</h2>' : '') + '<ul class="lista-perg lista-doencas">' + paginas.map(itemDiaADia).join('') + '</ul>' : '');
+  }
+  function telaDoencasComuns() {
+    var d = dados.textos.doencas_comuns;
+    document.title = 'Doenças comuns · ' + dados.textos.site.nome;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Doenças comuns</h1><p>' + esc(d.intro) + '</p>' +
+      htmlDoencas(dados.indice.doencas_comuns || [], d.grupos) +
+      '<p class="aviso" style="margin-top:16px">Se a pessoa não responde, está confusa ou com muita falta de ar, <a href="tel:192">ligue 192</a> agora.</p>'
     );
   }
   function telaDesastres() {
@@ -809,6 +828,7 @@
       htmlIlus(q.ilustracao, 'ilus-menor') +
       '<h1 class="frase">' + esc(q.texto) + '</h1>' +
       (q.ajuda ? '<p class="detalhe">' + esc(q.ajuda) + '</p>' : '') +
+      (q.sinais ? '<ul class="sinais-pergunta">' + q.sinais.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="opcoes">' + botoes + '</div>' +
       (q.porque ? '<button type="button" class="btn-link" data-acao="porque">Por que esta pergunta?</button>' : '')
     );
@@ -887,7 +907,10 @@
     var cor = corFinal();
     var c = dados.textos.cores[cor];
     // "final" do desvio: tela final própria de quem seguiu por ele (ex.: prego que ainda está cravado).
-    var f = (guia.finalDesvio && guia.corDesvio === cor && s.final[guia.finalDesvio]) || s.final[cor] || {};
+    // A opção de uma pergunta também pode ter "final" (ex.: dengue com sinal de alarme vai à UPA, e não à UBS).
+    var finalResposta = null;
+    guia.respostas.forEach(function (r) { if (r.opcao.final && r.opcao.cor === cor) finalResposta = r.opcao.final; });
+    var f = (guia.finalDesvio && guia.corDesvio === cor && s.final[guia.finalDesvio]) || s.final[finalResposta] || s.final[cor] || {};
     // Explica a classificação só quando ela não é verde, citando apenas as respostas que levaram a ela.
     var motivos = [];
     if (cor !== 'verde') {
@@ -908,8 +931,8 @@
       (guia.hora ? '<div class="motivo-cor"><b>Hora do início anotada: ' + esc(guia.hora) + '.</b> Conte ao atendente do 192 e à equipe que chegar.</div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
       (cor === 'amarelo' ? '<div class="achar-unidade"><p>Achar perto de você (precisa de internet):</p><div class="duas-opcoes">' +
-        '<a class="btn btn-sec" href="https://www.google.com/maps/search/Unidade+B%C3%A1sica+de+Sa%C3%BAde+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'UBS</a>' +
-        '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a></div></div>' : '') +
+        (f.unidade === 'upa' ? '' : '<a class="btn btn-sec" href="https://www.google.com/maps/search/Unidade+B%C3%A1sica+de+Sa%C3%BAde+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'UBS</a>') +
+        (f.unidade === 'ubs' ? '' : '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a>') + '</div></div>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +
       // Na cor verde não há para onde ir: a tela só responde se precisa de atendimento, sem a explicação da rede.
@@ -1017,8 +1040,9 @@
     }).join('');
     var alerta = it.sinais_de_alerta;
     itemAtual.porques = porques;
+    var doenca = it.secao === 'doencas-comuns';
     mostrar(
-      '<div class="topo"><a class="voltar" href="#dia-a-dia">' + icone('voltar') + 'Cuidados do dia a dia</a></div>' +
+      '<div class="topo"><a class="voltar" href="#' + (doenca ? 'doencas-comuns' : 'dia-a-dia') + '">' + icone('voltar') + (doenca ? 'Doenças comuns' : 'Cuidados do dia a dia') + '</a></div>' +
       '<h1>' + esc(it.titulo) + '</h1>' +
       (it.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(it.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
       (it.vale_para ? '<p class="detalhe">' + esc(it.vale_para) + '</p>' : '') +
@@ -1131,6 +1155,7 @@
     var e = dados.textos.estudo || {};
     var emerg = dados.indice.emergencia || [];
     var dia = dados.indice.dia_a_dia || [];
+    var doencas = (dados.indice.doencas_comuns || []).filter(function (s) { return s.guiado; });
     function linha(s) {
       return '<li data-quiz="' + esc(s.id) + '"><span>' + esc(s.nome) + '<small>Verificando...</small></span></li>';
     }
@@ -1138,6 +1163,7 @@
       '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
       '<h1>Modo estudo</h1><p>' + esc(e.intro || '') + '</p>' +
       '<h2>Emergência agora</h2><ul class="lista-perg lista-quiz">' + emerg.filter(function (s) { return s.arquivo; }).map(linha).join('') + '</ul>' +
+      '<h2>Doenças comuns</h2><ul class="lista-perg lista-quiz">' + doencas.map(linha).join('') + '</ul>' +
       '<div id="quiz-dia" hidden><h2>Cuidados do dia a dia</h2><ul class="lista-perg lista-quiz">' + dia.filter(function (s) { return s.arquivo; }).map(linha).join('') + '</ul></div>' +
       '<p class="aviso">' + esc(e.aviso || dados.textos.aviso_legal.curto) + '</p>'
     );
@@ -1238,7 +1264,7 @@
     if (guia) acaoGuia(acao, el);
   });
 
-  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #desastres, #<id>) ---------- */
+  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #doencas-comuns, #desastres, #<id>) ---------- */
   function rota() {
     fecharPorque();
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -1249,6 +1275,7 @@
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();
+    if (h === 'doencas-comuns') return telaDoencasComuns();
     if (h === 'desastres') return telaDesastres();
     if (h === 'como-usar') return telaComoUsar();
     if (h === 'glossario') return telaGlossario();
@@ -1259,7 +1286,7 @@
     if (!achado || !achado.item.arquivo) return telaInicio();
     tela.innerHTML = '<p class="carregando">Abrindo...</p>';
     carregarYaml(achado.item.arquivo).then(function (obj) {
-      if (achado.secao === 'emergencia') iniciarSituacao(obj);
+      if (achado.secao === 'emergencia' || achado.item.guiado) iniciarSituacao(obj);
       else if (achado.secao === 'desastres') desenharDesastre(obj);
       else desenharItem(obj);
     }).catch(function (err) { telaErro(err.message); });
