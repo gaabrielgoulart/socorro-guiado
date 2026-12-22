@@ -102,6 +102,7 @@ A cor final é a mais grave entre as respostas (vermelho > amarelo > verde). Cad
 
 * `cor`: `verde`, `amarelo` ou `vermelho`;
 * `vai_para`: o `id` da próxima pergunta. Sem esse campo, segue a próxima pergunta da lista. Use `vai_para: fim` para ir direto à tela final.
+* O site pula sozinho a pergunta que já não muda o destino: se nenhuma resposta dela sobe a cor que a pessoa já tem e todas seguem para o mesmo lugar, ela não aparece. Uma pergunta em que todas as respostas dão a mesma cor não serve para decidir; nesse caso use `cor_minima` com o motivo.
 
 ```yaml
 - id: tamanho

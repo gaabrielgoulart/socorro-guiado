@@ -111,7 +111,7 @@ perguntas:
         - { ref: AHA-PS-2024, local: "e575, rec. 2 e texto de apoio 2", classe: "1" }
 
   - id: lente2
-    texto: A pessoa usa lente de contato?
+    texto: A pessoa usa lente de contato e o olho continua vermelho ou incomodando?
     opcoes:
       - { texto: "Sim", cor: amarelo }
       - { texto: "Não", cor: verde }

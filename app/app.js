@@ -514,7 +514,8 @@
   function proximoDepoisDosPassos() {
     var s = guia.s;
     if (guia.vermelhoImediato) return { tipo: 'final' };
-    if (s.perguntas && s.perguntas.length) return { tipo: 'pergunta', id: s.perguntas[0].id };
+    var primeira = s.perguntas && s.perguntas.length ? pularPerguntasSemEfeito(s.perguntas[0].id) : null;
+    if (primeira && primeira !== 'fim') return { tipo: 'pergunta', id: primeira };
     return { tipo: 'final' };
   }
   function desenharGuia() {
@@ -663,8 +664,24 @@
     var q = s.perguntas[idx];
     var o = q.opcoes[k];
     guia.respostas.push({ pergunta: q, opcao: o });
-    var prox = o.vai_para || (s.perguntas[idx + 1] && s.perguntas[idx + 1].id);
+    var prox = pularPerguntasSemEfeito(o.vai_para || (s.perguntas[idx + 1] && s.perguntas[idx + 1].id));
     irPara(prox && prox !== 'fim' ? { tipo: 'pergunta', id: prox } : { tipo: 'final' });
+  }
+  // Pula a pergunta que já não muda o destino: nenhuma resposta sobe a cor atual e todas seguem para o
+  // mesmo lugar. Ex.: se a picada foi no olho (amarelo), não adianta perguntar se o inchaço é grande.
+  function pularPerguntasSemEfeito(prox) {
+    var s = guia.s;
+    while (prox && prox !== 'fim') {
+      var i = acharPergunta(s, prox), q = s.perguntas[i];
+      if (!q) break;
+      var cor = corFinal();
+      var sobe = q.opcoes.some(function (op) { return op.cor && GRAVIDADE_COR[op.cor] > GRAVIDADE_COR[cor]; });
+      var destinos = q.opcoes.map(function (op) { return op.vai_para || ''; });
+      var mesmoDestino = destinos.every(function (d) { return d === destinos[0]; });
+      if (sobe || !mesmoDestino) break;
+      prox = destinos[0] || (s.perguntas[i + 1] && s.perguntas[i + 1].id);
+    }
+    return prox;
   }
 
   function corFinal() {
