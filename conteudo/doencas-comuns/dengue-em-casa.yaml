@@ -77,11 +77,11 @@ passos:
 
   - id: voltar
     texto: Volte à unidade no dia em que a febre passar.
-    detalhe: "Se ela não passar, volte no 5º dia da doença. Se marcaram outra data, siga a data marcada."
+    detalhe: "Se ela não passar, volte no 5º dia da doença. Criança com menos de 2 anos, gestante, pessoa com mais de 65 anos, com doença crônica ou que mora só volta todo dia, até 48 horas depois que a febre passar. Se marcaram outra data, siga a data marcada."
     porque:
-      texto: É no fim da febre que começa a fase crítica. A nova avaliação mostra se a pessoa está mesmo melhorando.
+      texto: É no fim da febre que começa a fase crítica. A nova avaliação mostra se a pessoa está mesmo melhorando. Quem tem mais risco de piorar é reavaliado todo dia.
       fontes:
-        - { ref: MS-DENGUE-2026, local: "p. 41, item h" }
+        - { ref: MS-DENGUE-2026, local: "p. 41, item h; p. 44, item e" }
 
 secoes:
   - titulo: Como desconfiar de dengue
