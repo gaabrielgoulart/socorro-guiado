@@ -180,7 +180,6 @@ final:
     palavra: Vá à UPA agora
     significado: "Sinal de que a doença está se agravando."
     para_onde: "UPA 24h ou pronto-socorro do hospital mais perto."
-    unidade: upa
     o_que_fazer:
       - Vá agora, de máscara e acompanhado. Quem está tonto não deve dirigir.
       - Conte quando os sintomas começaram e o que piorou.

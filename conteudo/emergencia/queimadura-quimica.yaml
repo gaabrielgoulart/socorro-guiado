@@ -15,7 +15,7 @@ id: queimadura-quimica
 titulo: Queimadura por produto químico
 secao: emergencia
 resumo: Água sanitária, soda cáustica, cal, ácido, produto de limpeza na pele ou no olho.
-nao_e_este_caminho: "Se a pessoa engoliu o produto, não provoque vômito e ligue 192."
+nao_e_este_caminho: "Se a pessoa engoliu o produto, não provoque vômito e veja Intoxicação."
 revisao:
   status: rascunho
   por: ""

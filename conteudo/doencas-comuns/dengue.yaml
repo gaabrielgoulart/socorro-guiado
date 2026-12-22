@@ -161,7 +161,6 @@ final:
     palavra: Vá à UPA agora
     significado: "Sinal de alarme da dengue. Pode piorar em poucas horas."
     para_onde: "UPA 24h ou pronto-socorro do hospital mais perto."
-    unidade: upa
     o_que_fazer:
       - Vá agora e acompanhado. Quem tem tontura não deve dirigir.
       - Diga na entrada que é suspeita de dengue com sinal de alarme e conte qual é o sinal.
@@ -173,7 +172,7 @@ final:
   retorno:
     palavra: Volte à unidade hoje
     significado: "Hoje é dia de reavaliar, mesmo que a pessoa se sinta melhor."
-    para_onde: "A mesma unidade que atendeu a pessoa. Se estiver fechada, UPA 24h."
+    para_onde: "A mesma UBS ou unidade que atendeu a pessoa. Se estiver fechada, UPA 24h."
     o_que_fazer:
       - Leve o cartão de acompanhamento da dengue e os exames.
       - Conte quando a febre passou, ou que ela continua.

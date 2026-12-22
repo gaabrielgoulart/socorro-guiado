@@ -52,7 +52,7 @@
     window.scrollTo(0, 0);
     tela.focus({ preventScroll: true });
   }
-  /* Encaixa a tela do guia: o rodapé fixo nunca pode cobrir a frase, o detalhe ou a lista de sinais.
+  /* Encaixa a tela do guia: o rodapé fixo nunca pode cobrir a frase, o detalhe, a lista de sinais ou o cronômetro.
      Primeiro diminui a ilustração; se ainda não couber, os botões descem para depois do texto e
      aparece o botão "Ver o resto". */
   var botaoMais = document.getElementById('ver-mais');
@@ -63,7 +63,7 @@
     var img = tela.querySelector('.ilus');
     rod.classList.remove('solto');
     if (img) { img.style.maxHeight = ''; img.hidden = false; }
-    var alvos = tela.querySelectorAll('.frase, .frase + .detalhe, .sinais, .ligar');
+    var alvos = tela.querySelectorAll('.frase, .frase + .detalhe, .sinais, .ligar, .btn-ligar-passo, .crono');
     var rolado = window.scrollY;
     var fim = alvos[alvos.length - 1].getBoundingClientRect().bottom + rolado;
     var sobra = fim + 8 - rod.getBoundingClientRect().top;
@@ -789,6 +789,8 @@
       htmlIlus(p.ilustracao) +
       '<h1 class="frase">' + esc(p.texto) + '</h1>' +
       (p.detalhe ? '<p class="detalhe">' + esc(p.detalhe) + '</p>' : '') +
+      // "ligar": botão que disca um número de orientação no próprio passo (ex.: Disque-Intoxicação).
+      (p.ligar ? '<a class="btn btn-ligar-passo" href="tel:' + esc(String(p.ligar.numero).replace(/\D/g, '')) + '">' + icone('telefone') + '<span>' + esc(p.ligar.texto) + '</span></a>' : '') +
       cronoHtml + metroHtml +
       (p.marcar_hora ? '<div class="hora-caixa"><label for="hora-inicio">Hora do início</label>' +
         '<div class="hora-linha"><input type="time" id="hora-inicio" value="' + esc(guia.hora) + '">' +
@@ -931,7 +933,10 @@
       (guia.hora ? '<div class="motivo-cor"><b>Hora do início anotada: ' + esc(guia.hora) + '.</b> Conte ao atendente do 192 e à equipe que chegar.</div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
       (cor === 'amarelo' ? '<div class="achar-unidade"><p>Achar perto de você (precisa de internet):</p><div class="duas-opcoes">' +
-        (f.unidade === 'upa' ? '' : '<a class="btn btn-sec" href="https://www.google.com/maps/search/Unidade+B%C3%A1sica+de+Sa%C3%BAde+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'UBS</a>') +
+        // Quando "para_onde" só fala em UPA ou hospital, o mapa não oferece a UBS.
+        (f.para_onde && !/UBS/.test(f.para_onde)
+          ? '<a class="btn btn-sec" href="https://www.google.com/maps/search/pronto-socorro+hospital" target="_blank" rel="noopener">' + icone('mapa') + 'Hospital</a>'
+          : '<a class="btn btn-sec" href="https://www.google.com/maps/search/Unidade+B%C3%A1sica+de+Sa%C3%BAde+UBS" target="_blank" rel="noopener">' + icone('mapa') + 'UBS</a>') +
         (f.unidade === 'ubs' ? '' : '<a class="btn btn-sec" href="https://www.google.com/maps/search/UPA+24h" target="_blank" rel="noopener">' + icone('mapa') + 'UPA 24h</a>') + '</div></div>' : '') +
       '<div class="secao"><h2>O que fazer agora</h2><ul>' + (f.o_que_fazer || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (f.fontes ? fontesRecolhidas(f.fontes) : '') + '</div>' +

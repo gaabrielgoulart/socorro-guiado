@@ -1,0 +1,68 @@
+# Modo estudo: Intoxicação
+# Perguntas tiradas de conteudo/emergencia/intoxicacao.yaml, com as mesmas fontes e páginas.
+
+id: intoxicacao
+perguntas:
+  - pergunta: Uma criança bebeu produto de limpeza. O que dar para ela beber?
+    certa: Nada.
+    erradas:
+      - Leite, para cortar o efeito.
+      - Água com sal, para ela vomitar.
+      - Bastante água, para diluir o produto no estômago.
+    explicacao: >-
+      O leite pode aumentar a absorção, e a água pode piorar o dano de alguns produtos. Nada pela boca até o
+      CIATox ou o SAMU orientar.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox11 e BTox12" }
+      - { ref: CIATOX-DF, local: "orientações do CIATox" }
+
+  - pergunta: Por que não provocar vômito?
+    certa: O produto passa de novo pela garganta e pode ir para o pulmão.
+    erradas:
+      - O vômito faz a pessoa perder a memória do que tomou.
+      - Vomitar só funciona depois de uma hora, quando o produto já saiu do estômago e chegou ao intestino.
+      - O vômito apaga as provas do que aconteceu.
+    explicacao: >-
+      Corrosivos queimam a garganta outra vez na volta. Solventes, como gasolina e querosene, podem ser aspirados
+      para o pulmão.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox10 e BTox11" }
+      - { ref: CBMDF, local: "cap. 14, item 14.3, p. 179" }
+
+  - pergunta: A pessoa tomou remédio a mais, mas não sente nada. O que fazer?
+    certa: Ligar para o Disque-Intoxicação agora.
+    erradas:
+      - Esperar algumas horas para ver se aparece algum sintoma antes de ligar.
+      - Tomar outro remédio para equilibrar.
+      - Dormir até passar o efeito.
+    explicacao: >-
+      O estado pode piorar depois, mesmo em quem parece bem. O CIATox orienta conforme o produto, a quantidade e o
+      tempo.
+    fontes:
+      - { ref: CBMDF, local: "cap. 14, item 14.2, p. 178" }
+      - { ref: SAMU-MS, local: "BTox1, observações" }
+
+  - pergunta: O que levar para o serviço de saúde?
+    certa: A embalagem, a bula ou um pedaço da planta.
+    erradas:
+      - Só o cartão do SUS, porque o exame de sangue mostra qualquer produto.
+      - Uma foto da pessoa antes de passar mal.
+      - Um copo de leite para tomar no caminho até o hospital.
+    explicacao: >-
+      O tratamento muda conforme a substância e a quantidade. O rótulo é a informação mais rápida e segura.
+    fontes:
+      - { ref: SAMU-SP, local: "protocolo 046, itens 4.5 e 4.9, p. 300" }
+      - { ref: CCI-SP, local: "o que fazer" }
+
+  - pergunta: Alguém desmaiou em uma garagem fechada com o carro ligado. Qual o primeiro cuidado?
+    certa: Não entrar sem segurança e chamar os Bombeiros (193).
+    erradas:
+      - Entrar correndo e fazer boca a boca dentro da garagem.
+      - Acender a luz e procurar de onde vem o cheiro do gás antes de sair.
+      - Jogar água no rosto da pessoa para ela acordar.
+    explicacao: >-
+      O monóxido de carbono não tem cheiro nem cor, e quem entra também pode desmaiar. Os Bombeiros têm
+      equipamento para tirar a pessoa.
+    fontes:
+      - { ref: SAMU-MS, local: "BTox5" }
+      - { ref: CBMDF, local: "cap. 14, itens 14.3 e 14.4, p. 178 e 179" }

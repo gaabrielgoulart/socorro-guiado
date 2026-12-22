@@ -90,6 +90,7 @@ Campos extras de passo, usados em parada cardíaca e engasgo:
     texto: "Abrir a RCP com o som de compressões"
     situacao: parada-cardiaca
     passo: posicionar
+  ligar: { numero: "0800 722 6001", texto: "Ligar 0800 722 6001" }   # botão que disca um número de orientação
   metronomo:                         # som e vibração no ritmo das compressões
     bpm: 110
     compressoes: 30                  # pausa a cada 30 compressões quando com_sopros for true
@@ -173,7 +174,7 @@ Quando a checagem inicial dá vermelho, o modo guiado mostra a tela "Ligue 192",
 
 ## Seção Doenças comuns
 
-Os arquivos ficam em `conteudo/doencas-comuns/<id>.yaml` e aparecem em `indice.yaml`, na lista `doencas_comuns`. Item com `guiado: true` (e `icone`) usa a estrutura de Emergência agora: checagem de gravidade, perguntas e cor final. Os `passos` têm `so_no_vermelho: true`, porque só servem para quem espera o 192. Item sem `guiado` usa a estrutura do dia a dia. No bloco de `final`, `unidade: upa` deixa só o botão da UPA no mapa, e `unidade: ubs`, só o da UBS.
+Os arquivos ficam em `conteudo/doencas-comuns/<id>.yaml` e aparecem em `indice.yaml`, na lista `doencas_comuns`. Item com `guiado: true` (e `icone`) usa a estrutura de Emergência agora: checagem de gravidade, perguntas e cor final. Os `passos` têm `so_no_vermelho: true`, porque só servem para quem espera o 192. Item sem `guiado` usa a estrutura do dia a dia. No bloco de `final`, `unidade: ubs` deixa só o botão da UBS no mapa.
 
 ## Seção Desastres e clima
 

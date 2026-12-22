@@ -1,7 +1,7 @@
 /* Service worker do Socorro Guiado: guarda o site no aparelho para funcionar sem internet.
    Ao acrescentar um arquivo de conteúdo ou ilustração, inclua o caminho em ARQUIVOS
    e aumente o número da VERSAO, para que os aparelhos baixem a versão nova. */
-var VERSAO = 'socorro-guiado-v38';
+var VERSAO = 'socorro-guiado-v40';
 var ARQUIVOS = [
   './',
   'index.html',
@@ -50,7 +50,9 @@ var ARQUIVOS = [
   'conteudo/emergencia/entorse.yaml',
   'conteudo/emergencia/hipoglicemia.yaml',
   'conteudo/emergencia/insolacao.yaml',
+  'conteudo/emergencia/intoxicacao.yaml',
   'conteudo/emergencia/mordida-animal.yaml',
+  'conteudo/emergencia/pancada-cabeca.yaml',
   'conteudo/emergencia/parada-cardiaca.yaml',
   'conteudo/emergencia/picada-abelha.yaml',
   'conteudo/emergencia/picada-aranha.yaml',
@@ -83,7 +85,9 @@ var ARQUIVOS = [
   'conteudo/quiz/gripe.yaml',
   'conteudo/quiz/hipoglicemia.yaml',
   'conteudo/quiz/insolacao.yaml',
+  'conteudo/quiz/intoxicacao.yaml',
   'conteudo/quiz/mordida-animal.yaml',
+  'conteudo/quiz/pancada-cabeca.yaml',
   'conteudo/quiz/parada-cardiaca.yaml',
   'conteudo/quiz/picada-abelha.yaml',
   'conteudo/quiz/picada-aranha.yaml',
@@ -110,6 +114,10 @@ var ARQUIVOS = [
   'ilustracoes/baixa-umidade.svg',
   'ilustracoes/barragem.svg',
   'ilustracoes/beber-agua.svg',
+  'ilustracoes/cabeca-gelo.svg',
+  'ilustracoes/cabeca-parada.svg',
+  'ilustracoes/cabeca-parar.svg',
+  'ilustracoes/cabeca-sangue.svg',
   'ilustracoes/chuvas-intensas.svg',
   'ilustracoes/cobertor.svg',
   'ilustracoes/cobra-parado.svg',
@@ -172,6 +180,10 @@ var ARQUIVOS = [
   'ilustracoes/gripe-falta-de-ar.svg',
   'ilustracoes/gripe-tossir.svg',
   'ilustracoes/incendio-florestal.svg',
+  'ilustracoes/intoxicacao-ar-livre.svg',
+  'ilustracoes/intoxicacao-embalagem.svg',
+  'ilustracoes/intoxicacao-enxaguar.svg',
+  'ilustracoes/intoxicacao-nao-dar.svg',
   'ilustracoes/inundacao.svg',
   'ilustracoes/kit-emergencia.svg',
   'ilustracoes/lavar-olho.svg',
@@ -245,6 +257,7 @@ var ARQUIVOS = [
   'ilustracoes/termo-avulsao.svg',
   'ilustracoes/termo-choque.svg',
   'ilustracoes/termo-ciatox.svg',
+  'ilustracoes/termo-concussao.svg',
   'ilustracoes/termo-cornea.svg',
   'ilustracoes/termo-fratura.svg',
   'ilustracoes/termo-hemorragia.svg',

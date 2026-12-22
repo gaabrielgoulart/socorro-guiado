@@ -1,0 +1,66 @@
+# Modo estudo: Pancada na cabeça
+# Perguntas tiradas de conteudo/emergencia/pancada-cabeca.yaml, com as mesmas fontes e páginas.
+
+id: pancada-cabeca
+perguntas:
+  - pergunta: Qual destes sinais, depois da pancada, pede ligar 192?
+    certa: Vômito.
+    erradas:
+      - Galo pequeno, sem outro sintoma.
+      - Dor só no lugar da batida, que melhora com gelo.
+      - Arranhão raso na testa que já parou de sangrar.
+    explicacao: >-
+      A AHA lista desmaio, dor de cabeça que piora, vômito, confusão, convulsão, visão alterada e deformidade como
+      sinais de lesão grave na cabeça.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+
+  - pergunta: Um jogador bateu a cabeça e está com dor de cabeça e tontura. Quando ele pode voltar a jogar?
+    certa: Depois de ser avaliado por um profissional de saúde.
+    erradas:
+      - No segundo tempo, se a dor diminuir.
+      - Assim que disser que se sente bem e conseguir correr sem cair.
+      - Depois de tomar água e descansar 15 minutos no banco.
+    explicacao: >-
+      Dor de cabeça e tontura são sintomas de concussão. A pessoa sai da atividade na hora e só volta depois da
+      avaliação.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
+
+  - pergunta: Sai líquido claro ou sangue do ouvido depois da batida. O que isso pode indicar?
+    certa: Fratura na base do crânio.
+    erradas:
+      - Cera derretida pelo calor do corpo.
+      - Infecção de ouvido que já existia antes da queda.
+      - Água que entrou no banho.
+    explicacao: >-
+      O líquido claro pode ser o líquor, que envolve o cérebro. Junto com o roxo atrás da orelha ou em volta dos
+      olhos, é sinal de fratura da base do crânio.
+    fontes:
+      - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 144 a 146" }
+      - { ref: SAMU-SP, local: "protocolo 050, item 4.8.3, p. 333" }
+
+  - pergunta: A pessoa não tem sinal de perigo e vai ser observada em casa. Ela pode dormir?
+    certa: Pode, e alguém a acorda 2 ou 3 vezes na primeira noite.
+    erradas:
+      - Não, ela precisa ficar acordada por 48 horas seguidas, mesmo com sono.
+      - Pode, desde que tome remédio para dormir.
+      - Só se dormir sentada, com a luz acesa e sem travesseiro.
+    explicacao: >-
+      A pessoa pode dormir. Acordar a pessoa algumas vezes serve para ver se ela responde como sempre. Remédio
+      para dormir e álcool escondem os sinais.
+    fontes:
+      - { ref: FHEMIG-TCE, local: "Apêndice IV, p. 36" }
+      - { ref: SBP-TCE, local: "observação em casa e sono" }
+
+  - pergunta: Por que quem toma remédio que afina o sangue deve ser examinado mesmo sem sintoma?
+    certa: O risco de sangrar dentro da cabeça é maior.
+    erradas:
+      - O remédio perde o efeito depois de qualquer pancada.
+      - A pele dessas pessoas não cicatriza sem pontos.
+      - O gelo não pode ser usado junto com esse tipo de remédio.
+    explicacao: >-
+      A alteração da coagulação e a idade de 65 anos ou mais estão entre os critérios usados para decidir pela
+      tomografia.
+    fontes:
+      - { ref: EINSTEIN-TCE, local: "seção 5 (idade e coagulação)" }

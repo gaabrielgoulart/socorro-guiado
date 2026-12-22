@@ -322,3 +322,45 @@ MS-NMV-2022:
   titulo: "Guia para uso do antiviral nirmatrelvir/ritonavir em pacientes com covid-19, não hospitalizados e de alto risco (Ministério da Saúde)"
   edicao: 2022
   link: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/covid-19/publicacoes-tecnicas/guias-e-planos/guia-para-uso-do-antiviral-nirmatrelvir-ritonavir-em-pacientes-com-covid-19-nao-hospitalizados-e-de-alto-risco
+
+# Fontes de Pancada na cabeça e Intoxicação, conferidas em 22/12/2026.
+CIATOX-DF:
+  sigla: CIATox do Distrito Federal
+  titulo: "Centro de referência em toxicologia ajuda a prevenir intoxicação infantil (Agência Brasília, Governo do Distrito Federal, com a médica toxicologista do CIATox)"
+  edicao: "19/09/2023, atualizada em 26/10/2026"
+  link: https://agenciabrasilia.df.gov.br/w/centro-de-referencia-em-toxicologia-ajuda-a-prevenir-intoxicacao-infantil
+  observacao: "Telefones, limpeza da boca e da pele, embalagem ou parte da planta, e não dar leite nem provocar vômito. O motivo para não dar leite nem água está em outra notícia da Agência Brasília, de 18/06/2022: agenciabrasilia.df.gov.br/w/saiba-o-que-fazer-diante-de-um-caso-de-intoxicacao."
+
+CCI-SP:
+  sigla: CCI de São Paulo
+  titulo: "Intoxicação exógena (Centro de Controle de Intoxicações, Secretaria Municipal da Saúde de São Paulo)"
+  edicao: "s.d."
+  link: https://prefeitura.sp.gov.br/web/saude/w/intoxicacao-exogenas
+  observacao: "O que fazer e o que não fazer: não oferecer leite, água, alimento ou remédio, não provocar vômito e ir ao serviço de saúde mais próximo com a embalagem."
+
+FHEMIG-TCE:
+  sigla: FHEMIG
+  titulo: "Atendimento ao Paciente Vítima de Traumatismo Cranioencefálico Leve, protocolo clínico 001 (Fundação Hospitalar do Estado de Minas Gerais)"
+  edicao: "Revisão de 02/09/2011"
+  link: https://www.saudedireta.com.br/docsupload/1340108442001_Atendimento_ao_Paciente_Vitima_de_Traumatismo_Cranioencefalico_Leve_TCE_leve_.pdf
+  observacao: "Classificação de risco (p. 33) e folha de orientações para casa (p. 36). O link abre a cópia do portal Saúde Direta."
+
+SBP-TCE:
+  sigla: SBP
+  titulo: "Traumatismo cranioencefálico leve na infância (Sociedade Brasileira de Pediatria, Pediatria para Famílias)"
+  edicao: "Outubro de 2025"
+  link: https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/traumatismo-cranioencefalico-leve-na-infancia/
+
+EINSTEIN-TCE:
+  sigla: Einstein
+  titulo: "Guia do Episódio de Cuidado: Traumatismo Cranioencefálico (Hospital Israelita Albert Einstein, São Paulo)"
+  edicao: "Atualizado em 12/01/2024"
+  link: https://medicalsuite.einstein.br/pratica-medica/Pathways/Traumatismo-Cranioencefalico.pdf
+  observacao: "Critérios para tomografia em adultos: 65 anos ou mais e alteração da coagulação, por doença ou remédio."
+
+CVV-188:
+  sigla: CVV
+  titulo: "Relatório do 2º trimestre de 2026 (Centro de Valorização da Vida): telefone 188, 24 horas, sem custo de ligação"
+  edicao: 2026
+  link: https://cvv.org.br/wp-content/uploads/2026/08/RelatorioCVV_2Tri_2026.pdf
+  observacao: "Só o número e o horário vêm desta fonte."
