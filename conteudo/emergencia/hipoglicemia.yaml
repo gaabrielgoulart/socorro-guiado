@@ -149,6 +149,8 @@ perguntas:
 
 final:
   verde:
+    significado: "A pessoa melhorou com o açúcar."
+    para_onde: "Casa. Conte a crise à equipe da UBS que acompanha o diabetes."
     o_que_fazer:
       - Deixe a pessoa descansar e fique por perto por um tempo.
       - Se os sinais voltarem, dê açúcar de novo e conte 10 minutos.

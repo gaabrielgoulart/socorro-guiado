@@ -125,7 +125,7 @@ final:
   ver_tambem: [curativo-aberto-ou-fechado]   # ids de itens de Cuidados do dia a dia
 ```
 
-Cada cor pode ter `palavra` (troca o título da faixa) e `para_onde` (troca o destino no SUS) quando a situação pede um lugar diferente do padrão, como UPA ou hospital em vez de UBS.
+Cada cor pode ter `palavra` (troca o título da faixa) e `para_onde` (troca o destino no SUS) e `significado` (troca a frase abaixo do título) quando a situação pede um lugar diferente do padrão, como UPA ou hospital em vez de UBS.
 
 O destino no SUS de cada cor e o significado das cores ficam em `conteudo/textos-gerais.yaml` e valem para todas as situações.
 

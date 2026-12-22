@@ -151,6 +151,8 @@ perguntas:
 
 final:
   verde:
+    significado: "A pessoa melhorou e já se sente bem."
+    para_onde: "Casa. Ligue 192 se aparecer um dos sinais abaixo."
     o_que_fazer:
       - Deixe a pessoa sentada até se sentir bem.
       - Se a tontura voltar, sente ou deite de novo e use as manobras.
@@ -170,6 +172,7 @@ final:
     fontes:
       - { ref: AHA-PS-2024, local: "e528, rec. 8, e e543, rec. 4", classe: "2a e 2b" }
   sinais_de_alerta:
+    titulo: Quando ligar 192
     intro: "Ligue 192 se aparecer:"
     itens:
       - Novo desmaio

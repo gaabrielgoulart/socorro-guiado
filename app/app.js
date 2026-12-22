@@ -722,7 +722,7 @@
     }
     var alerta = s.final.sinais_de_alerta;
     mostrar(topo +
-      '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(f.palavra || c.palavra) + '</b><span>' + esc(c.significado) + '</span></div></div>' +
+      '<div class="faixa ' + cor + '">' + icone(c.icone) + '<div><b>' + esc(f.palavra || c.palavra) + '</b><span>' + esc(f.significado || c.significado) + '</span></div></div>' +
       (motivos.length ? '<div class="motivo-cor"><b>' + (motivos.length > 1 ? 'Motivos' : 'Motivo') + ':</b><ul>' + motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '') +
       (guia.hora ? '<div class="motivo-cor"><b>Hora do início anotada: ' + esc(guia.hora) + '.</b> Conte ao atendente do 192 e à equipe que chegar.</div>' : '') +
       (cor === 'vermelho' ? '<a class="btn btn-perigo ligar" href="tel:192">Ligar 192 (SAMU)</a><a class="btn btn-sec ligar193" href="tel:193">Ligar 193 (Bombeiros): fogo, produto perigoso, resgate</a>' : '') +
