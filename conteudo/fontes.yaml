@@ -117,12 +117,55 @@ MIDR-KIT-2026:
   link: https://www.gov.br/mdr/pt-br/noticias/midr-esclarece-que-kit-de-emergencia-e-medida-preventiva-e-nao-tem-relacao-com-alerta-nacional
   observacao: "Caráter preventivo do kit e canais de alerta (SMS 40199). A nota não traz a lista de itens."
 
-DC-MACEIO-2026:
-  sigla: Defesa Civil de Maceió
-  titulo: "Orientação sobre kit de emergência, com a recomendação da Defesa Civil Nacional para até 72 horas (Defesa Civil de Maceió)"
-  edicao: "07/11/2026"
-  link: https://maceio.al.gov.br/noticias/defesa-civil/defesa-civil-de-maceio-reforca-que-orientacao-sobre-kit-de-emergencia-nao-indica-previsao-de-desastre-e-enfatiza-carater-preventivo
-  observacao: "Página oficial que descreve os itens da recomendação nacional de 2026."
+DC-DF-2026:
+  sigla: Defesa Civil do DF
+  titulo: "Nota sobre o kit de emergência (Defesa Civil do Distrito Federal, Secretaria de Estado de Segurança Pública)"
+  edicao: "09/11/2026"
+  link: https://www.metropoles.com/distrito-federal/df-nao-tem-previsao-de-ciclone-explica-defesa-civil-apos-kit-de-emergencia
+  observacao: "O link abre a notícia do Metrópoles que divulgou a nota. A página oficial da nota não foi encontrada."
+
+DC-GO-2026:
+  sigla: Bombeiros e Defesa Civil de Goiás
+  titulo: "Bombeiros explicam caráter preventivo do alerta nacional da Defesa Civil (Governo de Goiás)"
+  edicao: "09/11/2026"
+  link: https://goias.gov.br/bombeiros-de-goias-explicam-carater-preventivo-de-alerta-nacional-da-defesa-civil/
+
+DC-SP-PLANO:
+  sigla: Defesa Civil de São Paulo (plano)
+  titulo: "Plano familiar de emergência (SP Sempre Alerta, Defesa Civil do Estado de São Paulo)"
+  edicao: "s.d."
+  link: https://www.spsemprealerta.sp.gov.br/orientacoes/plano-familiar-de-emergencia/
+
+DC-SP-ENERGIA:
+  sigla: Defesa Civil de São Paulo (energia)
+  titulo: "Queda de energia (SP Sempre Alerta, Defesa Civil do Estado de São Paulo)"
+  edicao: "s.d."
+  link: https://www.spsemprealerta.sp.gov.br/orientacoes/queda-de-energia/
+
+NEOENERGIA-DF:
+  sigla: Neoenergia Brasília
+  titulo: "Cadastro de Equipamentos Vitais (Neoenergia, distribuidora de energia do Distrito Federal)"
+  edicao: "s.d."
+  link: https://www.neoenergia.com/web/brasilia/sua-casa/cadastro-de-equipamentos-vitais
+
+CBMSP-2026:
+  sigla: Bombeiros de São Paulo
+  titulo: "Como trilhas mapeadas ajudam bombeiros em resgates na Serra do Mar (Agência SP, Governo do Estado de São Paulo)"
+  edicao: "06/09/2026"
+  link: https://www.agenciasp.sp.gov.br/como-trilhas-mapeadas-ajudam-bombeiros-em-resgates-na-serra-do-mar/
+
+CBMGO-2025:
+  sigla: Bombeiros de Goiás 2025
+  titulo: "CBMGO resgata nove jovens perdidos em mata durante trilha em Rio Verde (Governo de Goiás)"
+  edicao: "30/07/2025"
+  link: https://goias.gov.br/seguranca/cbmgo-resgata-nove-jovens-perdidos-em-mata-durante-trilha-em-rio-verde/
+  observacao: "Notícia de resgate, com a orientação dada por telefone ao grupo perdido."
+
+CBMMG-ECO:
+  sigla: Bombeiros de Minas Gerais
+  titulo: "Dicas para a prática do ecoturismo (Corpo de Bombeiros Militar de Minas Gerais)"
+  edicao: "s.d."
+  link: https://www.bombeiros.mg.gov.br/storage/files/13/Cartilha%20de%20Dicas%20Preventivas%20-%20Ecoturismo%20-%20MOBILE.pdf
 
 DC-PR-KIT:
   sigla: Defesa Civil do Paraná (kit)
