@@ -1,0 +1,164 @@
+# Situação: luxação (osso fora do lugar)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 23/12/2026:
+#   CBMDF, p. 128 (definição), p. 129 (sinais), p. 133 (expor, tirar adereços, avaliar pulso e sensibilidade)
+#     e p. 134 (não tentar reduzir; imobilizar na posição encontrada)
+#   AHA-PS 2024, e569 (rec. 1 e frio, rec. 2) e e570 (fraturas, recs. 1 a 5)
+#   MSD-LUXACAO, MSD-OMBRO e MSD-JOELHO (tipoia, gelo, sinais de emergência, joelho)
+#
+# Decisões para o professor revisar:
+#   * A AHA 2024 não tem recomendação própria para luxação. A técnica segue o CBMDF, e as recomendações de fratura
+#     da AHA entram onde o cuidado é o mesmo.
+#   * A cor final nunca é verde: mesmo quando o osso volta sozinho, pode haver fratura ou lesão de nervo.
+#   * Joelho fora do lugar é vermelho, porque a lesão pode interromper o sangue da perna (MSD-JOELHO).
+
+id: luxacao
+titulo: Luxação (osso fora do lugar)
+secao: emergencia
+resumo: O ombro, o dedo, o cotovelo ou outra articulação saiu do lugar.
+nao_e_este_caminho: "Se a articulação só torceu e não está deformada, use o guia de Torção (entorse)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+cor_minima:
+  cor: amarelo
+  motivo: "Osso fora do lugar precisa de raio X e de um médico para recolocar, mesmo que tenha voltado sozinho."
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Osso aparecendo ou ferida aberta no local
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 1 e 5", classe: "1 e 2b" }
+    - texto: Mão ou pé abaixo da lesão roxo, azulado, pálido ou frio
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+        - { ref: MSD-LUXACAO, local: "sinais de complicação" }
+    - texto: Parte do braço ou da perna está dormente
+      fontes:
+        - { ref: MSD-LUXACAO, local: "sinais de complicação" }
+    - texto: É o joelho que saiu do lugar, mesmo que tenha voltado
+      fontes:
+        - { ref: MSD-JOELHO, local: "lesão de artérias" }
+    - texto: A lesão é no quadril, no pescoço ou nas costas
+      fontes:
+        - { ref: AHA-PS-2024, local: "e567, coluna, rec. 1; e570, texto de fundo", classe: "1" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      O osso fora do lugar pode apertar ou romper artérias e nervos. Pele roxa, pálida ou fria e dormência
+      mostram que isso pode estar acontecendo. No joelho o risco é maior: sem sangue por muitas horas, a perna
+      pode ser perdida. Lesão no pescoço ou nas costas pede que a pessoa fique parada até o SAMU chegar.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2 e texto de apoio 2; e567, coluna, rec. 1", classe: "1" }
+      - { ref: MSD-LUXACAO, local: "sinais de complicação" }
+      - { ref: MSD-JOELHO, local: "lesão de artérias" }
+
+passos:
+  - id: nao-puxar
+    texto: Pare tudo. Não puxe nem tente colocar o osso no lugar.
+    detalhe: "Não deixe colega nem treinador puxar, mesmo que já tenha feito isso antes."
+    porque:
+      texto: >-
+        Luxação é quando os ossos de uma articulação perdem o contato entre si. Puxar sem raio X pode prender um
+        nervo, romper um vaso ou piorar uma fratura que ninguém viu. O manual dos Bombeiros do DF manda
+        imobilizar do jeito que está. Quem recoloca é o médico, com remédio para a dor.
+      fontes:
+        - { ref: CBMDF, local: "p. 128 (definição) e p. 134 (não reduzir luxações)" }
+        - { ref: MSD-OMBRO, local: "antes do atendimento e tratamento" }
+
+  - id: adornos
+    texto: Tire anel, relógio, luva ou bandagem antes que inche.
+    detalhe: "Se doer muito para tirar, deixe para a equipe de saúde."
+    ilustracao: adornos.svg
+    porque:
+      texto: >-
+        A região incha rápido. O que está apertado pode atrapalhar a circulação da mão ou do pé.
+      fontes:
+        - { ref: CBMDF, local: "p. 133 (expor o membro e retirar adereços)" }
+
+  - id: apoiar
+    texto: Apoie o braço numa tipoia, na posição em que ele está.
+    detalhe: "Serve pano, camisa ou faixa. Se for perna ou dedo, deixe parado sobre uma almofada ou toalha."
+    ilustracao: tipoia.svg
+    porque:
+      texto: >-
+        Deixar a articulação parada diminui a dor e evita nova lesão. A posição certa é a que a pessoa
+        encontrou sozinha. Forçar para caber na tipoia é o mesmo que puxar.
+      fontes:
+        - { ref: CBMDF, local: "p. 133 e 134 (imobilizar na posição encontrada)" }
+        - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 3 e 4", classe: "2a e 2b" }
+        - { ref: MSD-LUXACAO, local: "antes do atendimento (tala, tipoia ou almofada)" }
+
+  - id: gelo
+    texto: Coloque gelo envolto em pano, sem apertar.
+    detalhe: "Até 20 minutos. Pode fazer isso no caminho do hospital."
+    ilustracao: gelo.svg
+    cronometro_min: 20
+    rotulo_cronometro: Gelo
+    aviso_cronometro: "Se a pele ficar muito branca ou dormente pelo frio, tire antes."
+    porque:
+      texto: >-
+        O frio alivia a dor e o inchaço. O tempo é o que a AHA indica para torções; não há uma recomendação
+        própria para luxação. O pano protege a pele.
+      fontes:
+        - { ref: MSD-LUXACAO, local: "antes do atendimento (gelo)" }
+        - { ref: AHA-PS-2024, local: "e569, rec. 2", classe: "2a" }
+
+  - id: conferir
+    texto: Veja a cor e o calor dos dedos e pergunte se ela sente o toque.
+    detalhe: "Os dedos devem estar rosados e quentes. Confira de novo no caminho."
+    botao: "Estão normais"
+    pular_no_vermelho: true
+    desvio:
+      texto: "Roxos, frios ou dormentes"
+      vai_para: fim
+      cor: vermelho
+      motivo: "Os dedos ficaram roxos, frios ou dormentes."
+      perigo: true
+    porque:
+      texto: >-
+        A circulação ou o nervo podem ser atingidos na hora ou depois, com o inchaço. Por isso os Bombeiros
+        conferem o pulso, a cor e a sensibilidade antes e depois de imobilizar.
+      fontes:
+        - { ref: CBMDF, local: "p. 133 (pulso, perfusão, sensibilidade e motricidade)" }
+        - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+
+final:
+  amarelo:
+    palavra: Vá à UPA ou ao hospital agora
+    significado: "Precisa de raio X e de um médico para recolocar o osso."
+    para_onde: "UPA 24h ou pronto-socorro de hospital, agora."
+    o_que_fazer:
+      - Vá com o braço ou a perna apoiado e parado. A pessoa não deve dirigir.
+      - Se o osso voltou sozinho, vá do mesmo jeito. Pode haver fratura.
+      - Conte se essa articulação já saiu do lugar antes.
+      - "Se os dedos ficarem roxos, frios ou dormentes no caminho, ligue 192."
+      - Só volte a treinar com a liberação de quem tratou a lesão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 1, e e570, fraturas, recs. 2 e 3", classe: "1 e 2a" }
+      - { ref: MSD-LUXACAO, local: "antes do atendimento e tratamento" }
+      - { ref: MSD-OMBRO, local: "luxação que se repete" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e diga qual articulação saiu do lugar e a cor da mão ou do pé.
+      - Não puxe e não tente alinhar. Deixe na posição em que está.
+      - Cubra ferida aberta com pano limpo.
+      - Se a lesão é no pescoço, nas costas ou no quadril, não mexa a pessoa.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 2, 4 e 5; e567, coluna, rec. 1", classe: "1 e 2b" }
+      - { ref: CBMDF, local: "p. 134" }
+  sinais_de_alerta:
+    titulo: Depois do atendimento
+    intro: "Volte ao hospital na hora se aparecer:"
+    itens:
+      - Dedos roxos, pálidos, frios ou dormentes
+      - Dor que só piora, mesmo com o membro parado
+      - A articulação saiu do lugar de novo
+    fontes:
+      - { ref: MSD-LUXACAO, local: "sinais de complicação" }
+      - { ref: MSD-COMPARTIMENTAL, local: "sintomas e quando procurar o médico" }
+  ver_tambem: [entorse, quando-procurar]

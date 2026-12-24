@@ -1,0 +1,49 @@
+# Modo estudo: Dente arrancado ou quebrado
+# Perguntas tiradas de conteudo/emergencia/dente.yaml, com as mesmas fontes e páginas.
+
+id: dente
+perguntas:
+  - pergunta: "Por onde segurar o dente que saiu inteiro?"
+    certa: "Pela coroa, a parte branca."
+    erradas:
+      - "Pela raiz, para não sujar a parte branca."
+      - "Por qualquer parte, desde que seja com papel."
+      - "Pela raiz, depois de esfregar com escova e sabão para tirar toda a sujeira."
+    explicacao: >-
+      Na raiz ficam as células que prendem o dente ao osso. Tocar ou esfregar pode matar essas células.
+    fontes:
+      - { ref: CBMGO, local: "p. 155" }
+      - { ref: AHA-PS-2024, local: "e574, rec. 1", classe: "1" }
+
+  - pergunta: "Não deu para recolocar o dente. Qual a melhor forma de guardar?"
+    certa: "Em soro de reidratação oral ou enrolado em filme plástico."
+    erradas:
+      - "Em um copo com água da torneira."
+      - "Enrolado em papel ou algodão seco."
+      - "Em álcool, para matar os micróbios."
+    explicacao: >-
+      O leite é a segunda opção. A água da torneira faz mal às células da raiz, segundo a AHA.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e574, recs. 3, 4 e 6", classe: "2a, 2b e 3: dano" }
+
+  - pergunta: "Por quanto tempo enxaguar o dente sujo antes de recolocar?"
+    certa: "Menos de 10 segundos"
+    erradas:
+      - "De 5 a 10 minutos em água corrente, esfregando com cuidado"
+      - "1 minuto em água com sabão"
+      - "Nunca se enxágua, mesmo com areia"
+    explicacao: >-
+      O enxágue rápido tira a sujeira visível sem machucar as células da raiz.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e574, rec. 1", classe: "1" }
+
+  - pergunta: "Caiu um dente de leite de uma criança depois de uma pancada. O que fazer?"
+    certa: "Não recolocar e levar ao dentista."
+    erradas:
+      - "Recolocar o dente na mesma hora, antes que o buraco comece a fechar."
+      - "Jogar o dente fora e só observar."
+      - "Colar com esparadrapo até o dia seguinte."
+    explicacao: >-
+      Dente de leite não costuma ser recolocado. O dentista confere se houve outra lesão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e573 e e574, texto de fundo" }

@@ -13,6 +13,8 @@ Este guia vale para as duas seções do site. Nenhuma delas exige mexer no códi
 
 Se for um caso em que cada minuto conta, avalie incluir o `id` na lista `graves` do `conteudo/indice.yaml`, que aparece em destaque no topo.
 
+Se for uma lesão comum em quem luta, acrescente o `id` na lista `luta` do `conteudo/indice.yaml`. A tela Lutas e treino só reúne guias que já existem, e o campo `nome` troca o nome apenas nela.
+
 Depois, abra o site, faça o caminho inteiro e confira cada "Por que fazer isso?".
 
 ## Estrutura de uma situação de Emergência agora

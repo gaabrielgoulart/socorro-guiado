@@ -1,0 +1,48 @@
+# Modo estudo: Distensão muscular
+# Perguntas tiradas de conteudo/emergencia/distensao.yaml, com as mesmas fontes e páginas.
+
+id: distensao
+perguntas:
+  - pergunta: "Qual a diferença entre distensão e torção (entorse)?"
+    certa: "A distensão é no músculo ou no tendão; a torção é no ligamento."
+    erradas:
+      - "A distensão é no osso; a torção é no músculo."
+      - "São a mesma lesão com dois nomes."
+      - "A distensão só acontece por pancada, e a torção só acontece por esforço repetido."
+    explicacao: >-
+      As duas esticam ou rompem tecidos, em lugares diferentes. Nos primeiros socorros, o cuidado é parecido: repouso e frio.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, texto de fundo" }
+
+  - pergunta: "Sentiu uma fisgada na coxa no meio do treino. O que fazer primeiro?"
+    certa: "Parar e não alongar."
+    erradas:
+      - "Alongar bem a coxa por alguns minutos, para o músculo soltar."
+      - "Continuar mais leve para não esfriar o músculo."
+      - "Fazer massagem forte no ponto da dor."
+    explicacao: >-
+      A base do cuidado é repouso e evitar o que causa dor. Usar o músculo machucado pode piorar a lesão.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - pergunta: "O que o gelo faz na distensão?"
+    certa: "Diminui a dor e o inchaço, mas não acelera a cura."
+    erradas:
+      - "Faz as fibras do músculo colarem mais rápido."
+      - "Evita que o músculo se rompa em outro treino."
+      - "Só funciona se ficar direto na pele por uma hora."
+    explicacao: >-
+      Nos estudos, o frio aliviou a dor e o inchaço, sem melhorar o tempo de recuperação. O limite é de 20 a 30 minutos por vez, com pano.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
+
+  - pergunta: "Quando a distensão precisa de avaliação?"
+    certa: "Quando a pessoa não consegue andar ou usar o braço."
+    erradas:
+      - "Sempre que doer ao tocar, mesmo de leve."
+      - "Só depois de um mês de dor."
+      - "Quando a dor diminui com o repouso e com o gelo no primeiro dia."
+    explicacao: >-
+      Dor que impede o uso pode ser ruptura completa ou fratura, e só o exame separa uma coisa da outra.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }

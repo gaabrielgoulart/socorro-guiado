@@ -105,6 +105,8 @@ como_usar:
     texto: "Verde: cuide em casa. Amarelo: procure a UBS ou a UPA. Vermelho: ligue 192 ou 193. A cor final é sempre a mais grave entre as suas respostas, e o site mostra o motivo."
   - titulo: Cuidados do dia a dia
     texto: "Dúvidas de quem já passou pelo primeiro atendimento: como cicatrizar, trocar o curativo, saber se infeccionou e quando procurar a UBS."
+  - titulo: Lutas e treino
+    texto: "Reúne as lesões mais comuns de quem luta: concussão, luxação, contusão, distensão, nariz sangrando, tampão do dedo, dente e orelha inchada. Também mostra quando voltar a treinar depois de uma pancada na cabeça."
   - titulo: Doenças comuns
     texto: "Para quem está com suspeita de dengue, gripe, resfriado ou covid. As perguntas mostram se é caso de UBS, UPA, 192 ou de cuidar em casa. As outras páginas ensinam a cuidar em casa, a não transmitir e a evitar o mosquito."
   - titulo: Desastres e clima
@@ -117,6 +119,15 @@ como_usar:
 instalar:
   android: "No Chrome, toque nos três pontinhos e em Instalar app ou Adicionar à tela inicial."
   iphone: "No Safari, toque no botão Compartilhar e em Adicionar à Tela de Início."
+
+# Seção Lutas e treino: textos da tela de escolha. Os guias são os das outras seções (lista "luta" do indice.yaml).
+luta:
+  intro: "Lesões comuns de quem treina jiu-jitsu, muay thai, boxe, judô, MMA e outras lutas. Escolha o que aconteceu."
+  grupos:
+    agora: Aconteceu agora
+    depois: Cuidar nos próximos dias
+  regra: "Bateu a cabeça e sentiu qualquer coisa diferente? O treino acabou por hoje, mesmo que passe rápido."
+  regra_fonte: { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
 
 # Seção Doenças comuns: textos da tela de escolha.
 doencas_comuns:

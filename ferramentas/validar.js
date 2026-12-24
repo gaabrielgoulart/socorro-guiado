@@ -14,6 +14,9 @@ indice.emergencia.concat(indice.dia_a_dia, indice.desastres || [], indice.doenca
 (indice.graves || []).forEach(function (id) {
   if (!indice.emergencia.some(function (s) { return s.id === id && s.arquivo; })) erro('indice.yaml', 'graves: id sem situação em emergencia: ' + id);
 });
+['agora', 'depois'].forEach(function (g) {
+  ((indice.luta || {})[g] || []).forEach(function (x) { if (!ids[x.id] || !ids[x.id].arquivo) erro('indice.yaml', 'luta: id inexistente: ' + x.id); });
+});
 function varrer(obj, arq) {
   if (Array.isArray(obj)) return obj.forEach(function (x) { varrer(x, arq); });
   if (obj && typeof obj === 'object') {

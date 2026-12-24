@@ -1,0 +1,135 @@
+# Situação: distensão muscular (estiramento)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 23/12/2026:
+#   AHA-PS 2024, e569 (entorses e distensões, texto de fundo, recs. 1 a 3) e e570 (fraturas, rec. 2, e texto de apoio 3)
+#   MSD-TECIDOS-MOLES (definição de estiramento, cuidado em casa e sintomas graves)
+#
+# Nota: a AHA trata torção (ligamento) e distensão (músculo ou tendão) na mesma recomendação.
+
+id: distensao
+titulo: Distensão muscular (estiramento)
+secao: emergencia
+resumo: Fisgada ou dor forte no músculo depois de um esforço, sem pancada.
+nao_e_este_caminho: "Se a dor é no tornozelo, no joelho ou no punho depois de virar, use o guia de Torção (entorse)."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Braço ou perna torto, ou com osso aparecendo
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 1 e 4 e texto de fundo", classe: "1 e 2b" }
+    - texto: Mão ou pé abaixo da dor roxo, pálido ou frio
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+    - texto: A dor é no peito, ou começou nas costas ou no pescoço depois de uma queda
+      fontes:
+        - { ref: AHA-PS-2024, local: "e567, coluna, rec. 1", classe: "1" }
+        - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      Estes sinais não combinam com uma simples distensão. Podem ser fratura, falta de circulação, lesão na
+      coluna ou problema no coração, e precisam do SAMU.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 1 e 2; e567, coluna, rec. 1", classe: "1" }
+      - { ref: CBMDF, local: "cap. 16, item 16.2.1.1, p. 193" }
+
+passos:
+  - id: parar
+    texto: Pare o treino e não alongue o músculo.
+    detalhe: "Sente ou deite. Não continue nem para testar."
+    porque:
+      texto: >-
+        Distensão é quando as fibras do músculo ou do tendão esticam demais ou se rompem. A base do cuidado é
+        repouso e pouco uso. Alongar na hora estica de novo as fibras que acabaram de se romper, por isso o site
+        orienta não alongar; a AHA orienta evitar o que causa dor.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, texto de fundo, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: gelo
+    texto: Coloque gelo com água num saco, envolto em pano úmido.
+    detalhe: "20 minutos e tire. Nunca gelo direto na pele."
+    ilustracao: gelo.svg
+    cronometro_min: 20
+    rotulo_cronometro: Gelo
+    aviso_cronometro: "Se a pele ficar muito branca ou dormente, tire antes."
+    porque:
+      texto: >-
+        O frio diminui a dor e o inchaço logo depois da lesão. Ele não faz o músculo sarar mais rápido. A AHA
+        limita cada aplicação a 20 a 30 minutos, de 3 a 4 vezes por dia, para não machucar a pele.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
+
+  - id: apoiar
+    texto: Deixe o músculo apoiado numa posição que não doa.
+    detalhe: "Se for na perna, use uma almofada embaixo."
+    ilustracao: repouso.svg
+    porque:
+      texto: >-
+        Apoiar e deixar a região alta diminui o esforço do músculo e o inchaço.
+      fontes:
+        - { ref: MSD-TECIDOS-MOLES, local: "cuidado em casa (proteção, repouso, gelo, compressão e elevação)" }
+
+perguntas:
+  - id: uso
+    texto: Dá para andar ou usar o braço, mesmo com dor?
+    opcoes:
+      - { texto: "Não dá", cor: amarelo, vai_para: fim }
+      - { texto: "Dá", vai_para: dor }
+    porque:
+      texto: >-
+        Quando a dor impede o uso, o músculo ou o tendão pode ter rompido por inteiro, ou pode haver fratura.
+        Só o exame separa uma coisa da outra.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: dor
+    texto: A dor é muito forte, ou o músculo ficou com formato diferente?
+    ajuda: "Compare com o outro lado do corpo."
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        Dor intensa e deformidade são sinais de lesão grave e precisam de avaliação.
+      fontes:
+        - { ref: MSD-TECIDOS-MOLES, local: "sintomas graves" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Evite o que causa dor nos próximos dias. Volte ao treino aos poucos.
+      - Use gelo envolto em pano, 20 minutos por vez, de 3 a 4 vezes por dia.
+      - "Para a dor, peça orientação na farmácia ou na UBS."
+      - Se não melhorar com os dias, procure a UBS.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, recs. 1 e 2 e texto de apoio 2", classe: "1 e 2a" }
+  amarelo:
+    o_que_fazer:
+      - Procure a UBS ou a UPA hoje.
+      - Não force nem alongue o músculo até a avaliação.
+      - Mantenha apoiado e use gelo envolto em pano no caminho.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, recs. 1 e 2", classe: "1 e 2a" }
+      - { ref: MSD-TECIDOS-MOLES, local: "sintomas graves" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e conte o que a pessoa sente e como começou.
+      - Deixe a pessoa parada. Não tente endireitar o braço ou a perna.
+      - Cubra ferida aberta com pano limpo.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 2, 4 e 5", classe: "1 e 2b" }
+  sinais_de_alerta:
+    itens:
+      - Dor que só piora, ou músculo duro e dormente
+      - Mão ou pé pálido, frio ou formigando
+      - Continua sem conseguir andar ou usar o braço
+    fontes:
+      - { ref: MSD-COMPARTIMENTAL, local: "sintomas e quando procurar o médico" }
+      - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }
+  ver_tambem: [entorse, contusao, quando-procurar]

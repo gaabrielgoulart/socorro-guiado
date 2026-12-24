@@ -1,0 +1,202 @@
+# Situação: pancada no corpo (contusão)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 23/12/2026:
+#   MSD-TECIDOS-MOLES (contusão, cuidado em casa e sintomas graves), MSD-TORAX, MSD-COSTELAS e MSD-COMPARTIMENTAL
+#   SAMU-MS, BT4 (choque), BT7 (trauma ocular) e BT10 (trauma abdominal fechado)
+#   AHA-PS 2024, e569 (rec. 1 e frio, rec. 2) e e570 (fraturas, rec. 2 e texto de fundo)
+#
+# Decisões para o professor revisar:
+#   * A AHA 2024 não tem recomendação própria para contusão. O tempo de gelo vem da recomendação para torção e distensão.
+#   * Olho roxo com visão normal pode ser cuidado em casa. Visão alterada, sangue no olho ou olho que não abre vai
+#     à UPA. O BT7 trata qualquer hematoma ocular atendido pelo SAMU; o corte entre os dois é uma decisão do site.
+
+id: contusao
+titulo: Pancada no corpo (contusão)
+secao: emergencia
+resumo: Levou soco, chute, joelhada ou bateu o corpo, e a pele não abriu.
+nao_e_este_caminho: "Se a pancada foi na cabeça, use o guia de Pancada na cabeça."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+gravidade:
+  pergunta: "Depois da pancada, a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Falta de ar
+      fontes:
+        - { ref: MSD-TORAX, local: "sintomas de lesão grave" }
+    - texto: Está pálida, suando frio, confusa ou quase desmaiando
+      fontes:
+        - { ref: SAMU-MS, local: "BT4 (sinais de choque)" }
+        - { ref: MSD-TORAX, local: "sintomas de lesão grave" }
+    - texto: Pancada na barriga com dor forte, barriga dura ou inchada
+      fontes:
+        - { ref: SAMU-MS, local: "BT10 (trauma abdominal fechado)" }
+    - texto: Braço ou perna torto, ou com osso aparecendo
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 1 e 4 e texto de fundo", classe: "1 e 2b" }
+    - texto: Mão ou pé abaixo da pancada roxo, pálido ou frio
+      fontes:
+        - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      A pele inteira não garante que por dentro está tudo bem. Pancada no peito pode machucar o pulmão, e
+      pancada na barriga pode fazer o baço ou o fígado sangrar. Palidez, suor frio e confusão são sinais de
+      choque (falta de sangue circulando). O roxo no lugar da batida, sozinho, não entra nesta lista.
+    fontes:
+      - { ref: SAMU-MS, local: "BT3 (lesões esperadas), BT4 e BT10" }
+      - { ref: MSD-TORAX, local: "sintomas de lesão grave" }
+
+passos:
+  - id: parar
+    texto: Pare o treino e poupe o lugar da pancada.
+    detalhe: "Tire anel, caneleira ou bandagem que esteja apertando."
+    porque:
+      texto: >-
+        Contusão é a batida que rompe pequenos vasos embaixo da pele. O sangue que sai deles forma o roxo.
+        Continuar usando a região aumenta a dor e pode piorar uma lesão que ainda não apareceu.
+      fontes:
+        - { ref: MSD-TECIDOS-MOLES, local: "contusões e cuidado em casa" }
+        - { ref: AHA-PS-2024, local: "e569, rec. 1 e texto de apoio 1", classe: "1" }
+        - { ref: CBMDF, local: "p. 133 (retirar adereços)" }
+
+  - id: gelo
+    texto: Coloque gelo envolto em pano no lugar da pancada.
+    detalhe: "20 minutos e tire. Se foi no olho, encoste de leve, sem apertar."
+    ilustracao: gelo.svg
+    cronometro_min: 20
+    rotulo_cronometro: Gelo
+    aviso_cronometro: "Se a pele ficar muito branca ou dormente, tire antes."
+    porque:
+      texto: >-
+        O frio diminui a dor e o inchaço. O tempo de 20 a 30 minutos, de 3 a 4 vezes por dia, é o que a AHA
+        indica para torções e distensões. Gelo direto na pele pode queimar.
+      fontes:
+        - { ref: MSD-TECIDOS-MOLES, local: "cuidado em casa (proteção, repouso, gelo, compressão e elevação)" }
+        - { ref: AHA-PS-2024, local: "e569, rec. 2 e texto de apoio 2", classe: "2a" }
+
+  - id: apoiar
+    texto: Deixe o braço ou a perna apoiado mais alto.
+    detalhe: "Uma almofada embaixo já serve."
+    ilustracao: repouso.svg
+    opcional: true
+    texto_pular: "Foi em outro lugar, pular"
+    porque:
+      texto: >-
+        Deixar a região alta e parada ajuda a diminuir o inchaço da pancada.
+      fontes:
+        - { ref: MSD-TECIDOS-MOLES, local: "cuidado em casa (proteção, repouso, gelo, compressão e elevação)" }
+
+perguntas:
+  - id: lugar
+    texto: Onde foi a pancada?
+    opcoes:
+      - { texto: "No olho", vai_para: olho }
+      - { texto: "Nas costelas ou no peito", vai_para: costela }
+      - { texto: "Em outro lugar", vai_para: uso }
+    porque:
+      texto: >-
+        O olho e as costelas têm sinais próprios. Nos outros lugares, o que mais importa é conseguir usar a
+        parte machucada.
+      fontes:
+        - { ref: SAMU-MS, local: "BT7 (trauma ocular)" }
+        - { ref: MSD-COSTELAS, local: "sintomas" }
+
+  - id: olho
+    texto: A visão mudou, há sangue dentro do olho ou ele não abre?
+    ajuda: "Tampe o outro olho e veja se enxerga como antes. Não force a pálpebra."
+    opcoes:
+      - { texto: "Sim", cor: amarelo, vai_para: fim }
+      - { texto: "Não, só o roxo em volta", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        O roxo fica na pele em volta do olho e some sozinho. Visão alterada, sangue no olho ou dor para abrir
+        podem indicar lesão dentro do olho ou no osso em volta, e isso precisa de exame.
+      fontes:
+        - { ref: SAMU-MS, local: "BT6 (trauma de face, alterações visuais) e BT7 (trauma ocular)" }
+
+  - id: costela
+    texto: Dói muito para respirar fundo ou tossir?
+    opcoes:
+      - { texto: "Sim", cor: amarelo, vai_para: fim }
+      - { texto: "Não ou só um pouco", cor: verde, vai_para: fim }
+    porque:
+      texto: >-
+        Dor forte ao respirar fundo é o principal sinal de costela quebrada. Quem respira curto por causa da
+        dor corre mais risco de pneumonia, e o médico também confere se o pulmão foi atingido.
+      fontes:
+        - { ref: MSD-COSTELAS, local: "sintomas e complicações" }
+
+  - id: uso
+    texto: Dá para mexer e usar a parte machucada, mesmo com dor?
+    opcoes:
+      - { texto: "Não dá", cor: amarelo, vai_para: fim }
+      - { texto: "Dá", vai_para: dor }
+    porque:
+      texto: >-
+        Lesão que impede o uso do braço ou da perna deve ser avaliada, porque pode ser fratura.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }
+        - { ref: MSD-TECIDOS-MOLES, local: "sintomas graves" }
+
+  - id: dor
+    texto: A dor é muito forte, só piora, ou a região está dura e dormente?
+    opcoes:
+      - { texto: "Sim", cor: amarelo }
+      - { texto: "Não", cor: verde }
+    porque:
+      texto: >-
+        O inchaço dentro do músculo pode apertar os vasos e os nervos (síndrome compartimental). É raro, mas
+        precisa de tratamento rápido. O sinal principal é a dor maior do que a esperada para a batida.
+      fontes:
+        - { ref: MSD-COMPARTIMENTAL, local: "sintomas e quando procurar o médico" }
+        - { ref: MSD-TECIDOS-MOLES, local: "sintomas graves" }
+
+final:
+  verde:
+    o_que_fazer:
+      - Poupe a região enquanto doer. Volte ao treino aos poucos.
+      - Use gelo envolto em pano, 20 minutos por vez, de 3 a 4 vezes por dia.
+      - Se foi nas costelas, respire fundo ou tussa uma vez por hora enquanto estiver acordado.
+      - "Para a dor, peça orientação na farmácia ou na UBS."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, recs. 1 e 2 e texto de apoio 2", classe: "1 e 2a" }
+      - { ref: MSD-COSTELAS, local: "tratamento" }
+  amarelo:
+    palavra: Procure a UPA hoje
+    para_onde: "UPA 24h ou pronto-socorro de hospital, hoje."
+    o_que_fazer:
+      - Não force a região até a avaliação. Pode ser preciso fazer raio X.
+      - Se foi no olho, não aperte e não coloque nada dentro dele.
+      - "Se a dor for muito maior que a batida, ou a região estiver dura e dormente, vá agora."
+      - "Se aparecer falta de ar, palidez ou confusão, ligue 192."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }
+      - { ref: SAMU-MS, local: "BT4 e BT7" }
+      - { ref: MSD-COMPARTIMENTAL, local: "quando procurar o médico" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e conte onde foi a pancada e o que a pessoa sente.
+      - Deixe a pessoa parada, na posição em que respira melhor.
+      - Não aperte a barriga.
+      - Se um braço ou uma perna está torto, não tente endireitar.
+    fontes:
+      - { ref: SAMU-MS, local: "BT4 e BT10" }
+      - { ref: AHA-PS-2024, local: "e528, posição, rec. 6", classe: "1" }
+      - { ref: AHA-PS-2024, local: "e570, fraturas, recs. 2 e 4", classe: "1 e 2b" }
+  sinais_de_alerta:
+    intro: "Procure a UPA se aparecer:"
+    itens:
+      - Dor que só piora, ou região dura e dormente
+      - Dor na barriga que aumenta, ou barriga inchada
+      - Falta de ar ou dor cada vez maior para respirar
+      - Febre com tosse nos dias depois da pancada nas costelas
+      - Mudança na visão
+    fontes:
+      - { ref: MSD-COMPARTIMENTAL, local: "sintomas" }
+      - { ref: SAMU-MS, local: "BT7 e BT10" }
+      - { ref: MSD-COSTELAS, local: "complicações (pneumonia)" }
+  ver_tambem: [pancada-cabeca, distensao, quando-procurar]

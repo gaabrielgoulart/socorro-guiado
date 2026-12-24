@@ -1,0 +1,50 @@
+# Modo estudo: Luxação
+# Perguntas tiradas de conteudo/emergencia/luxacao.yaml, com as mesmas fontes e páginas.
+
+id: luxacao
+perguntas:
+  - pergunta: "O ombro do colega saiu do lugar no treino. O que fazer?"
+    certa: "Apoiar o braço na posição em que está e levar ao hospital."
+    erradas:
+      - "Puxar o braço devagar, porque logo depois da lesão o músculo ainda está solto."
+      - "Pedir para ele girar o braço até encaixar."
+      - "Enfaixar bem apertado junto ao corpo e esperar até o dia seguinte."
+    explicacao: >-
+      Puxar sem raio X pode prender um nervo, romper um vaso ou piorar uma fratura. O manual dos Bombeiros do DF manda imobilizar na posição encontrada e não tentar reduzir.
+    fontes:
+      - { ref: CBMDF, local: "p. 134" }
+
+  - pergunta: "O dedo saiu do lugar e voltou sozinho. E agora?"
+    certa: "Ir ao médico do mesmo jeito."
+    erradas:
+      - "Continuar o treino com o dedo preso ao vizinho por esparadrapo."
+      - "Só observar, porque se voltou não houve lesão."
+      - "Puxar de novo para conferir se encaixou."
+    explicacao: >-
+      Pode haver fratura ou lesão de ligamento mesmo quando o osso volta. Por isso a cor final deste guia nunca é verde.
+    fontes:
+      - { ref: MSD-LUXACAO, local: "antes do atendimento e tratamento" }
+      - { ref: AHA-PS-2024, local: "e569, rec. 1", classe: "1" }
+
+  - pergunta: "Qual sinal, depois de uma luxação, pede ligar 192?"
+    certa: "Mão ou pé roxo, frio ou dormente"
+    erradas:
+      - "Dor forte ao tentar mexer a articulação"
+      - "Inchaço que começou logo depois da lesão"
+      - "Articulação com formato diferente da outra"
+    explicacao: >-
+      Pele roxa, pálida ou fria e dormência indicam que um vaso ou um nervo pode estar sendo apertado. Isso pode levar à perda do membro.
+    fontes:
+      - { ref: AHA-PS-2024, local: "e570, fraturas, rec. 2", classe: "1" }
+      - { ref: MSD-LUXACAO, local: "sinais de complicação" }
+
+  - pergunta: "Por que o joelho fora do lugar é mais grave que o dedo?"
+    certa: "Porque pode lesar a artéria que leva sangue para a perna."
+    erradas:
+      - "Porque dói mais que as outras luxações."
+      - "Porque o joelho nunca volta a funcionar."
+      - "Porque o joelho não pode receber gelo nem ficar apoiado."
+    explicacao: >-
+      A luxação do joelho pode interromper o fluxo de sangue da perna. Quanto maior a demora, maior o risco de perder a perna.
+    fontes:
+      - { ref: MSD-JOELHO, local: "lesão de artérias" }
