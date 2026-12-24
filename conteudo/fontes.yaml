@@ -364,3 +364,98 @@ CVV-188:
   edicao: 2026
   link: https://cvv.org.br/wp-content/uploads/2026/08/RelatorioCVV_2Tri_2026.pdf
   observacao: "Só o número e o horário vêm desta fonte."
+
+# Fontes das lesões de luta, conferidas em 23/12/2026. Nos manuais do DF, GO, SP e MG não há orientação para o público
+# sobre contusão, orelha inchada, unha e costela, por isso entrou o Manual MSD (Saúde para a Família).
+MSD-TECIDOS-MOLES:
+  sigla: MSD Contusão e distensão
+  titulo: "Primeiros socorros para distensões, entorses ou hematomas (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Maio de 2026"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/primeiros-socorros/les%C3%B5es-dos-tecidos-moles
+
+MSD-LUXACAO:
+  sigla: MSD Luxações
+  titulo: "Considerações gerais sobre luxações (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Outubro de 2025"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/luxa%C3%A7%C3%B5es/considera%C3%A7%C3%B5es-gerais-sobre-luxa%C3%A7%C3%B5es
+
+MSD-OMBRO:
+  sigla: MSD Ombro
+  titulo: "Luxação do ombro (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Outubro de 2025"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/luxa%C3%A7%C3%B5es/luxa%C3%A7%C3%A3o-do-ombro
+
+MSD-JOELHO:
+  sigla: MSD Joelho
+  titulo: "Luxações do joelho (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Outubro de 2025"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/luxa%C3%A7%C3%B5es/luxa%C3%A7%C3%B5es-do-joelho
+
+MSD-COMPARTIMENTAL:
+  sigla: MSD Síndrome compartimental
+  titulo: "Síndrome compartimental (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Março de 2025"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/fraturas/s%C3%ADndrome-compartimental
+
+MSD-TORAX:
+  sigla: MSD Tórax
+  titulo: "Introdução a lesões no tórax (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Maio de 2026"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/les%C3%B5es-no-t%C3%B3rax/introdu%C3%A7%C3%A3o-a-les%C3%B5es-no-t%C3%B3rax
+
+MSD-COSTELAS:
+  sigla: MSD Costelas
+  titulo: "Fraturas das costelas (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Maio de 2026"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/les%C3%B5es-no-t%C3%B3rax/fraturas-das-costelas
+
+MSD-NARIZ:
+  sigla: MSD Nariz
+  titulo: "Fraturas do nariz (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Abril de 2026"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/les%C3%B5es-faciais/fraturas-do-nariz
+
+MSD-ORELHA:
+  sigla: MSD Orelha
+  titulo: "Lesão no ouvido (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Abril de 2026"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/les%C3%B5es-faciais/les%C3%A3o-no-ouvido
+
+MSD-ORELHA-PRO:
+  sigla: MSD Orelha (profissional)
+  titulo: "Trauma da orelha externa (Manual MSD, Versão para Profissionais de Saúde)"
+  edicao: "Abril de 2026"
+  link: https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/trauma-facial/trauma-da-orelha-externa
+
+MSD-UNHA:
+  sigla: MSD Unha
+  titulo: "Lesão nas unhas das mãos e dos pés (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Outubro de 2025"
+  link: https://www.msdmanuals.com/pt/casa/dist%C3%BArbios-da-pele/doen%C3%A7as-ungueais/les%C3%A3o-nas-unhas-das-m%C3%A3os-e-dos-p%C3%A9s
+
+MSD-UNHA-PRO:
+  sigla: MSD Unha (profissional)
+  titulo: "Trauma ungueal (Manual MSD, Versão para Profissionais de Saúde)"
+  edicao: "Outubro de 2025"
+  link: https://www.msdmanuals.com/pt/profissional/dist%C3%BArbios-dermatol%C3%B3gicos/doen%C3%A7as-das-unhas/trauma-ungueal
+
+MSD-CONCUSSAO:
+  sigla: MSD Concussão
+  titulo: "Concussão relacionada a esportes (Manual MSD, Versão Saúde para a Família)"
+  edicao: "Abril de 2025"
+  link: https://www.msdmanuals.com/pt/casa/les%C3%B5es-e-envenenamentos/traumatismos-cranianos/concuss%C3%A3o-relacionada-a-esportes
+
+CONCUSSAO-2022:
+  sigla: Consenso de Concussão 2022
+  titulo: "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam, October 2022 (Patricios et al.)"
+  publicacao: "British Journal of Sports Medicine. 2023;57:695-711"
+  edicao: 2023
+  link: https://doi.org/10.1136/bjsports-2023-106898
+  observacao: "Repouso relativo, etapas da volta ao esporte e liberação antes do treino com contato. Páginas da revista."
+
+SES-DF-ODONTO:
+  sigla: SES-DF Odontologia
+  titulo: "Protocolo de Atenção à Saúde: Urgências Odontológicas (Secretaria de Saúde do Distrito Federal, Portaria nº 458, de 14/07/2022)"
+  edicao: 2022
+  link: https://www.saude.df.gov.br/documents/37101/85832/Protocolo+de+Urg%C3%AAncias+Odontol%C3%B3gicas.pdf
+  observacao: "Tempo do dente fora da boca e locais de atendimento. Os horários das unidades mudam, por isso o site não os repete."

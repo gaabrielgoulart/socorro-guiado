@@ -4,6 +4,10 @@
 # Fontes conferidas nos PDFs do projeto em 21/12/2026:
 #   AHA-PS 2024, e576 (epistaxe, recs. 1 a 5 e texto de apoio)
 #   SAMU-MS, BC24 (epistaxe)
+#   Em 23/12/2026: MSD-NARIZ (fratura do nariz e hematoma do septo) e CBMDF, cap. 10, p. 144 a 146 (líquido claro)
+#
+# Mudança de 23/12/2026: nariz torto depois de pancada saiu da lista do 192. A AHA (e576, rec. 3) manda procurar
+# atendimento, e não chamar a ambulância. Sem sinal de lesão na cabeça, o caminho agora é a UPA no mesmo dia.
 #
 # Divergência registrada: o SAMU-MS (BC24) indica compressão por 5 a 10 minutos e compressa gelada.
 # A AHA-PS 2024 indica 10 a 15 minutos e diz que o benefício do gelo é desconhecido (classe 2b).
@@ -24,8 +28,9 @@ gravidade:
     - texto: Bateu a cabeça e está confusa, vomitou ou desmaiou
       fontes:
         - { ref: AHA-PS-2024, local: "e576, rec. 3 e texto de apoio 3", classe: "1" }
-    - texto: Nariz torto depois de pancada, ou rosto deformado
+    - texto: Levou pancada e sai líquido claro como água do nariz, ou o rosto está deformado
       fontes:
+        - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 144 a 146" }
         - { ref: AHA-PS-2024, local: "e576, rec. 3", classe: "1" }
     - texto: Está tonta, pálida ou com falta de ar
       fontes:
@@ -97,7 +102,7 @@ perguntas:
   - id: parou
     texto: O sangramento parou depois de 15 minutos apertando?
     opcoes:
-      - { texto: "Parou", vai_para: remedio }
+      - { texto: "Parou", vai_para: pancada }
       - { texto: "Não parou", cor: amarelo, vai_para: fim }
     porque:
       texto: >-
@@ -105,6 +110,20 @@ perguntas:
         profissional.
       fontes:
         - { ref: AHA-PS-2024, local: "e576, rec. 2", classe: "1" }
+
+  - id: pancada
+    texto: Levou pancada e o nariz ficou torto ou tão inchado que o ar não passa?
+    ajuda: "Espere o sangue parar e teste um lado de cada vez, sem assoar."
+    opcoes:
+      - { texto: "Sim", cor: amarelo, final: pancada, vai_para: fim }
+      - { texto: "Não, ou não foi pancada", vai_para: remedio }
+    porque:
+      texto: >-
+        Nariz torto é sinal de fratura. Nariz muito inchado e entupido pode ter sangue preso na parede do meio
+        (hematoma do septo). Esse sangue precisa ser tirado logo por um médico, senão destrói a cartilagem.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e576, rec. 3", classe: "1" }
+        - { ref: MSD-NARIZ, local: "sintomas e hematoma do septo" }
 
   - id: remedio
     texto: A pessoa usa remédio para afinar o sangue ou tem problema de coagulação?
@@ -137,6 +156,19 @@ final:
       - Leve a lista dos remédios que a pessoa usa.
     fontes:
       - { ref: AHA-PS-2024, local: "e576, recs. 2 e 4", classe: "1 e 2a" }
+  pancada:
+    palavra: Procure a UPA hoje
+    significado: "O nariz pode estar quebrado ou ter sangue preso por dentro."
+    para_onde: "UPA 24h ou pronto-socorro de hospital, hoje."
+    o_que_fazer:
+      - Não tente endireitar o nariz.
+      - Com o sangramento parado, encoste gelo envolto em pano por 15 minutos para aliviar a dor e o inchaço.
+      - Durma com a cabeça mais alta.
+      - Não treine até a avaliação.
+      - "Se aparecer vômito, confusão ou dor de cabeça que piora, ligue 192."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e576, rec. 3 e texto de apoio 3", classe: "1" }
+      - { ref: MSD-NARIZ, local: "tratamento e hematoma do septo" }
   vermelho:
     o_que_fazer:
       - Ligue 192 e siga as orientações do atendente.
@@ -151,4 +183,4 @@ final:
       - Dor de cabeça forte, vômitos ou sonolência depois de pancada
     fontes:
       - { ref: AHA-PS-2024, local: "e576, recs. 2 e 3 e texto de apoio 3", classe: "1" }
-  ver_tambem: [quando-procurar]
+  ver_tambem: [pancada-cabeca, quando-procurar]

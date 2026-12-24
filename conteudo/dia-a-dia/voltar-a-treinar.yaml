@@ -1,0 +1,137 @@
+# Item de Cuidados do dia a dia: quando voltar a treinar depois de uma pancada na cabeça (concussão)
+#
+# Fontes conferidas em 23/12/2026:
+#   CONCUSSAO-2022 (consenso de Amsterdã), p. 699 (retirar do treino), p. 701 e 702 (repouso relativo e telas; sintomas por mais de 4 semanas),
+#     p. 703 e 704 (volta aos estudos e ao esporte, Tabela 2)
+#   MSD-CONCUSSAO (álcool, direção e segundo impacto) e AHA-PS 2024, e568 (rec. 1)
+#
+# Decisão: guias mais antigos pediam repouso total. O consenso de 2022 indica repouso relativo nas primeiras
+# 24 a 48 horas e caminhada leve. O site segue o consenso mais recente.
+# O consenso fala em no mínimo 1 semana para completar as etapas; em geral, a volta completa leva até 1 mês.
+
+id: voltar-a-treinar
+titulo: "Levei uma pancada na cabeça. Quando posso voltar a treinar?"
+secao: dia-a-dia
+ilustracao: dia-voltar-a-treinar.svg
+vale_para: "Quem teve concussão ou sintomas depois de nocaute, soco, chute ou queda, e já foi avaliado por um profissional."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Não volte no mesmo dia, mesmo que se sinta bem. A volta é feita em etapas, de pelo menos 24 horas cada, e leva
+    no mínimo uma semana. Sparring e qualquer treino com contato só depois da liberação de um profissional de saúde.
+  fontes:
+    - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
+    - { ref: CONCUSSAO-2022, local: "p. 699 e p. 704, Tabela 2" }
+
+termos:
+  - termo: Concussão
+    explicacao: "Lesão leve do cérebro causada por um tranco na cabeça. Pode dar dor de cabeça, enjoo, tontura, confusão e cansaço, com ou sem desmaio."
+    fonte: { ref: AHA-PS-2024, local: "e568, texto de fundo" }
+
+passos:
+  - id: dois-dias
+    texto: "Primeiros 2 dias: descanse, sem ficar trancado no quarto."
+    detalhe: "Faça as atividades leves de casa e caminhe devagar. Use menos o celular e o computador."
+    porque:
+      texto: >-
+        O consenso internacional de 2022 indica repouso relativo nas primeiras 24 a 48 horas, com caminhada leve
+        e menos tela. O repouso total, no escuro, deixou de ser recomendado.
+      fontes:
+        - { ref: CONCUSSAO-2022, local: "p. 701 e 702" }
+
+  - id: aerobico
+    texto: "Depois: bicicleta parada ou corrida leve, sem contato."
+    detalhe: "Comece fraco e aumente aos poucos. Musculação, só leve."
+    porque:
+      texto: >-
+        O exercício leve, que não piora os sintomas, faz parte da recuperação. Piora pequena é a de até 2 pontos,
+        numa nota de 0 a 10, por menos de uma hora. Se passar disso, pare e tente de novo no dia seguinte.
+      fontes:
+        - { ref: CONCUSSAO-2022, local: "p. 704, Tabela 2, etapa 2 e notas" }
+
+  - id: sozinho
+    texto: "Em seguida: movimentos da luta, sozinho."
+    detalhe: "Sombra e deslocamento, sem parceiro e sem risco de bater a cabeça."
+    porque:
+      texto: >-
+        É a etapa do exercício específico do esporte, feito longe do grupo. Os exemplos de luta são do site; a
+        tabela do consenso vale para todos os esportes.
+      fontes:
+        - { ref: CONCUSSAO-2022, local: "p. 704, Tabela 2, etapa 3" }
+
+  - id: liberacao
+    texto: "Antes de treinar com parceiro: peça a liberação de um profissional de saúde."
+    detalhe: "Você precisa estar sem nenhum sintoma, também durante o esforço."
+    porque:
+      texto: >-
+        A partir daqui há risco de nova batida. A AHA orienta não voltar à atividade antes da avaliação, e o
+        consenso pede que ela seja feita antes das etapas com risco.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
+        - { ref: CONCUSSAO-2022, local: "p. 704" }
+
+  - id: tecnica
+    texto: "Com a liberação: treino técnico com parceiro, sem golpe."
+    detalhe: "Pelo menos 24 horas nesta etapa. Se algum sintoma voltar, pare e recue uma etapa."
+    porque:
+      texto: >-
+        O treino sem contato exige mais do corpo e da atenção. Sintoma que volta mostra que o cérebro ainda não
+        se recuperou.
+      fontes:
+        - { ref: CONCUSSAO-2022, local: "p. 704, Tabela 2, etapa 4" }
+        - { ref: MSD-CONCUSSAO, local: "voltar às atividades" }
+
+  - id: contato
+    texto: "Por último: sparring e, depois dele, competição."
+    detalhe: "Uma etapa por vez, com pelo menos 24 horas entre elas."
+    porque:
+      texto: >-
+        Levar outra pancada antes de se recuperar pode causar a síndrome do segundo impacto, um inchaço do
+        cérebro raro e muitas vezes fatal.
+      fontes:
+        - { ref: CONCUSSAO-2022, local: "p. 704, Tabela 2, etapas 5 e 6" }
+        - { ref: MSD-CONCUSSAO, local: "síndrome do segundo impacto" }
+
+secoes:
+  - titulo: Enquanto tiver sintomas
+    itens:
+      - Não lute, não faça sparring e não treine queda.
+      - Não beba álcool e não dirija.
+      - Conte ao treinador e a alguém da casa. Não esconda sintoma para lutar.
+    fontes:
+      - { ref: MSD-CONCUSSAO, local: "tratamento e voltar às atividades" }
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 1", classe: "1" }
+  - titulo: Quem estuda
+    texto: "Volte primeiro à rotina completa de estudo e só depois ao treino com contato."
+    fontes:
+      - { ref: CONCUSSAO-2022, local: "p. 703" }
+
+nao_vale_para:
+  - texto: "Acabou de levar a pancada ou ainda não foi avaliado: use o guia de Pancada na cabeça."
+    link: pancada-cabeca
+    fontes:
+      - { ref: AHA-PS-2024, local: "e568, concussão, recs. 1 e 2", classe: "1" }
+
+quando_procurar_ubs:
+  - Os sintomas não passaram em 4 semanas.
+  - Os sintomas voltam toda vez que tenta treinar.
+  - Você já teve mais de uma concussão.
+fontes_ubs:
+  - { ref: CONCUSSAO-2022, local: "p. 701 (sintomas por mais de 4 semanas)" }
+  - { ref: MSD-CONCUSSAO, local: "várias concussões" }
+
+sinais_de_alerta:
+  intro: "Ligue 192 se aparecer:"
+  itens:
+    - Desmaio ou convulsão
+    - Vômito, ou dor de cabeça que só piora
+    - Muito sono, confusão ou fala enrolada
+    - Visão alterada ou fraqueza
+  fontes:
+    - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+
+ver_tambem: [pancada-cabeca, contusao]

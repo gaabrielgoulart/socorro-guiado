@@ -19,7 +19,7 @@ emergencia:
   - { id: desmaio, nome: Desmaio ou tontura forte, icone: tontura, arquivo: emergencia/desmaio.yaml, busca: "desmaiei apagou síncope tontura vista escura pressão baixa mal súbito queda desacordado inconsciente" }
   - { id: queimadura-termica, nome: Queimadura por calor, icone: chama, arquivo: emergencia/queimadura-termica.yaml, busca: "queimei fogo óleo quente água fervendo panela ferro vapor bolha escaldadura queimado queimou mão braço" }
   - { id: queimadura-quimica, nome: Queimadura por produto químico, icone: frasco, arquivo: emergencia/queimadura-quimica.yaml, busca: "água sanitária cloro soda cáustica ácido cal cimento produto de limpeza químico olho pele" }
-  - { id: pancada-cabeca, nome: Pancada na cabeça, icone: cabeca, arquivo: emergencia/pancada-cabeca.yaml, busca: "bateu a cabeça bati a cabeça galo testa nuca caiu de cabeça queda tombo capacete concussão traumatismo craniano TCE bebê caiu da cama criança idoso" }
+  - { id: pancada-cabeca, nome: Pancada na cabeça, icone: cabeca, arquivo: emergencia/pancada-cabeca.yaml, busca: "bateu a cabeça bati a cabeça galo testa nuca caiu de cabeça queda tombo capacete concussão nocaute nocauteado knockout soco chute joelhada cabeçada apagou traumatismo craniano TCE bebê caiu da cama criança idoso" }
   - { id: intoxicacao, nome: Intoxicação, icone: veneno, arquivo: emergencia/intoxicacao.yaml, busca: "envenenamento veneno engoliu bebeu tomou produto de limpeza água sanitária desinfetante soda cáustica remédio a mais errado comprimido overdose planta tóxica comigo-ninguém-pode chumbinho raticida agrotóxico gasolina querosene fumaça gás monóxido de carbono ciatox criança" }
   - { id: choque-eletrico, nome: Choque elétrico, icone: raio, arquivo: emergencia/choque-eletrico.yaml, busca: "choque eletrocussão eletricidade tomada fio desencapado poste fio da rua raio descarga elétrica levou choque" }
   - { id: insolacao, nome: Insolação e mal-estar pelo calor, icone: sol, arquivo: emergencia/insolacao.yaml, busca: "insolação intermação calor sol desmaio no calor hipertermia golpe de calor exaustão desidratação" }
@@ -31,14 +31,40 @@ emergencia:
   - { id: prego-enferrujado, nome: Prego ou objeto enferrujado, icone: prego, arquivo: emergencia/prego-enferrujado.yaml, busca: "pisei prego ferrugem arame furo perfuração metal tétano" }
   - { id: corte, nome: Corte, icone: corte, arquivo: emergencia/corte.yaml, busca: "cortei faca vidro lata navalha estilete talho pontos cortou cortado sangrando mão dedo pé" }
   - { id: arranhao-ralado, nome: Arranhão e ralado, icone: arranhao, arquivo: emergencia/arranhao-ralado.yaml, busca: "ralei arranhei tombo queda bicicleta joelho ralado escoriação asfalto caiu caí machucado machuquei" }
-  - { id: entorse, nome: Torção (entorse), icone: tornozelo, arquivo: emergencia/entorse.yaml, busca: "torci o pé tornozelo virou joelho punho torção luxação fratura osso torceu quebrei quebrou quebrado braço perna dedo inchado" }
+  - { id: entorse, nome: Torção (entorse), icone: tornozelo, arquivo: emergencia/entorse.yaml, busca: "torci o pé tornozelo virou joelho punho torção fratura osso torceu quebrei quebrou quebrado braço perna dedo inchado" }
   - { id: cisco-olho, nome: Cisco no olho, icone: olho, arquivo: emergencia/cisco-olho.yaml, busca: "olho areia poeira cílio sujeira no olho corpo estranho lente" }
-  - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "nariz sangrando epistaxe hemorragia nasal sangue no nariz sangrando sangra" }
+  - { id: sangramento-nasal, nome: Sangramento no nariz, icone: nariz, arquivo: emergencia/sangramento-nasal.yaml, busca: "soco no nariz golpe nariz quebrado nariz torto nariz sangrando epistaxe hemorragia nasal sangue no nariz sangrando sangra" }
+  - { id: luxacao, nome: Luxação (osso fora do lugar), icone: luxacao, arquivo: emergencia/luxacao.yaml, busca: "deslocou ombro deslocado saiu do lugar dedo torto cotovelo clavícula destroncou desloquei articulação subluxação chave de braço" }
+  - { id: contusao, nome: Pancada no corpo (contusão), icone: contusao, arquivo: emergencia/contusao.yaml, busca: "hematoma roxo soco chute joelhada canelada costela olho roxo barriga bateu batida coxa canela inchou machucado luta" }
+  - { id: distensao, nome: Distensão muscular (estiramento), icone: musculo, arquivo: emergencia/distensao.yaml, busca: "estirou músculo fisgada estiramento virilha coxa panturrilha posterior rompeu muscular tendão puxou" }
+  - { id: dente, nome: Dente arrancado ou quebrado, icone: dente, arquivo: emergencia/dente.yaml, busca: "dente caiu quebrou mole avulsão dentária boca dentista soco protetor bucal lascou" }
+
+# Seção Lutas e treino: atalhos para guias que já existem em outras seções, com o nome que o lutador usa.
+# "id" é o de um item de qualquer lista deste arquivo; "nome" troca o nome só nesta tela.
+luta:
+  agora:
+    - { id: pancada-cabeca, nome: "Concussão, nocaute ou pancada na cabeça" }
+    - { id: desmaio, nome: "Apagou ou ficou tonto" }
+    - { id: sangramento-nasal, nome: "Nariz sangrando por golpe" }
+    - { id: contusao, nome: "Contusão: soco, chute ou joelhada" }
+    - { id: luxacao, nome: "Luxação: ombro ou dedo fora do lugar" }
+    - { id: entorse, nome: "Torção de joelho, pé ou punho" }
+    - { id: distensao, nome: "Distensão: fisgada no músculo" }
+    - { id: corte, nome: "Corte no supercílio ou na boca" }
+    - { id: dente, nome: "Dente arrancado ou quebrado" }
+    - { id: arranhao-ralado, nome: "Ralado do tatame" }
+  depois:
+    - { id: ponta-do-dedo, nome: "Perdi o tampão do dedo. O que faço?" }
+    - { id: orelha-inchada }
+    - { id: voltar-a-treinar }
+    - { id: torci-o-pe }
+    - { id: trocar-curativo }
+    - { id: ferida-infeccionou }
 
 dia_a_dia:
   - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, ilustracao: dia-cortei-ha-dias.svg, busca: "cicatrizar cicatrização corte casca" }
   - { id: arranhei-ralei, nome: "Me arranhei ou me ralei. O que faço em casa?", arquivo: dia-a-dia/arranhei-ralei.yaml, ilustracao: dia-arranhei-ralei.svg, busca: "arranhão ralado escoriação" }
-  - { id: ponta-do-dedo, nome: "Arranquei a ponta do dedo e está ardendo. E agora?", arquivo: dia-a-dia/ponta-do-dedo.yaml, ilustracao: dia-ponta-do-dedo.svg, busca: "dedo ponta pele arrancada ardendo ralador avulsão" }
+  - { id: ponta-do-dedo, nome: "Arranquei o tampão ou a ponta do dedo e está ardendo. E agora?", arquivo: dia-a-dia/ponta-do-dedo.yaml, ilustracao: dia-ponta-do-dedo.svg, busca: "tampão dedão pé tatame unha roxa sangue embaixo da unha dedo ponta pele arrancada ardendo ralador avulsão" }
   - { id: curativo-aberto-ou-fechado, nome: "Curativo aberto ou fechado?", arquivo: dia-a-dia/curativo-aberto-ou-fechado.yaml, ilustracao: dia-curativo-aberto-ou-fechado.svg, busca: "curativo deixar respirar ar aberto fechado oclusivo" }
   - { id: trocar-curativo, nome: "Como trocar o curativo", arquivo: dia-a-dia/trocar-curativo.yaml, ilustracao: dia-trocar-curativo.svg, busca: "troca curativo gaze limpar ferida" }
   - { id: ferida-infeccionou, nome: "Como saber se a ferida infeccionou", arquivo: dia-a-dia/ferida-infeccionou.yaml, ilustracao: dia-ferida-infeccionou.svg, busca: "infecção infeccionou pus inflamação vermelho febre" }
@@ -48,6 +74,8 @@ dia_a_dia:
   - { id: torci-o-pe, nome: "Torci o pé ontem. O que fazer nos próximos dias?", arquivo: dia-a-dia/torci-o-pe.yaml, ilustracao: dia-torci-o-pe.svg, busca: "torção entorse tornozelo gelo inchado" }
   - { id: quando-procurar, nome: "Quando procurar a UBS, a UPA ou ligar 192", arquivo: dia-a-dia/quando-procurar.yaml, ilustracao: dia-quando-procurar.svg, busca: "posto de saúde UBS UPA SAMU 192 193 hospital onde ir" }
   - { id: depois-da-mordida, nome: "Fui mordido. O que acontece depois do primeiro atendimento?", arquivo: dia-a-dia/depois-da-mordida.yaml, ilustracao: dia-depois-da-mordida.svg, busca: "raiva vacina antirrábica soro cachorro observar 10 dias" }
+  - { id: orelha-inchada, nome: "Minha orelha inchou depois do treino. O que faço?", arquivo: dia-a-dia/orelha-inchada.yaml, ilustracao: dia-orelha-inchada.svg, busca: "orelha couve-flor hematoma jiu-jitsu judô wrestling luta ouvido" }
+  - { id: voltar-a-treinar, nome: "Levei uma pancada na cabeça. Quando posso voltar a treinar?", arquivo: dia-a-dia/voltar-a-treinar.yaml, ilustracao: dia-voltar-a-treinar.svg, busca: "concussão nocaute sparring retorno esporte luta voltar treino" }
 
 # Seção Doenças comuns. Os arquivos ficam em conteudo/doencas-comuns/.
 # "guiado: true" abre o modo guiado, com perguntas e cor final. Sem esse campo, o item é uma página de leitura, como as do dia a dia.

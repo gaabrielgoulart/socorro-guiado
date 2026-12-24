@@ -480,6 +480,7 @@
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
       listaEmergencia(3) +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
+      '<a class="bloco luta" href="#luta">' + icone('luva') + '<div><b>Lutas e treino</b><span>Concussão, luxação, contusão, distensão, nariz sangrando, tampão do dedo e orelha inchada.</span></div></a>' +
       '<a class="bloco doencas" href="#doencas-comuns">' + icone('termometro') + '<div><b>Doenças comuns</b><span>Dengue, gripe, resfriado e covid: para onde ir e como cuidar em casa.</span></div></a>' +
       '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, queimada e deslizamento. Prepare-se: kit, água, falta de luz e plano da família.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
@@ -524,6 +525,29 @@
     var paginas = itens.filter(function (s) { return !s.guiado; });
     return (guiados.length ? (titulos ? '<h2 class="grupo">' + esc(titulos.guiados) + '</h2>' : '') + '<div class="grade">' + guiados.map(cartaoEmergencia).join('') + '</div>' : '') +
       (paginas.length ? (titulos ? '<h2 class="grupo">' + esc(titulos.paginas) + '</h2>' : '') + '<ul class="lista-perg lista-doencas">' + paginas.map(itemDiaADia).join('') + '</ul>' : '');
+  }
+  // Lutas e treino: só reúne guias das outras seções. O campo "nome" da lista troca o nome nesta tela.
+  function telaLuta() {
+    var l = dados.textos.luta, ind = dados.indice.luta || {};
+    function itens(lista) {
+      return (lista || []).map(function (x) {
+        var achado = itemDoIndice(x.id);
+        if (!achado) return null;
+        var s = {};
+        Object.keys(achado.item).forEach(function (k) { s[k] = achado.item[k]; });
+        if (x.nome) s.nome = x.nome;
+        return s;
+      }).filter(Boolean);
+    }
+    document.title = 'Lutas e treino · ' + dados.textos.site.nome;
+    mostrar(
+      '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<h1>Lutas e treino</h1><p>' + esc(l.intro) + '</p>' +
+      '<p class="aviso">' + esc(l.regra) + ' <span class="fontes-lista">Fonte: ' + esc(textoFonte(l.regra_fonte)) + '</span></p>' +
+      '<h2 class="grupo">' + esc(l.grupos.agora) + '</h2><div class="grade">' + itens(ind.agora).map(cartaoEmergencia).join('') + '</div>' +
+      '<h2 class="grupo">' + esc(l.grupos.depois) + '</h2><ul class="lista-perg">' + itens(ind.depois).map(itemDiaADia).join('') + '</ul>' +
+      '<p class="aviso" style="margin-top:16px">Se a pessoa não responde ou não respira, <a href="tel:192">ligue 192</a> agora.</p>'
+    );
   }
   function telaDoencasComuns() {
     var d = dados.textos.doencas_comuns;
@@ -1326,7 +1350,7 @@
     if (guia) acaoGuia(acao, el);
   });
 
-  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #doencas-comuns, #desastres, #<id>) ---------- */
+  /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #luta, #doencas-comuns, #desastres, #<id>) ---------- */
   function rota() {
     fecharPorque();
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -1337,6 +1361,7 @@
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();
+    if (h === 'luta') return telaLuta();
     if (h === 'doencas-comuns') return telaDoencasComuns();
     if (h === 'desastres') return telaDesastres();
     if (h === 'como-usar') return telaComoUsar();

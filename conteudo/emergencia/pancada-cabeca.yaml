@@ -21,7 +21,7 @@
 id: pancada-cabeca
 titulo: Pancada na cabeça
 secao: emergencia
-resumo: Bateu a cabeça numa queda, no esporte ou em um acidente.
+resumo: Bateu a cabeça numa queda, na luta, no esporte ou em um acidente.
 nao_e_este_caminho: "Se a pessoa não responde e não respira normalmente, ligue 192 e comece a massagem no peito (RCP)."
 revisao:
   status: rascunho
@@ -226,4 +226,4 @@ final:
       - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
       - { ref: FHEMIG-TCE, local: "Apêndice IV, p. 36" }
       - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 146 e 147" }
-  ver_tambem: [corte, quando-procurar]
+  ver_tambem: [voltar-a-treinar, corte, quando-procurar]

@@ -4,15 +4,16 @@
 #   AHA-PS 2024, e563 (pressão direta), e566 (limpeza, curativo, sinais de infecção)
 #   SAMU-MS, BT14 (amputação traumática); CBMDF, p. 130 (amputações)
 #   GVS v1, Tétano acidental, Quadro 4, p. 335
+#   Em 23/12/2026: MSD-UNHA e MSD-UNHA-PRO (sangue embaixo da unha), para o bloco da unha
 #
 # Lacuna conhecida (fonte parcial): nenhuma fonte do projeto trata da perda de pele da ponta do dedo em
 # casa. O item usa as regras de ferida superficial da AHA e separa o que precisa de atendimento.
 
 id: ponta-do-dedo
-titulo: "Arranquei a ponta do dedo e está ardendo. E agora?"
+titulo: "Arranquei o tampão ou a ponta do dedo e está ardendo. E agora?"
 secao: dia-a-dia
 ilustracao: dia-ponta-do-dedo.svg
-vale_para: "Quando saiu só um pedaço de pele da ponta do dedo (faca, ralador, porta), sem osso e sem unha arrancada."
+vale_para: "Quando saiu só um pedaço de pele da ponta do dedo da mão ou do pé (tatame, faca, ralador, porta), sem osso e sem unha arrancada."
 revisao:
   status: rascunho
   por: ""
@@ -69,6 +70,22 @@ passos:
         Orientação prática: a pele nova é fina e sensível. As fontes do projeto não tratam desse ponto.
       fontes:
         - { ref: AHA-PS-2024, local: "e566, texto de fundo" }
+
+secoes:
+  - titulo: Se juntou sangue embaixo da unha
+    itens:
+      - "Dói e lateja muito: vá à UBS ou à UPA no mesmo dia. Um furo pequeno na unha solta o sangue e alivia, mas só funciona nas primeiras 24 horas."
+      - Não fure a unha em casa.
+      - Se a dor é pequena, não precisa furar. A mancha escura sai com o crescimento da unha.
+      - "A unha pode cair depois de algumas semanas, e uma nova cresce embaixo. Na mão leva cerca de 6 meses; no pé, cerca de 1 ano."
+      - Se foi uma batida forte e o dedo não dobra ou dói muito no osso, vá à UPA. Pode ter fratura.
+    fontes:
+      - { ref: MSD-UNHA, local: "hematoma subungueal" }
+      - { ref: MSD-UNHA-PRO, local: "hematoma subungueal" }
+  - titulo: Para voltar ao tatame
+    texto: "Enquanto a pele não fechar, treine só com a ferida coberta e o curativo firme. Se ele molhar ou soltar, pare e troque."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 4 (cobrir a ferida)", classe: "2a" }
 
 nao_vale_para:
   - texto: "Saiu um pedaço com osso ou com a unha: guarde o pedaço num pano úmido, dentro de saco plástico, sobre gelo, e vá à UPA agora."

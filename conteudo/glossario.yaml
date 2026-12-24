@@ -107,3 +107,15 @@ termos:
     ilustracao: termo-soro.svg
     explicacao: "Medicamento que neutraliza o veneno de cobra, escorpião ou aranha. É dado no hospital de referência, só quando o médico vê sinais de envenenamento. Cada tipo de animal tem o seu soro."
     fonte: { ref: GVS-V3, local: "Acidente ofídico, p. 1128; Escorpionismo, p. 1133; p. 1153 e 1158" }
+  - termo: Contusão
+    ilustracao: termo-contusao.svg
+    explicacao: "Pancada que machuca por baixo da pele, sem abrir ferida. O sangue dos pequenos vasos rompidos forma a mancha roxa (hematoma)."
+    fonte: { ref: MSD-TECIDOS-MOLES, local: "contusões" }
+  - termo: Distensão muscular
+    ilustracao: termo-distensao.svg
+    explicacao: "Quando as fibras do músculo ou do tendão esticam demais ou se rompem. Também se chama estiramento."
+    fonte: { ref: AHA-PS-2024, local: "e569, texto de fundo" }
+  - termo: Luxação
+    ilustracao: termo-luxacao.svg
+    explicacao: "Quando os ossos de uma articulação saem do encaixe e perdem o contato entre si. Só um médico deve recolocar."
+    fonte: { ref: CBMDF, local: "p. 128 e 134" }

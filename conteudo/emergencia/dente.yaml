@@ -1,0 +1,170 @@
+# Situação: dente arrancado ou quebrado (avulsão e fratura dentária)
+# Seção: Emergência agora (modo guiado)
+#
+# Fontes conferidas em 23/12/2026:
+#   AHA-PS 2024, e573 e e574 (avulsão dentária, recs. 1 a 6 e Tabela 12), e563 (pressão direta), e568 (concussão)
+#   CBMGO, p. 155 (segurar pela coroa, guardar o pedaço quebrado)
+#   SES-DF-ODONTO (urgência na UBS; UPA e hospital de apoio; dente fora do lugar há menos ou mais de 120 minutos)
+#
+# Divergência registrada: o CBMGO prefere o leite e aceita água potável para guardar o dente inteiro. A AHA diz que
+# soro de reidratação oral ou filme plástico são melhores que o leite e que água da torneira faz mal (classe 3).
+# O site segue a AHA. Para o pedaço quebrado, sem raiz, vale o CBMGO, que é a única fonte sobre esse ponto.
+
+id: dente
+titulo: Dente arrancado ou quebrado
+secao: emergencia
+resumo: O dente saiu inteiro, quebrou ou ficou mole depois de uma pancada.
+nao_e_este_caminho: "Se a pessoa não respira normalmente ou o dente trancou a garganta, use o guia de Engasgo."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+cor_minima:
+  cor: amarelo
+  motivo: "Dente arrancado, quebrado ou mole precisa de dentista o quanto antes."
+
+gravidade:
+  pergunta: "Antes de começar: a pessoa tem algum destes sinais?"
+  sinais:
+    - texto: Desmaiou, está confusa, vomitou ou a dor de cabeça só piora
+      fontes:
+        - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+    - texto: Dificuldade para respirar, ou pode ter aspirado o dente
+      fontes:
+        - { ref: SAMU-MS, local: "BT6 (via aérea no trauma de face)" }
+    - texto: Boca sangrando muito, sem parar
+      fontes:
+        - { ref: CBMGO, local: "p. 155 (sangramento intenso)" }
+        - { ref: SAMU-MS, local: "BT6" }
+    - texto: Rosto deformado, ou não consegue abrir ou fechar a boca
+      fontes:
+        - { ref: SAMU-MS, local: "BT6 (deformidade e alteração da abertura da boca)" }
+  se_sim: vermelho
+  porque:
+    texto: >-
+      A pancada que arranca um dente também pode quebrar o osso do rosto ou machucar o cérebro. Sangue e dente
+      solto podem trancar a passagem do ar. Nesses casos, a vida vem antes do dente.
+    fontes:
+      - { ref: SAMU-MS, local: "BT6 (trauma de face)" }
+      - { ref: AHA-PS-2024, local: "e568, concussão, rec. 2", classe: "1" }
+
+passos:
+  - id: sangue
+    texto: Morda uma gaze ou um pano limpo no lugar que sangra.
+    detalhe: "Fique sentado, com a cabeça para a frente, e cuspa o sangue."
+    opcional: true
+    texto_pular: "Não sangra, pular"
+    porque:
+      texto: >-
+        Apertar direto o lugar que sangra é a forma mais eficaz de parar. Com a cabeça para a frente, o sangue
+        não desce para a garganta.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e563, rec. 1; e576, texto de apoio 1 (posição da cabeça)", classe: "1" }
+
+  - id: achar
+    texto: Ache o dente e pegue só pela parte branca.
+    detalhe: "Não toque na raiz, que é a parte que fica dentro da gengiva."
+    ilustracao: dente-coroa.svg
+    pular_no_vermelho: true
+    botao: "Achei o dente inteiro"
+    desvio:
+      texto: "Só quebrou, ficou mole ou não achei"
+      vai_para: pedaco
+    porque:
+      texto: >-
+        Na raiz ficam as células que prendem o dente ao osso. Se elas morrem, o dente não pega de novo. A parte
+        branca (coroa) pode ser tocada.
+      fontes:
+        - { ref: CBMGO, local: "p. 155 (segurar pela coroa)" }
+        - { ref: AHA-PS-2024, local: "e574, rec. 1 e texto de apoio 1", classe: "1" }
+
+  - id: enxaguar
+    texto: Se estiver sujo, enxágue o dente por menos de 10 segundos.
+    detalhe: "Não esfregue, não raspe e não use sabão nem álcool."
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        O enxágue rápido tira a sujeira visível. Mais tempo na água ou esfregar machuca as células da raiz.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e574, rec. 1", classe: "1" }
+        - { ref: CBMGO, local: "p. 155 (não usar álcool, cloro nem produto de limpeza)" }
+
+  - id: recolocar
+    texto: Em adulto acordado, tente encaixar o dente no lugar.
+    detalhe: "Parte lisa para a frente. Depois, morda um pano de leve para segurar. Dente de leite não se recoloca."
+    botao: "Encaixei o dente"
+    depois: fim
+    desvio:
+      texto: "Não deu ou é dente de leite"
+      vai_para: guardar
+    pular_no_vermelho: true
+    porque:
+      texto: >-
+        O dente tem mais chance quando volta para o lugar na hora. Se doer muito, não encaixar ou a pessoa
+        estiver sonolenta, não insista. Dente de leite não se recoloca; leve-o mesmo assim para o dentista
+        conferir.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e573, texto de fundo, e e574, rec. 1 e textos de apoio 1 e 2", classe: "1" }
+
+  - id: guardar
+    texto: Guarde o dente em soro de reidratação oral ou enrole em filme plástico.
+    detalhe: "Sem isso, use leite. Não guarde em água da torneira, papel ou algodão."
+    ilustracao: dente-guardar.svg
+    pular_no_vermelho: true
+    depois: fim
+    porque:
+      texto: >-
+        O dente não pode secar. O soro de reidratação oral (o de farmácia ou do posto) e o filme plástico
+        conservam melhor as células da raiz. O leite é a segunda opção. A água da torneira mata essas células.
+        Levar o dente dentro da boca tem risco de engasgo.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e574, recs. 3, 4 e 6 e textos de apoio 3 a 6", classe: "2a, 2b e 3: dano" }
+        - { ref: CBMGO, local: "p. 155 (não envolver em papel nem algodão)" }
+
+  - id: pedaco
+    texto: Guarde o pedaço que quebrou em soro fisiológico ou água potável.
+    detalhe: "Se o dente ficou mole, não mexa nele. Se não achou, vá ao dentista do mesmo jeito."
+    so_por_desvio: true
+    pular_no_vermelho: true
+    depois: fim
+    porque:
+      texto: >-
+        O dentista às vezes consegue colar o pedaço. Aqui a água pode ser usada, porque o pedaço quebrado não
+        tem a raiz que precisa ficar viva.
+      fontes:
+        - { ref: CBMGO, local: "p. 155 (fragmento do dente)" }
+
+final:
+  amarelo:
+    palavra: Vá ao dentista agora
+    significado: "Com o dente arrancado, cada minuto conta."
+    para_onde: "UBS aberta com dentista. Fora do horário, UPA ou hospital com dentista de plantão. Ligue antes ou pergunte na recepção."
+    o_que_fazer:
+      - Leve o dente ou o pedaço, se não conseguiu recolocar.
+      - Conte a hora da pancada e como o dente foi guardado.
+      - Não mastigue com o dente machucado.
+      - "Se aparecer confusão, vômito ou dor de cabeça que piora, ligue 192."
+    fontes:
+      - { ref: AHA-PS-2024, local: "e574, rec. 2; e568, concussão, rec. 2", classe: "1" }
+      - { ref: SES-DF-ODONTO, local: "seção 2, Quadro 2 (avulsão) e Anexo I (locais de atendimento)" }
+  vermelho:
+    o_que_fazer:
+      - Ligue 192 e conte que foi uma pancada no rosto.
+      - Se a pessoa está acordada, deixe-a sentada, inclinada para a frente, cuspindo o sangue.
+      - Peça para alguém procurar o dente e guardar em leite, sem tocar na raiz.
+      - Não coloque o dente de volta na boca de quem está confuso ou sonolento.
+    fontes:
+      - { ref: SAMU-MS, local: "BT6 (trauma de face)" }
+      - { ref: AHA-PS-2024, local: "e574, rec. 4 e texto de apoio 4 e 5", classe: "2b" }
+  sinais_de_alerta:
+    intro: "Procure atendimento de novo se aparecer:"
+    itens:
+      - Inchaço no rosto ou na gengiva que aumenta
+      - Pus, mau cheiro ou febre
+      - Sangramento que volta e não para com pressão
+      - Dor de cabeça que piora, vômito ou muito sono
+    fontes:
+      - { ref: AHA-PS-2024, local: "e566, rec. 5; e563, rec. 1; e568, concussão, rec. 2", classe: "1 e 2a" }
+  tetano: true
+  ver_tambem: [pancada-cabeca, voltar-a-treinar]

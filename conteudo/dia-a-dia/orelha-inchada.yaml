@@ -1,0 +1,98 @@
+# Item de Cuidados do dia a dia: orelha inchada depois da luta (hematoma da orelha, orelha de couve-flor)
+#
+# Fontes conferidas em 23/12/2026:
+#   MSD-ORELHA e MSD-ORELHA-PRO (hematoma subpericondral: drenagem, curativo apertado e deformidade)
+#   AHA-PS 2024, e566 (sinais de infecção) e e569 (tempo de gelo, recomendado para torção)
+#
+# Lacuna conhecida: as fontes dizem que a drenagem deve ser rápida, mas não dão um prazo em horas ou dias.
+# Nenhuma fonte de primeiros socorros do projeto trata desta lesão.
+
+id: orelha-inchada
+titulo: "Minha orelha inchou depois do treino. O que faço?"
+secao: dia-a-dia
+ilustracao: dia-orelha-inchada.svg
+vale_para: "Orelha inchada, mole ou cheia depois de pancada ou atrito, comum no jiu-jitsu, no judô e no wrestling."
+revisao:
+  status: rascunho
+  por: ""
+  data: ""
+
+resposta:
+  texto: >-
+    Pare de treinar e procure a UPA ou um otorrino hoje ou amanhã. O sangue que se juntou embaixo da pele precisa
+    ser tirado logo por um médico. Se ficar, a orelha pode endurecer e ficar deformada para sempre, a chamada
+    orelha de couve-flor. Não fure em casa nem na academia.
+  fontes:
+    - { ref: MSD-ORELHA, local: "orelha em couve-flor" }
+    - { ref: MSD-ORELHA-PRO, local: "hematoma subpericondral" }
+
+termos:
+  - termo: Hematoma da orelha
+    explicacao: "Sangue que se junta entre a cartilagem (a parte firme da orelha) e a camada que a alimenta. Sem receber sangue, a cartilagem morre e cicatriza torta."
+    fonte: { ref: MSD-ORELHA-PRO, local: "hematoma subpericondral" }
+
+passos:
+  - id: parar
+    texto: Pare o treino e proteja a orelha.
+    detalhe: "Não volte a rolar com a orelha inchada, nem com protetor."
+    porque:
+      texto: >-
+        A pancada e o atrito rompem os vasos da orelha. Outra batida pode aumentar o sangue acumulado. As fontes
+        não estudaram o uso de protetor sobre a orelha já inchada; parar é um cuidado do site.
+      fontes:
+        - { ref: MSD-ORELHA, local: "orelha em couve-flor" }
+
+  - id: gelo
+    texto: Encoste gelo envolto em pano, sem apertar.
+    detalhe: "Até 20 minutos por vez. Isso alivia, mas não substitui o médico."
+    porque:
+      texto: >-
+        O frio diminui a dor e o inchaço de pancadas. O tempo é o que a AHA indica para torções; não há
+        recomendação própria para a orelha.
+      fontes:
+        - { ref: AHA-PS-2024, local: "e569, rec. 2", classe: "2a" }
+
+  - id: medico
+    texto: Vá ao médico hoje ou amanhã para tirar o sangue.
+    detalhe: "Ele faz um corte pequeno, tira o sangue e põe um curativo apertado, que fica cerca de uma semana."
+    porque:
+      texto: >-
+        O sangue separa a cartilagem da camada que leva o alimento até ela. Tirar o sangue logo e manter a
+        orelha apertada evita que ele se junte de novo. As fontes pedem rapidez, sem dizer o número de dias.
+      fontes:
+        - { ref: MSD-ORELHA, local: "tratamento" }
+        - { ref: MSD-ORELHA-PRO, local: "hematoma subpericondral" }
+
+  - id: nao-furar
+    texto: Não fure com agulha ou seringa por conta própria.
+    porque:
+      texto: >-
+        Furar sem material limpo pode levar micróbios para a cartilagem, e o sangue volta se não houver o
+        curativo apertado. Quando drena, o médico às vezes receita antibiótico para prevenir infecção.
+      fontes:
+        - { ref: MSD-ORELHA, local: "tratamento" }
+
+nao_vale_para:
+  - texto: "Saiu sangue ou líquido claro de dentro do ouvido, ou a pessoa desmaiou ou ficou confusa: use o guia de Pancada na cabeça."
+    link: pancada-cabeca
+    fontes:
+      - { ref: CBMDF, local: "cap. 10, itens 10.3 e 10.4, p. 144 a 146" }
+  - texto: "A orelha cortou ou rasgou: use o guia de Corte."
+    link: corte
+
+quando_procurar_ubs:
+  - O curativo soltou antes do dia marcado para tirar.
+  - A orelha voltou a encher depois de drenada.
+fontes_ubs:
+  - { ref: MSD-ORELHA, local: "tratamento" }
+
+sinais_de_alerta:
+  intro: "Procure a UPA na hora se aparecer:"
+  itens:
+    - Orelha muito vermelha, quente e com dor que piora
+    - Pus ou mau cheiro
+    - Febre
+  fontes:
+    - { ref: AHA-PS-2024, local: "e566, rec. 5", classe: "2a" }
+
+ver_tambem: [pancada-cabeca, contusao]

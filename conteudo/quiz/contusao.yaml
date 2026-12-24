@@ -1,0 +1,48 @@
+# Modo estudo: Pancada no corpo
+# Perguntas tiradas de conteudo/emergencia/contusao.yaml, com as mesmas fontes e páginas.
+
+id: contusao
+perguntas:
+  - pergunta: "O que é contusão?"
+    certa: "Pancada que rompe pequenos vasos por baixo da pele, sem abrir ferida."
+    erradas:
+      - "Osso que saiu do encaixe da articulação."
+      - "Músculo que esticou demais durante um esforço, sem ter levado pancada."
+      - "Lesão leve do cérebro."
+    explicacao: >-
+      O sangue que sai dos vasos forma o roxo. Osso fora do encaixe é luxação, músculo esticado é distensão e lesão leve do cérebro é concussão.
+    fontes:
+      - { ref: MSD-TECIDOS-MOLES, local: "contusões" }
+
+  - pergunta: "Levou uma joelhada na barriga e ela ficou dura e muito dolorida. O que fazer?"
+    certa: "Ligar 192."
+    erradas:
+      - "Colocar gelo por 20 minutos e observar até o dia seguinte."
+      - "Apertar a barriga para achar o ponto que dói."
+      - "Beber água e deitar de bruços."
+    explicacao: >-
+      Barriga dura, inchada ou com dor forte depois de pancada pode ser sangramento por dentro.
+    fontes:
+      - { ref: SAMU-MS, local: "BT10 (trauma abdominal fechado)" }
+
+  - pergunta: "Olho roxo depois de um soco. O que indica ir à UPA?"
+    certa: "Visão diferente ou sangue dentro do olho"
+    erradas:
+      - "Roxo que desce para a bochecha no dia seguinte, sem outra mudança"
+      - "Pálpebra um pouco inchada, com visão normal"
+      - "Dor leve ao tocar na pele em volta"
+    explicacao: >-
+      O roxo da pele some sozinho. Alteração da visão, sangue no olho ou olho que não abre precisam de exame.
+    fontes:
+      - { ref: SAMU-MS, local: "BT6 e BT7" }
+
+  - pergunta: "Depois de uma pancada forte na coxa, a dor só piora e a região ficou dura e dormente. Por que é urgente?"
+    certa: "O inchaço pode estar apertando vasos e nervos."
+    erradas:
+      - "O músculo está ficando mais forte."
+      - "O gelo congelou o músculo, e agora é preciso aplicar calor por algumas horas."
+      - "A pancada virou infecção."
+    explicacao: >-
+      É a síndrome compartimental. Ela é rara, mas precisa de tratamento rápido. O principal sinal é a dor maior do que a esperada para a batida.
+    fontes:
+      - { ref: MSD-COMPARTIMENTAL, local: "sintomas e quando procurar o médico" }
