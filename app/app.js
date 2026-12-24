@@ -135,10 +135,23 @@
       (temClasse(porque.fontes) ? '<p class="classe-nota">Classe da recomendação da AHA: 1 = recomendada; 2a = razoável; 2b = pode ser razoável; 3 = não fazer, porque não traz benefício ou faz mal.</p>' : '');
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute('open', '');
   }
+  // Bônus Lutas e treino: quem entrou pela tela #luta vê as artes de luta e volta para ela ao sair do guia.
+  var naLuta = false;
+  try { naLuta = sessionStorage.getItem('sg-luta') === '1'; } catch (e) { /* sem armazenamento */ }
+  function marcarLuta(sim) {
+    naLuta = sim;
+    try { if (sim) sessionStorage.setItem('sg-luta', '1'); else sessionStorage.removeItem('sg-luta'); } catch (e) { /* idem */ }
+  }
+  // A lista "artes" do indice.yaml diz quais ilustrações têm versão de luta (arquivo luta-<nome>).
+  function arte(nome) {
+    var artes = (dados.indice.luta || {}).artes || [];
+    return naLuta && artes.indexOf(nome) >= 0 ? 'luta-' + nome : nome;
+  }
+  function inicioAtual() { return naLuta ? '#luta' : '#inicio'; }
   // Ilustração da tela: no máximo uma, e só quando ajuda a fazer o passo ou a responder.
   function htmlIlus(nome, classe) {
     if (!nome) return '';
-    return '<img class="ilus' + (classe ? ' ' + classe : '') + '" src="ilustracoes/' + esc(nome) + '" alt="" onerror="this.remove()">';
+    return '<img class="ilus' + (classe ? ' ' + classe : '') + '" src="ilustracoes/' + esc(arte(nome)) + '" alt="" onerror="this.remove()">';
   }
   function fecharPorque() {
     if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
@@ -381,6 +394,9 @@
     if (s.arquivo) return '<a class="cartao ativo" href="#' + esc(s.id) + '">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span></a>';
     return '<div class="cartao breve" aria-disabled="true">' + icone(s.icone) + '<span>' + esc(s.nome) + '</span><small>Em breve</small></div>';
   }
+  function cartaoLuta(s) {
+    return '<a class="cartao ativo cartao-luta" href="#' + esc(s.id) + '">' + (s.capa ? '<img src="ilustracoes/' + esc(s.capa) + '" alt="" loading="lazy" onerror="this.remove()">' : icone(s.icone)) + '<span>' + esc(s.nome) + '</span></a>';
+  }
   // Bloco de casos graves (campo "graves" do indice.yaml) acima da lista completa em ordem alfabética.
   function listaEmergencia(nivel) {
     var todas = dados.indice.emergencia || [];
@@ -392,7 +408,7 @@
       '<div class="grade">' + todas.map(cartaoEmergencia).join('') + '</div>';
   }
   function itemDiaADia(s) {
-    if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + (s.ilustracao ? '<img src="ilustracoes/' + esc(s.ilustracao) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(s.nome) + '</b></a></li>';
+    if (s.arquivo) return '<li><a href="#' + esc(s.id) + '">' + (s.ilustracao ? '<img src="ilustracoes/' + esc(arte(s.ilustracao)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(s.nome) + '</b></a></li>';
     return '<li><span>' + esc(s.nome) + '<small>Em breve</small></span></li>';
   }
   function semAcento(t) {
@@ -443,6 +459,8 @@
     if (!r) { saida.innerHTML = ''; saida.hidden = true; inicioResto.hidden = false; return; }
     saida.hidden = false; inicioResto.hidden = true;
     var html = '';
+    var luta = dados.textos.luta, daLuta = separar(luta.busca);
+    if (separar(termo).some(function (p) { return daLuta.indexOf(p) >= 0; })) html += '<a class="bloco luta" href="#luta">' + icone('luva') + '<div><b>Lutas e treino</b><span>' + esc(luta.resumo) + '</span></div></a>';
     if (r.emergencia.length) html += '<h2>Emergência agora</h2><div class="grade">' + r.emergencia.map(cartaoEmergencia).join('') + '</div>';
     if (r.doencas.length) html += '<h2>Doenças comuns</h2>' + htmlDoencas(r.doencas);
     if (r.dia.length) html += '<h2>Cuidados do dia a dia</h2><ul class="lista-perg">' + r.dia.map(itemDiaADia).join('') + '</ul>';
@@ -480,7 +498,6 @@
       '<p class="detalhe">O que aconteceu? Toque e siga o passo a passo.</p>' +
       listaEmergencia(3) +
       '<a class="bloco calmo" href="#dia-a-dia">' + icone('curativo') + '<div><b>Cuidados do dia a dia</b><span>Feridas em cicatrização, curativo, infecção, tétano e quando procurar a UBS.</span></div></a>' +
-      '<a class="bloco luta" href="#luta">' + icone('luva') + '<div><b>Lutas e treino</b><span>Concussão, luxação, contusão, distensão, nariz sangrando, tampão do dedo e orelha inchada.</span></div></a>' +
       '<a class="bloco doencas" href="#doencas-comuns">' + icone('termometro') + '<div><b>Doenças comuns</b><span>Dengue, gripe, resfriado e covid: para onde ir e como cuidar em casa.</span></div></a>' +
       '<a class="bloco desastre" href="#desastres">' + icone('nuvem') + '<div><b>Desastres e clima</b><span>O que fazer em chuva forte, alagamento, vendaval, calor, queimada e deslizamento. Prepare-se: kit, água, falta de luz e plano da família.</span></div></a>' +
       '<nav class="atalhos" aria-label="Mais">' +
@@ -494,6 +511,7 @@
       htmlContato() +
       '<p class="creditos">' + esc(t.site.autoria) + ' ' + esc(t.site.versao) + '.</p>' +
       '<p class="creditos" id="offline-status"></p>' +
+      '<a class="bonus" href="#luta" aria-label="' + esc(t.luta.entrada) + '">' + icone('luva') + '</a>' +
       '</div>'
     );
     var campo = document.getElementById('busca');
@@ -536,15 +554,17 @@
         var s = {};
         Object.keys(achado.item).forEach(function (k) { s[k] = achado.item[k]; });
         if (x.nome) s.nome = x.nome;
+        s.capa = x.capa;
         return s;
       }).filter(Boolean);
     }
     document.title = 'Lutas e treino · ' + dados.textos.site.nome;
     mostrar(
       '<div class="topo"><a class="voltar" href="#inicio">' + icone('voltar') + 'Início</a></div>' +
+      '<p class="selo-bonus">' + icone('luva') + esc(l.selo) + '</p>' +
       '<h1>Lutas e treino</h1><p>' + esc(l.intro) + '</p>' +
       '<p class="aviso">' + esc(l.regra) + ' <span class="fontes-lista">Fonte: ' + esc(textoFonte(l.regra_fonte)) + '</span></p>' +
-      '<h2 class="grupo">' + esc(l.grupos.agora) + '</h2><div class="grade">' + itens(ind.agora).map(cartaoEmergencia).join('') + '</div>' +
+      '<h2 class="grupo">' + esc(l.grupos.agora) + '</h2><div class="grade">' + itens(ind.agora).map(cartaoLuta).join('') + '</div>' +
       '<h2 class="grupo">' + esc(l.grupos.depois) + '</h2><ul class="lista-perg">' + itens(ind.depois).map(itemDiaADia).join('') + '</ul>' +
       '<p class="aviso" style="margin-top:16px">Se a pessoa não responde ou não respira, <a href="tel:192">ligue 192</a> agora.</p>'
     );
@@ -777,7 +797,7 @@
   }
   function desenharGuia() {
     var s = guia.s, t = guia.atual;
-    var topo = '<div class="topo">' + botaoVoltar() + '<a class="voltar sair" href="#inicio">Sair</a></div>';
+    var topo = '<div class="topo">' + botaoVoltar() + '<a class="voltar sair" href="' + inicioAtual() + '">Sair</a></div>';
     if (t.tipo === 'publico') return desenharPublico(s, topo);
     if (t.tipo === 'gravidade') return desenharGravidade(s, topo);
     if (t.tipo === 'vermelho') return desenharVermelho(s, topo);
@@ -1039,7 +1059,7 @@
       '<p class="aviso">' + esc(dados.textos.aviso_legal.curto) + '</p>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
       '<button type="button" class="btn btn-sec" data-acao="recomecar">Recomeçar</button>' +
-      '<a class="btn btn-pri" href="#inicio">Início</a></div>' +
+      '<a class="btn btn-pri" href="' + inicioAtual() + '">' + (naLuta ? 'Lutas e treino' : 'Início') + '</a></div>' +
       '<div id="quiz-link"></div>'
     );
     mostrarLinkQuiz(s.id);
@@ -1128,9 +1148,9 @@
     itemAtual.porques = porques;
     var doenca = it.secao === 'doencas-comuns';
     mostrar(
-      '<div class="topo"><a class="voltar" href="#' + (doenca ? 'doencas-comuns' : 'dia-a-dia') + '">' + icone('voltar') + (doenca ? 'Doenças comuns' : 'Cuidados do dia a dia') + '</a></div>' +
+      '<div class="topo"><a class="voltar" href="#' + (doenca ? 'doencas-comuns' : naLuta ? 'luta' : 'dia-a-dia') + '">' + icone('voltar') + (doenca ? 'Doenças comuns' : naLuta ? 'Lutas e treino' : 'Cuidados do dia a dia') + '</a></div>' +
       '<h1>' + esc(it.titulo) + '</h1>' +
-      (it.ilustracao ? '<img class="ilus" src="ilustracoes/' + esc(it.ilustracao) + '" alt="" onerror="this.remove()">' : '') +
+      htmlIlus(it.ilustracao) +
       (it.vale_para ? '<p class="detalhe">' + esc(it.vale_para) + '</p>' : '') +
       '<p class="resposta">' + esc(it.resposta.texto) + '</p>' +
       linkPorque({ texto: null, fontes: it.resposta.fontes }, 'Ver a fonte') +
@@ -1351,6 +1371,7 @@
   });
 
   /* ---------- rotas (#inicio, #emergencia, #dia-a-dia, #luta, #doencas-comuns, #desastres, #<id>) ---------- */
+  var TELAS_DE_LISTA = ['inicio', 'emergencia', 'dia-a-dia', 'doencas-comuns', 'desastres', 'como-usar', 'glossario', 'sobre', 'estudo'];
   function rota() {
     fecharPorque();
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -1358,6 +1379,8 @@
     itemAtual = null;
     quiz = null;
     avisoVersao.hidden = true;
+    if (h === 'luta') marcarLuta(true);
+    else if (!h || TELAS_DE_LISTA.indexOf(h) >= 0) marcarLuta(false);
     if (!h || h === 'inicio') return telaInicio();
     if (h === 'emergencia') return telaEmergencia();
     if (h === 'dia-a-dia') return telaDiaADia();

@@ -105,8 +105,6 @@ como_usar:
     texto: "Verde: cuide em casa. Amarelo: procure a UBS ou a UPA. Vermelho: ligue 192 ou 193. A cor final é sempre a mais grave entre as suas respostas, e o site mostra o motivo."
   - titulo: Cuidados do dia a dia
     texto: "Dúvidas de quem já passou pelo primeiro atendimento: como cicatrizar, trocar o curativo, saber se infeccionou e quando procurar a UBS."
-  - titulo: Lutas e treino
-    texto: "Reúne as lesões mais comuns de quem luta: concussão, luxação, contusão, distensão, nariz sangrando, tampão do dedo, dente e orelha inchada. Também mostra quando voltar a treinar depois de uma pancada na cabeça."
   - titulo: Doenças comuns
     texto: "Para quem está com suspeita de dengue, gripe, resfriado ou covid. As perguntas mostram se é caso de UBS, UPA, 192 ou de cuidar em casa. As outras páginas ensinam a cuidar em casa, a não transmitir e a evitar o mosquito."
   - titulo: Desastres e clima
@@ -120,8 +118,13 @@ instalar:
   android: "No Chrome, toque nos três pontinhos e em Instalar app ou Adicionar à tela inicial."
   iphone: "No Safari, toque no botão Compartilhar e em Adicionar à Tela de Início."
 
-# Seção Lutas e treino: textos da tela de escolha. Os guias são os das outras seções (lista "luta" do indice.yaml).
+# Bônus Lutas e treino: não aparece na lista do início. A pessoa acha pela luva no fim da tela inicial,
+# pela busca (palavras do campo "busca") ou pelo link #luta. Os guias são os das outras seções (lista "luta" do indice.yaml).
 luta:
+  selo: Bônus para quem luta
+  entrada: "Bônus: Lutas e treino"
+  resumo: "Concussão, luxação, contusão, distensão, nariz sangrando, tampão do dedo e orelha inchada."
+  busca: "bônus luta lutas lutador lutadora jiu jitsu bjj judô boxe muay thai mma karatê taekwondo wrestling tatame sparring treino"
   intro: "Lesões comuns de quem treina jiu-jitsu, muay thai, boxe, judô, MMA e outras lutas. Escolha o que aconteceu."
   grupos:
     agora: Aconteceu agora

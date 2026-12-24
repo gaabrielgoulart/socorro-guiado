@@ -43,16 +43,16 @@ emergencia:
 # "id" é o de um item de qualquer lista deste arquivo; "nome" troca o nome só nesta tela.
 luta:
   agora:
-    - { id: pancada-cabeca, nome: "Concussão, nocaute ou pancada na cabeça" }
-    - { id: desmaio, nome: "Apagou ou ficou tonto" }
-    - { id: sangramento-nasal, nome: "Nariz sangrando por golpe" }
-    - { id: contusao, nome: "Contusão: soco, chute ou joelhada" }
-    - { id: luxacao, nome: "Luxação: ombro ou dedo fora do lugar" }
-    - { id: entorse, nome: "Torção de joelho, pé ou punho" }
-    - { id: distensao, nome: "Distensão: fisgada no músculo" }
-    - { id: corte, nome: "Corte no supercílio ou na boca" }
-    - { id: dente, nome: "Dente arrancado ou quebrado" }
-    - { id: arranhao-ralado, nome: "Ralado do tatame" }
+    - { id: pancada-cabeca, nome: "Concussão, nocaute ou pancada na cabeça", capa: luta-cabeca-parar.svg }
+    - { id: desmaio, nome: "Apagou ou ficou tonto", capa: luta-desmaio-sentar.svg }
+    - { id: sangramento-nasal, nome: "Nariz sangrando por golpe", capa: luta-nariz.svg }
+    - { id: contusao, nome: "Contusão: soco, chute ou joelhada", capa: luta-gelo.svg }
+    - { id: luxacao, nome: "Luxação: ombro ou dedo fora do lugar", capa: tipoia.svg }
+    - { id: entorse, nome: "Torção de joelho, pé ou punho", capa: luta-enfaixar.svg }
+    - { id: distensao, nome: "Distensão: fisgada no músculo", capa: luta-distensao.svg }
+    - { id: corte, nome: "Corte no supercílio ou na boca", capa: luta-corte.svg }
+    - { id: dente, nome: "Dente arrancado ou quebrado", capa: luta-dente-coroa.svg }
+    - { id: arranhao-ralado, nome: "Ralado do tatame", capa: luta-ralado.svg }
   depois:
     - { id: ponta-do-dedo, nome: "Perdi o tampão do dedo. O que faço?" }
     - { id: orelha-inchada }
@@ -60,6 +60,37 @@ luta:
     - { id: torci-o-pe }
     - { id: trocar-curativo }
     - { id: ferida-infeccionou }
+  # Ilustrações que têm versão de luta: quem abre o guia pelo bônus vê o arquivo luta-<nome>.
+  artes:
+    - cabeca-parada.svg
+    - cabeca-parar.svg
+    - cabeca-sangue.svg
+    - cabeca-gelo.svg
+    - desmaio-sentar.svg
+    - desmaio-cruzar-pernas.svg
+    - desmaio-pernas.svg
+    - posicao-lateral.svg
+    - nariz.svg
+    - nao-assoar.svg
+    - gelo.svg
+    - repouso.svg
+    - adornos.svg
+    - enfaixar.svg
+    - entorse-apertar.svg
+    - entorse-inchaco.svg
+    - pressionar.svg
+    - lavar-sabao.svg
+    - nao-passar-ralado.svg
+    - curativo.svg
+    - corte-aspecto.svg
+    - dente-coroa.svg
+    - dente-guardar.svg
+    - dia-ponta-do-dedo.svg
+    - dia-orelha-inchada.svg
+    - dia-voltar-a-treinar.svg
+    - dia-torci-o-pe.svg
+    - dia-trocar-curativo.svg
+    - dia-ferida-infeccionou.svg
 
 dia_a_dia:
   - { id: cortei-ha-dias, nome: "Me cortei há alguns dias. Como ajudar a cicatrizar?", arquivo: dia-a-dia/cortei-ha-dias.yaml, ilustracao: dia-cortei-ha-dias.svg, busca: "cicatrizar cicatrização corte casca" }

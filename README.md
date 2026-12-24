@@ -6,7 +6,7 @@ Versão 1.0 (dezembro de 2026), com o conteúdo completo da primeira versão:
 
 * **Emergência agora** (modo guiado, 11 situações): sangramento forte, queimadura por calor, queimadura por produto químico, mordida de animal, picada de abelha, prego ou objeto enferrujado, corte, arranhão e ralado, torção, cisco no olho e sangramento no nariz.
 * **Cuidados do dia a dia** (12 itens): cicatrização de corte, arranhão e ralado, ponta do dedo, curativo aberto ou fechado, troca de curativo, sinais de infecção, queimadura em casa, o que não colocar, vacina contra tétano, torção nos dias seguintes, quando procurar UBS, UPA ou 192, e o que acontece depois de uma mordida.
-* **Lutas e treino**: tela que reúne as lesões comuns de quem luta (concussão, luxação, contusão, distensão, dente, nariz, tampão do dedo, orelha inchada e volta ao treino).
+* **Lutas e treino** (bônus): fica fora da lista do início. Abre pela luva no fim da tela inicial, pela busca (por exemplo, "jiu-jitsu") ou pelo link `#luta`. É a tela que reúne as lesões comuns de quem luta (concussão, luxação, contusão, distensão, dente, nariz, tampão do dedo, orelha inchada e volta ao treino).
 * Busca por palavras populares, glossário, tela de fontes e aviso legal, como usar, instalação no celular e uso sem internet.
 
 Spray de pimenta ficou fora desta versão até haver fonte específica.
