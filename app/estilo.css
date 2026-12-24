@@ -111,6 +111,13 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 .bloco.desastre { background: #2f5d50; }
 .bloco.doencas { background: #7a4a12; }
 .bloco.luta { background: #5b2a6e; }
+.busca-resultado .bloco.luta { margin-bottom: 16px; }
+/* Entrada escondida do bônus Lutas e treino, no fim da tela inicial */
+.bonus { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 24px auto 0; color: #6b7785; border-radius: 50%; }
+.bonus svg, .selo-bonus svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bonus:hover, .bonus:focus-visible { color: #5b2a6e; }
+.selo-bonus { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 14px 4px 10px; border-radius: 999px; background: #5b2a6e; color: #fff; font-size: 16px; font-weight: 700; }
+.selo-bonus svg { width: 24px; height: 24px; }
 .bloco svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bloco b { display: block; font-size: 24px; line-height: 1.15; }
 .bloco span { font-size: 16px; opacity: .95; }
@@ -126,6 +133,9 @@ main { max-width: 640px; margin: 0 auto; padding: 16px 16px 200px; outline: none
 }
 .cartao svg { width: 40px; height: 40px; fill: none; stroke: var(--azul); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cartao.ativo { background: #fff; border-color: var(--azul); }
+.cartao-luta { padding: 8px; justify-content: flex-start; }
+.cartao-luta img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--fundo2); }
+.cartao-luta span { padding: 0 4px 4px; }
 .cartao.breve { color: var(--tinta2); }
 .cartao.breve svg { stroke: #8a97a3; }
 .cartao small { font-weight: 400; font-size: 14px; }

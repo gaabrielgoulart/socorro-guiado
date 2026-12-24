@@ -13,7 +13,7 @@ Este guia vale para as duas seções do site. Nenhuma delas exige mexer no códi
 
 Se for um caso em que cada minuto conta, avalie incluir o `id` na lista `graves` do `conteudo/indice.yaml`, que aparece em destaque no topo.
 
-Se for uma lesão comum em quem luta, acrescente o `id` na lista `luta` do `conteudo/indice.yaml`. A tela Lutas e treino só reúne guias que já existem, e o campo `nome` troca o nome apenas nela.
+Se for uma lesão comum em quem luta, acrescente o `id` na lista `luta` do `conteudo/indice.yaml`. A tela Lutas e treino só reúne guias que já existem, e o campo `nome` troca o nome apenas nela. Os itens de `agora` precisam de `capa`, a imagem do cartão. Quem abre um guia por essa tela vê as ilustrações com tema de luta: ponha o nome da ilustração na lista `artes` e salve a versão de luta como `ilustracoes/luta-<nome>.svg`.
 
 Depois, abra o site, faça o caminho inteiro e confira cada "Por que fazer isso?".
 

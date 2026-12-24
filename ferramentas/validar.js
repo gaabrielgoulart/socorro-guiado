@@ -35,6 +35,8 @@ function conferirIlustracao(arq, onde, nome) {
   if (typeof nome !== 'string') return erro(arq, 'só uma ilustracao por tela, em ' + onde);
   if (!fs.existsSync(path.join(raiz, 'ilustracoes', nome))) erro(arq, 'ilustração não existe: ' + nome);
 }
+(((indice.luta || {}).artes) || []).forEach(function (n) { conferirIlustracao('indice.yaml', 'luta: artes', n); conferirIlustracao('indice.yaml', 'luta: artes', 'luta-' + n); });
+((indice.luta || {}).agora || []).forEach(function (x) { if (!x.capa) erro('indice.yaml', 'luta: sem capa: ' + x.id); conferirIlustracao('indice.yaml', 'luta: ' + x.id, x.capa); });
 (ler('glossario.yaml').termos || []).forEach(function (t) { if (!t.ilustracao) erro('glossario.yaml', 'termo sem ilustracao: ' + t.termo); conferirIlustracao('glossario.yaml', t.termo, t.ilustracao); });
 indice.emergencia.concat(indice.dia_a_dia, indice.desastres || [], indice.doencas_comuns || []).forEach(function (s) {
   if (!s.arquivo) { console.log('Em breve (sem arquivo): ' + s.id); avisos++; return; }
